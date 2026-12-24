@@ -1,0 +1,50 @@
+{
+  "emergency-over": {
+    "ask": false,
+    "about": "",
+    "question": "",
+    "choices": [],
+    "answer": "",
+    "sign": ""
+  },
+  "grandcentral-track20": {
+    "ask": true,
+    "about": "20",
+    "question": "Which track does the train leave from?",
+    "choices": ["20", "12", "70"],
+    "answer": "20",
+    "sign": "5:22 train to New Haven, Stamford first stop. Track 20, upper level."
+  },
+  "grandcentral-bicycles": {
+    "ask": true,
+    "about": "bicycles",
+    "question": "What were you told not to bring on peak trains?",
+    "choices": ["Bicycles", "Scooters", "Prams"],
+    "answer": "Bicycles",
+    "sign": "Bicycles are not permitted on peak trains."
+  },
+  "ferry2-stairways": {
+    "ask": true,
+    "about": "Stay off",
+    "question": "What should you do about the stairways while the ferry docks?",
+    "choices": ["Stay off all stairways", "Use all stairways", "Stay on all stairways"],
+    "answer": "Stay off all stairways",
+    "sign": "Stay off all stairways and landings while the ferry is approaching and docking."
+  },
+  "ferry2-help": {
+    "ask": true,
+    "about": "contact one of the crew members",
+    "question": "Who should you contact if you need help?",
+    "choices": ["Crew members on station", "Ticket office staff", "Other passengers"],
+    "answer": "Crew members on station",
+    "sign": "Need help? Contact crew members on station while the ferry is in operation."
+  },
+  "ferry2-emergency": {
+    "ask": true,
+    "about": "instructions",
+    "question": "What will you receive in case of an emergency?",
+    "choices": ["Instructions", "Refunds", "Tickets"],
+    "answer": "Instructions",
+    "sign": "Emergency: instructions come over the public address system or from crew members."
+  }
+}
