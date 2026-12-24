@@ -103,7 +103,7 @@ function reveal(choice, q) {
     if (b.textContent === choice && !right) b.classList.add('wrong');
   }
   $('give-up').hidden = true;
-  $('reveal-h').textContent = !asked ? 'Here is what was said.' : right ? `Yes, ${q.answer}.` : choice ? `It was ${q.answer}. You chose ${choice}.` : `It was ${q.answer}.`;
+  $('reveal-h').textContent = !asked ? 'Here is what was said.' : right ? `Yes: “${q.answer}”.` : choice ? `The answer is “${q.answer}”. You chose “${choice}”.` : `The answer is “${q.answer}”.`;
   $('reveal-sub').textContent = asked ? q.ifMissed : q?.message || '';
   const w = $('board-words'); w.replaceChildren();
   phrases(result.words).forEach(x => {
