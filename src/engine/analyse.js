@@ -37,9 +37,10 @@ function timing(ref, timed, seconds) {
 
 /**
  * @param models {whisper, second?}: functions from loadWhisper and loadSecond (second may be null)
+ * @param saveAs what storing the sound does to it, so the models hear what is played back from a file
  * @returns {Promise<{result, audio: {original, lifted, before, after}}>}
  */
-export async function analyseWith(models, samples, { hearing = 'quarter70s', room = 'busy', seed = 1, transcript } = {}, onStage = () => {}) {
+export async function analyseWith(models, samples, { hearing = 'quarter70s', room = 'busy', seed = 1, transcript, saveAs = (x) => x } = {}, onStage = () => {}) {
   checkSound(samples);
   const seconds = samples.length / RATE, settings = { hearing, room, seed }, notes = [];
   const total = models.second ? 6 : 3; let step = 0;
@@ -59,7 +60,8 @@ export async function analyseWith(models, samples, { hearing = 'quarter70s', roo
   const times = timing(ref, clear.invented || clear.looped || !timed.length ? [{ word: '\u0000', start: 0, end: seconds }] : timed, seconds);
 
   onStage('lifting', { step, steps: total });
-  const { samples: lifted, loudnessChange } = liftWithInfo(samples), { before, after } = hearPair(samples, lifted, settings);
+  const { samples: lifted, loudnessChange } = liftWithInfo(samples), pair = hearPair(samples, lifted, settings);
+  const before = saveAs(pair.before), after = saveAs(pair.after);
   if (loudnessChange < -0.5) notes.push(`The copy with raised treble is ${Math.abs(loudnessChange).toFixed(1)} dB quieter, because making it equally loud would have pushed its peaks above the original's.`);
   const strip = { before: pack(audible(samples, { ...settings, noiseFrom: samples })), after: pack(audible(lifted, { ...settings, noiseFrom: samples })) };
 

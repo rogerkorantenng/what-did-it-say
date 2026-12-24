@@ -21,6 +21,8 @@ export function readSound(path) {
   const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
   return new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
 }
+// The page plays these from 16-bit files, so the models listen to the 16-bit version too.
+const sixteen = (x) => Float32Array.from(x, (v) => Math.max(-32768, Math.min(32767, Math.round(v * 32768))) / 32768);
 function wav(samples) {
   const b = Buffer.alloc(44 + samples.length * 2);
   b.write('RIFF', 0); b.writeUInt32LE(36 + samples.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
@@ -39,7 +41,7 @@ if (!opt['no-second'] && folder && existsSync(join(folder, 'second-small/model.i
   second = await loadSecond(node, readFileSync(join(folder, 'second-small/model.int8.onnx')), readFileSync(join(folder, 'second-small/tokens.txt'), 'utf8'));
 }
 const started = performance.now();
-const { result, audio } = await analyseWith({ whisper, second }, readSound(file), { hearing: opt.hearing, room: opt.room, seed: Number(opt.seed), transcript });
+const { result, audio } = await analyseWith({ whisper, second }, readSound(file), { hearing: opt.hearing, room: opt.room, seed: Number(opt.seed), transcript, saveAs: sixteen });
 const dir = join(opt.out, id);
 mkdirSync(dir, { recursive: true });
 for (const [name, samples] of Object.entries(audio)) writeFileSync(join(dir, `${name}.wav`), wav(samples));

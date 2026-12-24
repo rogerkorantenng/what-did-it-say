@@ -33,6 +33,14 @@ async function fetchKept(url, onBytes) {
   return all;
 }
 
+/** Weak connections drop. Finished files are kept, so another try only fetches what is missing. */
+async function patiently(job, tries = 3) {
+  for (let i = 1; ; i++) {
+    try { return await job(); }
+    catch (e) { if (i === tries) throw e; console.warn('Fetching again:', e.message); await new Promise((r) => setTimeout(r, 1500 * i)); }
+  }
+}
+
 let loading = null;
 function load() {
   return loading ??= (async () => {
@@ -45,9 +53,9 @@ function load() {
     };
     post('stage', { stage: 'loading', loaded: 0, total });
     const t0 = performance.now();
-    const whisper = await loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell });
+    const whisper = await patiently(() => loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell }));
     const from = BASE ? BASE + 'second-small/' : SECOND.url;
-    const [model, tokens] = [await fetchKept(from + 'model.int8.onnx', (n) => tell('second', n)), await fetchKept(from + 'tokens.txt', () => {})];
+    const [model, tokens] = [await patiently(() => fetchKept(from + 'model.int8.onnx', (n) => tell('second', n))), await patiently(() => fetchKept(from + 'tokens.txt', () => {}))];
     const second = await loadSecond(ort, model, new TextDecoder().decode(tokens));
     return { whisper, second, loadMs: Math.round(performance.now() - t0) };
   })().catch((e) => { loading = null; throw e; });
