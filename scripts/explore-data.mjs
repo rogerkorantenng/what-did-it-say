@@ -20,7 +20,7 @@ const NAMES = {
   'starflyte-gangway': 'Using the gangways', 'starflyte-seated': 'Stay seated', 'starflyte-bins': 'Sorting your waste', 'starflyte-emergency': 'Await instructions', 'starflyte-lifejackets': 'Life jackets for everyone', 'starflyte-nosmoking': 'No smoking',
   'flight-remain-seated': 'Until the aircraft stops', 'flight-connecting': 'Connecting flights', 'stena-assembly': 'Go to the assembly station', 'stena-blasts': 'The alarm signal', 'stena-lift': 'Two people in the lift', 'stena-staff': 'Asking the staff',
 };
-const PLACES = [[/^grandcentral/, 'Grand Central Terminal, New York'], [/^(evacuate|emergency-over|pa-test)/, 'Singapore Management University'], [/^ferry/, 'Staten Island Ferry, New York'], [/^starflyte/, 'Starflyte ferry'], [/^flight/, 'SpiceJet flight'], [/^stena/, 'Stena Line ferry']];
+const PLACES = [[/^ferry/, 'Staten Island Ferry, New York'], [/^(evacuate|emergency-over|pa-test)/, 'Singapore Management University'], [/^starflyte/, 'The ferry Starflyte, Auckland'], [/^stena/, 'Stena Line ferry, Belfast'], [/^flight/, 'A flight from Delhi to Guwahati'], [/^grandcentral/, 'Grand Central, New York']];
 const counts = (listens, n) => Array.from({ length: n }, (_, i) => sum(listens.map((l) => l.lost[i])));
 // As on the page: the lower middle count of words lost, and the first seed that has it.
 const typical = (pairs) => { const l = pairs.map((p) => sum(p.loss.lost)), mid = [...l].sort((a, b) => a - b)[Math.ceil(l.length / 2) - 1]; return pairs[l.indexOf(mid)].seed; };
