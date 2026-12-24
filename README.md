@@ -60,6 +60,22 @@ Methods, full results and notes are in [evidence/](evidence/README.md). Unit tes
 
 This is an approximate simulation, not a hearing test or medical advice. The misheard words are a speech model's.
 
+## What brings the key words back
+
+We compared four other ways of giving the same 27 announcements, with 20 listens by each speech model to the louder and the slower versions. For "said twice", a word counts if either of two listens caught it. These are the key words caught in every 100, with the simulated hearing loss and the same background noise. Key words are the ones a listener must act on, listed for each announcement before the test.
+
+| The announcement | Whisper | Second model (Conformer) |
+|---|---|---|
+| As it is | 26 | 32 |
+| Louder: the voice up 6 dB | 52 | 48 |
+| Slower: at 80% of its speed | 26 | 32 |
+| Said twice | 34 | 38 |
+| Louder and said twice | 57 | 52 |
+
+By the rule we set beforehand, louder helped, with or without saying it twice. Slowing the recording down made no clear difference. Saying it twice gained 7 words in 100 with Whisper, under the 10 the rule asks for. Speech models did the listening, not people. "Slower" is a computer stretching the recording, not a person speaking slowly.
+
+The rule and the ranges are in [evidence/help/RULE.md](evidence/help/RULE.md), and the results for every announcement in [evidence/help/result.json](evidence/help/result.json).
+
 ## Credits and licences
 
 The code is under the [MIT licence](LICENSE). The recordings, photo, fonts and speech models keep their own licences, listed in [CREDITS.md](CREDITS.md).
