@@ -14,14 +14,16 @@ export function mountAll() {
 
   function build(d) {
     if (built) return; built = true;
-    say.textContent = `${d.clips.length} real announcements, each played ${d.clips[0].draws} times to a speech model. Press one to read and hear it.`;
+    say.textContent = `${d.clips.length} real announcements, each played ${d.clips[0].draws} times to Whisper, a speech model. Press one to read and hear it.`;
     for (const b of ears.children) b.lastChild.replaceChildren(`${Math.round(d.all.whisper[b.dataset.who])} in 100`, el('span', { className: 'unit', textContent: ' words' }), ' caught');
     for (const c of d.clips) {
       const words = c.words.map((w, i) => { const s = el('span', { className: 'w', textContent: w }); s.style.setProperty('--i', i); return s; });
       const share = el('b'), more = el('div', { className: 'more', hidden: true });
-      const line = el('button', { type: 'button', className: 'line' }, el('span', { className: 'words' }, ...words.flatMap(w => [w, ' '])), el('span', { className: 'share' }, share, el('span', { textContent: c.place })));
+      // Where Whisper wrote nothing in the listen that is played, the row says so, with what the second model caught.
+      const blank = ['young', 'loss'].some(k => !c.listens[k].text.trim()), second = el('b'), note = el('span', { className: 'blank', hidden: !blank }, 'In the listen you can hear, Whisper wrote nothing. A second speech model caught ', second, ' on average.');
+      const line = el('button', { type: 'button', className: 'line' }, el('span', { className: 'words' }, ...words.flatMap(w => [w, ' '])), note, el('span', { className: 'share' }, share, el('span', { textContent: c.place })));
       line.setAttribute('aria-expanded', 'false');
-      const row = { c, words, share, wrote: el('p', { className: 'wrote' }) };
+      const row = { c, words, share, note, second, wrote: el('p', { className: 'wrote' }) };
       line.onclick = () => { const open = more.hidden; if (open && !more.children.length) fill(row, more); more.hidden = !open; if (!open) hush(); line.setAttribute('aria-expanded', String(open)); };
       rows.push(row); list.append(el('li', {}, line, more));
     }
@@ -37,9 +39,10 @@ export function mountAll() {
   }
   function hear(k) {
     who = k; for (const b of ears.children) b.setAttribute('aria-pressed', String(b.dataset.who === k));
-    for (const { c, words, share, wrote } of rows) {
+    for (const { c, words, share, note, second, wrote } of rows) {
       const n = Math.round(c.kept.whisper[k]), t = c.listens[k].text.trim(); share.textContent = `${n} in 100`;
-      wrote.textContent = t ? `The speech model wrote “${t}”` : 'The speech model wrote nothing.';
+      second.textContent = `${Math.round(c.kept.second[k])} in 100`; note.classList.toggle('told', !t);
+      wrote.textContent = t ? `Whisper wrote “${t}”` : 'Whisper wrote nothing.';
       words.forEach((s, i) => s.classList.toggle('cut', c.lost.whisper[k][i] * 2 > c.draws)); words.forEach((s, i) => s.style.setProperty('--d', (c.lost.whisper[k][i] / c.draws).toFixed(2)));
     }
   }
