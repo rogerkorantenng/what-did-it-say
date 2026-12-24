@@ -90,7 +90,7 @@ export const SIGN_MAX_WORDS = 18; // the prompt asks for about 12
 const IF_MISSED_MAX_WORDS = 18; // the prompt asks for under 15
 export const countWords = (s) => s.trim().split(/\s+/).length;
 
-const LIMITS = { question: 140, answer: 48, ifMissed: 220, sign: 140 };
+const LIMITS = { question: 140, answer: 60, ifMissed: 220, sign: 140 };
 
 /** Returns a list of {code, detail}. Empty means the reply may be shown. */
 export function check(reply, transcript, words = []) {

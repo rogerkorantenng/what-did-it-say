@@ -107,5 +107,38 @@
     "sign": "Find life jackets in marked lockers and bins along the cabin walls."
    }
   }
+ ],
+ "public address system test this is a functional test of systems operation in the building please do not be alarmed thank you": [
+  {
+   "transcript": "Public address system test. This is a functional test of systems operation in the building. Please do not be alarmed. Thank you.",
+   "words": [
+    {
+     "word": "Public",
+     "lost": true,
+     "heardAs": "How they"
+    },
+    {
+     "word": "test.",
+     "lost": true,
+     "heardAs": "tests"
+    },
+    {
+     "word": "systems",
+     "lost": true,
+     "heardAs": "system"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "samples-3.json",
+   "reply": {
+    "ask": false,
+    "about": "",
+    "question": "",
+    "choices": [],
+    "answer": "",
+    "ifMissed": "",
+    "sign": ""
+   }
+  }
  ]
 }
