@@ -21,7 +21,7 @@ To run the built version: `npm run build`, then `npm start`.
 
 **Live questions.** The question and the sign for a new announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. Without a key, the prepared announcements use saved replies that Haiku really wrote, and new announcements still get the word check without a question.
 
-**Speech models offline.** Your own clips need two speech models, which the browser downloads the first time. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/` and `second/`.
+**Speech models offline.** Your own clips need two speech models, which the browser downloads the first time. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/` and `second-small/`, and `VITE_MODEL_BASE=/models/`.
 
 ## How it works
 
