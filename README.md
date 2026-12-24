@@ -8,7 +8,7 @@ Try it: https://what-did-it-say.vercel.app
 2. **Answer.** "What were you told not to leave on the ferry?"
 3. **See what was lost.** The wording appears on the water: "At no time are you allowed to leave any personal belongings unattended on the ferry." The words a speech model lost lie under the surface, with what it wrote in their place: "warnings" for "belongings", "a ten-minute lockdown" for "the ferry".
 4. **Hear it with young hearing.** The same announcement plays in the same noise, and the words rise.
-5. **See it written down.** A short sign you can change or print, with the full wording under it. The page names the lost words that are not on the sign, and asks you to check any number or “not” that is missing.
+5. **See it written down.** A short sign you can change or print, with the full wording under it. The page names the lost words that are not on the sign, and asks you to check a number or a “not” that is missing or was never said.
 
 "Another announcement" goes through ten, and nine of them have a question. "All 27" lists every announcement from our tests.
 
@@ -27,7 +27,7 @@ Open the address it prints. The prepared announcements work straight away, with 
 
 To run the built version: `npm run build`, then `npm start`.
 
-**Live questions.** The question and the sign for your own announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. The prepared announcements always use saved replies that Haiku wrote earlier. Without a key, your own announcement still gets the word check, without a question.
+**Live questions.** The question and the sign for your own announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. The prepared announcements use replies that Haiku wrote earlier. They come with the page, so nothing is sent for them. Without a key, your own announcement still gets the word check, without a question.
 
 **Speech models offline.** Your own clips need a speech model, about 80 MB, which the browser downloads the first time and then keeps. If the connection drops, the download carries on from where it stopped. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/`, and `VITE_MODEL_BASE=/models/`.
 
@@ -37,7 +37,7 @@ To run the built version: `npm run build`, then `npm start`.
 2. Sound that would be too soft for the chosen hearing profile is covered with noise. The profiles are real hearing tests from NHANES, a US health survey.
 3. Whisper listens twice in the same noise: once with typical young hearing, once with the hearing loss. Its words are matched against the words that were said.
 4. Claude Haiku reads the announcement and the lost words, then writes one question and one short sign. Code checks that every number, time and name on the sign was in the announcement.
-5. Code names the lost words that are not on the sign, and any number or negative the sign leaves out. It compares words, not meaning.
+5. Code names the lost words that are not on the sign. It also asks for a second look when a number, a time or a “not” differs, or when the sign lets people off something. It compares words, not meaning, so read the sign against the full wording under it.
 
 All sound work runs in the browser. Recordings never leave the device; only the words are sent to write the question.
 
