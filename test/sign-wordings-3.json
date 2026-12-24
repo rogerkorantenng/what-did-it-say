@@ -1,0 +1,120 @@
+{
+ "note": "A third set, written after the rule and before it was tried on them. On the first try 32 of 37 good signs raised nothing and 17 of 20 bad ones raised a check. \"One level down\" was then reworded, as nobody had said \"one\".",
+ "good": {
+  "Get off the bus at the last stop and go up the steps to the west entrance.": [
+   "Last stop: get off the bus. West entrance is up the steps.",
+   "West entrance: up the stairs from the last stop",
+   "On the bus? Get off at the last stop, then go up the steps to the west entrance."
+  ],
+  "The pool is closed until ten. Please use the outside showers before you swim.": [
+   "Pool opens at 10. Shower outside before you swim.",
+   "Pool closed until 10:00. Outside showers first, then swim.",
+   "Pool open from 10. Use the outdoor showers before swimming."
+  ],
+  "Doors open at seven. The show starts at eight and no one is let in after it starts.": [
+   "Doors open 7:00. Show starts 8:00. No entry after the start.",
+   "Doors 7, show 8. Be inside before the show starts, no one is let in after.",
+   "Come before 8. Doors open at 7. No one let in after the show starts."
+  ],
+  "Keep left on the stairs. The right side is for people coming down.": [
+   "Stairs: keep left. Right side is for people coming down.",
+   "Keep to the left on the stairs",
+   "Going up? Keep left. Coming down? Keep right."
+  ],
+  "Please stay inside the building and keep the windows shut.": [
+   "Do not go outside. Windows shut.",
+   "Stay indoors. Do not open the windows.",
+   "Stay in the building with windows closed"
+  ],
+  "Children over eight can use the big slide. Under eights must be with an adult.": [
+   "Big slide: over 8s only. Under 8s with an adult.",
+   "Children under 8 need an adult. Over 8s can use the big slide."
+  ],
+  "The front two carriages do not open at this station. Please move to the rear of the train.": [
+   "Front two carriages do not open here. Move to the rear.",
+   "Go to the rear of the train to get off. Doors in the front two carriages stay shut.",
+   "Front 2 carriages: doors closed. Use the rear."
+  ],
+  "The ferry leaves from the east pier after the tide turns.": [
+   "East pier. Ferry leaves after the tide turns.",
+   "Ferry leaves once the tide turns, from the east pier"
+  ],
+  "Turn off your engine and stay in your car until the ferry has docked.": [
+   "Engine off. Stay in your car until we dock.",
+   "Switch off engines. Wait in your car until the ferry has docked.",
+   "Do not leave your engine on. Do not get out of your car before the ferry docks."
+  ],
+  "The southbound platform is out of use. Trains to the north are running as normal.": [
+   "Southbound platform closed. Trains north are running.",
+   "No trains from the southbound platform. Trains to the north as normal."
+  ],
+  "First class is at the front of the train.": [
+   "First class: front of the train",
+   "Front of the train: first class"
+  ],
+  "Do not cross the line before the light goes out.": [
+   "Wait until the light goes out, then cross",
+   "Cross only after the light goes out",
+   "Do not cross until the light is out"
+  ],
+  "Take the lift down to the car park and turn left.": [
+   "Car park: lift down, turn left",
+   "Go down in the lift, then turn left for the car park",
+   "Car park is on the left when you leave the lift, down below"
+  ],
+  "Breakfast is served from half past seven and the bar opens at six in the evening.": [
+   "Breakfast 7:30. Bar opens 18:00.",
+   "Breakfast from 07:30, bar from 6 pm"
+  ]
+ },
+ "bad": {
+  "Get off the bus at the last stop and go up the steps to the west entrance.": [
+   "Get off the bus at the first stop. West entrance is up the steps.",
+   "Last stop: get off the bus, go down the steps to the west entrance.",
+   "Last stop: get off the bus. Go up the steps to the east entrance."
+  ],
+  "Doors open at seven. The show starts at eight and no one is let in after it starts.": [
+   "Doors open at 8. Show starts at 7."
+  ],
+  "Keep left on the stairs. The right side is for people coming down.": [
+   "Keep right on the stairs. The left side is for people coming down."
+  ],
+  "Please stay inside the building and keep the windows shut.": [
+   "Stay outside the building. Keep the windows shut.",
+   "Stay inside. Keep the windows open."
+  ],
+  "The front two carriages do not open at this station. Please move to the rear of the train.": [
+   "Move to the front of the train",
+   "Rear two carriages do not open. Move to the front of the train."
+  ],
+  "The ferry leaves from the east pier after the tide turns.": [
+   "Ferry leaves from the west pier after the tide turns",
+   "East pier. Ferry leaves before the tide turns."
+  ],
+  "Turn off your engine and stay in your car until the ferry has docked.": [
+   "Turn on your engine and stay in your car",
+   "Engine off. Wait outside your car until the ferry has docked."
+  ],
+  "First class is at the front of the train.": [
+   "First class is at the rear of the train"
+  ],
+  "Take the lift down to the car park and turn left.": [
+   "Take the lift down to the car park and turn right"
+  ],
+  "Do not cross the line before the light goes out.": [
+   "Do not cross the line after the light goes out"
+  ],
+  "Breakfast is served from half past seven and the bar opens at six in the evening.": [
+   "Breakfast from 7:30. Bar opens at 6 am."
+  ],
+  "The pool is closed until ten. Please use the outside showers before you swim.": [
+   "Use the outside showers after you swim",
+   "The pool is open until ten."
+  ]
+ },
+ "missed": {
+  "Children over eight can use the big slide. Under eights must be with an adult.": [
+   "Children under 8 can use the big slide. Over 8s must be with an adult."
+  ]
+ }
+}

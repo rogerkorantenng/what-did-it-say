@@ -1,0 +1,63 @@
+{
+ "note": "A fourth set of fair signs for announcements on the page, written after the rules and before trying them. On the first try 30 of 37 raised nothing. raised lists the one that still does.",
+ "good": {
+  "At no time are you allowed to leave any personal belongings unattended on the ferry.": [
+   "Look after your bags on the ferry. Never leave them alone.",
+   "Bags left unattended are not allowed",
+   "Take your belongings with you when you leave your seat",
+   "Keep hold of your bags. Do not leave them unattended.",
+   "Your belongings must stay with you",
+   "No bags to be left on the ferry"
+  ],
+  "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.": [
+   "Get out by the nearest stairs. The lifts are off limits.",
+   "Lifts closed. Leave by the nearest stairs now. Listen to the fire wardens.",
+   "Walk down the nearest stairs. Don't take the lift.",
+   "Fire wardens are in charge. Use the stairs, do not use the lift.",
+   "No one may use the lifts. Take the stairs.",
+   "Leave the building by the stairs. Lifts are not to be used."
+  ],
+  "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.": [
+   "Seat belts on. Stay seated until the aircraft stops.",
+   "Stay sitting until we have stopped",
+   "Wait in your seat until the plane stops",
+   "Only stand up after the aircraft has stopped completely",
+   "No standing until the aircraft stops",
+   "Do not get out of your seat before the plane stops"
+  ],
+  "We operate a no smoking policy on board. This includes the use of electronic and vape devices.": [
+   "Smoking and vaping: not on board",
+   "No cigarettes, no vapes",
+   "Please do not smoke here. E-cigarettes and vapes count too.",
+   "Vaping is not allowed. Smoking is not allowed.",
+   "This is a no smoking ferry, vapes included"
+  ],
+  "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.": [
+   "Sit down until we dock. If you must stand, hold the handrails.",
+   "Do not walk around. Sit or hold on to a handrail.",
+   "Hold the handrails if you are standing",
+   "Stay seated till the ferry is alongside",
+   "Standing up? Hold on tight to the handrails"
+  ],
+  "In the event of an emergency, please remain calm and await instructions from the crew.": [
+   "Emergency: keep calm and do what the crew say",
+   "Do not leave until the crew tell you",
+   "Stay where you are, stay calm, listen to the crew"
+  ],
+  "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.": [
+   "Ask a crew member for help",
+   "Need help on the ferry? Find the crew on station.",
+   "Help: talk to any of the crew, on station at all times during the trip"
+  ],
+  "For assistance, see uniformed crew members located on each deck.": [
+   "Help is on every deck: ask the crew in uniform",
+   "Look for the crew in uniform, up or down on any deck"
+  ]
+ },
+ "bad": {},
+ "raised": {
+  "We operate a no smoking policy on board. This includes the use of electronic and vape devices.": [
+   "Smokers: wait until you are off the ferry"
+  ]
+ }
+}

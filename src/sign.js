@@ -3,6 +3,7 @@
 // The rules for what counts as the same are the ones the server uses on Claude's replies.
 import { FILLER, NEGATIVE, WARNS_OFF, negatives, stem } from '../server/check.mjs';
 import { isNumber, numbersIn, sameNumber, tokens } from '../server/words.mjs';
+import { sameByOpposite, turnedRound } from './opposites.js';
 
 const TIME_BEFORE = /\b(?:at|until|till|by|after|before|since|between|from|to|past)\s+$/i, TIME_AFTER = /^\s*(?:o['’]?clock|[ap]\.?m\b)/i;
 const LABEL = /\b(?:platforms?|tracks?|gates?|decks?|doors?|lanes?|coach|carriage|cars?|levels?|floors?|numbers?|zones?|lines?|exits?|terminals?|piers?|bays?|rooms?|rows?|seats?|stops?|bus|route|flight|train|berth|quay|lift|section|at|until|till|by|after|before|past|and|or)\s+$/i;
@@ -26,6 +27,7 @@ function numbers(text) {
   for (const { said, at } of found.flatMap(ends).sort((a, b) => a.at - b.at)) {
     const before = s.slice(0, at), after = s.slice(at + said.length);
     if (/^one$/i.test(said) && (JUST_A_WORD.test(before) || /^\s+(?:of|another)\b/i.test(after) || (/^\s*(?:[.,;:!?]|$)/.test(after) && !LABEL.test(before)))) continue;
+    if (/^first$/i.test(said) && /^\s*(?:[.,;:!?]|$|then\b)/i.test(after)) continue; // "shower first, then swim"
     const h = HALF_AFTER.exec(after) ?? HALF_BEFORE.exec(before), word = h && h.slice(1).find(Boolean).toLowerCase(), n = { hour: TIME_BEFORE.test(before) || TIME_AFTER.test(after) || (!!h && /in the|at/i.test(h[0])) };
     n.said = n.raw = said; n.clock = clock(n, word); n.at = at; n.half = n.clock?.half ?? null;
     const label = KIND.find(([, re]) => re.test(before)), lead = label ? label[1].exec(before)[0] : TIME_LABEL.exec(before)?.[0] ?? '';
@@ -86,36 +88,47 @@ function same(a, b) {
 const PLAIN_VERB = new Set('use go take bring put keep left leave abandon stay stand sit walk run move enter exit board open cross pass touch allow permit block remove step get try'.split(' ').map(stem));
 // Everyday names for one thing, by stem.
 const ALIKE = new Map([['belongings', 'bag bags luggage baggage items things possessions property'], ['lift', 'elevator elevators'], ['stairs', 'stair stairway stairways staircase staircases stairwell stairwells steps'], ['bicycles', 'bike bikes cycles'], ['aircraft', 'plane airplane aeroplane'], ['ferry', 'boat ship vessel'], ['smoking', 'cigarettes']].flatMap(([to, from]) => from.split(' ').map((w) => [stem(w), stem(to)])));
-const alike = (w) => ALIKE.get(w) ?? w, plainWord = (w) => alike(stem(w));
+export const alike = (w) => ALIKE.get(w) ?? w;
+const plainWord = (w) => alike(stem(w));
 const meat = (s) => tokens(s).filter((w) => !FILLER.has(w) && !NEGATIVE.has(w)).map(plainWord);
-const clauses = (s) => String(s ?? '').split(/[.;:!?,]|\b(?:and|but|so|because)\b/i);
-const saysNo = (c) => tokens(c).some((w) => NEGATIVE.has(w));
+export const clauses = (s) => String(s ?? '').split(/[.;:!?,]|\b(?:and|but|so|because)\b/i);
+export const saysNo = (c) => tokens(c).some((w) => NEGATIVE.has(w));
 // Ways a sign can refuse something without "not" or "no".
-const REFUSES = /\b(?:avoid|(?:stay|keep) (?:off|out of|away from|clear of)|prohibited|forbidden|banned|off limits|smoke-free)\b/i;
+const REFUSES = /\b(?:avoid|(?:stay|keep) (?:off|out of|away from|clear of)|prohibited|forbidden|banned|off limits|smoke-free|closed|shut|broken|unavailable|no (?:entry|access)|out of (?:use|order|service|bounds))\b/i;
 // "This includes vape devices" carries on the "no" before it.
 const refusedClauses = (transcript) => clauses(transcript).filter((c, i, l) => saysNo(c) || (/^\s*(?:this|that|which)?\s*includ(?:es|ing)\b/i.test(c) && l.slice(0, i).some(saysNo)) || (l[i - 1] && i > 1 && /includ(?:es|ing)\b/i.test(l[i - 1]) && l.slice(0, i).some(saysNo)));
 const CONDITION = /\b(?:if|when|once|after|unless|until|before|then)\b/i;
 
 /** An order said the other way round: "remain seated" and "do not stand up". said: in the announcement; other: the opposite, which is fair with a "not" and wrong without. */
 const OPPOSITE = [
-  [/\b(?:seated|sit)\b/i, /\b(?:stand|get|rise)(?:\s+up)?\b|\bleave (?:your|the) seats?\b|\b(?:unfasten|move (?:around|about))\b/i, /\b(?:stand up|get up|leave your seats?)\b/i],
+  [/\b(?:seated|sit)\b/i, /\b(?:stand|standing|get|rise)(?:\s+up)?\b|\bleave (?:your|the) seats?\b|\b(?:unfasten|(?:move|walk) (?:around|about))\b/i, /\b(?:stand up|get up|leave your seats?)\b/i],
   [/\bhold\b/i, /\blet go\b|\brelease\b/i, /\blet go\b|\brelease\b/i],
+  [/\b(?:await|wait)\b/i, /\b(?:leave|go|move|act)\b.*\buntil\b/i, /(?!)/],
   [/\bcalm\b/i, /\b(?:panic|rush|run)\b/i, /\bpanic\b/i],
 ];
 const opposite = (clause, transcript) => OPPOSITE.some(([said, other]) => other.test(clause) && clauses(transcript).some((c) => said.test(c) && !saysNo(c)));
+
+/** "Wait until the light goes out" for "do not cross before the light goes out". */
+const waits = (c, clause) => /\bwait\b.*\b(?:until|for)\b/i.test(c) && /\b(?:before|until)\b/i.test(clause) && meat(c.replace(/.*\b(?:until|for)\b/i, '')).some((w) => meat(clause.replace(/.*\b(?:before|until)\b/i, '')).includes(w));
+/** "Lifts: do not enter", as ["Lifts", "do not enter"]. */
+const labelled = (sign) => [...String(sign).matchAll(/(?:^|[.;!?]\s*)([^.;:!?,]{2,30}):\s*((?:do not|don['’]t|never|no)\b[^.;:!?,]*)/gi)].map((m) => [m[1], m[2].trim()]);
 
 /** A "do not" that was said has to stay on the sign, about the same thing, in whatever words. */
 function lost(sign, transcript) {
   const kept = [...negatives(sign).map((n) => n.words.map(alike)), ...clauses(sign).filter((c) => REFUSES.test(c)).map(meat)];
   // "Keep your bags with you" is a full way to say "do not leave them".
-  for (const c of clauses(sign)) if (!saysNo(c) && /\b(?:keep|take|carry|hold)\b.*\bwith you\b/i.test(c)) kept.push(meat(c).filter((w) => w !== 'keep' && w !== 'tak'));
+  for (const c of clauses(sign)) if (!saysNo(c) && /\b(?:keep|take|carry|hold|stay|remain)\b.*\bwith you\b/i.test(c)) kept.push(meat(c).filter((w) => !/^(?:keep|tak|stay|remain)$/.test(w)));
   // "Lifts must not be used", "smoking and vaping are not permitted": what is refused comes first.
-  for (const c of String(sign).split(/[.;:!?]/)) { const m = /^(.*?)\b(?:(?:must|should|may|can) ?not be|cannot be|(?:is|are) not (?:allowed|permitted))\b/i.exec(c); if (m && tokens(m[1]).length <= 6 && !saysNo(m[1])) kept.push(meat(m[1])); }
+  for (const c of String(sign).split(/[.;:!?]/)) { const m = /^(.*?)\b(?:(?:must|should|may|can) ?not be|cannot be|(?:is|are) not (?:allowed|permitted|to be))\b/i.exec(c); if (m && tokens(m[1]).length <= 6 && !saysNo(m[1])) kept.push(meat(m[1])); }
+  // "Lifts: do not enter"
+  for (const [label] of labelled(sign)) kept.push(meat(label));
+  // "The rear doors will not open": what it is about comes first here too.
+  const about = (n) => { const m = /^(.*?)\b(?:will|does|is|are|can) ?not\b/i.exec(n.clause); return m && !/\b(?:you|we|if)\b/i.test(m[1]) ? [...n.words, ...meat(m[1])] : n.words; };
   const upTo = clauses(sign).filter((c) => /\b(?:only|up to|at most|max(?:imum)?|limit)\b/i.test(c)).map(meat); // "only two" for "no more than two"
-  return negatives(transcript).filter((n) => !(/\b(?:no|not) more than\b/i.test(n.clause) ? [...kept, ...upTo] : kept).some((k) => k.some((w) => n.words.map(alike).includes(w)))).map((n) => n.clause);
+  return negatives(transcript).filter((n) => !(/\b(?:no|not) more than\b/i.test(n.clause) ? [...kept, ...upTo] : kept).some((k) => k.some((w) => about(n).map(alike).includes(w))) && !clauses(sign).concat(clauses(String(sign).replace(/:/g, ' '))).some((c) => sameByOpposite(c, n.clause) || waits(c, n.clause))).map((n) => n.clause);
 }
 
-const SKIP = new Set('ever even just simply then now yet personal'.split(' '));
+const SKIP = new Set('ever even just simply then now yet personal 1 may must should'.split(' '));
 /**
  * Clauses of the sign that say no where the announcement does not. "Do not leave" is a fair way to put "at no time are you
  * allowed to leave", so a clause passes when the announcement says no about the same thing. "Do not worry about leaving" is not that.
@@ -125,7 +138,8 @@ function addedNegatives(sign, transcript) {
   const also = refusedClauses(transcript), refusals = clauses(transcript).filter((c) => WARNS_OFF.test(c) || also.includes(c));
   const no = new Set(refusals.flatMap(meat)), off = refusals.filter((c) => !saysNo(c) && WARNS_OFF.test(c)).map((c) => WARNS_OFF.exec(c)[0].toLowerCase());
   const bad = negatives(sign).filter(({ clause }) => {
-    if (opposite(clause, transcript)) return false;
+    if (opposite(clause, transcript) || clauses(transcript).some((c) => sameByOpposite(clause, c))) return false;
+    if (labelled(sign).some(([label, c]) => c === clause && meat(label).some((w) => no.has(w)))) return false;
     const t = tokens(clause), i = t.findIndex((w) => NEGATIVE.has(w)), next = t.slice(i + 1).find((w) => !FILLER.has(w) && !SKIP.has(w)), verb = next && plainWord(next);
     // "Do not ignore the wardens" for "obey the wardens"
     if (/^(ignore|disregard|forget)$/.test(next ?? '') && !all.has(verb)) return !meat(clause).filter((w) => w !== verb).every((w) => all.has(w));
@@ -160,7 +174,7 @@ function addedLeave(sign, transcript) {
   return out;
 }
 
-const AGAINST = /\b(?:clos(?:ed|es|ing)|shut|cancelled|avoid|out of (?:use|order|service))\b/i;
+const AGAINST = /\b(?:closed|shut|cancelled|avoid|out of (?:use|order|service))\b/i;
 /** Right numbers in the wrong place: "at 9 from pier 7" for "at 7 from pier 9", or the closed gates given as the open ones. */
 function misplaced(said, on, sign, transcript) {
   const out = [];
@@ -168,6 +182,11 @@ function misplaced(said, on, sign, transcript) {
     if (!n.kind || !said.some((o) => o.kind === n.kind) || said.some((o) => o.kind === n.kind && same(n, o))) continue;
     if (said.some((o) => o.kind && o.kind !== n.kind && tokens(o.raw).join() === tokens(n.raw).join())) out.push(n.phrase.trim());
   }
+  // "Opens at 5 and closes at 9" for the other way about
+  const event = (text, n) => /\b(open|clos|start|end|arriv|depart|leav)(?:e?s|ing)?(?:\s+at)?\s*$/i.exec(text.slice(0, n.at))?.[1].toLowerCase();
+  const was = said.map((n) => [n, event(transcript, n)]), is = on.map((n) => [n, event(sign, n)]);
+  const wrong = is.filter(([n, e]) => e && was.some(([o, f]) => f && f !== e && same(n, o)) && !was.some(([o, f]) => (!f || f === e) && same(n, o)) && was.some(([, f]) => f === e));
+  out.push(...wrong.map(([n, e]) => sign.slice(sign.toLowerCase().lastIndexOf(e, n.at), n.at + n.raw.length)));
   const sides = (text, list) => { // each number once: in a clause that says no or closed, or in one that does not
     let at = 0; const parts = String(text).split(/([.;!?,](?=\s|$)|\b(?:and|but|so)\b)/i).map((c) => { const p = { c, from: at, to: at += c.length }; return p; });
     return list.map((n) => { const p = parts.find((x) => n.at >= x.from && n.at < x.to); return { n, no: !!p && (saysNo(p.c) || AGAINST.test(p.c)), clause: p?.c.trim() }; });
@@ -201,6 +220,8 @@ export function refusal(clause, sign = '') {
  */
 export function missingFromSign(transcript, sign) {
   const said = numbers(transcript ?? ''), on = numbers(sign ?? '');
+  // "Good morning. The 10:45 is late" is not about 22:45. Hours that a morning announcement may well mean for later in the day are left open.
+  if (/\b(?:morning|breakfast|sunrise|dawn)\b|\d\s?a\.?m\b/i.test(transcript) && !/\b(?:afternoon|evening|tonight|night|dinner)\b|\d\s?p\.?m\b/i.test(transcript)) for (const n of said) if (n.clock && !n.half && n.clock.h >= 7 && n.clock.h <= 11) n.half = 'am';
   const without = (list, others) => [...new Set(list.filter((n) => !others.some((o) => same(n, o)) && !isRange(n, others) && !others.some((o) => range(o)?.some((x) => sameNumber(x, n.raw)) && isRange(o, list))).map((n) => n.said))];
-  return { numbers: without(said, on), negatives: [...new Set(lost(sign ?? '', transcript ?? ''))], added: without(on, said), refused: [...new Set([...addedNegatives(sign ?? '', transcript ?? ''), ...addedLeave(sign ?? '', transcript ?? ''), ...misplaced(said, on, sign ?? '', transcript ?? '')])] };
+  return { numbers: without(said, on), negatives: [...new Set(lost(sign ?? '', transcript ?? ''))], added: without(on, said), refused: [...new Set([...addedNegatives(sign ?? '', transcript ?? ''), ...addedLeave(sign ?? '', transcript ?? ''), ...misplaced(said, on, sign ?? '', transcript ?? ''), ...turnedRound(sign ?? '', transcript ?? '')])] };
 }

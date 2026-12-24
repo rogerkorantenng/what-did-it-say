@@ -153,10 +153,10 @@ test('a missing "no" is named in a few words', () => {
 });
 
 test('fair rewordings raise no check, and wrong signs do', () => {
-  const { good, bad } = JSON.parse(readFileSync(new URL('./sign-wordings.json', import.meta.url), 'utf8')), problems = [];
+  const sets = ['', '-2', '-3', '-4'].map((n) => JSON.parse(readFileSync(new URL(`./sign-wordings${n}.json`, import.meta.url), 'utf8'))), problems = [], every = (k) => sets.flatMap((s) => Object.entries(s[k])), good = every('good'), bad = every('bad');
   const raised = (said, sign) => Object.values(missingFromSign(said, sign)).flat();
-  for (const [said, signs] of Object.entries(good)) for (const sign of [said, ...signs]) if (raised(said, sign).length) problems.push(`FALSE ALARM ${sign} -> ${JSON.stringify(missingFromSign(said, sign))}`);
-  for (const [said, signs] of Object.entries(bad)) for (const sign of signs) if (!raised(said, sign).length) problems.push(`MISSED ${sign} (${said})`);
-  assert.ok(Object.values(good).flat().length >= 30);
+  for (const [said, signs] of good) for (const sign of [said, ...signs]) if (raised(said, sign).length) problems.push(`FALSE ALARM ${sign} -> ${JSON.stringify(missingFromSign(said, sign))}`);
+  for (const [said, signs] of bad) for (const sign of signs) if (!raised(said, sign).length) problems.push(`MISSED ${sign} (${said})`);
+  assert.ok(good.flatMap(([, l]) => l).length >= 200);
   assert.deepEqual(problems, []);
 });
