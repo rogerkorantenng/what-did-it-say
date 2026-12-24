@@ -106,11 +106,14 @@ export function thresholdPower(hearing) {
 }
 function fail(what, v) { throw new Error(`Unknown ${what} setting: ${v}`); }
 
+let last = {}; // one analysis asks for the same noise four times
+
 /** Room noise with the long-term spectrum of `source` and RMS `snr` dB below it. Null in a quiet room. */
 export function roomNoise(source, room, seed = 1) {
   if (!(room in ROOMS)) fail('room', room);
   const snr = ROOMS[room];
   if (snr === null) return null;
+  if (last.source?.deref() === source && last.room === room && last.seed === seed) return last.noise;
   const n = source.length, re = Float64Array.from(source), im = new Float64Array(n), rnd = gaussian(seed + 7919).uniform;
   fft(re, im);
   const half = Math.floor(n / 2);
@@ -123,6 +126,7 @@ export function roomNoise(source, room, seed = 1) {
   ifft(r, q);
   const g = rms(source) * 10 ** (-snr / 20) / (rms(r) || 1);
   for (let i = 0; i < n; i++) r[i] *= g;
+  last = { source: new WeakRef(source), room, seed, noise: r };
   return r;
 }
 
