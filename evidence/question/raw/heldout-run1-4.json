@@ -1,0 +1,8 @@
+{
+  "flight-remain-seated": {"ask": true, "about": "remain seated", "question": "What should you do until the aircraft stops completely?", "choices": ["Remain seated", "Stand up", "Get your bags"], "answer": "Remain seated", "sign": "For your safety, remain seated until the aircraft stops completely."},
+  "flight-connecting": {"ask": true, "about": "airport team", "question": "Who should you contact if you are connecting to another flight?", "choices": ["Airport team", "Cabin crew", "Pilot"], "answer": "Airport team", "sign": "If connecting to any other SpiceJet flight, contact our airport team."},
+  "stena-assembly": {"ask": true, "about": "nearest assembly station", "question": "Where should you go when the signal is sounded?", "choices": ["Nearest assembly station", "Engine room", "Your cabin"], "answer": "Nearest assembly station", "sign": "Signal sounded: proceed to nearest assembly station, if not already in one."},
+  "stena-blasts": {"ask": true, "about": "seven or more", "question": "How many short blasts make up the signal?", "choices": ["7 or more", "5 or more", "3 or more"], "answer": "7 or more", "sign": "Signal: seven or more short blasts, then a single long blast."},
+  "stena-lift": {"ask": true, "about": "two", "question": "How many people may be in the lift at any one time?", "choices": ["2", "3", "5"], "answer": "2", "sign": "No more than two people in the lift at any one time."},
+  "stena-staff": {"ask": true, "about": "member of staff", "question": "Who should you ask for assistance if an incident happens?", "choices": ["A member of staff", "A fellow passenger", "A lifeguard"], "answer": "A member of staff", "sign": "In an incident, ask a member of staff for assistance."}
+}
