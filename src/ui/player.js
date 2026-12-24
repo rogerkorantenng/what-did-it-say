@@ -3,12 +3,17 @@
 import { levelFor } from './level.js';
 const levels = new WeakMap();
 const gainFor = b => { if (!levels.has(b)) levels.set(b, levelFor(b.getChannelData(0), b.sampleRate)); return levels.get(b); };
-let ctx, now = null;
+let ctx, now = null, held = false;
+
+/** While the microphone is recording nothing may play, or it would end up in the recording. */
+export function hold(on) { held = on; if (on) stop(); }
 
 export async function toBuffer(src) {
   ctx ??= new AudioContext();
   if (src instanceof Float32Array) {
-    const b = ctx.createBuffer(1, src.length, 16000); b.copyToChannel(src, 0); return b;
+    // Resampled here, as a file is, so that its loudness is measured on the sound that will be heard.
+    const out = new OfflineAudioContext(1, Math.ceil(src.length * ctx.sampleRate / 16000), ctx.sampleRate), b = out.createBuffer(1, src.length, 16000), n = out.createBufferSource();
+    b.copyToChannel(src, 0); n.buffer = b; n.connect(out.destination); n.start(); return out.startRendering();
   }
   const r = await fetch(src);
   if (!r.ok) throw new Error('The recording did not load. Check your connection and try again.');
@@ -20,6 +25,7 @@ export const playing = () => now?.key ?? null;
 
 export async function play(buffer, { key = '', from = 0, to = buffer.duration, tick } = {}) {
   stop();
+  if (held) return false;
   ctx ??= new AudioContext();
   if (ctx.state !== 'running') await ctx.resume();
   const GAIN = gainFor(buffer), node = ctx.createBufferSource(), gain = ctx.createGain();

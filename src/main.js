@@ -139,7 +139,7 @@ function reveal(choice, q) {
   $('loss-count').textContent = `${lost.length} of ${result.words.length} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${result.words.length} words lost`;
   $('match').textContent = (result.notes || []).find(t => t.startsWith('The typed words')) || ''; $('match').hidden = !$('match').textContent;
-  $('noise-alone').textContent = noiseAlone(result.words);
+  $('noise-alone').textContent = noiseAlone(result.words, result.settings.room);
   $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
   $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not a person’s. Press any part to hear how it sounded.`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
@@ -177,6 +177,6 @@ async function start() {
     await show(await load(list[0]));
   } catch { $('play-before').disabled = $('read-gaps').disabled = true; $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own below.'; }
 }
-mountOwn(show);
+mountOwn(show, () => { if (S?.id === 'own') { stop(); for (const id of ['act', 'reveal', 'sign-wrap', 'waiting']) $(id).hidden = true; } });
 mountTrust($('trust-body'));
 start();

@@ -1,40 +1,45 @@
-import { stop as silence } from './player.js';
+import { hold } from './player.js';
 import { decode, startAnalysis, startTranscribe } from './live.js';
 const $ = id => document.getElementById(id);
 const STAGES = { loading: 'Fetching the speech models', listening: 'Listening' };
 
-export function mountOwn(show) {
-  let samples = null, rec = null, job = null;
+// `changed` is called when a new clip is chosen, so results of the clip before it can be taken off the page.
+export function mountOwn(show, changed = () => {}) {
+  let samples = null, rec = null, job = null, clip = 0, asking = false;
   const fail = m => { $('own-error').textContent = m || ''; };
   const take = async (blob, name) => {
-    fail(); samples = null; $('go').disabled = true; $('confirm').hidden = true;
+    const me = ++clip; job?.cancel(); // words read from one clip must never land on another
+    fail(); samples = null; $('go').disabled = true; $('confirm').hidden = true; changed();
     try {
-      samples = await decode(blob);
+      const got = await decode(blob); if (me !== clip) return;
+      samples = got;
       $('own-have').textContent = `${name}, ${(samples.length / 16000).toFixed(1)} seconds. Ready.`;
       $('go').disabled = false;
-    } catch (e) { $('own-have').textContent = ''; fail(e.message || 'That file could not be read as sound. Try an mp3, wav or m4a.'); }
+    } catch (e) { if (me !== clip) return; $('own-have').textContent = ''; fail(e.message || 'That file could not be read as sound. Try an mp3, wav or m4a.'); }
   };
-  $('file').onchange = e => { const f = e.target.files[0]; if (f) take(f, f.name); };
+  $('file').onchange = e => { const f = e.target.files[0]; if (rec) { fail('Stop the recording first, then choose the file.'); e.target.value = ''; return; } if (f) take(f, f.name); };
   const recLabel = t => { $('record').querySelector('.label').textContent = t; };
   $('record').onclick = async () => {
     if (rec) { rec.stop(); return; }
-    fail();
+    if (asking) return;
+    asking = true; fail(); clip++; job?.cancel();
     try {
       // Phone-call processing would change the very sounds being tested, so ask for it to be off.
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       const parts = []; rec = new MediaRecorder(stream);
       rec.ondataavailable = e => parts.push(e.data);
       const t0 = Date.now(), clock = setInterval(() => { const s = (Date.now() - t0) / 1000; $('own-have').textContent = `Recording, ${s.toFixed(0)} of 20 seconds`; if (s >= 19.5) rec?.stop(); }, 250);
-      rec.onstop = () => { clearInterval(clock); stream.getTracks().forEach(t => t.stop()); const type = rec.mimeType; rec = null; recLabel('Record again'); $('record').classList.remove('on'); take(new Blob(parts, { type }), 'Your recording'); };
-      silence(); samples = null; $('go').disabled = true; $('confirm').hidden = true;
+      rec.onstop = () => { clearInterval(clock); stream.getTracks().forEach(t => t.stop()); const type = rec.mimeType; rec = null; hold(false); $('file').disabled = false; recLabel('Record again'); $('record').classList.remove('on'); take(new Blob(parts, { type }), 'Your recording'); };
+      hold(true); $('file').disabled = true; samples = null; $('go').disabled = true; $('confirm').hidden = true;
       rec.start(); recLabel('Stop recording'); $('record').classList.add('on');
-    } catch { rec = null; fail('The microphone is not available. Allow it in the browser, or choose a sound file.'); }
+    } catch { rec = null; hold(false); $('file').disabled = false; $('go').disabled = !samples; fail('The microphone is not available. Allow it in the browser, or choose a sound file.'); }
+    finally { asking = false; }
   };
   $('cancel').onclick = () => job?.cancel();
 
   // Runs one step in the worker, with its progress on the page. Gives undefined if it failed or was stopped.
   async function run(start, from) {
-    fail(); $('own-stopped').textContent = '';
+    const me = clip; fail(); $('own-stopped').textContent = '';
     $('work').hidden = false; $('cancel').hidden = false; $('cancel').focus(); $('go').disabled = $('confirmed').disabled = true;
     const bar = $('work-bar'); bar.removeAttribute('value'); $('work-text').textContent = 'Starting';
     const mb = b => (b / 1e6).toFixed(0);
@@ -45,9 +50,9 @@ export function mountOwn(show) {
           : (STAGES[s.stage] || 'Working') + (s.total ? `, ${mb(s.loaded)} of ${mb(s.total)} MB` : '');
         if (s.total) bar.value = s.loaded / s.total; else bar.removeAttribute('value');
       });
-      const got = await job.done; ok = true; return got;
-    } catch (err) { if (err?.name === 'AbortError') $('own-stopped').textContent = 'Stopped.'; else fail(err?.message || 'The speech model stopped. Try a shorter clip.'); }
-    finally { job = null; $('work').hidden = $('cancel').hidden = true; $('go').disabled = !samples; $('confirmed').disabled = false; if (!ok) from.focus(); }
+      const got = await job.done; if (me !== clip) return; ok = true; return got;
+    } catch (err) { if (me !== clip) return; if (err?.name === 'AbortError') $('own-stopped').textContent = 'Stopped.'; else fail(err?.message || 'The speech model stopped. Try a shorter clip.'); }
+    finally { job = null; $('work').hidden = $('cancel').hidden = true; $('go').disabled = !samples; $('confirmed').disabled = false; if (!ok && me === clip) from.focus(); }
   }
 
   $('own-form').onsubmit = async e => {
