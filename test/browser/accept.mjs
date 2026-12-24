@@ -103,7 +103,7 @@ const parts = {
   },
   async tour() { // every announcement, in order, by way of "Another announcement": its question, its counts and its sign match the files
     const saved = Object.values(JSON.parse(readFileSync(new URL('../../server/saved.json', import.meta.url), 'utf8'))).flat();
-    for (const [w, h] of sizes([[1440, 900], [1280, 720], [390, 844]])) {
+    for (const [w, h] of sizes([[1440, 900], [1280, 720], [390, 844], [320, 640]])) {
       const p = await page({ w, h });
       for (const [i, c] of list.entries()) {
         const r = await get(`/samples/${c.id}/result.json`), reply = saved.find(s => s.transcript === r.transcript)?.reply, name = `${w} ${c.id}`, none = r.words.every(x => x.before.lost && !x.before.heardAs);

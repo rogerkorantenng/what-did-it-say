@@ -174,7 +174,7 @@ main{overflow:clip}
 #flow{display:none}.flat{height:auto;overflow:visible auto}html:has(.flat){height:auto;overflow:visible auto}.flat main{height:auto;min-height:100dvh;padding-top:64px}.flat #dock::after,.flat #words,.flat #notes,.flat #space{display:none}
 .flat #flow{display:block;margin:auto;padding:18px 24px;max-width:21em;font:400 clamp(25px,3.6vw,52px)/1.42 Gloock,serif;color:#fff4e2;text-align:center;text-wrap:balance;position:relative}
 #flow::before{content:'';position:absolute;inset:0;z-index:-1;background:#04141dcc;filter:blur(24px);opacity:.8}
-#flow i{font:700 .62em/1 'Hanken Grotesk',sans-serif;color:#ffd9a8;border-bottom:2px solid #ffb45c;padding:0 .1em .12em;margin:0 .12em;white-space:nowrap;vertical-align:.12em}#flow s{color:#b4e3ee;text-decoration-thickness:2px}
+#flow i{font:700 .62em/1.2 'Hanken Grotesk',sans-serif;color:#ffd9a8;border-bottom:2px solid #ffb45c;padding:0 .1em .02em;margin:0 .12em;display:inline-block;max-width:100%;vertical-align:.12em}#flow s{color:#b4e3ee;text-decoration-thickness:2px}
 @media(max-width:700px){#flow i{font-size:max(16px,.66em)}}
 /* On a phone the last label ends close to the rail: keep the rail's shadow off it */
 @media(max-width:700px){#dock{box-shadow:0 -4px 14px #020a0f80}}
