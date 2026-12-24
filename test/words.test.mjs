@@ -40,15 +40,15 @@ test('the line about the answer comes from the lost phrase', () => {
 });
 test('repeat listens are reported for the words the answer rests on', () => {
   const x = [w('use', true, true), w('the', true, true), w('lifts.', true, true)];
-  const l = { draws: 20, lostIn: [12, 4, 20], fewest: 1, most: 3, nearlyAll: 9 };
-  assert.equal(manyListens(x, l, 'Lifts'), 'This is one listen. We ran 20, each with fresh noise. The model lost “lifts” in all 20. In 9 of them it caught almost nothing.');
+  const l = { draws: 20, lostIn: [12, 4, 20], fewest: 1, most: 3, nearlyAll: 9, shown: 1 };
+  assert.equal(manyListens(x, l, 'Lifts'), 'This is listen 1 of 20, each with fresh noise. We show it because it lost a middling number of words. Over all 20, the model lost “lifts” every time. In 9 of them it caught almost nothing.');
   assert.match(manyListens(x, l, ''), /between 1 and 3 of the 3 words/);
   assert.match(manyListens(x, undefined, 'Lifts'), /can come out differently/);
 });
 test('joining words are not counted as part of the answer', () => {
   const x = [w('marked', true, true), w('lockers', true, true), w('and', false, false), w('bins', true, true)];
-  const l = { draws: 20, lostIn: [20, 18, 5, 20], fewest: 1, most: 4, nearlyAll: 0 };
-  assert.equal(manyListens(x, l, 'Marked lockers and bins'), 'This is one listen. We ran 20, each with fresh noise. The model lost “marked” in all 20, “lockers” in 18 and “bins” in all 20.');
+  const l = { draws: 20, lostIn: [20, 18, 5, 20], fewest: 1, most: 4, nearlyAll: 0, shown: 3 };
+  assert.equal(manyListens(x, l, 'Marked lockers and bins'), 'This is listen 3 of 20, each with fresh noise. We show it because it lost a middling number of words. Over all 20, the model lost “marked” every time, “lockers” 18 times and “bins” every time.');
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
