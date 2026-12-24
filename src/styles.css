@@ -75,3 +75,4 @@ input[type=radio]{accent-color:var(--lamp);width:20px;height:20px;margin:0 10px 
 #listen .run{flex:0 0 3px!important;width:min(420px,70vw);margin:4px auto}
 #notes span{color:#ffc78b;font-size:30px;text-shadow:0 0 6px #04121a,0 0 14px #04121a,0 0 26px #04121a,0 0 40px #04121a}#notes .none{font-style:italic;color:#d8e6e4}
 .ears .on b::before{border:0!important;width:12px;height:12px;background:currentColor;margin-right:8px}
+.approx{position:relative;z-index:1}
