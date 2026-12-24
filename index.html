@@ -52,6 +52,7 @@
 <section id="reveal" aria-labelledby="reveal-h" hidden>
   <h2 id="reveal-h" tabindex="-1"></h2>
   <p id="reveal-sub"></p>
+  <p id="match" class="error" hidden></p>
   <div class="boards">
     <div class="board" id="board-loss">
       <h3 id="board-loss-h"></h3>
@@ -71,9 +72,13 @@
 </section>
 
 <section id="sign-wrap" aria-labelledby="sign-h" hidden>
-  <h2 id="sign-h">Put it where people can read it.</h2>
-  <div id="sign" class="sign"></div>
-  <p id="sign-note"></p>
+  <h2 id="sign-h">Written down, all of it is there to read.</h2>
+  <label for="sign">A short sign. You can change the words.</label>
+  <textarea id="sign" class="sign" rows="3" maxlength="600" spellcheck="false" aria-describedby="sign-check"></textarea>
+  <h3>The full wording</h3>
+  <p id="full" class="full"></p>
+  <p id="sign-check"></p>
+  <p id="sign-note" class="soft"></p>
 </section>
 
 <section id="lift" aria-labelledby="lift-h" hidden>
@@ -100,7 +105,7 @@
 
 <section id="own" aria-labelledby="own-h">
   <h2 id="own-h">Try an announcement of your own.</h2>
-  <p>Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 95 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.</p>
+  <p>Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 90 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.</p>
   <form id="own-form">
     <div class="own-in">
       <button id="record" type="button" class="record"><span class="glyph" aria-hidden="true"></span><span class="label">Record</span></button>
@@ -123,6 +128,7 @@
     <button id="cancel" class="plain" type="button" hidden>Stop</button>
   </form>
   <div id="work" class="work" role="status" hidden><p id="work-text"></p><progress id="work-bar" max="1"></progress></div>
+  <p id="own-stopped" class="sound-state" role="status"></p>
   <p id="own-error" class="error" role="alert"></p>
   <form id="confirm" class="confirm" hidden>
     <h3 id="confirm-h" tabindex="-1">Is this exactly what it says?</h3>

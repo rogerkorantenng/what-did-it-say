@@ -68,6 +68,9 @@ button,.file{font-family:var(--text)}
 #act:has(:disabled){padding-bottom:1.6rem}
 
 .board{background:var(--enamel);border:6px solid var(--malachite);border-radius:12px;padding:clamp(1rem,3vw,2rem);margin-top:1.4rem}
+textarea.sign{width:min(100%,48rem);display:block;border:0;resize:vertical;field-sizing:content}
+.full mark{background:none;color:inherit;border-bottom:4px dotted var(--signal);font-weight:600}
+.full{font-size:1.35rem;line-height:1.45;max-width:44rem;margin-top:.3rem}
 .boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1.4rem;max-width:none}
 .board h3{margin:0 0 .6rem}
 .board.young{border-color:var(--asphalt)}

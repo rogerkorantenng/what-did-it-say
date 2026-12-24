@@ -2,7 +2,7 @@
 
 A ferry announcement says the life jackets are "in marked lockers and bins". Through a simulation of hearing loss, a speech model writes "in much longers of fins". That is one listen of 20, picked by a fixed rule: the one that lost the middle number of words. The wording changes each time, but over the 20 "marked" and "bins" were lost every time and "lockers" 18 times.
 
-This page lets you hear a real announcement roughly as someone with hearing loss might, asks you to act on it, and then shows which words went missing. It ends with a short sign that keeps the facts someone has to act on.
+This page lets you hear a real announcement roughly as someone with hearing loss might, asks you to act on it, and then shows which words went missing. It ends with the announcement written down: a short sign you can edit, and the full wording, where every word that was lost in the listening and is missing from the sign is marked. That mark is a plain word check.
 
 You can also record or upload an announcement of your own.
 
@@ -45,7 +45,7 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 
 - Whisper against people: [evidence/BROWSER-WHISPER.md](evidence/BROWSER-WHISPER.md)
 - The rules, written before each test: [evidence/PASSMARKS.md](evidence/PASSMARKS.md)
-- The question and the sign: [evidence/question/](evidence/question/)
+- The question and the sign, on 24 real announcements the prompt had not seen: **both missed the mark we set**, which was 22 of 24. 16 questions passed, and 18 signs kept every important word. So the page always shows the full wording beside the sign. [evidence/question/HELDOUT-RESULT.md](evidence/question/HELDOUT-RESULT.md)
 - The same clip heard 20 times, with fresh noise each time: [evidence/listens/](evidence/listens/), made by `scripts/many-listens.mjs`. `scripts/typical-listen.mjs` picks the one the page shows
 - Raising the treble on real announcements: [evidence/real-lift/](evidence/real-lift/)
 - Unit tests: `npm test`

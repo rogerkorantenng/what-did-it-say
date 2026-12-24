@@ -4,9 +4,10 @@ import '@fontsource/cabin/600.css';
 import './styles.css';
 import { drawStrip, describeStrip } from './ui/strip.js';
 import { play, stop, playing, toBuffer } from './ui/player.js';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords, answerLine, manyListens, noiseAlone } from './ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords, answerLine, manyListens, noiseAlone, notOnSign } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
+import { sign } from '../evidence/question/heldout-result.json';
 import { mountTrust } from './ui/trust.js';
 
 const $ = id => document.getElementById(id);
@@ -41,23 +42,26 @@ async function buffer(which) {
   try { return await S.buffers[which]; } catch (e) { S.buffers[which] = null; throw e; }
 }
 
+let press = 0, loadingKey = null;
 async function playWhich(which, { btn, state, canvas, strip, idle, span, against }) {
   const key = which + (span ? span.join() : '');
   if (playing() === key) { stop(); return false; }
+  if (loadingKey === key) { press++; loadingKey = null; state.textContent = 'Stopped.'; if (btn) label(btn, btn.dataset.first || idle, false); return false; }
   stop();
-  const mine = S;
+  const mine = S, me = ++press;
+  loadingKey = key; state.textContent = 'Loading the sound.'; if (btn) label(btn, 'Stop', true);
   let done = false, ok = true;
   try {
     const b = await buffer(which);
-    if (mine !== S) return false;
-    if (btn) label(btn, 'Stop', true);
+    if (mine !== S || me !== press) return false;
+    loadingKey = null;
     tell('Playing.');
     done = await play(b, {
       key, from: span?.[0], to: span?.[1],
       tick: (t, d) => { if (canvas) drawStrip(canvas, strip, { at: t, against }); state.textContent = `Playing, ${secs(t)} of ${secs(d)} seconds`; },
     });
     if (mine === S) { state.textContent = done ? 'Finished playing.' : 'Stopped.'; tell(state.textContent); }
-  } catch { ok = false; if (mine === S) { state.textContent = 'The sound did not load. Check your connection and press again, or read it with the gaps.'; tell(state.textContent); } }
+  } catch { ok = false; if (me === press) loadingKey = null; if (mine === S && me === press) { state.textContent = 'The sound did not load. Check your connection and press again, or read it with the gaps.'; tell(state.textContent); } }
   if (mine !== S) return false;
   if (btn) label(btn, ok ? idle : btn.dataset.first || idle, false);
   if (canvas) drawStrip(canvas, strip, { against });
@@ -67,7 +71,8 @@ async function playWhich(which, { btn, state, canvas, strip, idle, span, against
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
 
 export async function show(item) {
-  stop();
+  stop(); press++; loadingKey = null;
+  for (const b of ['hear-loss', 'hear-young']) label($(b), 'Hear this one', false);
   if (item.id === 'own') $('stage').before($('own')); else $('stage').after($('own'));
   $('picker').hidden = item.id === 'own' && !$('picker').children.length;
   const id = ++turn;
@@ -135,6 +140,7 @@ function reveal(choice, q) {
   $('board-loss-h').textContent = `${SHORT[result.settings.hearing]}, ${PLACES[result.settings.room]}`;
   $('loss-count').textContent = `${lost.length} of ${result.words.length} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${result.words.length} words lost`;
+  $('match').textContent = (result.notes || []).find(t => t.startsWith('The typed words')) || ''; $('match').hidden = !$('match').textContent;
   $('noise-alone').textContent = noiseAlone(result.words);
   $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
   $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not something a person with hearing loss reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.`;
@@ -144,14 +150,20 @@ function reveal(choice, q) {
   $('lift-state').textContent = '';
   if (result.strip.after) drawStrip($('strip-after'), result.strip.before);
   $('strip-after').setAttribute('aria-label', 'Before raising the treble. ' + describeStrip(result.strip.before));
-  if (q?.sign) {
-    $('sign').textContent = q.sign;
-    $('sign-note').textContent = 'Claude Haiku wrote this sign from the announcement. Every number, time and name on it was then checked against the words spoken.';
-    $('sign-wrap').hidden = false;
-  }
+  $('sign').value = q?.sign || result.transcript; $('sign-wrap').hidden = false;
+  $('sign-note').textContent = q?.sign ? `Claude Haiku wrote the short sign. In our test on ${sign.announcements} real announcements, ${sign.carriesAll} signs kept every word we had marked as important, so always show the full wording with it.` : 'This starts as the full wording. Shorten it if you like.';
+  checkSign();
   $('reveal-h').focus({ preventScroll: true });
   $('reveal').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
 }
+
+// Marks, in the full wording, the words that were lost in the listening and are not on the sign.
+function checkSign() {
+  const { words } = S.result, off = notOnSign(words, $('sign').value), k = off.filter(Boolean).length;
+  $('full').replaceChildren(...words.flatMap((w, i) => [off[i] ? el('mark', { textContent: w.word }) : w.word, ' ']));
+  $('sign-check').textContent = k ? `Marked: ${k === 1 ? '1 word that was' : `${k} words that were`} lost in the listening and ${k === 1 ? 'is' : 'are'} not on the sign. This compares words, not meaning.` : 'Every word that was lost in the listening is on the sign. This compares words, not meaning.';
+}
+$('sign').oninput = checkSign;
 
 function rise() {
   const { before, after } = S.result.strip, c = $('strip-after');

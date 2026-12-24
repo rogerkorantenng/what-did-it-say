@@ -66,6 +66,12 @@ export function noiseAlone(words) {
   return `Here the simulated hearing loss did no extra harm: ${n(b, 'word')} lost with it and ${a} without it. The noise did the damage.`;
 }
 
+// Which of the words lost in the listening are not on the sign? Compares words only; it does not judge the meaning.
+export function notOnSign(words, sign) {
+  const key = t => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), on = new Set(sign.split(/[\s,;/]+/).map(key));
+  return words.map(w => w.before.lost && !on.has(key(w.word)));
+}
+
 // The announcement in the pieces a listener would mishear: neighbouring lost words belong together, up to the end of a sentence.
 export function phrases(words, when = 'before') {
   const out = [];

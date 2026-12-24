@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens, noiseAlone } from '../src/ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens, noiseAlone, notOnSign } from '../src/ui/words.js';
 const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
 
 test('sorts words by what the lift did', () => {
@@ -51,6 +51,12 @@ test('the noise gets its share of the blame', () => {
   assert.match(noiseAlone([y(true, true), y(false, false)]), /the noise did the damage, not the hearing loss/);
   assert.match(noiseAlone([y(true, false), y(true, true)]), /no extra harm/);
   assert.match(noiseAlone([y(false, false)]), /Neither/);
+});
+test('the sign check marks lost words the sign leaves out, and only those', () => {
+  const x = [w('Please', true, true), w('do', false, false), w('not', true, true), w('use', false, false), w('lifts.', true, true)];
+  assert.deepEqual(notOnSign(x, 'Do NOT use lifts'), [true, false, false, false, false]);
+  assert.deepEqual(notOnSign(x, 'Stairs only'), [true, false, true, false, true]);
+  assert.deepEqual(notOnSign(x, 'Please do not use lifts.'), [false, false, false, false, false]);
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
