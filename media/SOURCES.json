@@ -158,5 +158,122 @@
    "uniformed"
   ],
   "act_on": "who to ask and where"
+ },
+ {
+  "id": "evacuate-stairs",
+  "title": "Emergency evacuation announcement, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2017-01-22",
+  "shares_source_with": "Singapore Management University PA system, same place and day",
+  "source_description": "An emergency evacuation announcement made over the public address system at the School of Law, Singapore Management University. Due to a burst water pipe along Canning Rise, flooding had occurred in the building.",
+  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
+  "background": "indoor room echo from the building's speakers",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
+  ],
+  "raw_file": "media/raw/smu-evacuation.webm",
+  "clip_file": "media/clips/evacuate-stairs.wav",
+  "sha256_raw": "fda80996adf72db126d1af30203bb7a19a9616df07c9e08229c56722d8166adf",
+  "date_fetched": "2026-12-24",
+  "trim_start": 13.8,
+  "trim_end": 23.75,
+  "seconds": 9.95,
+  "bandwidth": {
+   "source_sample_rate": 22050,
+   "upper_edge_hz": 10200,
+   "energy_99pct_below_hz": 2800,
+   "level_db_re_peak_band": {
+    "2-4k": -22.9,
+    "4-6k": -38.9,
+    "6-8k": -42.8
+   }
+  },
+  "words": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
+  "unsure_words": [],
+  "act_on": "use the stairs, not the lifts"
+ },
+ {
+  "id": "evacuate-emergency",
+  "title": "Emergency evacuation announcement, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2017-01-22",
+  "shares_source_with": "Singapore Management University PA system, same place and day",
+  "source_description": "An emergency evacuation announcement made over the public address system at the School of Law, Singapore Management University. Due to a burst water pipe along Canning Rise, flooding had occurred in the building.",
+  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
+  "background": "indoor room echo from the building's speakers",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
+  ],
+  "raw_file": "media/raw/smu-evacuation.webm",
+  "clip_file": "media/clips/evacuate-emergency.wav",
+  "sha256_raw": "fda80996adf72db126d1af30203bb7a19a9616df07c9e08229c56722d8166adf",
+  "date_fetched": "2026-12-24",
+  "trim_start": 6.4,
+  "trim_end": 13.6,
+  "seconds": 7.2,
+  "bandwidth": {
+   "source_sample_rate": 22050,
+   "upper_edge_hz": 10100,
+   "energy_99pct_below_hz": 3000,
+   "level_db_re_peak_band": {
+    "2-4k": -25.7,
+    "4-6k": -40.0,
+    "6-8k": -43.4
+   }
+  },
+  "words": "Ladies and gentlemen, your attention please. There is an emergency situation in the building.",
+  "unsure_words": [],
+  "act_on": "there is an emergency in this building"
+ },
+ {
+  "id": "emergency-over",
+  "title": "Emergency under control announcement, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2017-01-22",
+  "shares_source_with": "Singapore Management University PA system, same place and day",
+  "source_description": "An \"emergency under control\" announcement made over the public address system at the School of Law, Singapore Management University.",
+  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
+  "background": "indoor room echo from the building's speakers",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
+  ],
+  "raw_file": "media/raw/smu-under-control.webm",
+  "clip_file": "media/clips/emergency-over.wav",
+  "sha256_raw": "da514e4d1fce54d05052e335e4553a66baa500fc644ac5fd4dc8e91e6671de18",
+  "date_fetched": "2026-12-24",
+  "trim_start": 0,
+  "trim_end": 7.8,
+  "seconds": 7.8,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 10200,
+   "energy_99pct_below_hz": 3600,
+   "level_db_re_peak_band": {
+    "2-4k": -25.6,
+    "4-6k": -36.8,
+    "6-8k": -42.7
+   }
+  },
+  "words": "Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.",
+  "unsure_words": [],
+  "act_on": "the emergency is over"
  }
 ]
