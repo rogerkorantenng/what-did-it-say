@@ -97,26 +97,42 @@ const parts = {
   },
   async second() {
     const p = await page(); await toQuestion(p); await p.click('#give-up'); await wait(p, 4200); await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400); await press(p, '#sign-next', 'Another announcement'); await wait(p, 1200); ok('Another announcement brings the next one', await p.isVisible('#play'));
-    const last = list.at(-1); await p.evaluate(id => document.querySelector(`#picker [data-id="${id}"]`).click(), last.id); await wait(p, 1200); // the one with nothing to act on
+    const last = list.find(c => c.id === 'evacuate-emergency'); await p.evaluate(id => document.querySelector(`#picker [data-id="${id}"]`).click(), last.id); await wait(p, 1200); // the one with nothing to act on
     await p.click('#read'); await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 4200); const two = await get(`/samples/${last.id}/result.json`);
     ok('its counts match its file', (await txt(p, '#loss-count')).includes(`${two.words.filter(w => w.before.lost).length} of ${two.words.length}`), await txt(p, '#loss-count')); ok('no question: goes to the comparison without an error', !(await p.isVisible('#act')) && !p.errors.length, p.errors); await layout(p, 'second'); await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400); ok('its sign starts as the full wording', (await p.inputValue('#sign')) === two.words.map(w => w.word).join(' '), await p.inputValue('#sign')); await layout(p, 'second-sign'); await p.context().close();
+  },
+  async pointer() { // a pointer that was already resting there lights no answer; one that moves does, and so does the keyboard; a finger never does
+    const lit = p => p.evaluate(() => [...document.querySelectorAll('#choices button')].map(b => getComputedStyle(b).backgroundColor));
+    const at = async i => { const p = await page(); await toQuestion(p); const r = await p.locator('#choices button').nth(i).boundingBox(); await p.context().close(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const [x, y] = await at(0), p = await page(); await p.mouse.move(700, 300); await p.mouse.move(x, y, { steps: 4 }); await p.evaluate(() => document.querySelector('#play').click()); await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); await wait(p, 900);
+    let c = await lit(p); ok('a resting pointer lights no answer', new Set(c).size === 1 && !await p.evaluate(() => document.body.classList.contains('pointing')), c); await layout(p, 'pointer-rest');
+    await p.mouse.move(x + 6, y + 3); await wait(p, 500); c = await lit(p); ok('a pointer that moves lights the one under it', c[0] !== c[1] && c[1] === c[2], c);
+    await p.mouse.move(700, 200); await wait(p, 400); await p.keyboard.press('Tab'); await wait(p, 300); const f = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.className, s.outlineStyle, parseFloat(s.outlineWidth)]; }); ok('the keyboard still shows where it is', /plate/.test(f[0]) && f[1] !== 'none' && f[2] >= 2, f); await p.context().close();
+    const m = await page({ w: 390, h: 844, hasTouch: true, isMobile: true }); await m.tap('#read'); await m.waitForSelector('#act:not([hidden])'); await wait(m, 700); c = await lit(m); ok('on a phone no answer is lit', new Set(c).size === 1, c);
+    await m.locator('#give-up').tap(); await m.waitForSelector('#reveal:not([hidden])'); ok('and a tap still answers', true); await m.context().close();
+  },
+  async signs() { // typed on the real sign: an added "do not", a range, and nothing for the sign as it was
+    const p = await page(); await toQuestion(p); await p.click('#give-up'); await wait(p, 1200); await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400); const flags = async t => { if (t) await p.fill('#sign', t); await wait(p, 250); return txt(p, '#sign-flags'); };
+    ok('the saved sign raises no check', !(await flags())); await p.click('#sign-edit'); await p.keyboard.type(' Thank you.'); ok('nor with "Thank you." added', !(await flags()) && /Thank you\.$/.test(await p.inputValue('#sign')), await flags());
+    const w = await flags('Do not worry about leaving belongings unattended on the ferry.'); ok('an added "do not" is flagged', /the sign says “Do not worry about leaving belongings unattended on the ferry”\. The announcement does not/.test(w), w); await layout(p, 'sign-added-not'); await p.context().close();
   },
   async tour() { // every announcement, in order, by way of "Another announcement": its question, its counts and its sign match the files
     const saved = Object.values(JSON.parse(readFileSync(new URL('../../server/saved.json', import.meta.url), 'utf8'))).flat();
     for (const [w, h] of sizes([[1440, 900], [1280, 720], [390, 844], [320, 640]])) {
       const p = await page({ w, h });
       for (const [i, c] of list.entries()) {
-        const r = await get(`/samples/${c.id}/result.json`), reply = saved.find(s => s.transcript === r.transcript)?.reply, name = `${w} ${c.id}`, none = r.words.every(x => x.before.lost && !x.before.heardAs);
+        const r = await get(`/samples/${c.id}/result.json`), reply = saved.find(s => s.transcript === r.transcript)?.reply, name = `${w} ${c.id}`, none = r.words.every(x => x.before.lost && !x.before.heardAs), blank = `In the listen you can hear, Whisper wrote nothing. A second speech model caught ${Math.round(c.listens.second.kept.loss)} in 100 on average.`;
         ok(`${name}: opens in its turn`, await p.locator('#picker [aria-pressed=true]').getAttribute('data-id') === c.id); ok(`${name}: its own opening line`, !c.line || (await txt(p, '#line')).includes(c.line), await txt(p, '#line'));
         await p.click('#read');
         if (reply?.ask) {
           await p.waitForSelector('#act:not([hidden])', { timeout: 20000 }); await wait(p, 900); ok(`${name}: its saved question`, await txt(p, '#act-h') === reply.question, await txt(p, '#act-h'));
           if (none) ok(`${name}: says that nothing was caught`, /caught nothing/.test(await p.evaluate(() => document.querySelector('#flow').checkVisibility() ? document.querySelector('#flow').textContent : '')) && /caught nothing/.test(await p.locator('#sentence').textContent()));
+          if (none) ok(`${name}: with the second model’s count`, (await p.locator('#flow').textContent()).endsWith(blank), await p.locator('#flow').textContent());
           await layout(p, `tour-${w}-${i}-ask`); await p.locator('#choices button', { hasText: reply.answer }).first().click();
         }
         await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 4600);
         ok(`${name}: the result fits`, reply?.ask ? /^Yes/.test(await txt(p, '#reveal-h')) : /nothing/.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h'));
-        ok(`${name}: its counts match its file`, (await txt(p, '#loss-count')).includes(`${r.words.filter(x => x.before.lost).length} of ${r.words.length}`), await txt(p, '#loss-count')); await layout(p, `tour-${w}-${i}-compare`);
+        ok(`${name}: its counts match its file`, (await txt(p, '#loss-count')).includes(`${r.words.filter(x => x.before.lost).length} of ${r.words.length}`), await txt(p, '#loss-count')); ok(`${name}: says when Whisper wrote nothing, and only then`, none ? await p.isVisible('#blank') && await txt(p, '#blank') === blank : !(await p.isVisible('#blank'))); await layout(p, `tour-${w}-${i}-compare`);
         await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400);
         ok(`${name}: its sign`, await p.inputValue('#sign') === (reply?.ask ? reply.sign : r.transcript), await p.inputValue('#sign')); await layout(p, `tour-${w}-${i}-sign`);
         if (h >= 700) ok(`${name}: the line about the simulation is on the first screen`, await p.evaluate(() => { const r = document.querySelector('#dock .approx').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && document.querySelector('main').scrollTop === 0 && scrollY === 0; }));

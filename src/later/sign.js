@@ -23,6 +23,7 @@ export function mountSign(root, app) {
     if (m.numbers.length) out.push(`Check: the announcement says ${m.numbers.join(' and ')}. The sign does not.`);
     if (m.negatives.length) out.push(`Check: ${quote(m.negatives)} ${m.negatives.length > 1 ? 'are' : 'is'} not on the sign.`);
     if (m.added.length) out.push(`Check: the sign says ${m.added.join(' and ')}. The announcement does not.`);
+    for (const c of m.refused) out.push(`Check: the sign says “${c}”. The announcement does not.`);
     if (out.join() !== flags.dataset.now) { flags.dataset.now = out.join(); flags.replaceChildren(...out.map(t => el('p', { textContent: t }))); }
   };
   // How far the last line, about the simulation, falls past the bottom of the window. Taken from the wall down, so neither scrolling nor the wall's rise changes it.

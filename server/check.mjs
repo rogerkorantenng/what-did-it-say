@@ -9,7 +9,7 @@ change changed check closed closes collect come delayed departs departure depart
 is it keep last leave leaves leaving main move moved new next no not note now of on only open opens or please press return see stay stop take
 the then this to today until urgent use wait walk warning was were when where will with you your`.split(/\s+/));
 
-const stem = (w) => w.replace(/(ing|ed|es|s|e)$/, '');
+export const stem = (w) => w.replace(/(ing|ed|es|s|e)$/, '');
 const said = (text) => new Set(tokens(text).flatMap((t) => [t, stem(t)]));
 
 function halfOfDay(text) {
@@ -32,10 +32,10 @@ export function unsupported(text, transcript) {
   return [...new Set(out)];
 }
 
-const NEGATIVE = new Set('not no never dont cannot cant wont mustnt shouldnt isnt arent without neither nor nobody nothing'.split(' '));
+export const NEGATIVE = new Set('not no never dont cannot cant wont mustnt shouldnt isnt arent without neither nor nobody nothing'.split(' '));
 // Ways of warning people off without a negative word, so "stay off the stairs" may become "no stairs".
-const WARNS_OFF = /\b(off|out of|avoid|clos(?:ed|es|ing)|shut|locked|cancelled|stop|only|clear of|away|banned|forbidden)\b/i;
-const FILLER = new Set('a an the to be is are was were of in on at for by with and or any your you this that it please do we our time allowed permitted already use'.split(' '));
+export const WARNS_OFF = /\b(off|out of|avoid|clos(?:ed|es|ing)|shut|locked|cancelled|stop|only|clear of|away|banned|forbidden)\b/i;
+export const FILLER = new Set('a an the to be is are was were of in on at for by with and or any your you this that it please do we our time allowed permitted already use'.split(' '));
 
 const PEOPLE = new Set('you i we they passengers people customers anyone'.split(' '));
 /** Is the negative at `i` an order, even after an "if"? "If the alarm sounds do not use the lifts" is; "if you do not have a ticket" is not. */
@@ -43,7 +43,7 @@ const isOrder = (t, i) => t[i] === 'mustnt' || t[i] === 'never' || (t[i] === 'do
   (t[i] === 'not' && (t[i - 1] === 'must' || (t[i - 1] === 'do' && !PEOPLE.has(t[i - 2]))));
 
 /** Clauses that say no, as the words that follow the negative. "If you are not..." is a condition and is skipped. */
-function negatives(text) {
+export function negatives(text) {
   const out = [];
   for (const clause of String(text).split(/[.;:!?,]|\b(?:and|but|so|because)\b/i)) {
     const t = tokens(clause);

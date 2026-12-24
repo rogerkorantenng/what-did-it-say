@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Puts the questions that passed MORE-RULE.md on the page: the first 10 accepted, in rank order. Nothing is edited on the way.
+// Run scripts/page-order.mjs after it: that adds the second model's counts and sets the order the page plays them in.
 //   node evidence/question/add-more.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { check } from '../../server/check.mjs';

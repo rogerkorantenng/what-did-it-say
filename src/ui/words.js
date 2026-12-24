@@ -1,4 +1,6 @@
 // Pure text decisions, kept apart from the page so they can be tested.
+import { isNumber, tokens } from '../../server/words.mjs';
+
 export const lostWords = (words, when) => words.filter(w => w[when].lost);
 
 export function liftGroups(words) {
@@ -52,11 +54,23 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 export function manyListens(words, l, answer) {
   if (!l) return 'This is one listen. A hard recording can come out differently each time.';
   const want = new Set(bare(answer || '').map(x => x.replace(/s$/, '')));
-  const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), loss: l.loss[i], young: l.young[i], lost: w.before.lost })).filter(x => x.lost && bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
+  const hit = words.map((w, i) => ({ i, t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), loss: l.loss[i], young: l.young[i], lost: w.before.lost })).filter(x => x.lost && bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
   const head = `We played it to the model ${l.draws} times each way, with fresh noise every time. This is a typical one. `;
   const main = hit.length ? `Over all ${l.draws}, ${list(hit.map(x => `“${x.t}” was lost ${n(x.loss, 'time')} with the hearing loss and ${n(x.young, 'time')} without it`))}.` : `Over all ${l.draws}, the middle result was about ${l.middleLoss} of ${words.length} words lost with the hearing loss and ${l.middleYoung} without it.`;
-  return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them the model caught almost nothing with the hearing loss.` : '');
+  return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them the model caught almost nothing with the hearing loss.` : '') + secondCounts(words, l, hit);
 }
+
+// The same words, or the whole announcement, as a second speech model heard them in the same sounds.
+function secondCounts(words, l, hit) {
+  const s = l.second; if (!s) return '';
+  if (hit.length) return ` A second speech model, from NVIDIA, heard the same sounds: it lost ${list(hit.map(x => `“${x.t}” ${n(s.loss[x.i], 'time')} with the hearing loss and ${n(s.young[x.i], 'time')} without it`))}.`;
+  const mean = k => Math.round(s[k].reduce((a, b) => a + b, 0) / l.draws);
+  return ` A second speech model, from NVIDIA, heard the same sounds: on average it lost ${mean('loss')} of ${words.length} words with the hearing loss and ${mean('young')} without it.`;
+}
+
+/** For an announcement of which Whisper wrote nothing in the listen that is played. The number goes between the two parts. */
+export const BLANK = ['In the listen you can hear, Whisper wrote nothing. A second speech model caught ', ' on average.'];
+export const wroteNothing = l => l?.second ? `${BLANK[0]}${Math.round(l.second.kept.loss)} in 100${BLANK[1]}` : '';
 
 // How much of the loss is the noise, and how much the hearing setting adds.
 export function noiseAlone(words, room = 'busy') {
@@ -69,9 +83,11 @@ export function noiseAlone(words, room = 'busy') {
 }
 
 // Which of the words lost in the listening are not on the sign? Compares words only; it does not judge the meaning.
+// Numbers are left to the check in sign.js, which knows that 15 is fifteen and 40-60 is forty to sixty.
 export function notOnSign(words, sign) {
   const key = t => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''), on = new Set(sign.split(/[\s,;/]+/).map(key));
-  return words.map(w => w.before.lost && !on.has(key(w.word)));
+  const number = t => { const p = tokens(t); return p.length > 0 && p.every(isNumber); };
+  return words.map(w => w.before.lost && !on.has(key(w.word)) && !number(w.word));
 }
 
 // The announcement in the pieces a listener would mishear: neighbouring lost words belong together, up to the end of a sentence.

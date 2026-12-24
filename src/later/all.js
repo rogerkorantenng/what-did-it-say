@@ -1,5 +1,6 @@
 // All 27 announcements at once. A word sits as deep in the water as it was often lost, over 20 listens.
 import { el, frame, still } from './index.js';
+import { BLANK } from '../ui/words.js';
 import { explore } from './data.js';
 import { hush, soundButton } from './sound.js';
 
@@ -20,7 +21,7 @@ export function mountAll() {
       const words = c.words.map((w, i) => { const s = el('span', { className: 'w', textContent: w }); s.style.setProperty('--i', i); return s; });
       const share = el('b'), more = el('div', { className: 'more', hidden: true });
       // Where Whisper wrote nothing in the listen that is played, the row says so, with what the second model caught.
-      const blank = ['young', 'loss'].some(k => !c.listens[k].text.trim()), second = el('b'), note = el('span', { className: 'blank', hidden: !blank }, 'In the listen you can hear, Whisper wrote nothing. A second speech model caught ', second, ' on average.');
+      const blank = ['young', 'loss'].some(k => !c.listens[k].text.trim()), second = el('b'), note = el('span', { className: 'blank', hidden: !blank }, BLANK[0], second, BLANK[1]);
       const line = el('button', { type: 'button', className: 'line' }, el('span', { className: 'words' }, ...words.flatMap(w => [w, ' '])), note, el('span', { className: 'share' }, share, el('span', { textContent: c.place })));
       line.setAttribute('aria-expanded', 'false');
       const row = { c, words, share, note, second, wrote: el('p', { className: 'wrote' }) };

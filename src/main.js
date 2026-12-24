@@ -1,6 +1,6 @@
 import './styles.css';
 import { play, stop, toBuffer } from './ui/player.js';
-import { gaps, lostWords, manyListens, notOnSign } from './ui/words.js';
+import { gaps, lostWords, manyListens, notOnSign, wroteNothing } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
@@ -63,9 +63,15 @@ function flow() {
     out.push(el('i', { textContent: heard ? `heard “${heard}”` : 'not heard' }), ' '); i = k;
   }
   // Nothing at all got through: say so, instead of showing one long gap.
-  if (!S.answered && W.every((_, i) => at(i).lost && !at(i).heardAs)) out.splice(0, out.length, 'The speech model caught nothing.');
+  if (!S.answered && W.every((_, i) => at(i).lost && !at(i).heardAs)) out.splice(0, out.length, 'The speech model caught nothing.', el('small', { textContent: wroteNothing(S.listens) }));
   $('flow').replaceChildren(...out);
 }
+// A button lights up only once the pointer has really moved; a browser also reports a still pointer when the page changes under it.
+let rest = null;
+for (const t of ['pointermove', 'pointerdown']) addEventListener(t, e => {
+  if (e.pointerType === 'touch') return; const at = `${e.screenX},${e.screenY}`;
+  if (t === 'pointermove' && rest !== null && at !== rest) document.body.classList.add('pointing'); rest = at;
+}, { passive: true });
 let panel = 0; // the tallest the panel has been in this visit, so the words keep their place
 const BIG = () => innerWidth >= 1700;
 const RAIL = () => BIG() ? 284 : wide() ? 232 : 286;
@@ -101,7 +107,7 @@ function notes() {
 }
 function go(name) {
   const dock = $('dock'), h0 = dock.offsetHeight;
-  view = name; document.body.dataset.view = name;
+  view = name; document.body.dataset.view = name; document.body.classList.remove('pointing');
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
   $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; $('words').hidden = !['play', 'read', 'ask', 'compare'].includes(name); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
@@ -112,7 +118,7 @@ function go(name) {
 }
 // As heard by a screen reader: after the answer, every lost word says that it was lost and what the model wrote.
 const told = when => S.result.words.map(w => w[when].lost ? `${w.word.replace(/[.,]$/, '')} (lost, ${w[when].heardAs ? `the model wrote “${w[when].heardAs}”` : 'the model wrote nothing'})` : w.word).join(' ');
-const said = when => S.answered ? told(when) : S.result.words.every(w => w[when].lost && !w[when].heardAs) ? 'The speech model caught nothing.' : gaps(S.result.words.map(w => ({ ...w, before: w[when] }))).map(g => g.gap ? (g.heardAs ? `[gap, heard as “${g.heardAs}”]` : '[gap]') : g.text).join(' ');
+const said = when => S.answered ? told(when) : S.result.words.every(w => w[when].lost && !w[when].heardAs) ? `The speech model caught nothing. ${wroteNothing(S.listens)}`.trim() : gaps(S.result.words.map(w => ({ ...w, before: w[when] }))).map(g => g.gap ? (g.heardAs ? `[gap, heard as “${g.heardAs}”]` : '[gap]') : g.text).join(' ');
 
 async function buffer(which) { S.buffers[which] ??= toBuffer(S.audio[which]); try { return await S.buffers[which]; } catch (e) { S.buffers[which] = null; throw e; } }
 
@@ -178,6 +184,7 @@ async function answer(choice) {
   $('reveal-h').textContent = !asked ? `${why}Here is what the speech model lost.` : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
   sounding();
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
+  $('blank').textContent = result.words.every(w => w.before.lost && !w.before.heardAs) ? wroteNothing(S.listens) : ''; $('blank').hidden = !$('blank').textContent;
   $('sign').value = q?.sign || result.transcript; checkSign();
   next(false); $('hear-young').textContent = byEar ? 'Hear it with young hearing' : 'See it with young hearing';
   go('compare'); $('reveal-h').focus({ preventScroll: true });

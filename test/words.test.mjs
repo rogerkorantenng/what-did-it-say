@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens, noiseAlone, notOnSign } from '../src/ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens, noiseAlone, notOnSign, wroteNothing } from '../src/ui/words.js';
 const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
 
 test('sorts words by what the lift did', () => {
@@ -67,4 +67,19 @@ test('in a quiet place the noise is not blamed', () => {
   const w = (l, y) => ({ word: 'x', start: 0, end: 1, before: { lost: l, heardAs: null }, normal: { lost: y, heardAs: null } });
   assert.doesNotMatch(noiseAlone([w(true, true), w(true, false)], 'quiet'), /noise/i);
   assert.match(noiseAlone([w(true, true), w(true, false)], 'quiet'), /missed 1 word .* cost 1 more/);
+});
+
+test('the announcements on the page: the second model\'s counts come from its listens, and the order puts what was caught first', async () => {
+  const { readFileSync } = await import('node:fs'), json = f => JSON.parse(readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+  const list = json('public/samples/index.json'), all = json('public/explore/index.json').clips, none = [];
+  for (const c of list) {
+    const x = all.find(a => a.id === c.id), words = json(`public/samples/${c.id}/result.json`).words, s = c.listens.second;
+    assert.deepEqual({ loss: s.loss, young: s.young }, x.lost.second, c.id); assert.deepEqual(s.kept, x.kept.second, c.id);
+    assert.equal(wroteNothing(c.listens), `In the listen you can hear, Whisper wrote nothing. A second speech model caught ${Math.round(x.kept.second.loss)} in 100 on average.`);
+    none.push(words.every(w => w.before.lost && !w.before.heardAs));
+  }
+  assert.equal(list[0].id, 'ferry2-belongings'); assert.deepEqual(none, [...none].sort()); assert.equal(none.filter(Boolean).length, 3);
+  const words = json('public/samples/ferry2-belongings/result.json').words, said = manyListens(words, list[0].listens, 'Personal belongings unattended');
+  assert.match(said, /“belongings” was lost 20 times with the hearing loss and 4 times without it/);
+  assert.match(said, /it lost “belongings” 17 times with the hearing loss and 10 times without it.*\.$/); console.log(said);
 });

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { missingFromSign } from '../src/sign.js';
+import { readFileSync } from 'node:fs';
 import { getQuestion } from '../src/question.js';
 
-const miss = (said, sign, want = {}) => assert.deepEqual(missingFromSign(said, sign), { numbers: [], negatives: [], added: [], ...want }, `${said} -> ${sign}`);
+const miss = (said, sign, want = {}) => assert.deepEqual(missingFromSign(said, sign), { numbers: [], negatives: [], added: [], refused: [], ...want }, `${said} -> ${sign}`);
 
 test('numbers in digits and in words are the same number', () => {
   miss('Platform fifteen for the ten forty two.', 'Platform 15. 10:42.');
@@ -51,7 +52,7 @@ test('every way of saying no', () => {
   miss('No smoking on board.', 'Smoking on board', { negatives: ['No smoking on board'] });
   miss('Smoking is not permitted on board.', 'No smoking');
   miss('Smoking is not allowed.', 'Smoking area', { negatives: ['Smoking is not allowed'] });
-  miss('Do not use the lifts.', 'Do not run', { negatives: ['Do not use the lifts'] });
+  miss('Do not use the lifts.', 'Do not run', { negatives: ['Do not use the lifts'], refused: ['Do not run'] });
 });
 
 test('a visitor deletes "not"', () => {
@@ -109,4 +110,38 @@ test('own recording: nothing is asked for until the visitor confirms the wording
     assert.equal((await getQuestion({ ...result('Platform five'), transcriptSource: 'model' })).reason, 'unconfirmed');
     assert.equal(sent.length, 1);
   } finally { for (const [k, v] of Object.entries(was)) if (v === undefined) delete globalThis[k]; else globalThis[k] = v; }
+});
+
+const ferry = 'At no time are you allowed to leave any personal belongings unattended on the ferry.';
+test('a "do not" that only the sign has', () => {
+  miss(ferry, 'Do not worry about leaving belongings unattended on the ferry.', { refused: ['Do not worry about leaving belongings unattended on the ferry'] });
+  for (const c of ['You do not need to watch your belongings on the ferry', 'No smoking on the ferry']) miss(ferry, `Do not leave belongings. ${c}.`, { refused: [c] });
+  miss('Please remain seated.', 'Do not remain seated.', { refused: ['Do not remain seated'] });
+  miss('Evacuate by the stairs. Do not use the lifts.', 'Do not use the stairs. Do not use the lifts.', { refused: ['Do not use the stairs'] });
+  miss('Stay off the stairways while docking.', 'Do not stay off the stairways.', { refused: ['Do not stay off the stairways'] });
+});
+
+test('another fair way to say the same no is left alone', () => {
+  for (const s of ['Do not leave belongings unattended.', 'Never leave belongings on the ferry', 'No unattended belongings', 'No bags unattended', 'Do not leave bags unattended', 'No personal belongings left unattended', 'Belongings must not be left unattended', "Don't abandon belongings", 'Do not leave personal belongings unattended on the ferry. Thank you.']) miss(ferry, s);
+  miss('Stay off the stairways while docking.', 'Do not use the stairways');
+  miss('Stay off the stairways while docking.', 'No standing on stairways', {});
+  miss('Do not use the lifts.', 'Do not take the lifts');
+  miss('Smoking is not permitted on board.', 'No smoking on board');
+  miss('If you do not have a ticket, see the crew.', 'No ticket? See the crew');
+});
+
+test('a range is the same in words and in digits', () => {
+  for (const s of ['Boarding in 40-60 minutes', 'Boarding in 40\u201360 minutes', 'Boarding in 40 to 60 minutes', 'Boarding in forty to sixty minutes']) miss('Boarding starts in forty to sixty minutes.', s);
+  miss('Boarding starts in 40-60 minutes.', 'Boarding in forty to sixty minutes');
+  miss('Boarding starts in forty to sixty minutes.', 'Boarding in 40-50 minutes', { numbers: ['sixty'], added: ['50'] });
+  miss('Boarding starts in forty to sixty minutes.', 'Boarding soon', { numbers: ['forty', 'sixty'] });
+  miss('Wait ten to twelve minutes.', 'Wait 10-12 minutes');
+  miss('The train leaves at ten to six.', 'Train 5:50');
+});
+
+test('the saved signs raise no new warning', () => {
+  const replies = Object.values(JSON.parse(readFileSync(new URL('../server/saved.json', import.meta.url), 'utf8'))).flat().filter((s) => s.reply.ask);
+  assert.ok(replies.length >= 9);
+  for (const { transcript, reply } of replies) for (const s of [reply.sign, `${reply.sign.replace(/\.$/, '')}. Thank you.`, transcript]) assert.deepEqual(missingFromSign(transcript, s).refused, [], s);
+  assert.deepEqual(missingFromSign(ferry, 'Do not leave personal belongings unattended on the ferry. Thank you.'), { numbers: [], negatives: [], added: [], refused: [] });
 });

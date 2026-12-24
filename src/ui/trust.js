@@ -18,7 +18,7 @@ export function mountTrust(root, samples = []) {
   <p>Mostly. We compared the model used here, Whisper, with ${v('listeners')} people with hearing loss. They heard ${v('recordings')} recordings of sentences in noise, already processed by hearing aids, and repeated what they heard.</p>
   <p class="line"><b>${v('missed_when_whisper_missed_percent')} in 100</b> words the model missed were missed by the listener too.</p>
   <p class="line"><b>${v('missed_when_whisper_got_percent')} in 100</b> words the model caught were missed by the listener.</p>
-  <p>The likely range is ${r('missed_when_whisper_missed_percent').join(' to ')} for the first and ${r('missed_when_whisper_got_percent').join(' to ')} for the second. Whisper followed the listeners’ scores about as closely as two standard measures, HASPI and STOI, and unlike them it needs no clean copy of the speech.</p>
+  <p>The likely range is ${r('missed_when_whisper_missed_percent').join(' to ')} for the first and ${r('missed_when_whisper_got_percent').join(' to ')} for the second. Whisper followed the listeners’ scores about as closely as two standard measures, HASPI and STOI, and unlike them it needs no clean copy of the speech. This tested the speech model on other recordings, not our simulation.</p>
 </div>
 <div>
   <h3>What you are hearing</h3>
