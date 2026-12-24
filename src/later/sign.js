@@ -6,14 +6,17 @@ import { missingFromSign } from '../sign.js';
 export function mountSign(root, app) {
   root.innerHTML = `
 <h2 id="sign-h" class="sr" tabindex="-1">The announcement as a sign</h2>
-<div class="placard"><i></i><i></i><i></i><i></i>
+<div class="hang"><div class="placard"><i></i><i></i><i></i><i></i>
   <label class="sr" for="sign">Short sign. You can change the words.</label>
   <textarea id="sign" rows="1" maxlength="600" spellcheck="false" aria-describedby="sign-check"></textarea>
   <div class="rest"><h3>Full wording</h3><p id="full"></p></div>
-</div>
+</div><div class="glow" aria-hidden="true"></div></div>
 <div id="sign-flags" role="status"></div>
 <p id="sign-check"></p>
-<div class="act"><button id="sign-print" class="main" type="button">Print the sign</button><button id="sign-edit" class="second" type="button">Change the words</button><button id="sign-more" class="second" type="button">All 27 announcements</button><button id="restart" class="text" type="button">Start again</button></div>`;
+<div class="act"><div class="edge" aria-hidden="true"></div>
+  <div class="row"><button id="sign-own" class="main" type="button">Try your own announcement</button><button id="restart" class="second" type="button">Start again</button></div>
+  <div class="row small"><button id="sign-edit" class="text" type="button">Change the words</button><button id="sign-print" class="text" type="button">Print the sign</button><button id="sign-more" class="text" type="button">All 27 announcements</button></div>
+</div>`;
   const sign = root.querySelector('#sign'), full = root.querySelector('#full');
   const flags = root.querySelector('#sign-flags'), quote = l => l.map(x => `“${x}”`).join(' and ');
   // It can be wrong when an order is said another way, so it asks for a look and never passes judgement.
@@ -33,5 +36,6 @@ export function mountSign(root, app) {
   new MutationObserver(() => { if (!root.hidden) mark(); }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
   root.querySelector('#sign-edit').onclick = () => { sign.focus(); sign.setSelectionRange(sign.value.length, sign.value.length); };
   root.querySelector('#sign-print').onclick = () => print();
+  root.querySelector('#sign-own').onclick = () => enter('own');
   root.querySelector('#sign-more').onclick = () => enter('all');
 }

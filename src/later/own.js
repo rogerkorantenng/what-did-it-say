@@ -9,18 +9,22 @@ export function mountOwnRoom(app) {
   const form = el('form', { id: 'own-form' }); form.innerHTML = `
 <div class="ways">
   <button id="record" type="button" class="main big record"><span class="glyph" aria-hidden="true"></span><span class="label">Record</span></button>
-  <label class="second file"><span>Choose a sound file</span><input id="file" type="file" accept="audio/*,video/mp4,video/webm"></label>
 </div>`;
   const settings = el('div', { className: 'settings' },
     el('fieldset', {}, el('legend', { textContent: 'Hearing' }), choice('hearing', 'typical60s', 'Typical for the 60s'), choice('hearing', 'typical70s', 'Typical for 70 and over'), choice('hearing', 'quarter70s', 'Worse than three in four people over 70', true)),
     el('fieldset', {}, el('legend', { textContent: 'Place' }), choice('room', 'quiet', 'Quiet'), choice('room', 'busy', 'Busy', true), choice('room', 'packed', 'Packed, noise as loud as the voice')));
-  form.append(el('p', { id: 'own-have', role: 'status' }), settings, el('div', { className: 'act' }, el('button', { id: 'go', className: 'main', type: 'submit', disabled: true, textContent: 'Read my recording' }), el('button', { id: 'cancel', className: 'second', type: 'button', hidden: true, textContent: 'Stop' })));
+  form.append(el('p', { id: 'own-have', role: 'status' }), settings);
+  // The buttons stand on the rail, outside the forms they send.
+  const file = el('label', { className: 'second file' }, el('span', { textContent: 'Choose a sound file' }), el('input', { id: 'file', type: 'file', accept: 'audio/*,video/mp4,video/webm' }));
+  const go = el('button', { id: 'go', className: 'main', type: 'submit', disabled: true, textContent: 'Read my recording' }), yes = el('button', { id: 'confirmed', className: 'main', type: 'submit', textContent: 'Yes, these are the words' }), halt = el('button', { id: 'cancel', className: 'second', type: 'button', hidden: true, textContent: 'Stop' });
+  go.setAttribute('form', 'own-form'); yes.setAttribute('form', 'confirm');
+  const act = el('div', { className: 'row' }, go, yes, halt, file);
   const work = el('div', { id: 'work', hidden: true }); work.innerHTML = '<div class="lamp" aria-hidden="true"></div><p id="work-text"></p><progress id="work-bar" max="1" aria-label="Progress"></progress>';
   const confirm = el('form', { id: 'confirm', hidden: true }); confirm.innerHTML = `<h3 id="confirm-h" class="sr" tabindex="-1">Is this exactly what it says?</h3><p id="confirm-note"></p>
-<div class="slip"><textarea id="typed" rows="3" maxlength="600" spellcheck="false" aria-labelledby="confirm-h"></textarea></div><button id="confirmed" class="main" type="submit">Yes, these are the words</button>`;
+<div class="slip"><textarea id="typed" rows="3" maxlength="600" spellcheck="false" aria-labelledby="confirm-h"></textarea></div>`;
   const error = el('p', { id: 'own-error', className: 'error' }), stopped = el('p', { id: 'own-stopped' }); error.setAttribute('role', 'alert'); stopped.setAttribute('role', 'status');
   const privacy = el('p', { className: 'privacy', textContent: 'Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 90 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.' });
-  const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, privacy, el('div', { id: 'picker', hidden: true })]), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
+  const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, el('div', { id: 'picker', hidden: true })], [act, privacy]), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
 
   // The lamp fills as the seconds or the megabytes go by. With nothing to count it breathes.
   let step = '';
@@ -28,7 +32,9 @@ export function mountOwnRoom(app) {
   function look() {
     if (!room.open) return;
     const now = !$('work').hidden ? 'work' : $('record').classList.contains('on') ? 'record' : !$('confirm').hidden ? 'confirm' : !$('go').disabled ? 'ready' : 'start';
-    if (now !== step) { step = room.dataset.step = now; h.textContent = HEAD[now]; }
+    if (now !== step) { step = room.dataset.step = now; h.textContent = HEAD[now];
+      const rec = $('record'), had = document.activeElement === rec, small = now === 'ready'; rec.className = `${small ? 'second' : 'main big'} record${rec.classList.contains('on') ? ' on' : ''}`;
+      if (small !== (rec.parentNode === act)) { small ? act.insertBefore(rec, file) : room.querySelector('.ways').append(rec); if (had) rec.focus(); } }
     if (now === 'record') fill((parseFloat($('own-have').textContent.match(/\d+/)?.[0]) || 0) / 20);
     if (now === 'work') fill($('work-bar').hasAttribute('value') ? $('work-bar').value : null);
     if (now === 'start') fill(0);

@@ -32,7 +32,7 @@ export function frame(id, heading, stage, dock) {
   room.className = 'later'; room.setAttribute('aria-labelledby', id + '-h');
   const nav = el('nav', { ariaLabel: 'More' }, ...Object.entries(NAMES).map(([k, t]) => { const b = el('button', { type: 'button', textContent: t, onclick: () => enter(k) }); b.dataset.to = k; if (k === id) b.setAttribute('aria-current', 'page'); return b; }));
   const back = el('button', { type: 'button', className: 'back', onclick: () => leave() }, el('span', { className: 'arrow', ariaHidden: 'true' }), 'Back');
-  room.replaceChildren(el('div', { className: 'top' }, back, nav), el('div', { className: 'stage' }, el('div', { className: 'column' }, el('h2', { id: id + '-h', tabIndex: -1, textContent: heading }), ...stage)), ...(dock ? [el('div', { className: 'foot' }, ...dock)] : []));
+  room.replaceChildren(el('div', { className: 'top' }, back, nav), el('div', { className: 'stage' }, el('div', { className: 'column' }, el('h2', { id: id + '-h', tabIndex: -1, textContent: heading }), ...stage)), ...(dock ? [el('div', { className: 'foot' }, el('div', { className: 'edge', ariaHidden: 'true' }), ...dock)] : []));
   room.addEventListener('cancel', e => { e.preventDefault(); leave(); });
   room.addEventListener('close', () => { if (!room.classList.contains('moving') && !document.querySelector('dialog.later[open]')) document.body.classList.remove('away'); });
   return room;

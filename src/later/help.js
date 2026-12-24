@@ -17,7 +17,7 @@ export function mountHelp() {
     posts.replaceChildren(...WAYS.map(([k, name, files]) => {
       const n = Math.round(one[k].key_caught), b = el('button', { type: 'button', className: 'second hear' }, el('span', { className: 'glyph', ariaHidden: 'true' }), el('span', { className: 'label', textContent: 'Listen' }));
       b.setAttribute('aria-label', `Listen: ${name}`); soundButton(b, () => files(clip.id));
-      const post = el('li', { className: 'post' }, el('div', { className: 'rise' }, el('b', { textContent: n }), el('span', { className: 'pole', ariaHidden: 'true' })), el('h3', { textContent: name }), el('p', { className: 'verdict', textContent: verdict[k] || '' }), el('p', { textContent: NOTE[k] || '' }), b);
+      const post = el('li', { className: 'way' }, el('div', { className: 'rise' }, el('b', { textContent: n }), el('span', { className: 'pole', ariaHidden: 'true' })), el('h3', { textContent: name }), el('p', { className: 'verdict', textContent: verdict[k] || '' }), el('p', { textContent: NOTE[k] || '' }), b);
       post.style.setProperty('--h', n / 100); if (k === 'asItIs') post.classList.add('base'); return post;
     }));
     second.textContent = `A second speech model caught ${WAYS.map(([k, name]) => `${Math.round(two[k].key_caught)} (${name.toLowerCase()})`).join(', ')}.`;
