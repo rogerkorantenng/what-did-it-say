@@ -19,6 +19,11 @@ mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop(
 /** Puts the scene back as it was when a later screen was opened over it. */
 function back() {
   if (!S?.answered && view !== 'ask') return opening();
+  if (!S.answered) { // back to the question, with what was caught still on the water
+    sea.wordless(byEar, true); sea.write(S.result.words.map(w => w.word)); go('ask');
+    if (byEar) S.result.words.forEach((w, i) => sea.set(i, w.before.lost ? 'gone' : 'up', true)); else settle('before');
+    return;
+  }
   go(view);
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
@@ -165,8 +170,10 @@ function checkSign() {
 $('sign').oninput = checkSign;
 $('to-sign').onclick = async () => {
   press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => { sea.set(i, 'up', true); setTimeout(() => stand(i, 'up', true), i * 40); }); sea.calm(.1); document.body.dataset.view = 'whole';
-  await wait(still ? 0 : 1500); go('sign'); $('sign-h').focus({ preventScroll: true });
-  if (!still) { $('words').hidden = false; await wait(700); if (view !== 'sign') return; $('words').hidden = true; }
+  // The sentence stands on the water until the wall has come up over it.
+  const mine = S; await wait(still ? 0 : 1000); if (mine !== S || view !== 'compare') return;
+  go('sign'); $('sign-h').focus({ preventScroll: true });
+  if (!still) { $('words').hidden = false; await wait(700); if (mine !== S || view !== 'sign') return; $('words').hidden = true; }
   S.result.words.forEach((_, i) => sea.set(i, 'off'));
 };
 $('restart').onclick = $('name').onclick = () => { if (view === 'sign') lower(); show(S); };
