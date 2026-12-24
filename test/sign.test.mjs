@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { missingFromSign } from '../src/sign.js';
+import { missingFromSign, refusal } from '../src/sign.js';
 import { readFileSync } from 'node:fs';
 import { getQuestion } from '../src/question.js';
 
@@ -144,4 +144,10 @@ test('the saved signs raise no new warning', () => {
   assert.ok(replies.length >= 9);
   for (const { transcript, reply } of replies) for (const s of [reply.sign, `${reply.sign.replace(/\.$/, '')}. Thank you.`, transcript]) assert.deepEqual(missingFromSign(transcript, s).refused, [], s);
   assert.deepEqual(missingFromSign(ferry, 'Do not leave personal belongings unattended on the ferry. Thank you.'), { numbers: [], negatives: [], added: [], refused: [] });
+});
+
+test('a missing "no" is named in a few words', () => {
+  for (const [clause, words] of [[ferry.slice(0, -1), 'At no time'], ['Please do not use the lifts', 'do not use the lifts'], ['We operate a no smoking policy on board', 'no smoking'], ['Smoking is not permitted on board', 'is not permitted'], ['Don’t run', 'Don’t run'],
+    ['If the alarm sounds do not use the lifts', 'do not use the lifts'], ['Please do not be alarmed', 'do not be alarmed'], ['never leave bags', 'never leave']]) assert.equal(refusal(clause), words);
+  assert.equal(refusal('Never leave bags on deck', 'Never leave children alone'), 'Never leave bags on deck'); // true whatever else the sign says
 });

@@ -68,6 +68,20 @@ function addedNegatives(sign, transcript) {
   }).map((n) => n.clause);
 }
 
+const LEAD = /\b(?:(?:do|does|did|is|are|be|must|should|may|can|will|would)\s+)?(?:not|no|never|cannot|without|neither|nor|nobody|nothing|\p{L}+n['’]t)\b/giu;
+/** The few words of a clause that say no: "At no time", "do not use the lifts", "no smoking". The whole clause, if the sign has those words for something else. */
+export function refusal(clause, sign = '') {
+  const set = /\b(?:at no time|under no circumstances|on no account|in no case)\b/i.exec(clause), all = [...clause.matchAll(LEAD)];
+  const lead = all.find((m) => !/\b(?:if|unless|when|whether)\b/i.test(clause.slice(0, m.index))) ?? all.at(-1);
+  let words = set?.[0];
+  if (!words && lead) {
+    const end = lead.index + lead[0].length, rest = clause.slice(end).match(/\s+\S+/g) ?? [], n = rest.findIndex((w) => !tokens(w).every((t) => FILLER.has(t)));
+    words = /\b(?:not|n['’]t)$/i.test(lead[0]) && /^\s+(?:allowed|permitted)\b/i.test(clause.slice(end)) ? clause.slice(lead.index, end) + rest[0] : clause.slice(lead.index, end) + rest.slice(0, n < 0 ? rest.length : n + 1).join('');
+  }
+  const flat = (s) => ` ${tokens(s).join(' ')} `;
+  return words && !flat(sign).includes(flat(words)) ? words : clause;
+}
+
 /**
  * numbers: said in the announcement and not on the sign, as said.
  * negatives: clauses with a "do not", "no", "never" and so on that the sign does not keep, as said.

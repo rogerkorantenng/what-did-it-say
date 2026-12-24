@@ -1,6 +1,6 @@
 // The end of the visit: the short sign, which can be changed, and always the full wording under it.
 import { el, enter } from './index.js';
-import { missingFromSign } from '../sign.js';
+import { missingFromSign, refusal } from '../sign.js';
 
 export function mountSign(root, app) {
   root.innerHTML = `
@@ -21,7 +21,7 @@ export function mountSign(root, app) {
   const check = () => {
     const m = missingFromSign(app.item()?.result.transcript ?? '', sign.value), out = [];
     if (m.numbers.length) out.push(`Check: the announcement says ${m.numbers.join(' and ')}. The sign does not.`);
-    if (m.negatives.length) out.push(`Check: ${quote(m.negatives)} ${m.negatives.length > 1 ? 'are' : 'is'} not on the sign.`);
+    if (m.negatives.length) out.push(`Check: the announcement says ${quote(m.negatives.map(c => refusal(c, sign.value)))}. The sign does not.`);
     if (m.added.length) out.push(`Check: the sign says ${m.added.join(' and ')}. The announcement does not.`);
     for (const c of m.refused) out.push(`Check: the sign says “${c}”. The announcement does not.`);
     if (out.join() !== flags.dataset.now) { flags.dataset.now = out.join(); flags.replaceChildren(...out.map(t => el('p', { textContent: t }))); }

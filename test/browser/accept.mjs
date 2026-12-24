@@ -114,7 +114,8 @@ const parts = {
   async signs() { // typed on the real sign: an added "do not", a range, and nothing for the sign as it was
     const p = await page(); await toQuestion(p); await p.click('#give-up'); await wait(p, 1200); await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400); const flags = async t => { if (t) await p.fill('#sign', t); await wait(p, 250); return txt(p, '#sign-flags'); };
     ok('the saved sign raises no check', !(await flags())); await p.click('#sign-edit'); await p.keyboard.type(' Thank you.'); ok('nor with "Thank you." added', !(await flags()) && /Thank you\.$/.test(await p.inputValue('#sign')), await flags());
-    const w = await flags('Do not worry about leaving belongings unattended on the ferry.'); ok('an added "do not" is flagged', /the sign says “Do not worry about leaving belongings unattended on the ferry”\. The announcement does not/.test(w), w); await layout(p, 'sign-added-not'); await p.context().close();
+    const w = await flags('Do not worry about leaving belongings unattended on the ferry.'); ok('an added "do not" is flagged', /the sign says “Do not worry about leaving belongings unattended on the ferry”\. The announcement does not/.test(w), w); await layout(p, 'sign-added-not');
+    const g = await flags('Leave personal belongings unattended on the ferry.'); ok('a missing "not" is named in a few words', g.trim() === 'Check: the announcement says “At no time”. The sign does not.', g); await layout(p, 'sign-missing-not'); await p.context().close();
   },
   async tour() { // every announcement, in order, by way of "Another announcement": its question, its counts and its sign match the files
     const saved = Object.values(JSON.parse(readFileSync(new URL('../../server/saved.json', import.meta.url), 'utf8'))).flat();
