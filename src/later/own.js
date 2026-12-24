@@ -23,7 +23,7 @@ export function mountOwnRoom(app) {
   const confirm = el('form', { id: 'confirm', hidden: true }); confirm.innerHTML = `<h3 id="confirm-h" class="sr" tabindex="-1">Is this exactly what it says?</h3><p id="confirm-note"></p>
 <div class="slip"><textarea id="typed" rows="3" maxlength="600" spellcheck="false" aria-labelledby="confirm-h"></textarea></div>`;
   const error = el('p', { id: 'own-error', className: 'error' }), stopped = el('p', { id: 'own-stopped' }); error.setAttribute('role', 'alert'); stopped.setAttribute('role', 'status');
-  const privacy = el('p', { className: 'privacy', textContent: 'Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 90 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.' });
+  const privacy = el('p', { className: 'privacy', textContent: 'Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 80 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.' });
   const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, el('div', { id: 'picker', hidden: true })], [act, privacy], true), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
 
   // The lamp brightens with the sound that reaches the microphone.
