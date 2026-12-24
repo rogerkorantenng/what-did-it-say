@@ -1,0 +1,144 @@
+// Everything the finished page must do, as pass or fail. One browser, one page at a time.
+//   sh test/browser/make-clips.sh; BASE=http://127.0.0.1:5191/ TEST_OUT=<folder> node test/browser/accept.mjs [part ...]
+import { BASE, CLIPS, SHOTS, launch } from './lib.mjs';
+import { loudness } from '../../src/engine/lift.js';
+
+const only = process.argv.slice(2), b = await launch(['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=gl-egl', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']);
+let bad = 0, good = 0;
+const ok = (name, pass, got = '') => { pass ? good++ : bad++; console.log(pass ? 'pass ' : 'FAIL ', name, pass ? '' : '-> ' + (typeof got === 'string' ? got : JSON.stringify(got)).slice(0, 400)); };
+const wait = (p, ms) => p.waitForTimeout(ms), get = async f => (await fetch(new URL(f, BASE))).json();
+const list = await get('/samples/index.json'), first = await get(`/samples/${list[0].id}/result.json`), data = await get('/explore/index.json');
+const words = first.words.length, lost = k => first.words.filter(w => w[k].lost).length;
+
+async function page(o = {}) {
+  const { w = 1440, h = 900, ...ctx } = o, c = await b.newContext({ viewport: { width: w, height: h }, ...ctx }), p = await c.newPage();
+  p.errors = []; p.asked = [];
+  p.on('pageerror', e => p.errors.push(e.message)); p.on('console', m => m.type() === 'error' && p.errors.push(m.text()));
+  p.on('request', r => { if (r.method() !== 'GET') p.asked.push({ url: r.url(), body: r.postData() }); });
+  await p.addInitScript(() => { // keeps a copy of what goes to the speakers
+    const go = AudioNode.prototype.connect; window.__out = []; let sink;
+    AudioNode.prototype.connect = function (to, ...r) {
+      if (to instanceof AudioDestinationNode && this.context instanceof AudioContext) { if (!sink) { sink = this.context.createScriptProcessor(4096, 1, 1); sink.onaudioprocess = e => window.__out.push(new Float32Array(e.inputBuffer.getChannelData(0))); go.call(sink, to); window.__rate = this.context.sampleRate; } go.call(this, sink); }
+      return go.call(this, to, ...r);
+    };
+  });
+  await p.goto(BASE); await p.waitForFunction(() => !document.querySelector('#play').disabled, null, { timeout: 20000 }); await wait(p, 1500);
+  return p;
+}
+const txt = (p, s) => p.locator(s).first().innerText().catch(() => '(missing)');
+const focus = p => p.evaluate(() => { const e = document.activeElement; return !e || e === document.body ? 'LOST' : e.id || e.tagName; });
+const heard = async p => { const { a, rate } = await p.evaluate(() => { const a = window.__out.flatMap(x => [...x]); window.__out = []; return { a, rate: window.__rate }; }); const i = a.findIndex(v => v), j = a.findLastIndex(v => v), x = a.slice(i, j + 1); return i < 0 ? null : { lufs: loudness(x, rate), peak: x.reduce((m, v) => Math.max(m, Math.abs(v)), 0), seconds: x.length / rate }; };
+const toQuestion = async p => { await p.click('#read'); await p.waitForSelector('#act:not([hidden])', { timeout: 20000 }); await wait(p, 300); };
+const layout = async (p, name) => {
+  await p.screenshot({ path: `${SHOTS}accept-${name}.png` });
+  const r = await p.evaluate(() => {
+    const seen = e => { const r = e.getBoundingClientRect(); return e.getClientRects().length && r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden' && !e.closest('.sr,.skip'); };
+    const top = document.querySelector('dialog[open]') || document;
+    const small = [...top.querySelectorAll('button,input:not([type=radio]):not([type=file]),label.file,label.pick,textarea')].filter(seen).map(e => [e.id || e.textContent.trim().slice(0, 24), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44);
+    const cut = [...top.querySelectorAll('h1,h2,h3,p,button,label,span,textarea')].filter(seen).filter(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; }).map(e => e.id || e.textContent.trim().slice(0, 30));
+    return { over: document.documentElement.scrollWidth - innerWidth, small, cut };
+  });
+  ok(`${name}: no sideways scroll`, r.over <= 0, r.over); ok(`${name}: nothing cut off at the sides`, !r.cut.length, r.cut); ok(`${name}: every control at least 44 px high`, !r.small.length, r.small);
+};
+// Presses a control the way a mouse does: at its middle, on whatever lies on top there.
+const press = async (p, sel, name) => {
+  const e = p.locator(sel).first(), r = await e.boundingBox(); if (!r) return ok(`${name}: can be seen`, false);
+  const x = r.x + r.width / 2, y = r.y + r.height / 2, top = await p.evaluate(([x, y, s]) => { const t = document.elementFromPoint(x, y), e = document.querySelector(s); return t && (t === e || e.contains(t)) ? '' : t ? t.tagName + '#' + t.id + '.' + t.className : 'nothing'; }, [x, y, sel]);
+  ok(`${name}: nothing covers it`, !top, top); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.up(); await wait(p, 700);
+};
+const parts = {
+  async mouse() {
+    for (const [w, h] of [[1440, 900], [1920, 1080], [390, 844]]) {
+      const p = await page({ w, h });
+      const top = async where => { for (const o of ['own', 'trust']) { await press(p, '#open-' + o, `${w}, ${where}, ${o}`); ok(`${w}, ${where}: ${o} opens`, await p.locator(`dialog#${o}[open]`).count() === 1); await p.keyboard.press('Escape'); await wait(p, 500); } };
+      await top('opening'); await press(p, '#play', `${w}, Listen`); await wait(p, 600); ok(`${w}: Listen starts`, await p.evaluate(() => document.body.dataset.view) === 'play'); await top('playing');
+      if (await p.isVisible('#read')) await press(p, '#read', `${w}, Read instead`); await p.waitForSelector('#act:not([hidden])', { timeout: 20000 }); await wait(p, 400); await top('question'); await press(p, '#give-up', `${w}, I couldn't tell`); await wait(p, 3200); await top('comparison');
+      for (const k of ['before', 'normal']) await press(p, '#ear-' + k, `${w}, ${k}`); await press(p, '#to-sign', `${w}, to the sign`); await wait(p, 2200); await top('sign'); await press(p, '#restart', `${w}, start again`); ok(`${w}: back at the opening`, await p.evaluate(() => document.body.dataset.view) === 'open'); await p.context().close();
+    }
+  },
+  async sync() {
+    const p = await page(); await p.evaluate(() => {
+      window.__w = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (t, ...r) { window.__t0 = t; window.__c = this.context; return go.call(this, t, ...r); };
+      let last; const el = document.querySelector('#play'), loop = () => { if (window.__c && el.dataset.word !== last) { last = el.dataset.word; window.__w.push([+last, window.__c.currentTime - window.__t0]); } requestAnimationFrame(loop); }; loop();
+    });
+    for (const [k, sel] of [['Listen', '#play'], ['young hearing', '#ear-normal']]) {
+      await p.evaluate(() => { window.__w = []; delete document.querySelector('#play').dataset.word; }); await p.click(sel); await wait(p, first.seconds * 1000 + 2500);
+      const w = (await p.evaluate(() => window.__w)).filter(x => Number.isFinite(x[0])), late = w.map(([i, t]) => Math.round(1000 * (t - first.words[i].start)));
+      ok(`${k}: strokes and sound within 0.15 s of each other`, w.length >= words - 3 && late.every(x => Math.abs(x) <= 150), late); console.log('       milliseconds after the word starts:', late.join(' ')); if (k === 'Listen') { await p.click('#give-up'); await wait(p, 10500); }
+    }
+    await p.context().close();
+  },
+  async listen() {
+    const p = await page(); await layout(p, 'open'); await heard(p); await p.click('#play'); const told = []; for (let i = 0; i < 8; i++) { await wait(p, 600); const t = await p.evaluate(() => document.body.dataset.view === 'play' ? document.body.innerText + ' ' + [...document.querySelectorAll('#sentence,#line,#live,[aria-label]')].map(e => (e.hidden ? '' : e.textContent + ' ' + (e.getAttribute('aria-label') || ''))).join(' ') : ''); const m = t.match(/belongings|unattended|personal|ferry\./i); if (m && !/making an announcement/.test(t.slice(m.index - 20, m.index + 40))) told.push(m[0]); if (i === 4) await p.screenshot({ path: SHOTS + 'accept-playing.png' }); }
+    await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); const a = await heard(p); ok('Listen plays the whole announcement', a && Math.abs(a.seconds - first.seconds) < .6, a); ok('the page says nothing of the wording while it plays', !told.length, told); ok('nothing on the page gives the answer away first', !(await p.evaluate(() => document.querySelector('main').innerText)).includes('words lost'));
+    await layout(p, 'question'); ok('focus is on the question', await focus(p) === 'act-h', await focus(p));
+    const q = await p.evaluate(async r => (await fetch('/api/question', { method: 'POST', headers: { 'content-type': 'application/json' }, body: r })).json(), p.asked[0]?.body ?? '{}');
+    ok('three choices', await p.locator('#choices button:not(#give-up)').count() === q.choices?.length, q); await p.locator('#choices button', { hasText: q.answer }).click(); await wait(p, 600);
+    ok('right answer is called right', /yes/i.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h')); ok('focus moves to the result', await focus(p) !== 'LOST');
+    ok('hearing-loss count matches the file', (await txt(p, '#loss-count')).includes(`${lost('before')} of ${words}`), await txt(p, '#loss-count')); ok('young count matches the file', (await txt(p, '#young-count')).includes(`${lost('normal')} of ${words}`), await txt(p, '#young-count'));
+    await wait(p, 11000); await layout(p, 'compare'); await heard(p); const L = {};
+    for (const k of ['before', 'normal']) { await p.click('#ear-' + k); await wait(p, first.seconds * 1000 + 1500); L[k] = await heard(p); const s = await p.locator('#sentence').textContent(); ok(`${k}: a screen reader is told which words were lost`, (s.match(/\(lost/g) || []).length === lost(k), s); }
+    ok('both versions within 1 dB', L.before && L.normal && Math.abs(L.before.lufs - L.normal.lufs) < 1, L); ok('no peak over 0.9', Math.max(L.before?.peak, L.normal?.peak) <= .905, L);
+    await p.click('#ear-before'); await wait(p, 1200); await p.click('#ear-normal'); await wait(p, 900); ok('pressing the other one while a sound plays starts it', await p.locator('#ear-normal').getAttribute('aria-pressed') === 'true' && !!(await heard(p)));
+    await p.click('#to-sign'); await p.waitForSelector('#sign-wrap:not([hidden])'); await wait(p, 600); await layout(p, 'sign'); ok('the sign is the saved reply', (await p.inputValue('#sign')) === q.sign, await p.inputValue('#sign'));
+    ok('the full wording is always shown', (await txt(p, '#full')).replace(/\s+/g, ' ').includes('leave any personal belongings unattended'), await txt(p, '#full'));
+    await p.fill('#sign', 'Leave personal belongings unattended on the ferry, deck 9.'); await wait(p, 300); const w = await p.locator('#sign-wrap').innerText();
+    ok('a missing "no" is flagged', /check/i.test(w) && /no time|allowed/i.test(w.split(/full wording/i).pop()), w); ok('a number nobody said is flagged', /check[^.]*9|9[^.]*did|sign says 9/i.test(w), w); ok('never says a sign is correct', !/correct|all good/i.test(w), w);
+    await p.click('#restart'); await wait(p, 1500); ok('start again goes back to the opening', await p.isVisible('#play')); ok('no errors', !p.errors.length, p.errors); await p.context().close();
+  },
+  async answers() {
+    for (const which of ['wrong', 'could not tell']) { const p = await page(); await toQuestion(p); if (which === 'wrong') { const n = await p.locator('#choices button:not(#give-up)').count(); for (let i = 0; i < n; i++) { const c = p.locator('#choices button').nth(i); if (!/unattended/.test(await c.textContent())) { await c.click(); break; } } } else await p.click('#give-up'); await wait(p, 700); const h = await txt(p, '#reveal-h'); ok(`${which}: shows the answer, not "yes"`, /unattended/i.test(h) && !/^yes/i.test(h), h); ok(`${which}: no sound for someone who reads`, !(await heard(p))); ok(`${which}: no errors`, !p.errors.length, p.errors); await p.context().close(); }
+    const p = await page(); await p.dblclick('#play'); await wait(p, 1500); ok('pressing Listen twice quickly leaves the page usable', await p.isVisible('#play') && !p.errors.length, p.errors); await p.context().close();
+  },
+  async second() {
+    const p = await page(); await p.click('#open-own'); await wait(p, 700); const pick = p.locator(`[data-id="${list[1].id}"]`).first(); const there = await pick.isVisible(); ok(`${list[1].title} can be chosen`, there); if (!there) return p.context().close();
+    await pick.click(); await wait(p, 1500); await p.click('#read'); await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 3200); ok('no question: goes to the comparison without an error', !(await p.isVisible('#act')) && !p.errors.length, p.errors); await layout(p, 'second'); await p.context().close();
+  },
+  async own() {
+    const p = await page(); await p.click('#open-own'); await wait(p, 900); await layout(p, 'own'); const before = p.asked.length;
+    await p.setInputFiles('#file', CLIPS + 'silent.wav'); await wait(p, 900); if (await p.isEnabled('#go')) await p.click('#go'); await wait(p, 4000); ok('silence gives a message', (await txt(p, '#own-error')).length > 5 || await p.isVisible('#confirm'), await txt(p, '#own-error'));
+    await p.setInputFiles('#file', CLIPS + 'notsound.mp3'); await wait(p, 900); ok('a file that is not sound gives a message', (await txt(p, '#own-error')).length > 5);
+    await p.setInputFiles('#file', CLIPS + 'ten.wav'); await wait(p, 900); await p.click('#go'); await wait(p, 300); await layout(p, 'own-working'); await p.setInputFiles('#file', CLIPS + 'one.wav'); await wait(p, 6000); ok('changing the clip drops the old reading', !(await p.isVisible('#confirm')));
+    await p.setInputFiles('#file', CLIPS + 'ten.wav'); await wait(p, 900); await p.click('#go'); await p.waitForSelector('#confirm:not([hidden])', { timeout: 90000 }); await wait(p, 400); await layout(p, 'own-confirm'); ok('nothing is sent before the wording is confirmed', p.asked.length === before, p.asked);
+    await p.fill('#typed', ''); await p.click('#confirmed'); await wait(p, 400); ok('empty wording is refused', (await txt(p, '#own-error')).length > 5 && p.asked.length === before);
+    const mine = 'Please evacuate by the nearest exit staircase and obey the fire wardens. Do not use the lifts.'; await p.fill('#typed', mine); await p.click('#confirmed'); await p.waitForFunction(() => !document.querySelector('dialog#own')?.open, null, { timeout: 120000 }); await wait(p, 1500);
+    ok('one request, with the confirmed words and no sound', p.asked.length === before + 1 && p.asked.at(-1).body.includes('obey the fire wardens') && p.asked.at(-1).body.length < 20000, p.asked.slice(before).map(x => x.body?.length)); ok('the announcement is ready to hear', await p.isVisible('#play')); ok('focus is not lost', await focus(p) !== 'LOST');
+    await p.click('#read'); await p.waitForSelector('#act:not([hidden]),#reveal:not([hidden])', { timeout: 30000 }); if (await p.isVisible('#give-up')) await p.click('#give-up'); await wait(p, 3500); await layout(p, 'own-compare'); await heard(p);
+    const L = {}; for (const k of ['before', 'normal']) { await p.click('#ear-' + k); await wait(p, 11500); L[k] = await heard(p); } ok('own clip: both versions within 1 dB', L.before && L.normal && Math.abs(L.before.lufs - L.normal.lufs) < 1, L); ok('own clip: no errors', !p.errors.filter(e => !/decode/i.test(e)).length, p.errors); await p.context().close();
+  },
+  async record() {
+    const p = await page(); await p.click('#open-own'); await wait(p, 700); await p.click('#record'); await wait(p, 2500); await layout(p, 'recording'); await heard(p); await p.evaluate(() => document.querySelector('#play').click()); await wait(p, 1200); const h = await heard(p); ok('nothing plays while recording', !h, h); await p.click('#record'); await wait(p, 1500); ok('the recording is ready', /seconds/.test(await p.locator('#own-have').textContent()), await p.locator('#own-have').textContent()); await p.context().close();
+  },
+  async all() {
+    const p = await page(); await p.click('#open-own'); await wait(p, 500); await p.locator('dialog[open] [data-to=all]').click(); await wait(p, 3500); await layout(p, 'all'); const rows = p.locator('#all ol > li'); ok('all 27 are shown', await rows.count() === 27, await rows.count());
+    const t = await p.locator('#all').innerText(); ok('overall numbers match the file', ['young', 'loss'].every(k => t.includes(`${Math.round(data.all.whisper[k])} in 100`)), t.slice(0, 300)); ok('the smallest gap is listed too', (await rows.last().innerText()).length > 20);
+    await rows.first().locator('button').first().click(); await wait(p, 500); await heard(p); await rows.first().locator('button.hear').click(); await wait(p, 4000); ok('a row can be heard', !!(await heard(p))); ok('a row credits its recording', /CC|Public Domain/.test(await rows.first().innerText())); await layout(p, 'all-open');
+    const way = p.locator('dialog[open] [data-to=help]'); if (data.help) { await way.click(); await wait(p, 1200); await layout(p, 'help'); const h = await p.locator('#help').innerText(); ok('every option shows its number', Object.values(data.help.judges.whisper).every(j => h.includes(String(Math.round(j.key_caught)))), h); ok('verdicts are the file’s', Object.values(data.help.verdict).every(v => h.includes(v)), h); ok('says no people took part', /no people/i.test(h)); } else ok('no way in to the key-words screen before there is a result', !(await way.isVisible())); ok('no errors', !p.errors.length, p.errors); await p.context().close();
+  },
+  async words() {
+    const p = await page(); await p.click('#open-trust'); await wait(p, 900); await layout(p, 'trust'); const all = await p.evaluate(() => document.body.textContent.replace(/\s+/g, ' '));
+    for (const s of ['71 in 100', '30 in 100', 'approximate simulation', 'not a hearing test', 'processed by hearing aids']) ok(`says "${s}"`, all.toLowerCase().includes(s.toLowerCase())); ok('gives the second model’s 56 and 40', /\b56 in 100\b.*\b40 in 100\b/.test(all));
+    for (const r of [/wore hearing aids/i, /72 in 100/, /same drop/i, /most of the (loss|words)/i, /no one with hearing loss has/i, /we have not/i, /nobody has/i, /limitation/i, /feel good/i, /undefined|NaN|null\b/]) ok(`does not say ${r}`, !r.test(all), all.match(r)?.[0]); await p.context().close();
+  },
+  async keys() {
+    const p = await page(), seen = []; for (let i = 0; i < 8; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e); return { id: e.id || e.className || e.tagName, ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none' }; })); }
+    ok('first Tab is the skip link', /skip/.test(seen[0].id), seen[0]); ok('Listen can be reached', seen.some(x => x.id === 'play'), seen); ok('every stop shows its focus', seen.every(x => x.ring || x.id === 'BODY'), seen.filter(x => !x.ring));
+    await p.focus('#read'); await p.keyboard.press('Enter'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 300); await p.keyboard.press('Tab'); ok('Tab goes from the question to a choice', await p.evaluate(() => !!document.activeElement.closest('#choices'))); await p.keyboard.press('Enter'); await wait(p, 900); ok('focus follows to the result', await focus(p) !== 'LOST', await focus(p));
+    await p.focus('#to-sign'); await p.keyboard.press('Enter'); await wait(p, 2500); ok('focus follows to the sign', await focus(p) !== 'LOST', await focus(p));
+    await p.focus('#open-own'); await p.keyboard.press('Enter'); await wait(p, 700); ok('focus goes into the opened screen', await p.evaluate(() => !!document.activeElement.closest('dialog[open]'))); await p.keyboard.press('Escape'); await wait(p, 500); ok('Escape closes it and focus comes back', !(await p.locator('dialog[open]').count()) && await focus(p) !== 'LOST', await focus(p));
+    const names = await p.evaluate(() => [...document.querySelectorAll('button,textarea,input')].filter(e => !(e.getAttribute('aria-label') || e.textContent.trim() || e.labels?.length || e.getAttribute('aria-labelledby') || e.title)).map(e => e.outerHTML.slice(0, 90))); ok('every control has a name', !names.length, names); await p.context().close();
+  },
+  async sizes() {
+    for (const [w, h] of [[390, 844], [360, 740], [1920, 1080], [720, 450]]) { const p = await page({ w, h, deviceScaleFactor: w < 500 ? 2 : 1 }), n = w + 'x' + h; await layout(p, n + '-open'); const y = await p.evaluate(() => { const r = document.querySelector('#play').getBoundingClientRect(); return r.bottom <= innerHeight + 1; }); ok(`${n}: Listen is on the first screen`, y); await toQuestion(p); await layout(p, n + '-question'); await p.click('#give-up'); await wait(p, 3400); await layout(p, n + '-compare'); await p.click('#to-sign'); await wait(p, 2400); await layout(p, n + '-sign'); if (w < 500) for (const o of ['own', 'trust']) { await p.click('#open-' + o).catch(() => ok(`${n}: ${o} opens`, false)); await wait(p, 800); await layout(p, `${n}-${o}`); await p.keyboard.press('Escape'); await wait(p, 400); } await p.context().close(); }
+  },
+  async still() {
+    const p = await page({ reducedMotion: 'reduce' }); await p.click('#read'); await p.waitForSelector('#act:not([hidden])'); await p.click('#give-up'); await wait(p, 3200); const a = await p.screenshot(); await wait(p, 1500); const c = await p.screenshot({ path: SHOTS + 'accept-still.png' }); ok('reduced motion: the picture holds still', a.equals(c)); ok('reduced motion: both versions still offered', await p.isVisible('#ear-normal') && await p.isVisible('#ear-before')); await p.context().close();
+  },
+  async broken() {
+    const p = await page(); await p.context().setOffline(true); await p.reload().catch(() => {}); await p.context().close();
+    const c = await b.newContext(), q = await c.newPage(); await q.route('**/samples/index.json', r => r.fulfill({ status: 500, body: '' })); await q.goto(BASE); await wait(q, 2500); ok('samples that do not load give a message', /did not load/i.test(await q.evaluate(() => document.body.innerText))); await c.close();
+    const d = await b.newContext(), r = await d.newPage(); await r.route('**/api/question', x => x.abort()); await r.goto(BASE); await wait(r, 2500); await r.click('#read'); await r.waitForSelector('#reveal:not([hidden]),#act:not([hidden])', { timeout: 20000 }).catch(() => {}); ok('no question service: still goes on to the comparison', await r.isVisible('#reveal')); await d.close();
+  },
+};
+for (const [k, f] of Object.entries(parts)) if (!only.length || only.includes(k)) { console.log('\n== ' + k); try { await f(); } catch (e) { ok(k + ' ran to the end', false, e.message.split('\n')[0]); } for (const c of b.contexts()) await c.close(); }
+await b.close(); console.log(`\n${good} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

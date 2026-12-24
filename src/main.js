@@ -18,7 +18,7 @@ let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
 mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop() { if (view === 'play') listen(); else { press++; stop(); } }, back });
 /** Puts the scene back as it was when a later screen was opened over it. */
 function back() {
-  if (!S?.answered) return opening();
+  if (!S?.answered && view !== 'ask') return opening();
   go(view);
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
@@ -83,13 +83,12 @@ async function buffer(which) { S.buffers[which] ??= toBuffer(S.audio[which]); tr
 /** Plays one version. Every word comes up, or goes under, at the moment it is spoken. */
 async function speak(which) {
   const mine = S, me = ++press, words = S.result.words; stop(); $('sound-state').textContent = '';
-  for (const k of ['before', 'normal']) $('ear-' + k).classList.remove('on');
-  let b; try { b = await buffer(which); } catch { if (me === press) { $('sound-state').textContent = 'The sound did not load. Check your connection and press again.'; go(S.answered ? 'compare' : 'open'); if (!S.answered) opening(); } return false; }
+  sounding(); let b; try { b = await buffer(which); } catch { if (me === press) { $('sound-state').textContent = 'The sound did not load. Check your connection and press again.'; go(S.answered ? 'compare' : 'open'); if (!S.answered) opening(); } return false; }
   if (mine !== S || me !== press) return false;
   // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
   const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
-  const step = i => { const lost = words[i][which].lost; sea.set(i, lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { stand(i, lost ? 'sunk' : 'up', true); shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
-  $('ear-' + which).classList.add('on');
+  const step = i => { $('play').dataset.word = i; const lost = words[i][which].lost; sea.set(i, lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { stand(i, lost ? 'sunk' : 'up', true); shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
+  sounding(which);
   const done = await play(b, { key: which, tick: (t, d) => {
     while (next < words.length && t >= words[next].start - .06) step(next++);
     $('play').dataset.at = t / d; $('rail').style.transform = `scaleX(${t / d})`;
@@ -98,9 +97,16 @@ async function speak(which) {
   if (S.answered) settle(which); else $('live').textContent = 'Finished playing.';
   return done;
 }
+/** The version that is sounding says Stop, in place of its count, for as long as it sounds. */
+function sounding(which) {
+  for (const [k, id] of [['before', 'loss-count'], ['normal', 'young-count']]) {
+    const on = k === which; $('ear-' + k).classList.toggle('on', on);
+    $(id).textContent = on ? 'Stop' : `${lostWords(S.result.words, k).length} of ${S.result.words.length} words lost`;
+  }
+}
 function settle(which) {
   S.result.words.forEach((w, i) => { sea.set(i, w[which].lost ? 'under' : 'up', true); stand(i, w[which].lost ? (S.answered ? 'sunk' : 'gap') : 'up', true); });
-  shown = S.result.words.map(() => which); notes(); for (const k of ['before', 'normal']) $('ear-' + k).classList.remove('on');
+  shown = S.result.words.map(() => which); notes(); sounding();
   $('sentence').textContent = said(which); $('live').textContent = 'Finished playing.';
 }
 function opening() {
@@ -132,8 +138,7 @@ async function answer(choice) {
   press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
   $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
-  $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
-  $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
+  sounding();
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('sign').value = q?.sign || result.transcript; checkSign();
   go('compare'); $('reveal-h').focus({ preventScroll: true });
