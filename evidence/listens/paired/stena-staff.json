@@ -1,0 +1,847 @@
+{
+ "id": "stena-staff",
+ "settings": {
+  "young": "young",
+  "loss": "quarter70s",
+  "room": "busy"
+ },
+ "draws": 20,
+ "words": [
+  "Please",
+  "ask",
+  "a",
+  "member",
+  "of",
+  "staff",
+  "for",
+  "assistance",
+  "in",
+  "the",
+  "event",
+  "of",
+  "an",
+  "incident."
+ ],
+ "pairs": [
+  {
+   "seed": 1,
+   "young": {
+    "text": "Please ask your member to stop the bullet assistance that may have been to the men's women.",
+    "lost": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "young": {
+    "text": "Please ask a member to stop, put assistance and we'll be back to the meeting.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "young": {
+    "text": "Please ask that I could stop, put assistance in the event of an opponent.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "young": {
+    "text": "Please ask a member to stop and put assistance in the event of an implement.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "young": {
+    "text": "Please ask a member to stop the police assistance to be a better member.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "young": {
+    "text": "Please ask a member of the staff to put assistance to be a better member of the community.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "young": {
+    "text": "It's not a good thing.",
+    "lost": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "young": {
+    "text": "Please ask a member of the Star, will the systems be a bit different?",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "young": {
+    "text": "He's asking that we're going to stop. Who's this distance to be a veteran?",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "young": {
+    "text": "He's asking a number of staff who assistance in the event of an incident.",
+    "lost": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "young": {
+    "text": "He's asking them ever to stop. But the system is the way of entering the living.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "young": {
+    "text": "Please ask a member of the staff, put assistance to the event of the next minute.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "young": {
+    "text": "I think it's a good start.",
+    "lost": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "young": {
+    "text": "Please ask a member to stop.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "young": {
+    "text": "We are going to start with assistance.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "young": {
+    "text": "Things are going to have a little start.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "young": {
+    "text": "He's asking, I've got to start with a police system, sit here back to the next one.",
+    "lost": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "It's not going to put it down. It's going to put it down. It's going to put it down.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "young": {
+    "text": "Please ask a member of staff who put assistance to the event of an incident.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "It's not going to slip it off. It's going to slip it off.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "young": {
+    "text": "Please ask a member of Star for Brüt's assistance to be a veteran of the North.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "It's not going to stop. It's",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 20,
+   "young": {
+    "text": "It's a good start.",
+    "lost": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,970 @@
+{
+ "id": "flight-remain-seated",
+ "settings": {
+  "young": "young",
+  "loss": "quarter70s",
+  "room": "busy"
+ },
+ "draws": 20,
+ "words": [
+  "For",
+  "your",
+  "safety",
+  "and",
+  "convenience,",
+  "we",
+  "request",
+  "you",
+  "to",
+  "please",
+  "remain",
+  "seated",
+  "until",
+  "the",
+  "aircraft",
+  "stops",
+  "completely."
+ ],
+ "pairs": [
+  {
+   "seed": 1,
+   "young": {
+    "text": "for your safety and convenience. We are going to remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and forgiveness. We are going to be motivated under the aircraft stop something big.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very good to be surveyed seated under the aircraft's soft, completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very cool, I think the means remain seated until the aircraft stops from being taken.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "young": {
+    "text": "for your safety and convenience. We are going to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "young": {
+    "text": "for your safety and convenience. We are required to be soon seated until the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very cool as it remains to be done, under the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "young": {
+    "text": "for your safety and convenience. We are requested to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very cool as the fees remain free then under the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "young": {
+    "text": "for your safety and convenience, we are requested to please remain seated until the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very cool as to be surveyed seated under the aircraft's door for safety.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "young": {
+    "text": "for your safety and convenience. We are requested to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very close to the means to meet it, under the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "young": {
+    "text": "for your safety and convenience. We are going to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and forgiveness. Very close to the needs for the maintenance under the aircraft's software safety.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "young": {
+    "text": "for your safety and convenience will require to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very close to the observation.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and safety. Very cool as the two feet remain seated under the airsoft soft completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "young": {
+    "text": "for your safety and convenience. We are going to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and the needed. Very good to be prepared. We did under the aircraft stop completely.\"",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "young": {
+    "text": "for your safety and convenience. We are required to please remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. Very good to be prepared.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "young": {
+    "text": "for your safety and convenience. Will you go ahead and remain seated until the aircraft stop completely?",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and forgiveness. It's very cool that you can remain seated under the aircraft's soft completely.\"",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "young": {
+    "text": "for your safety and convenience. We are going to please remain seated until the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. We're going to be prepared to be done under the aircraft stop from leaving.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "young": {
+    "text": "for your safety and convenience. We are going to remain seated until the aircraft stop completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and the needed medical activities to be surveyed by the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 20,
+   "young": {
+    "text": "for your safety and convenience. We are going to please remain seated until the aircraft stops completely.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "for your safety and convenience. We're going to do these for the maintenance under the aircraft so completely",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ ]
+}

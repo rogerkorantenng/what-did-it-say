@@ -1,0 +1,847 @@
+{
+ "id": "flight-connecting",
+ "settings": {
+  "young": "young",
+  "loss": "quarter70s",
+  "room": "busy"
+ },
+ "draws": 20,
+ "words": [
+  "If",
+  "you",
+  "are",
+  "connecting",
+  "to",
+  "any",
+  "other",
+  "SpiceJet",
+  "flight,",
+  "please",
+  "contact",
+  "our",
+  "airport",
+  "team."
+ ],
+ "pairs": [
+  {
+   "seed": 1,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you are connecting to any other parts of life, all that are important.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "young": {
+    "text": "If you are connecting to any other spy ship, find these contacts on a porting.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "if you're going to do any other piloting contact on a body.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you are connected to any other types of sites in contact are important.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "young": {
+    "text": "If you are connecting to any other swashive flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "If you're connecting to any other files that are appointing,",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "young": {
+    "text": "If you are connecting to any other special flight list on camera, a14.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "if there are anything to any other types of life on the airport",
+    "lost": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "young": {
+    "text": "If you are connecting to any other swash and fly, please contact our A4 team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other parts of sight contact on a body",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "young": {
+    "text": "If you are connecting to any other swash and fly, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "If you are connecting to any other parts of flight, contact our airport.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "young": {
+    "text": "If you are connecting to any other spy ship flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other devices like this contact on a 14.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "If you have any other advice, please contact me at a portee.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "If you're connecting to any other devices like this contact on a bogey.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other five-inch flight, contact our airport.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you are connected to any other questions like this or that are important.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "young": {
+    "text": "If you are connecting to any other swash you find this contact on a porting.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "If you're connecting to any other questions like contact on a porting.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "young": {
+    "text": "If you are connecting to any other swash and flight, please contact our emoji.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "If you have an excuse to any other spicy side, contact our employees.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "young": {
+    "text": "If you are connecting to any other splash and flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "If you're connected to any other devices like this, contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "young": {
+    "text": "If you are connecting to any other swash and fight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other parts of the site, contact our app for you.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "young": {
+    "text": "If you are connecting to any other spy ship flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other devices like this contact or a module.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "young": {
+    "text": "If you are connecting to any other swash or flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other questions like this contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "young": {
+    "text": "If you are connecting to any other special flight, please contact our airport team.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "if you're connecting to any other parts of the side, contact our efforts.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 20,
+   "young": {
+    "text": "If you are connecting to any other swash you find this on Rana Airport.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "loss": {
+    "text": "if they are connecting to any other parts of the plant here on the apple here.",
+    "lost": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ ]
+}

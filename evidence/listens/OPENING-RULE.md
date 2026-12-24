@@ -21,3 +21,15 @@ If no clip passes, that is the result, and it goes to the lead before anything i
 **Which pair is shown.** As before: sort the 20 hearing-loss listens by words lost, take the lower of the two middle counts, and show the first seed that has it. The young-hearing listen shown is the one from the same pair, whatever it looks like.
 
 **What was already known.** The hearing-loss listens of evacuate-stairs, ferry-lifejackets, ferry-docking, ferry-crew and flight-connecting had been run and seen (`*.json` in this folder). Evacuate-stairs collapsed in 9 of 20, so it was already clear that condition 1 would rule it out. Another reader had run young against old hearing with the second speech model: 98% against 61% of words kept on evacuate-stairs, 79% against 74% on ferry-lifejackets. No young-hearing listen had been run with Whisper.
+
+---
+
+## Result, added after the run
+
+26 clips, 20 pairs each; every count is in `opening.json`, made by `scripts/opening-clip.mjs`.
+
+- **Opens the page:** ferry2-belongings. **Second:** evacuate-emergency.
+- 25 of the 26 clips had a median gap above zero. The other one, grandcentral-track20, lost every word either way.
+- Only 5 clips passed the conditions or came close to being usable: four passed. Sixteen or more were ruled out because the model caught almost nothing in more than 2 of 20 listens with the hearing loss, evacuate-stairs among them (9 of 20). They have the largest gaps, so the clips shown on the page are milder than most.
+
+**A mistake in the script, corrected after the result was seen.** The rule asks for a second clip from a different place. The script first compared recording pages, and two people had recorded the Staten Island Ferry, so it named ferry-docking. It now compares places. The first clip did not change.

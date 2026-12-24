@@ -1,0 +1,847 @@
+{
+ "id": "stena-lift",
+ "settings": {
+  "young": "young",
+  "loss": "quarter70s",
+  "room": "busy"
+ },
+ "draws": 20,
+ "words": [
+  "No",
+  "more",
+  "than",
+  "two",
+  "people",
+  "are",
+  "permitted",
+  "in",
+  "the",
+  "lift",
+  "at",
+  "any",
+  "one",
+  "time."
+ ],
+ "pairs": [
+  {
+   "seed": 1,
+   "young": {
+    "text": "No more than anything for a convention in the lecture, any last night.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "No one is thinking for the benefit of a message in one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 2,
+   "young": {
+    "text": "Still wasn't busy for the convention in the left, is any one time.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one is thinking for a tremendous event within one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 3,
+   "young": {
+    "text": "No more than 3 feet for a convention in the left is any more time.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one is expecting for a connection in the message in one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 4,
+   "young": {
+    "text": "No more certainty for the permission in the left is any one time.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 5,
+   "young": {
+    "text": "No more certainty for a commensative in the left is any one time.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one is sitting for a convention in the left at any one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 6,
+   "young": {
+    "text": "No more than 3D color convention in the left if anyone's trying to",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "No one is expecting for a tremendous amount of time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 7,
+   "young": {
+    "text": "No more security color commensive in the left is any one time.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "The",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 8,
+   "young": {
+    "text": "No more than 50 people are committed in the left with any one time.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one thinks about a convention in the west this any one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 9,
+   "young": {
+    "text": "No more than two people are commended and the left is any one sign.",
+    "lost": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "loss": {
+    "text": "No one is listening for the convention in the lecture then one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 10,
+   "young": {
+    "text": "No more, safety color, make it an 11th-ish, any more time.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one is thinking for a dimension in the message in one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 11,
+   "young": {
+    "text": "No, it's a 2D color convention in the left with any watch time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 12,
+   "young": {
+    "text": "No more to take the color dimension in the left if any wasky line.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "No one thinks about a mechanism that's been one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 13,
+   "young": {
+    "text": "No one is busy for the permission and the left is any one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one is thinking for a domestic in a domestic any one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 14,
+   "young": {
+    "text": "No more to take the information that the left is any one time.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 15,
+   "young": {
+    "text": "No more to take me for a committee that has left a heavy watch line.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "loss": {
+    "text": "",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "seed": 16,
+   "young": {
+    "text": "No more to see people are commended in the left of any one side.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "loss": {
+    "text": "The silver is a species, but a connection is a message at any one time.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 17,
+   "young": {
+    "text": "No one is crazy for a permission in the left if any one slides.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "loss": {
+    "text": "The camera is changing for the connection in the left is any one time.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 18,
+   "young": {
+    "text": "No more to busy for a prevention in the left than any one time.",
+    "lost": [
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one just thinks he's going to collect it in the left and then one time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 19,
+   "young": {
+    "text": "No more than 50 people are prevented from left and any one time.",
+    "lost": [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "loss": {
+    "text": "No one is thinking for a tremendous amount of time.",
+    "lost": [
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "seed": 20,
+   "young": {
+    "text": "No more to two people are committed and the left is any more time.",
+    "lost": [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "loss": {
+    "text": "The silver is a safety force, a method of a left-hand one time.",
+    "lost": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

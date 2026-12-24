@@ -9,6 +9,9 @@ for (const id of ['evacuate-stairs', 'ferry-lifejackets']) keyed.push(list(read(
 const sum = (a) => a.reduce((x, y) => x + y, 0), bare = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}:]/gu, '');
 const lower = (a) => [...a].sort((x, y) => x - y)[Math.ceil(a.length / 2) - 1], median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length / 2; return s.length % 2 ? s[m - 0.5] : (s[m - 1] + s[m]) / 2; };
 
+// The rule says a different place, and two people recorded the Staten Island Ferry.
+const placeOf = (s) => (/Staten Island/.test(s.title) ? 'Staten Island Ferry' : /Singapore Management University/.test(s.title) ? 'Singapore Management University' : /^Starflyte/.test(s.title) ? 'Starflyte ferry' : s.page_url);
+
 const rows = keyed.map(({ id, keys }) => {
   const { words, pairs, draws } = read(`evidence/listens/paired/${id}.json`), n = words.length;
   const lost = (who) => pairs.map((p) => sum(p[who].lost)), young = lost('young'), loss = lost('loss');
@@ -19,7 +22,7 @@ const rows = keyed.map(({ id, keys }) => {
   const gaps = pairs.map((_, i) => (loss[i] - young[i]) / n), shown = pairs.find((_, i) => loss[i] === lower(loss)).seed;
   const collapse = { young: nearly(young), loss: nearly(loss) };
   return {
-    id, place: sources.find((s) => s.id === id).page_url, words: n, gap: median(gaps), meanGap: sum(gaps) / draws, eligible: collapse.young <= 2 && collapse.loss <= 2 && askable.length > 0,
+    id, place: placeOf(sources.find((s) => s.id === id)), words: n, gap: median(gaps), meanGap: sum(gaps) / draws, eligible: collapse.young <= 2 && collapse.loss <= 2 && askable.length > 0,
     collapse, askable, shown, listens: { draws, shown, loss: wl, young: wy, middleLoss: lower(loss), middleYoung: lower(young), nearlyAll: collapse.loss },
   };
 });

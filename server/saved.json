@@ -16,37 +16,42 @@
     {
      "word": "ferry.",
      "lost": true,
-     "heardAs": "bed"
+     "heardAs": "bear"
     },
     {
      "word": "marked",
      "lost": true,
-     "heardAs": "parts and"
+     "heardAs": "much"
     },
     {
      "word": "lockers",
      "lost": true,
-     "heardAs": "monsters"
+     "heardAs": "longers"
+    },
+    {
+     "word": "and",
+     "lost": true,
+     "heardAs": "of"
     },
     {
      "word": "bins",
      "lost": true,
-     "heardAs": "beds"
+     "heardAs": "fins"
     }
    ],
    "model": "claude-haiku-5-5",
-   "from": "samples-5.json",
+   "from": "ferry-final-2.json",
    "reply": {
     "ask": true,
-    "about": "life",
-    "question": "What were you asked to find on this ferry?",
+    "about": "marked lockers",
+    "question": "Other than the bins, where are the life jackets kept?",
     "choices": [
-     "Life jackets",
-     "Lifebuoys",
-     "Fire extinguishers"
+     "Marked lockers",
+     "Engine room",
+     "Upper deck"
     ],
-    "answer": "Life jackets",
-    "sign": "Find life jackets in marked lockers and bins along the cabin walls"
+    "answer": "Marked lockers",
+    "sign": "Life jackets are in marked lockers and bins along the cabin walls"
    }
   }
  ],
