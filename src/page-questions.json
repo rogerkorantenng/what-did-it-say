@@ -1,0 +1,110 @@
+{
+ "at no time are you allowed to leave any personal belongings unattended on the ferry": {
+  "question": "What were you told not to leave on the ferry?",
+  "choices": [
+   "Personal belongings unattended",
+   "Personal belongings on deck",
+   "Personal belongings in lockers"
+  ],
+  "answer": "Personal belongings unattended",
+  "sign": "Do not leave personal belongings unattended on the ferry.",
+  "source": "saved"
+ },
+ "if you are in need of assistance please contact 1 of the crew members that are on station while the ferry is in operation": {
+  "question": "Who should you contact for help while on the ferry?",
+  "choices": [
+   "Passengers",
+   "Crew members",
+   "Car park staff"
+  ],
+  "answer": "Crew members",
+  "sign": "Need help? Contact crew members on station while ferry is in operation.",
+  "source": "saved"
+ },
+ "please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens please do not use the lifts": {
+  "question": "What were you told not to use during the evacuation?",
+  "choices": [
+   "Staircases",
+   "Exits",
+   "Lifts"
+  ],
+  "answer": "Lifts",
+  "sign": "Do not use the lifts. Evacuate by nearest exit staircase. Obey fire wardens.",
+  "source": "saved"
+ },
+ "for assistance see uniformed crew members located on each deck": {
+  "question": "Who should you look for on each deck if you need help?",
+  "choices": [
+   "Uniformed crew members",
+   "Ticket staff",
+   "Other passengers"
+  ],
+  "answer": "Uniformed crew members",
+  "sign": "For assistance, see uniformed crew members on each deck.",
+  "source": "saved"
+ },
+ "in case of an emergency listen for announcements and instructions from the crew": {
+  "question": "What should you do in an emergency?",
+  "choices": [
+   "Listen for announcements",
+   "Stay in your cabin",
+   "Use the lifts"
+  ],
+  "answer": "Listen for announcements",
+  "sign": "Emergency: listen for announcements and instructions from the crew",
+  "source": "saved"
+ },
+ "for your safety and convenience we request you to please remain seated until the aircraft stops completely": {
+  "question": "What should you do until the aircraft stops completely?",
+  "choices": [
+   "Stand up",
+   "Go to the door",
+   "Remain seated"
+  ],
+  "answer": "Remain seated",
+  "sign": "Remain seated until the aircraft stops completely.",
+  "source": "saved"
+ },
+ "ladies and gentlemen your attention please there is an emergency situation in the building": {
+  "question": null,
+  "choices": [],
+  "answer": null,
+  "sign": null,
+  "source": "saved",
+  "reason": "nothing-to-act-on",
+  "message": "There is nothing to act on in this one, so there is no question."
+ },
+ "we operate a no smoking policy on board this includes the use of electronic and vape devices": {
+  "question": "What should you do about smoking on board?",
+  "choices": [
+   "No smoking",
+   "Smoking allowed",
+   "Smoke on deck"
+  ],
+  "answer": "No smoking",
+  "sign": "No smoking on board. Includes electronic and vape devices.",
+  "source": "saved"
+ },
+ "in the event of an emergency please remain calm and await instructions from the crew": {
+  "question": "What should you do in an emergency?",
+  "choices": [
+   "Await instructions from the crew",
+   "Go to the lifts",
+   "Leave immediately"
+  ],
+  "answer": "Await instructions from the crew",
+  "sign": "Emergency: remain calm and await instructions from the crew.",
+  "source": "saved"
+ },
+ "for your own safety please remain seated if standing ensure you hold on to the handrails until the vessel is safely alongside": {
+  "question": "What were passengers asked to do while the ferry was sailing?",
+  "choices": [
+   "Go to the deck",
+   "Stand up",
+   "Remain seated"
+  ],
+  "answer": "Remain seated",
+  "sign": "Remain seated. If standing, hold handrails until vessel safely alongside.",
+  "source": "saved"
+ }
+}

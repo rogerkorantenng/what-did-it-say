@@ -288,3 +288,15 @@ test('browser client: a question, a reason, and a cancel', async () => {
     assert.match((await getQuestion(result(T), { timeoutMs: 20 })).message, /too long/);
   } finally { globalThis.fetch = real; }
 });
+
+test('the page carries the saved question for every announcement of its own, and asks the server for none of them', async () => {
+  const { pageQuestions } = await import('../scripts/page-questions.mjs'), { getQuestion } = await import('../src/question.js'), { readFileSync } = await import('node:fs');
+  const json = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')), was = globalThis.fetch; let asked = 0;
+  assert.deepEqual(json('src/page-questions.json'), await pageQuestions(), 'run node scripts/page-questions.mjs');
+  globalThis.fetch = async () => { asked++; throw new Error('offline'); };
+  try {
+    for (const { id } of json('public/samples/index.json')) assert.equal((await getQuestion(json(`public/samples/${id}/result.json`), { prepared: true })).source, 'saved', id);
+    assert.equal(asked, 0);
+    assert.equal((await getQuestion(json('public/samples/evacuate-stairs/result.json'))).reason, 'unavailable'); assert.equal(asked, 1); // a visitor's own always asks
+  } finally { globalThis.fetch = was; }
+});

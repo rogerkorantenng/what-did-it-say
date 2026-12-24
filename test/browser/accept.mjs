@@ -14,7 +14,7 @@ const list = await get('/samples/index.json'), first = await get(`/samples/${lis
 const words = first.words.length, lost = k => first.words.filter(w => w[k].lost).length;
 
 async function page(o = {}) {
-  const { w = 1440, h = 900, ...ctx } = o, c = await b.newContext({ viewport: { width: w, height: h }, ...ctx }), p = await c.newPage();
+  const { w = 1440, h = 900, before, ...ctx } = o, c = await b.newContext({ viewport: { width: w, height: h }, ...ctx }), p = await c.newPage();
   p.errors = []; p.asked = [];
   p.on('pageerror', e => p.errors.push(e.message)); p.on('console', m => m.type() === 'error' && p.errors.push(m.text()));
   p.on('request', r => { if (r.method() !== 'GET') p.asked.push({ url: r.url(), body: r.postData() }); });
@@ -25,7 +25,7 @@ async function page(o = {}) {
       return go.call(this, to, ...r);
     };
   });
-  await p.goto(BASE); await p.waitForFunction(() => !document.querySelector('#play').disabled, null, { timeout: 20000 }); await wait(p, 1500);
+  if (before) await before(p);   await p.goto(BASE); await p.waitForFunction(() => !document.querySelector('#play').disabled, null, { timeout: 20000 }); await wait(p, 1500);
   return p;
 }
 const txt = (p, s) => p.locator(s).first().innerText().catch(() => '(missing)');
@@ -49,6 +49,8 @@ const press = async (p, sel, name) => {
   const x = r.x + r.width / 2, y = r.y + r.height / 2, top = await p.evaluate(([x, y, s]) => { const t = document.elementFromPoint(x, y), e = document.querySelector(s); return t && (t === e || e.contains(t)) ? '' : t ? t.tagName + '#' + t.id + '.' + t.className : 'nothing'; }, [x, y, sel]);
   ok(`${name}: nothing covers it`, !top, top); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.up(); await wait(p, 700);
 };
+// An announcement the page has no saved question for, as a visitor's own is.
+const unsaved = p => p.route('**/samples/*/result.json', async r => { const j = await (await r.fetch()).json(); j.transcript += ' Thank you.'; await r.fulfill({ json: j }); });
 const parts = {
   async mouse() {
     for (const [w, h] of [[1440, 900], [1920, 1080], [390, 844]]) {
@@ -76,7 +78,7 @@ const parts = {
       const eye = [...document.querySelectorAll('#words span,#notes span')].filter(show).map(e => e.textContent), ear = [...document.querySelectorAll('#sentence,#live,#cue,[aria-label]')].filter(e => !e.closest('[hidden],[aria-hidden=true],dialog')).map(e => e.textContent + ' ' + (e.getAttribute('aria-label') || '')).filter(t => /belongings|unattended|personal/i.test(t)); return [...eye, ...ear]; }); told.push(...seen); if (i === 4) await p.screenshot({ path: SHOTS + 'accept-playing.png' }); }
     await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); const a = await heard(p); ok('Listen plays the whole announcement', a && Math.abs(a.seconds - first.seconds) < .6, a); ok('the page says nothing of the wording while it plays', !told.length, told); ok('nothing on the page gives the answer away first', !(await p.evaluate(() => document.querySelector('main').innerText)).includes('words lost'));
     await layout(p, 'question'); ok('focus is on the question', await focus(p) === 'act-h', await focus(p));
-    const q = await p.evaluate(async r => (await fetch('/api/question', { method: 'POST', headers: { 'content-type': 'application/json' }, body: r })).json(), p.asked[0]?.body ?? '{}');
+    const q = Object.values(JSON.parse(readFileSync(new URL('../../src/page-questions.json', import.meta.url), 'utf8')))[0]; ok('the server is not asked about an announcement of the page', !p.asked.length, p.asked.length);
     ok('three choices', await p.locator('#choices button:not(#give-up)').count() === q.choices?.length, q); await p.locator('#choices button', { hasText: q.answer }).click(); await wait(p, 600);
     ok('right answer is called right', /yes/i.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h')); ok('focus moves to the result', await focus(p) !== 'LOST');
     ok('hearing-loss count matches the file', (await txt(p, '#loss-count')).includes(`${lost('before')} of ${words}`), await txt(p, '#loss-count')); ok('young count matches the file', (await txt(p, '#young-count')).includes(`${lost('normal')} of ${words}`), await txt(p, '#young-count'));
@@ -184,7 +186,7 @@ const parts = {
     }
   },
   async unwritten() { // the question writer is off: the visitor is told, and still gets the comparison and the sign
-    const p = await page(); await p.route('**/api/question', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ question: null, choices: [], answer: null, sign: null, source: 'live', reason: 'live-off' }) })); await p.click('#name', { force: true }).catch(() => {}); await p.evaluate(() => document.querySelector('#restart').click()); await wait(p, 800);
+    const p = await page({ before: unsaved }); await p.route('**/api/question', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ question: null, choices: [], answer: null, sign: null, source: 'live', reason: 'live-off' }) })); await p.click('#name', { force: true }).catch(() => {}); await p.evaluate(() => document.querySelector('#restart').click()); await wait(p, 800);
     await p.click('#read'); await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 600); ok('no question writer: the page says so', /could not write a question/.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h')); await layout(p, 'unwritten'); await p.context().close();
   },
   async about() {
@@ -213,7 +215,9 @@ const parts = {
   async broken() {
     const p = await page(); await p.context().setOffline(true); await p.reload().catch(() => {}); await p.context().close();
     const c = await b.newContext(), q = await c.newPage(); await q.route('**/samples/index.json', r => r.fulfill({ status: 500, body: '' })); await q.goto(BASE); await wait(q, 5000); ok('samples that do not load give a message', /did not load/i.test(await q.evaluate(() => document.body.innerText))); await c.close();
-    const d = await b.newContext(), r = await d.newPage(); await r.route('**/api/question', x => x.abort()); await r.goto(BASE); await wait(r, 2500); await r.click('#read'); await r.waitForSelector('#reveal:not([hidden]),#act:not([hidden])', { timeout: 20000 }).catch(() => {}); ok('no question service: still goes on to the comparison', await r.isVisible('#reveal')); await d.close();
+    const d = await b.newContext(), r = await d.newPage(); await r.route('**/api/question', x => x.abort()); await unsaved(r); await r.goto(BASE); await wait(r, 2500); await r.click('#read'); await r.waitForSelector('#reveal:not([hidden]),#act:not([hidden])', { timeout: 20000 }).catch(() => {}); ok('no question service: still goes on to the comparison', await r.isVisible('#reveal')); await d.close();
+    const e = await b.newContext(), v = await e.newPage(); await v.route('**/api/question', () => {}); await v.goto(BASE); await wait(v, 2500);
+    for (let i = 0; i < list.length; i++) { const id = list[i].id; await v.evaluate(i => document.querySelectorAll('#picker button')[i].click(), i); await wait(v, 900); await v.click('#read'); const t = Date.now(); await v.waitForSelector('#reveal:not([hidden]),#act:not([hidden])', { timeout: 9000 }).catch(() => {}); ok(`${id}: ready at once with a server that never answers`, Date.now() - t < 1500 && !/could not write/.test(await v.textContent('#reveal-h')), Date.now() - t); } await e.close();
   },
 };
 for (const [k, f] of Object.entries(parts)) if (!only.length || only.includes(k)) { console.log('\n== ' + k); try { await f(); } catch (e) { ok(k + ' ran to the end', false, e.message.split('\n')[0]); } for (const c of b.contexts()) await c.close(); }

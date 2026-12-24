@@ -4,9 +4,12 @@
 //   {question, choices, answer, sign, source: 'live' | 'saved'}   or
 //   {question: null, reason, message}
 // reason: unconfirmed | nothing-to-act-on | live-off | too-long | too-many | unavailable
-// prepared: one of the page's own announcements. It gets the reply Haiku wrote earlier, not a new one.
+// prepared: one of the page's own announcements. It gets the reply Haiku wrote earlier, which comes with the page: no request is made.
 // The page works without a question: show `message` and go on to the reveal.
 // All of these are plain text. Put them on the page with textContent.
+
+import pageQuestions from './page-questions.json' with { type: 'json' };
+import { normalise } from '../server/words.mjs';
 
 const MAX_CHARS = 600;
 const none = (reason, message) => ({ question: null, choices: [], answer: null, sign: null, source: null, reason, message });
@@ -24,6 +27,8 @@ export async function getQuestion(result, { signal, timeoutMs = 30_000, prepared
   const text = result.transcript?.trim() ?? '';
   if (!text) return none('nothing-to-act-on', 'No words were found, so there is no question.');
   if (text.length > MAX_CHARS) return none('too-long', 'This announcement is too long for a question.');
+  const kept = prepared && pageQuestions[normalise(text)];
+  if (kept) return structuredClone(kept);
   const limit = AbortSignal.timeout(timeoutMs);
   try {
     const res = await fetch('/api/question', {
