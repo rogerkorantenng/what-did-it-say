@@ -1,6 +1,7 @@
 // Everything the finished page must do, as pass or fail. One browser, one page at a time.
 //   sh test/browser/make-clips.sh; BASE=http://127.0.0.1:5191/ TEST_OUT=<folder> node test/browser/accept.mjs [part ...]
 import { BASE, CLIPS, SHOTS, launch } from './lib.mjs';
+import { readFileSync } from 'node:fs';
 import { loudness } from '../../src/engine/lift.js';
 
 const only = process.argv.slice(2), b = await launch(['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=gl-egl', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']);
@@ -94,8 +95,32 @@ const parts = {
   },
   async second() {
     const p = await page(); await toQuestion(p); await p.click('#give-up'); await wait(p, 4200); await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400); await press(p, '#sign-next', 'Another announcement'); await wait(p, 1200); ok('Another announcement brings the next one', await p.isVisible('#play'));
-    await p.click('#read'); await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 4200); const two = await get(`/samples/${list[1].id}/result.json`);
+    const last = list.at(-1); await p.evaluate(id => document.querySelector(`#picker [data-id="${id}"]`).click(), last.id); await wait(p, 1200); // the one with nothing to act on
+    await p.click('#read'); await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 4200); const two = await get(`/samples/${last.id}/result.json`);
     ok('its counts match its file', (await txt(p, '#loss-count')).includes(`${two.words.filter(w => w.before.lost).length} of ${two.words.length}`), await txt(p, '#loss-count')); ok('no question: goes to the comparison without an error', !(await p.isVisible('#act')) && !p.errors.length, p.errors); await layout(p, 'second'); await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400); ok('its sign starts as the full wording', (await p.inputValue('#sign')) === two.words.map(w => w.word).join(' '), await p.inputValue('#sign')); await layout(p, 'second-sign'); await p.context().close();
+  },
+  async tour() { // every announcement, in order, by way of "Another announcement": its question, its counts and its sign match the files
+    const saved = Object.values(JSON.parse(readFileSync(new URL('../../server/saved.json', import.meta.url), 'utf8'))).flat();
+    for (const [w, h] of [[1440, 900], [390, 844]]) {
+      const p = await page({ w, h });
+      for (const [i, c] of list.entries()) {
+        const r = await get(`/samples/${c.id}/result.json`), reply = saved.find(s => s.transcript === r.transcript)?.reply, name = `${w} ${c.id}`, none = r.words.every(x => x.before.lost && !x.before.heardAs);
+        ok(`${name}: opens in its turn`, await p.locator('#picker [aria-pressed=true]').getAttribute('data-id') === c.id); ok(`${name}: its own opening line`, !c.line || (await txt(p, '#line')).includes(c.line), await txt(p, '#line'));
+        await p.click('#read');
+        if (reply?.ask) {
+          await p.waitForSelector('#act:not([hidden])', { timeout: 20000 }); await wait(p, 900); ok(`${name}: its saved question`, await txt(p, '#act-h') === reply.question, await txt(p, '#act-h'));
+          if (none) ok(`${name}: says that nothing was caught`, /caught nothing/.test(await p.evaluate(() => document.querySelector('#flow').checkVisibility() ? document.querySelector('#flow').textContent : '')) && /caught nothing/.test(await p.locator('#sentence').textContent()));
+          await layout(p, `tour-${w}-${i}-ask`); await p.locator('#choices button', { hasText: reply.answer }).first().click();
+        }
+        await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 4600);
+        ok(`${name}: the result fits`, reply?.ask ? /^Yes/.test(await txt(p, '#reveal-h')) : /nothing/.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h'));
+        ok(`${name}: its counts match its file`, (await txt(p, '#loss-count')).includes(`${r.words.filter(x => x.before.lost).length} of ${r.words.length}`), await txt(p, '#loss-count')); await layout(p, `tour-${w}-${i}-compare`);
+        await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400);
+        ok(`${name}: its sign`, await p.inputValue('#sign') === (reply?.ask ? reply.sign : r.transcript), await p.inputValue('#sign')); await layout(p, `tour-${w}-${i}-sign`);
+        await p.click('#sign-next'); await wait(p, 1300);
+      }
+      ok(`${w}: after the last one, the first comes back`, await p.locator('#picker [aria-pressed=true]').getAttribute('data-id') === list[0].id); ok(`${w}: no errors on the way round`, !p.errors.length, p.errors); await p.context().close();
+    }
   },
   async own() {
     for (const [w, h] of [[1440, 900], [390, 844]]) {
