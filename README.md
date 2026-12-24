@@ -37,7 +37,7 @@ To run the built version: `npm run build`, then `npm start`.
 2. Sound that would be too soft for the chosen hearing profile is covered with noise. The profiles are real hearing tests from NHANES, a US health survey.
 3. Whisper listens twice in the same noise: once with typical young hearing, once with the hearing loss. Its words are matched against the words that were said.
 4. Claude Haiku reads the announcement and the lost words, then writes one question and one short sign. Code checks that every number, time and name on the sign was in the announcement.
-5. Code names the lost words that are not on the sign. It also asks for a second look when a number, a time or a “not” differs, or when the sign lets people off something. It compares words, not meaning, so read the sign against the full wording under it.
+5. Code names the lost words that are not on the sign. It also asks for a second look when a number, a time or a “not” differs, when an opposite is turned round, such as “on” for “off”, or when the sign lets people off something. It compares words, not meaning, so read the sign against the full wording under it.
 
 All sound work runs in the browser. Recordings never leave the device; only the words are sent to write the question.
 
