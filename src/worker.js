@@ -4,12 +4,12 @@ import * as transformers from '@huggingface/transformers';
 import * as ort from 'onnxruntime-web/webgpu';
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import mjs from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
+// WebAssembly only. On the one graphics chip we tried, WebGPU took twice as long with these 8-bit models.
 import { analyseWith, ClipError } from './engine/analyse.js';
 import { loadSecond, loadWhisper, SECOND, WHISPER } from './engine/models.js';
 
-// VITE_MODEL_BASE: a folder with base/ and second/ in it, for local tests or our own hosting. Unset: Hugging Face.
+// VITE_MODEL_BASE: a folder with base/ and second-small/ in it, for local tests or our own hosting. Unset: Hugging Face.
 const BASE = import.meta.env.VITE_MODEL_BASE && new URL(import.meta.env.VITE_MODEL_BASE, self.location.origin).href;
-const ask = new URLSearchParams(self.location.search);
 
 ort.env.wasm.wasmPaths = { wasm: new URL(wasm, self.location.href).href, mjs: new URL(mjs, self.location.href).href };
 // Several threads need cross-origin isolation headers. Without them the browser allows one.
@@ -45,9 +45,8 @@ function load() {
     };
     post('stage', { stage: 'loading', loaded: 0, total });
     const t0 = performance.now();
-    const device = ask.get('device');
-    const whisper = await loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: device === 'webgpu' ? device : 'wasm', onProgress: tell });
-    const from = BASE ? BASE + 'second/' : SECOND.url;
+    const whisper = await loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell });
+    const from = BASE ? BASE + 'second-small/' : SECOND.url;
     const [model, tokens] = [await fetchKept(from + 'model.int8.onnx', (n) => tell('second', n)), await fetchKept(from + 'tokens.txt', () => {})];
     const second = await loadSecond(ort, model, new TextDecoder().decode(tokens));
     return { whisper, second, loadMs: Math.round(performance.now() - t0) };

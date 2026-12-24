@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Makes public/samples/<id>/ with the same engine code the browser runs.
 //   node scripts/precompute.mjs clip.wav my-id ["The words that are said"] [--hearing quarter70s] [--room busy] [--seed 1]
-// Needs ffmpeg, and the models: set WP_MODELS to a folder holding base/ and second/, or leave it unset to fetch Whisper from Hugging Face.
+// Needs ffmpeg, and the models: set WP_MODELS to a folder holding base/ and second-small/, or leave it unset to fetch Whisper from Hugging Face.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -34,9 +34,9 @@ const transformers = await import('@huggingface/transformers');
 if (folder) { transformers.env.allowRemoteModels = false; transformers.env.localModelPath = resolve(folder) + '/'; }
 const whisper = await loadWhisper(transformers, folder ? { id: 'base' } : {});
 let second = null;
-if (!opt['no-second'] && folder && existsSync(join(folder, 'second/model.int8.onnx'))) {
+if (!opt['no-second'] && folder && existsSync(join(folder, 'second-small/model.int8.onnx'))) {
   const { default: node } = await import('onnxruntime-node');
-  second = await loadSecond(node, readFileSync(join(folder, 'second/model.int8.onnx')), readFileSync(join(folder, 'second/tokens.txt'), 'utf8'));
+  second = await loadSecond(node, readFileSync(join(folder, 'second-small/model.int8.onnx')), readFileSync(join(folder, 'second-small/tokens.txt'), 'utf8'));
 }
 const started = performance.now();
 const { result, audio } = await analyseWith({ whisper, second }, readSound(file), { hearing: opt.hearing, room: opt.room, seed: Number(opt.seed), transcript });

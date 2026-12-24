@@ -60,7 +60,7 @@ export async function analyseWith(models, samples, { hearing = 'quarter70s', roo
 
   onStage('lifting', { step, steps: total });
   const { samples: lifted, loudnessChange } = liftWithInfo(samples), { before, after } = hearPair(samples, lifted, settings);
-  if (loudnessChange < -0.5) notes.push(`The lifted copy is ${Math.abs(loudnessChange).toFixed(1)} dB quieter, because making it equally loud would have pushed its peaks above the original's.`);
+  if (loudnessChange < -0.5) notes.push(`The copy with raised treble is ${Math.abs(loudnessChange).toFixed(1)} dB quieter, because making it equally loud would have pushed its peaks above the original's.`);
   const strip = { before: pack(audible(samples, { ...settings, noiseFrom: samples })), after: pack(audible(lifted, { ...settings, noiseFrom: samples })) };
 
   await stage('listening', 'as it might be heard');
