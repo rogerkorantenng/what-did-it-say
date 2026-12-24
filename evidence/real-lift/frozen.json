@@ -1,0 +1,316 @@
+{
+ "frozen_at": "2026-12-24T17:18:01.654Z",
+ "sha256_of_list": "f331efb4a74e69e662034193e864a7fc907c404a117999a8346ab06c6baf6ef8",
+ "clips": [
+  {
+   "id": "grandcentral-track15",
+   "source": "aporee_56097_64137",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/grandcentral-track15.wav",
+   "sha256": "83f60be99caad30c13307a5fba1bc93fd7adf8d3577b3576f05385e69baee07e",
+   "seconds": 7.1,
+   "words": "5:14 train to Stamford, Harrison first stop. Train will depart from track 15 on the upper level.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet. The announcement is made four times on the recording. 'fifteen' was heard in most passes over all four, never 'fifty', but one cut of the fourth repeat came back as \"That's the end\"."
+  },
+  {
+   "id": "evacuate-stairs",
+   "source": "Singapore Management University PA system, same place and day",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "file": "media/clips/evacuate-stairs.wav",
+   "sha256": "5e37ce36d932b8e2e726cbe4fed1a71aa05c15624eaebaefd3dfcd8e79b352a0",
+   "seconds": 9.95,
+   "words": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "ferry-lifejackets",
+   "source": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "file": "media/clips/ferry-lifejackets.wav",
+   "sha256": "8a18b7a73de2c78d702c037a38824ce34a3f90b113408590f37076d3c3fd4725",
+   "seconds": 8.45,
+   "words": "Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "starflyte-gangway",
+   "source": "starflyte-arrival.ogg",
+   "uploader": "Aebion",
+   "file": "media/clips/starflyte-gangway.wav",
+   "sha256": "619690ed1f6970b00ee41aaca186fe0016a306839b6c4c8d30ed96981c5e7f40",
+   "seconds": 7.75,
+   "words": "Take a quick look around to ensure you have all of your belongings, and take care when using the gangways as they can move unexpectedly.",
+   "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en"
+  },
+  {
+   "id": "ferry-docking",
+   "source": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "file": "media/clips/ferry-docking.wav",
+   "sha256": "f133348d939a5a844acf866ae97377fb9c4a652ca65d342a30ecfc8378c6c0b6",
+   "seconds": 7.65,
+   "words": "During docking, stay off the stairs, ramps and landings until the ferry has come to a complete stop at the terminal.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "ferry-emergency",
+   "source": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "file": "media/clips/ferry-emergency.wav",
+   "sha256": "01965356a74c318ac2c03e3ea53c425132e2b4b178beb96e615149004097a733",
+   "seconds": 4.75,
+   "words": "In case of an emergency, listen for announcements and instructions from the crew.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "ferry-crew",
+   "source": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "file": "media/clips/ferry-crew.wav",
+   "sha256": "74fc86560cda5f8dc7d7ca60a3c22e5eaed9d42e93a6d7f8e1f404c3c3575c6c",
+   "seconds": 4.15,
+   "words": "For assistance, see uniformed crew members located on each deck.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "evacuate-emergency",
+   "source": "Singapore Management University PA system, same place and day",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "file": "media/clips/evacuate-emergency.wav",
+   "sha256": "7ff8b3a666dd2723012eea711893f2258b22464895f11329b2188ce75f30ef23",
+   "seconds": 7.2,
+   "words": "Ladies and gentlemen, your attention please. There is an emergency situation in the building.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "emergency-over",
+   "source": "Singapore Management University PA system, same place and day",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "file": "media/clips/emergency-over.wav",
+   "sha256": "b8d6b1bf30a6ddafe28ddd466472f736ecdc3427b7b6ef1a882094ed892731dc",
+   "seconds": 7.79,
+   "words": "Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "grandcentral-track20",
+   "source": "aporee_56097_64137",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/grandcentral-track20.wav",
+   "sha256": "22fd04a671b11dc8df6c82aa97afca91e843be18941c868873e12b20fe2ec896",
+   "seconds": 6.1,
+   "words": "5:22 train to New Haven, Stamford first stop. The train will depart from track 20 on the upper level.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time."
+  },
+  {
+   "id": "grandcentral-bicycles",
+   "source": "aporee_56097_64137",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/grandcentral-bicycles.wav",
+   "sha256": "26d1b9ffc8610712fea5a40a8c4bd3d013f5db8eff51a8c3aa7a0a8ba5d28055",
+   "seconds": 7.8,
+   "words": "Attention customers. With the return of peak fares, we would like to remind you that bicycles are not permitted on peak trains.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time."
+  },
+  {
+   "id": "ferry2-stairways",
+   "source": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/ferry2-stairways.wav",
+   "sha256": "437f4e646e23a034023eb2f21b5df7d52fac3ba3e3347a1de885c07767d11301",
+   "seconds": 6.2,
+   "words": "Stay off all stairways and landings while the ferry is approaching the terminal and docking.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "ferry2-help",
+   "source": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/ferry2-help.wav",
+   "sha256": "47e48e6e2a345238adcead48cbc126ec8808ba1d81226dfbe4b3c3a18a35201a",
+   "seconds": 7.6,
+   "words": "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "ferry2-emergency",
+   "source": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/ferry2-emergency.wav",
+   "sha256": "15f5bd6d1e740aa7636fa308863567e3a212733f54197f8701c5ccf222d5cbcb",
+   "seconds": 9,
+   "words": "In case of emergency, you will receive instructions over the public address system or by crew members directing your actions.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "ferry2-belongings",
+   "source": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "file": "media/clips/ferry2-belongings.wav",
+   "sha256": "cf3378162fb909f78ba9cb5953983bf52802390895352d63d865dbd358a97557",
+   "seconds": 5.9,
+   "words": "At no time are you allowed to leave any personal belongings unattended on the ferry.",
+   "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "starflyte-seated",
+   "source": "starflyte-arrival.ogg",
+   "uploader": "Aebion",
+   "file": "media/clips/starflyte-seated.wav",
+   "sha256": "e96ecc673878a2a16153f5183bd920e42133ffcfbe60214c06b0f170fcee8212",
+   "seconds": 8.15,
+   "words": "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.",
+   "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en"
+  },
+  {
+   "id": "starflyte-bins",
+   "source": "starflyte-arrival.ogg",
+   "uploader": "Aebion",
+   "file": "media/clips/starflyte-bins.wav",
+   "sha256": "c082e8ea847b9d55c05b506d2c1ea0e0151e49fe037b7d442c5c8004452f4421",
+   "seconds": 5.25,
+   "words": "Please help us dispose of waste responsibly by sorting your items into the correct bins.",
+   "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en"
+  },
+  {
+   "id": "starflyte-emergency",
+   "source": "starflyte-departure.ogg",
+   "uploader": "Aebion",
+   "file": "media/clips/starflyte-emergency.wav",
+   "sha256": "e7ad1c773f372faa4a4881c9f41e9e61bcb395f0b9325c73e8b36b436295a802",
+   "seconds": 5.45,
+   "words": "In the event of an emergency, please remain calm and await instructions from the crew.",
+   "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en"
+  },
+  {
+   "id": "starflyte-lifejackets",
+   "source": "starflyte-departure.ogg",
+   "uploader": "Aebion",
+   "file": "media/clips/starflyte-lifejackets.wav",
+   "sha256": "277474d2eea758f8c69fd12d89bd64b55c686e1f1a17dc5b3a122ed701488cb4",
+   "seconds": 6.05,
+   "words": "Life jackets are carried for everyone on board. Should they be required, our crew are on hand to assist.",
+   "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en"
+  },
+  {
+   "id": "starflyte-nosmoking",
+   "source": "starflyte-departure.ogg",
+   "uploader": "Aebion",
+   "file": "media/clips/starflyte-nosmoking.wav",
+   "sha256": "e17e6f520f910ff03b879bf7dc9f582a485a8ad61d84bd13b33844756c08b1b3",
+   "seconds": 6.35,
+   "words": "We operate a no smoking policy on board. This includes the use of electronic and vape devices.",
+   "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en"
+  },
+  {
+   "id": "flight-remain-seated",
+   "source": "spicejet-2013-03-06.ogg",
+   "uploader": "Subhashish Panigrahi",
+   "file": "media/clips/flight-remain-seated.wav",
+   "sha256": "a1c19dcd8c8a547299ec5090eb9d360e562485d644a29f9d9168dc007c983ec2",
+   "seconds": 6.45,
+   "words": "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "flight-connecting",
+   "source": "spicejet-2013-03-06.ogg",
+   "uploader": "Subhashish Panigrahi",
+   "file": "media/clips/flight-connecting.wav",
+   "sha256": "ea402406dd0ecdafe16063ea4894ecd547f2b5a4fa2bed5c5e85552ae8bd417e",
+   "seconds": 4.5,
+   "words": "If you are connecting to any other SpiceJet flight, please contact our airport team.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "pa-test",
+   "source": "smu-pa-test.webm",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "file": "media/clips/pa-test.wav",
+   "sha256": "1f49baa22282cf7b3d351b462d67a261e85b66dc3fd003df0e1c9ec212de57d0",
+   "seconds": 9.8,
+   "words": "Public address system test. This is a functional test of systems operation in the building. Please do not be alarmed. Thank you.",
+   "words_checked_by": "faster-whisper base.en only; the message repeats and both readings agree; nobody has listened yet"
+  },
+  {
+   "id": "stena-assembly",
+   "source": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "file": "media/clips/stena-assembly.wav",
+   "sha256": "1416bd4284e43a3f4c2fcf48c2361117fd01fceb4a356752972787160b09c8ce",
+   "seconds": 7.3,
+   "words": "If the signal is sounded, you should proceed to the nearest assembly station, if you're not already in an assembly station.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "stena-blasts",
+   "source": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "file": "media/clips/stena-blasts.wav",
+   "sha256": "6ba435ef1d06a778749adf14fa828394115dea90b4360eb6ab9e50cccddeae39",
+   "seconds": 6.8,
+   "words": "The signal consists of seven or more short blasts, followed by a single long blast on the ship's whistle.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "stena-lift",
+   "source": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "file": "media/clips/stena-lift.wav",
+   "sha256": "4a00442d09353960e609bcca4003bd3c19605d4d270406085f5739e173cd95fa",
+   "seconds": 3.5,
+   "words": "No more than two people are permitted in the lift at any one time.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet"
+  },
+  {
+   "id": "stena-staff",
+   "source": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "file": "media/clips/stena-staff.wav",
+   "sha256": "6e230d0d4da23a74a3ba0ce1182e6f946c344bab7772b1fff941cc3be0455150",
+   "seconds": 4,
+   "words": "Please ask a member of staff for assistance in the event of an incident.",
+   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet"
+  }
+ ],
+ "left_out": [
+  {
+   "id": "grandcentral-track112",
+   "why": [
+    "some words unknown"
+   ]
+  },
+  {
+   "id": "flight-seatback",
+   "why": [
+    "some words unknown"
+   ]
+  },
+  {
+   "id": "flight-check-seat",
+   "why": [
+    "some words unknown"
+   ]
+  },
+  {
+   "id": "grandcentral-track15-repeat",
+   "why": [
+    "same announcement played again on the same recording"
+   ]
+  },
+  {
+   "id": "baltimore-boarding",
+   "why": [
+    "some words unknown"
+   ]
+  }
+ ],
+ "engine": {
+  "hear": "67ea3540dfe344fb8aae6faa47b7bb50d7e3e48d19aee7e6980e5925d8292623",
+  "lift": "3ad5f02eaaa790be17cffad36b1e5bac09a0d56dfc6cfb06951669597cf46311",
+  "fft": "9e1268dca64f710a76db895329c77421423e68160ca2f7c84605dfe01f6566bc",
+  "fbank": "32e6e51a55be719a118cc2d8501bea248bf2fbf6aa84c207d62f04a4e5cf0099",
+  "align": "ef227e15fec8ded31b81003177d5b7d5372f63c4062efe66f176534d74fa3469",
+  "models": "d41e7647e9bcf95644b4cb22e9f7489bbcc667d1f73a3c46debdb4cb767ae120"
+ }
+}
