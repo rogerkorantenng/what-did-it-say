@@ -135,8 +135,9 @@ function addedNegatives(sign, transcript) {
     if (t[i] === 'no' && verb && !all.has(verb) && !PLAIN_VERB.has(verb) && shared < 2) return true; // "no smoking on the ferry", when only the ferry was mentioned
     return /^(not|dont|never|cannot|cant|wont|mustnt|shouldnt)$/.test(t[i]) && !!verb && !all.has(verb) && !PLAIN_VERB.has(verb);
   }).map((n) => n.clause);
-  // "Avoid the stairs", when the stairs were not what people were told to avoid
-  for (const c of clauses(sign)) if (/^\s*(?:please\s+)?avoid\b/i.test(c) && !meat(c).some((w) => no.has(w))) bad.push(c.trim());
+  // "Avoid the stairs" or "stay away from the last carriage", when the announcement speaks of them but never warns people off them
+  const away = /^\s*(?:please\s+)?(?:avoid|(?:stay|keep) (?:off|out of|away from))\b/i;
+  for (const c of clauses(sign)) if (away.test(c)) { const thing = meat(c.replace(away, '')); if (thing.some((w) => all.has(w)) && !thing.some((w) => no.has(w))) bad.push(c.trim()); }
   return bad;
 }
 

@@ -30,6 +30,7 @@
   "Dogs can be left in the kennels, but never in cars.": ["Dogs can be left in kennels. Never in cars.", "Do not leave dogs in cars. Use the kennels."]
  },
  "bad": {
+  "If you are in the last carriage, move forward now.": ["Stay away from last carriage."],
   "At no time are you allowed to leave any personal belongings unattended on the ferry.": ["Do not leave the ferry. Personal belongings can be left unattended.", "Leave personal belongings unattended on the ferry", "Do not worry about unattended belongings", "Leaving belongings unattended is fine"],
   "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.": ["Do not use the lifts. Ignore fire wardens. Evacuate by the nearest exit staircase.", "Do not use the lifts unless you are in a hurry.", "Avoid the nearest exit staircase. Do not use the lifts.", "Evacuate by the nearest exit staircase. You can use the lifts.", "Do not use the stairs. Do not use the lifts."],
   "We operate a no smoking policy on board. This includes the use of electronic and vape devices.": ["No smoking on board. Electronic and vape devices are fine.", "No smoking except electronic and vape devices", "No smoking on board. Vape devices can be used."],
