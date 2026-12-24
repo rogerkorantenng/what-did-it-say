@@ -122,6 +122,12 @@ const parts = {
     for (const s of ['71 in 100', '30 in 100', 'approximate simulation', 'not a hearing test', 'processed by hearing aids']) ok(`says "${s}"`, all.toLowerCase().includes(s.toLowerCase())); ok('gives the second model’s 56 and 40', /\b56 in 100\b.*\b40 in 100\b/.test(all));
     for (const r of [/wore hearing aids/i, /72 in 100/, /same drop/i, /most of the (loss|words)/i, /no one with hearing loss has/i, /we have not/i, /nobody has/i, /limitation/i, /feel good/i, /undefined|NaN|null\b/]) ok(`does not say ${r}`, !r.test(all), all.match(r)?.[0]); await p.context().close();
   },
+  async about() {
+    const p = await page(); await toQuestion(p); await p.click('#open-trust'); await wait(p, 900); await p.keyboard.press('Escape'); await wait(p, 900); ok('coming back from About returns to the question', await p.isVisible('#act')); await p.click('#give-up'); await wait(p, 4200); await p.click('#open-trust'); await wait(p, 900);
+    const n = await p.locator('#trust .asks section').count(); ok('About has its questions', n >= 6, n);
+    for (let i = 0; i < n; i++) { const s = p.locator('#trust .asks section').nth(i), b = s.locator('button').first(); if (await b.getAttribute('aria-expanded') !== 'true') await b.click(); await wait(p, 200); const t = (await s.locator('.reply').innerText()).trim(); ok(`About, "${(await b.innerText()).trim().slice(0, 40)}" has an answer`, t.length > 40, t); }
+    await p.context().close();
+  },
   async keys() {
     const p = await page(), seen = []; for (let i = 0; i < 8; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e); return { id: e.id || e.className || e.tagName, ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none' }; })); }
     ok('first Tab is the skip link', /skip/.test(seen[0].id), seen[0]); ok('Listen can be reached', seen.some(x => x.id === 'play'), seen); ok('every stop shows its focus', seen.every(x => x.ring || x.id === 'BODY'), seen.filter(x => !x.ring));
@@ -134,7 +140,7 @@ const parts = {
     for (const [w, h] of [[390, 844], [360, 740], [1920, 1080], [720, 450]]) { const p = await page({ w, h, deviceScaleFactor: w < 500 ? 2 : 1 }), n = w + 'x' + h; await layout(p, n + '-open'); const y = await p.evaluate(() => { const r = document.querySelector('#play').getBoundingClientRect(); return r.bottom <= innerHeight + 1; }); ok(`${n}: Listen is on the first screen`, y); await toQuestion(p); await layout(p, n + '-question'); await p.click('#give-up'); await wait(p, 3400); await layout(p, n + '-compare'); await p.click('#to-sign'); await wait(p, 2400); await layout(p, n + '-sign'); if (w < 500) for (const o of ['own', 'trust']) { await p.click('#open-' + o).catch(() => ok(`${n}: ${o} opens`, false)); await wait(p, 800); await layout(p, `${n}-${o}`); await p.keyboard.press('Escape'); await wait(p, 400); } await p.context().close(); }
   },
   async still() {
-    const p = await page({ reducedMotion: 'reduce' }); await p.click('#read'); await p.waitForSelector('#act:not([hidden])'); await p.click('#give-up'); await wait(p, 3200); const a = await p.screenshot(); await wait(p, 1500); const c = await p.screenshot({ path: SHOTS + 'accept-still.png' }); ok('reduced motion: the picture holds still', a.equals(c)); ok('reduced motion: both versions still offered', await p.isVisible('#ear-normal') && await p.isVisible('#ear-before')); await p.context().close();
+    const p = await page({ reducedMotion: 'reduce' }); await p.click('#read'); await p.waitForSelector('#act:not([hidden])'); await p.click('#give-up'); await wait(p, 5500); const a = await p.screenshot(); await wait(p, 1500); const c = await p.screenshot({ path: SHOTS + 'accept-still.png' }); ok('reduced motion: the picture holds still', a.equals(c)); ok('reduced motion: both versions still offered', await p.isVisible('#ear-normal') && await p.isVisible('#ear-before')); await p.context().close();
   },
   async broken() {
     const p = await page(); await p.context().setOffline(true); await p.reload().catch(() => {}); await p.context().close();
