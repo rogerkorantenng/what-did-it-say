@@ -81,12 +81,12 @@ We cut each recording into short clips, changed it to 16 kHz mono, and added noi
 
 The browser downloads these; they are not in this repository.
 
-- **Whisper base.en** by OpenAI, [Apache-2.0](https://huggingface.co/openai/whisper-base.en). We use the 8-bit ONNX conversion by [onnx-community](https://huggingface.co/onnx-community/whisper-base.en_timestamped), whose page names OpenAI's model as its source but states no licence of its own.
+- **Whisper base.en** by OpenAI, [Apache-2.0](https://huggingface.co/openai/whisper-base.en). The file we load is an 8-bit ONNX conversion of it by [onnx-community](https://huggingface.co/onnx-community/whisper-base.en_timestamped/tree/fa239a41836c3305f6beec180e5940f3823ff5b8), at that exact version. Its page names OpenAI's model as the source.
 - **stt_en_conformer_ctc_small** by NVIDIA, [CC BY 4.0](https://huggingface.co/nvidia/stt_en_conformer_ctc_small). We use the 8-bit ONNX conversion by [BranchKit](https://huggingface.co/branchkit/nemo-ctc-en-conformer-small-onnx), under the same licence. Used for the prepared clips and in our tests.
 
 ### Data
 
-- **Listener results** in our test of Whisper come from the [2nd Clarity Prediction Challenge dataset](https://doi.org/10.5281/zenodo.17045970), listed on Zenodo as CC BY 4.0. A README inside the archive says CC BY-SA 4.0. The recordings and listener answers are not copied here; `evidence/browser-whisper/` holds what Whisper wrote for each one. Please cite: J. Barker, M. A. Akeroyd, W. Bailey, T. J. Cox, J. F. Culling, J. Firth, S. Graetzer and G. Naylor, "The 2nd Clarity Prediction Challenge: A Machine Learning Challenge for Hearing Aid Intelligibility Prediction".
+- **Listener results** in our test of Whisper come from the [2nd Clarity Prediction Challenge dataset](https://doi.org/10.5281/zenodo.17045970), by the Clarity project. Its Zenodo page says CC BY 4.0, and the README inside the archive says CC BY-SA 4.0. We follow the stricter one, so our derived tables in [evidence/browser-whisper/](evidence/browser-whisper/) are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No audio or listener answers from the dataset are copied here. The dataset's authors ask to be cited as: J. Barker, M. A. Akeroyd, W. Bailey, T. J. Cox, J. F. Culling, J. Firth, S. Graetzer and G. Naylor, "The 2nd Clarity Prediction Challenge: A Machine Learning Challenge for Hearing Aid Intelligibility Prediction".
 - **Hearing profiles** come from NHANES, a public health survey by the US National Center for Health Statistics.
 
 ### Fonts and libraries

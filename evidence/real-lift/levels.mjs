@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync, spawnSync } from 'node:child_process'
 import { readWav, writeWav } from './wav.mjs'; import { kLevel } from './kweight.mjs'
 import { playbackGain, rms, peak } from '../../src/engine/hear.js'; import { lift } from '../../src/engine/lift.js'; import { fft } from '../../src/engine/fft.js'
-const { clips } = JSON.parse(fs.readFileSync('evidence/real-lift/frozen.json', 'utf8')), tmp = fs.mkdtempSync(path.join(os.homedir(), '.cache/hearing/evidence/lv-')), r = v => +v.toFixed(3), db = v => 20 * Math.log10(v)
+const { clips } = JSON.parse(fs.readFileSync('evidence/real-lift/frozen.json', 'utf8')), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lv-')), r = v => +v.toFixed(3), db = v => 20 * Math.log10(v)
 const ff = x => { const p = path.join(tmp, 'x.wav'); writeWav(p, x); const t = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', p, '-af', 'apad=pad_dur=0,ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr; return +[...t.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)[1] }
 const rows = clips.map(c => {
   const x = readWav(c.file), y = lift(x), g = playbackGain(x)               // hear() is given noiseFrom: x for both, so one gain
