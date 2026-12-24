@@ -60,7 +60,7 @@ button,.file{font-family:var(--text)}
 .platform:disabled{background:var(--asphalt);outline-color:var(--asphalt);cursor:default}
 .platform.right{background:var(--malachite);outline-color:var(--malachite)}
 .platform.right::after,.platform.wrong::after{position:absolute;inset:auto 0 -2.2rem;font:600 1rem/1.4 var(--text);color:var(--ink);text-align:center}
-.platform.right::after{content:"This one"}.platform.wrong::after{content:"You are here"}
+.platform.right::after{content:"The answer"}.platform.wrong::after{content:"Your choice"}
 #act:has(:disabled){padding-bottom:1.6rem}
 
 .board{background:var(--enamel);border:6px solid var(--malachite);border-radius:12px;padding:clamp(1rem,3vw,2rem);margin-top:1.4rem}

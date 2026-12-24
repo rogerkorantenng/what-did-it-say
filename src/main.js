@@ -104,7 +104,7 @@ function reveal(choice, q) {
   }
   $('give-up').hidden = true;
   $('reveal-h').textContent = !asked ? 'Here is what was said.' : right ? `Yes: “${q.answer}”.` : choice ? `The answer is “${q.answer}”. You chose “${choice}”.` : `The answer is “${q.answer}”.`;
-  $('reveal-sub').textContent = asked ? q.ifMissed : q?.message || '';
+  $('reveal-sub').textContent = asked ? (/^You /.test(q.ifMissed) ? 'Miss that, and y' + q.ifMissed.slice(1) : q.ifMissed) : q?.message || '';
   const w = $('board-words'); w.replaceChildren();
   phrases(result.words).forEach(x => {
     const b = el('button', { type: 'button', className: 'word' + (x.lost ? ' lost' : '') }, el('span', { className: 'said', textContent: x.text }));
