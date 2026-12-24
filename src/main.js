@@ -8,6 +8,7 @@ import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords } from './
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
+import { mountTreble } from './ui/treble.js';
 
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -176,5 +177,6 @@ async function start() {
   } catch { $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own below.'; }
 }
 mountOwn(show);
+mountTreble($('lift-found'), $('lift-why'));
 mountTrust($('trust-body'));
 start();

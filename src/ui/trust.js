@@ -1,6 +1,7 @@
 import numbers from '../../evidence/numbers.json';
+import { small } from '../../evidence/real-lift/result.json';
 
-const w = numbers.whisper, v = k => w[k].value, r = k => w[k].range95;
+const t = small, w = numbers.whisper, v = k => w[k].value, r = k => w[k].range95;
 
 export function mountTrust(root, samples = []) {
   root.innerHTML = `
@@ -18,6 +19,8 @@ export function mountTrust(root, samples = []) {
   <p>The hearing loss is a simulation. It covers sounds with noise where a real hearing test, from a US health survey, says they would be too soft to hear. Real hearing loss changes sound in other ways too. This is not a hearing test or medical advice.</p>
   <p>The noise of a busy place is added by us, on top of whatever is in the recording. It is 6 decibels softer than the voice.</p>
   <p>No one with hearing loss has checked these results, and no person has yet checked the wording of the recordings by ear.</p>
+  <h3>Does raising the treble help?</h3>
+  <p>Not in our test. We wrote the rules first, then ran ${t.lifted_minus_original.clips} clips from real announcements, eight times each with different noise. The second speech model kept ${t.words_kept.original}% of the words before and ${t.words_kept.lifted}% after. The likely range for the change is a loss of ${-t.lifted_minus_original.by_recording[1]} to ${-t.lifted_minus_original.by_recording[0]} words in 100. No person judged this.</p>
   <h3>Who does what</h3>
   <p>Whisper base.en from OpenAI listens. A Conformer speech model from NVIDIA gives the second opinion. Claude Haiku from Anthropic writes the question and the sign. The treble is raised by a plain sound filter, not by AI.</p>
 </div>
