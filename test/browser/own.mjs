@@ -1,7 +1,7 @@
 // The visitor's own recording: files of every kind, recording, refusal, stopping, running twice, and timing.
 // Run make-clips.sh first. node own.mjs [name of one part]
-import { launch, open, shot, state, log, wait, text, openLift } from './lib.mjs';
-const D = process.env.HOME + '/.cache/hearing/clips-test/';
+import { launch, open, shot, state, log, wait, text, openLift, CLIPS } from './lib.mjs';
+const D = CLIPS;
 const only = process.argv[2];
 const own = p => p.evaluate(() => ({ have: document.querySelector('#own-have').textContent, err: document.querySelector('#own-error').textContent, go: !document.querySelector('#go').disabled, work: document.querySelector('#work').hidden ? null : document.querySelector('#work-text').textContent, cancel: !document.querySelector('#cancel').hidden }));
 const finished = (p, ms) => p.waitForFunction(() => document.querySelector('#work').hidden, null, { timeout: ms, polling: 50 });

@@ -1,9 +1,13 @@
 // Shared set-up for the browser tests. BASE=http://127.0.0.1:5190/ by default.
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 export const BASE = process.env.BASE || 'http://127.0.0.1:5190/';
-export const SHOTS = process.env.HOME + '/.cache/hearing/shots-test/';
+// Screenshots, test clips and other output. Set TEST_OUT to put them somewhere else.
+export const OUT = path.resolve(process.env.TEST_OUT || fileURLToPath(new URL('./out', import.meta.url))) + '/';
+export const SHOTS = OUT + 'shots/', CLIPS = OUT + 'clips/';
 fs.mkdirSync(SHOTS, { recursive: true });
 const C = process.env.HOME + '/.cache/ms-playwright/';
 const exe = process.env.CHROME || [C + 'chromium-1259/chrome-linux64/chrome', C + 'chromium-1259/chrome-linux/chrome'].find(fs.existsSync);

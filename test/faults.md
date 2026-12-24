@@ -1,6 +1,6 @@
 # Faults
 
-Scripts are in test/browser/. Screenshots are in ~/.cache/hearing/shots-test/.
+Scripts are in test/browser/. Screenshots go to test/browser/out/shots/ (not in git; set TEST_OUT to move them).
 Bad: **blocks** (main path stops), **wrong** (misleads or misbehaves), **rough** (untidy).
 "Fixed" is written only after a retest.
 

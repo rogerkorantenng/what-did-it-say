@@ -1,8 +1,11 @@
-// Keyboard path, focus, names and roles, contrast, zoom, reduced motion. axe-core runs if AXE points at a copy.
+// Keyboard path, focus, names and roles, contrast, zoom, reduced motion, and axe-core.
+// AXE=/path/to/axe.min.js node access.mjs
 import fs from 'node:fs';
 import { launch, open, shot, state, log, wait, openLift } from './lib.mjs';
+const AXE = process.env.AXE;
+if (!AXE || !fs.existsSync(AXE)) { console.error('Set AXE to the path of a copy of axe.min.js (npm package axe-core), then run this again.'); process.exit(2); }
 const b = await launch();
-const AXE = process.env.AXE || process.env.HOME + '/node_modules/axe-core/axe.min.js';
+
 
 const focusInfo = p => p.evaluate(() => {
   const e = document.activeElement; if (!e || e === document.body) return 'BODY';
@@ -53,9 +56,9 @@ const contrast = p => p.evaluate(() => {
 log('\n== contrast'); for (const c of await contrast(p)) log(JSON.stringify(c));
 log('\n== small targets (<24px)', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('button,a,input,textarea')].map(e => [e.id || e.className || e.textContent.slice(0, 20), e.getBoundingClientRect()]).filter(([, r]) => r.width && (r.width < 24 || r.height < 24)).map(([n, r]) => [n, Math.round(r.width), Math.round(r.height)]))));
 
-if (fs.existsSync(AXE)) {
+{
   await p.addScriptTag({ path: AXE });
-  log('\n== axe'); for (const v of await p.evaluate(() => axe.run().then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, at: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }))))) log(JSON.stringify(v));
+  log('\n== axe, rules passed:', await p.evaluate(() => axe.run().then(r => r.passes.length))); for (const v of await p.evaluate(() => axe.run().then(r => r.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, at: v.nodes.slice(0, 3).map(n => n.target.join(' ')) }))))) log(JSON.stringify(v));
 }
 log('\n== headings and names', JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('h1,h2,h3')].filter(e => e.getClientRects().length).map(e => e.tagName + ' ' + e.textContent))));
 

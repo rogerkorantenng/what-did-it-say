@@ -2,8 +2,9 @@
 # How much does a sample's result depend on the random noise? Runs the project's own precompute with other seeds, writing outside the project.
 # sh seeds.sh "1 2 3 4 5 6 7 8"
 here=$(cd "$(dirname "$0")/../.." && pwd)
-export WP_MODELS="$HOME/.cache/hearing/models"
-out="$HOME/.cache/hearing/seeds-test"
+: "${WP_MODELS:?Set WP_MODELS to the folder that holds the speech models (base/ inside it)}"
+export WP_MODELS
+out="${TEST_OUT:-$here/test/browser/out}/seeds"; mkdir -p "$out"
 for id in evacuate-stairs ferry-lifejackets; do
   words=$(node -p "JSON.parse(require('fs').readFileSync('$here/public/samples/$id/result.json')).transcript")
   for s in ${1:-1 2 3 4 5 6 7 8}; do

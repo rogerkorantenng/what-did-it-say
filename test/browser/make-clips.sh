@@ -1,8 +1,8 @@
 #!/bin/sh
-# Makes the test files for own.mjs from a real recording in media/clips. Output: ~/.cache/hearing/clips-test/
+# Makes the test files for own.mjs from a real recording in media/clips. Output: test/browser/out/clips/, or $TEST_OUT/clips/
 set -e
 here=$(cd "$(dirname "$0")/../.." && pwd)
-out="$HOME/.cache/hearing/clips-test"
+out="${TEST_OUT:-$here/test/browser/out}/clips"
 mkdir -p "$out"
 src="$here/media/clips/evacuate-stairs.wav"
 f="ffmpeg -hide_banner -loglevel error -y"

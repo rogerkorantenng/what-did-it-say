@@ -1,11 +1,11 @@
 // Timing, what is sent over the network, keyboard focus and the result page for the visitor's own file.
 import { fileURLToPath } from 'node:url';
-import { launch, open, shot, state, log, wait, text, openLift } from './lib.mjs';
-const D = process.env.HOME + '/.cache/hearing/clips-test/';
+import { launch, open, shot, state, log, wait, text, openLift, CLIPS } from './lib.mjs';
+const D = CLIPS;
 const SAMPLES = fileURLToPath(new URL('../../public/samples/', import.meta.url));
 const b = await launch();
 const sent = [];
-const p = await open(b, { before: async p => p.on('request', r => { if (r.method() !== 'GET') sent.push(`${r.method()} ${r.url()} ${(r.postData() || '').slice(0, 300)}`); }) }); await wait(p, 1500);
+const p = await open(b, { before: async p => { await p.addInitScript(() => { const W = Worker; window.Worker = class extends W { constructor(...a) { super(...a); this.addEventListener('message', e => { if (e.data.type === 'done') window.__timing = e.data.result.timing; }); } }; }); p.on('request', r => { if (r.method() !== 'GET') sent.push(`${r.method()} ${r.url()} ${(r.postData() || '').slice(0, 300)}`); }); } }); await wait(p, 1500);
 let loads = 0; p.on('load', () => loads++);
 const go = async (name, file) => {
   await p.setInputFiles('#file', file); await p.waitForFunction(() => !document.querySelector('#go').disabled);
@@ -23,10 +23,11 @@ await shot(p, 'own-1-ready'); log('who:', await text(p, '#who'), '| announcement
 const result = async name => {
   await p.click('#read-gaps');
   await p.waitForFunction(() => ['act', 'reveal'].some(i => !document.getElementById(i).hidden), null, { timeout: 40000 }); await wait(p, 600);
-  await shot(p, name + '-ask'); log('gaps:', await text(p, '#gaps')); let s = await state(p); log('asked:', s.act, s.choices);
+  await shot(p, name + '-ask'); log('gaps:', await text(p, '#gaps')); let s = await state(p); log('asked:', s.shown.includes('#act') ? [s.act, ...s.choices] : 'no question');
   if (await p.isVisible('#give-up')) { await p.click('#give-up'); await wait(p, 800); }
-  await openLift(p); await p.click('#do-lift'); await wait(p, 1500); s = await state(p); log(s.reveal, '|', s.sub, '|', s.note, '|', s.verdict, '|', s.sign); log(await text(p, '#second'), await text(p, '#lift-notes')); await shot(p, name + '-full', true);
+  await openLift(p); await p.click('#do-lift'); await wait(p, 1500); s = await state(p); log(s.reveal, '|', s.sub, '|', s.note, '|', s.verdict, '|', s.shown.includes('#sign-wrap') ? s.sign : 'no sign', '| many:', await text(p, '#many')); log(await text(p, '#second'), await text(p, '#lift-notes')); await shot(p, name + '-full', true);
 };
+log('page isolated, cores:', await p.evaluate(() => [crossOriginIsolated, navigator.hardwareConcurrency]), 'worker timing, last run:', JSON.stringify(await p.evaluate(() => window.__timing)));
 await result('own-2-ten');
 for (const id of ['evacuate-stairs', 'ferry-lifejackets']) {
   await p.fill('#typed', await p.evaluate(i => fetch(`/samples/${i}/result.json`).then(r => r.json()).then(r => r.transcript), id));
