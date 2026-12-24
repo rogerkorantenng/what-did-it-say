@@ -3,14 +3,12 @@
 Run these on every new look, with the page served locally. `BASE` is its address and `TEST_OUT` is a folder for screenshots.
 
 ```
-BASE=http://127.0.0.1:5195/ TEST_OUT=<folder> node test/browser/access-phone.mjs
-BASE=http://127.0.0.1:5195/ TEST_OUT=<folder> node test/browser/access-wrong.mjs
-BASE=http://127.0.0.1:5195/ TEST_OUT=<folder> CLIP=<sound file> node test/browser/access-keys.mjs
-BASE=http://127.0.0.1:5195/ TEST_OUT=<folder> node test/browser/access.mjs
+BASE=http://127.0.0.1:5198/ TEST_OUT=<folder> node test/browser/access-look.mjs
+BASE=http://127.0.0.1:5198/ TEST_OUT=<folder> node test/browser/accept.mjs keys about zoomed
 ```
 
 ## Without sound
-1. "Read it with the gaps", or its replacement, leads to the same question and the same boards as Listen.
+1. "Read instead" leads to the same question and the same boards as Listen.
 2. Nothing is told by sound alone: the start, the end and any failure of playback also appear as text.
 
 ## Keyboard only

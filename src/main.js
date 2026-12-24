@@ -180,7 +180,7 @@ export async function show(item) {
   S = { ...item, buffers: {}, answered: false };
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
   $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST;
-  $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result).catch(() => null); buffer('before').catch(() => {}); opening();
+  $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result, { prepared: S.id !== 'own' }).catch(() => null); buffer('before').catch(() => {}); opening();
 }
 async function start() {
   await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});

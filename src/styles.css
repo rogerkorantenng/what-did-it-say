@@ -164,3 +164,8 @@ main{overflow:clip}
 @media(min-width:1700px){#dock,header{zoom:1.22}}
 /* Zoomed to 400%, or a very short window: the page scrolls instead of filling the screen */
 @media(max-height:340px){html,body{height:auto;overflow:visible auto}main{height:auto;min-height:100dvh}#dock::after{display:none}}
+/* A soft shade on the water behind the words, so that they read over the brightest ripples. Never while listening. */
+#words::before,#line::before{content:'';position:absolute;z-index:-1;inset:-.35em -.5em;border-radius:1em;background:#04141dcc;filter:blur(34px);opacity:0;transition:opacity .5s;pointer-events:none}
+[data-view=ask] #words::before,[data-view=compare] #words::before,[data-view=whole] #words::before,[data-view=read] #words::before{opacity:.52}[data-view=open] #line::before{opacity:.4}
+#words .sunk{color:#b4e3eef2}
+@media(max-width:700px){#words::before,#line::before{filter:blur(22px)}[data-view=ask] #words::before,[data-view=compare] #words::before,[data-view=whole] #words::before,[data-view=read] #words::before{opacity:.68}[data-view=open] #line::before{opacity:.56}}

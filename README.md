@@ -19,7 +19,7 @@ Open the address it prints. The prepared announcements work straight away, with 
 
 To run the built version: `npm run build`, then `npm start`.
 
-**Live questions.** The question and the sign for a new announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. Without a key, the prepared announcements use saved replies that Haiku really wrote, and new announcements still get the word check without a question.
+**Live questions.** The question and the sign for your own announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. The prepared announcements always use saved replies that Haiku wrote earlier. Without a key, your own announcement still gets the word check, without a question.
 
 **Speech models offline.** Your own clips need a speech model, about 80 MB, which the browser downloads the first time and then keeps. If the connection drops, the download carries on from where it stopped. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/`, and `VITE_MODEL_BASE=/models/`.
 

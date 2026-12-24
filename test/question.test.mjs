@@ -187,6 +187,17 @@ test('live: a bad reply is retried once, then refused', async () => {
   assert.deepEqual([r.status, r.body.error, s.calls.length], [502, 'declined', 1]);
 });
 
+test('live: a prepared announcement gets its saved reply and no model call', async () => {
+  const s = await standIn([{ reply: GOOD }]), base = await app({ client: s.client, env: LIVE, saved: SAVED });
+  assert.equal((await post(base, { transcript: T, words: W, prepared: true })).body.source, 'saved'); assert.equal(s.calls.length, 0);
+  assert.equal((await post(base, { transcript: T, words: W })).body.source, 'live'); assert.equal(s.calls.length, 1);
+});
+
+test('every announcement on the page has a saved reply', async () => {
+  const { readFileSync } = await import('node:fs'), read = (p) => JSON.parse(readFileSync(new URL(`../public/samples/${p}`, import.meta.url)));
+  for (const { id } of read('index.json')) { const r = read(`${id}/result.json`); assert.ok(findSaved({ transcript: r.transcript, words: r.words.map((w) => ({ word: w.word, lost: w.before.lost })) }), id); }
+});
+
 test('live: a sound question is kept when only its sign is refused', async () => {
   const badSign = { ...GOOD, sign: 'Leeds, Platform 15, York' };
   let s = await standIn([{ reply: badSign }, { reply: badSign }]);
