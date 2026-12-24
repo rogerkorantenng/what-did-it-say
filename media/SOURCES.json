@@ -1,0 +1,162 @@
+[
+ {
+  "id": "ferry-lifejackets",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-lifejackets.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 37.35,
+  "trim_end": 45.8,
+  "seconds": 8.45,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 12900,
+   "energy_99pct_below_hz": 3200,
+   "level_db_re_peak_band": {
+    "2-4k": -21.0,
+    "4-6k": -33.5,
+    "6-8k": -44.7
+   }
+  },
+  "words": "Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.",
+  "unsure_words": [],
+  "act_on": "where the life jackets are"
+ },
+ {
+  "id": "ferry-docking",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-docking.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 20.7,
+  "trim_end": 28.35,
+  "seconds": 7.65,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13900,
+   "energy_99pct_below_hz": 3200,
+   "level_db_re_peak_band": {
+    "2-4k": -21.8,
+    "4-6k": -32.3,
+    "6-8k": -44.0
+   }
+  },
+  "words": "During docking, stay off the stairs, ramps and landings until the ferry has come to a complete stop at the terminal.",
+  "unsure_words": [
+   "stay (one pass gave 'staying')"
+  ],
+  "act_on": "keep off the stairs until the ferry stops"
+ },
+ {
+  "id": "ferry-emergency",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-emergency.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 32.45,
+  "trim_end": 37.2,
+  "seconds": 4.75,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13700,
+   "energy_99pct_below_hz": 3800,
+   "level_db_re_peak_band": {
+    "2-4k": -19.7,
+    "4-6k": -29.5,
+    "6-8k": -43.0
+   }
+  },
+  "words": "In case of an emergency, listen for announcements and instructions from the crew.",
+  "unsure_words": [],
+  "act_on": "listen to the crew"
+ },
+ {
+  "id": "ferry-crew",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-crew.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 50.8,
+  "trim_end": 54.95,
+  "seconds": 4.15,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 12800,
+   "energy_99pct_below_hz": 3300,
+   "level_db_re_peak_band": {
+    "2-4k": -22.9,
+    "4-6k": -32.9,
+    "6-8k": -47.3
+   }
+  },
+  "words": "For assistance, see uniformed crew members located on each deck.",
+  "unsure_words": [
+   "uniformed"
+  ],
+  "act_on": "who to ask and where"
+ }
+]
