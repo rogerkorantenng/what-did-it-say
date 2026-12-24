@@ -27,9 +27,9 @@ export function mountSign(root, app) {
   };
   // The words are set as large as the sign allows: three lines on a wide screen, four on a phone.
   const fit = () => {
-    if (root.hidden) return; const phone = innerWidth < 700, scale = phone ? 1 : Math.max(1, Math.min(1.33, innerWidth / 1440));
+    if (root.hidden) return; const phone = innerWidth < 700;
     for (const [most, least, lines] of phone ? [[36, 28, 3], [30, 22, 5]] : [[84, 56, 3], [56, 36, 5]]) for (let size = most; size >= least; size--) {
-      sign.style.setProperty('--size', size * scale + 'px'); if (sign.scrollHeight <= size * scale * 1.08 * lines + 8 && (phone || sign.scrollHeight <= 252 * scale)) return;
+      sign.style.setProperty('--size', size + 'px'); if (sign.scrollHeight <= size * 1.08 * lines + 8 && (phone || sign.scrollHeight <= 252)) return;
     }
   };
   addEventListener('resize', fit); document.fonts?.ready.then(fit);
