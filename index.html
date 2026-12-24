@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Platform?</title>
+<meta name="description" content="Hear an announcement roughly as someone with hearing loss might, act on it, then see which words went missing.">
+<meta name="theme-color" content="#0a4a37">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#listen">Skip to the announcement</a>
+<header class="canopy">
+  <h1 class="nameboard">Which Platform?</h1>
+  <nav aria-label="Page">
+    <a href="#own">Use your own</a>
+    <a href="#trust">Can I trust this?</a>
+  </nav>
+</header>
+
+<main>
+<section id="listen" aria-labelledby="listen-h">
+  <div class="intro">
+    <h2 id="listen-h">Catch this announcement with someone else’s hearing.</h2>
+    <p id="who"></p>
+  </div>
+  <div id="picker" class="picker" role="group" aria-label="Choose an announcement"></div>
+  <div class="ways">
+    <button id="play-before" class="play" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Listen</span></button>
+    <button id="read-gaps" class="plain" type="button" aria-expanded="false" aria-controls="gaps">Read it with the gaps</button>
+    <p id="sound-state" class="sound-state">Sound is off until you press Listen.</p>
+  </div>
+  <div class="strip-wrap"><canvas id="strip-before" class="strip" role="img"></canvas></div>
+  <p class="key"><span class="k raised" aria-hidden="true"></span>Sound that gets through <span class="k worn" aria-hidden="true"></span>Sound that was spoken but is lost. <span class="soft">Low notes at the bottom, high at the top.</span></p>
+  <div id="gaps" class="gaps" hidden></div>
+  <p class="soft approx">This is an approximate simulation. It is not a hearing test.</p>
+</section>
+
+<section id="act" aria-labelledby="act-h" hidden>
+  <h2 id="act-h" tabindex="-1"></h2>
+  <div id="choices" class="choices"></div>
+  <button id="give-up" class="plain" type="button">I couldn’t tell</button>
+</section>
+
+<section id="reveal" aria-labelledby="reveal-h" hidden>
+  <h2 id="reveal-h" tabindex="-1"></h2>
+  <p id="reveal-sub"></p>
+  <div class="board">
+    <p id="board-words" class="board-words"></p>
+  </div>
+  <p id="board-note" class="soft"></p>
+</section>
+
+<section id="lift" aria-labelledby="lift-h" hidden>
+  <h2 id="lift-h">Now lift the treble.</h2>
+  <p>Many consonants, such as s, f and t, sit high in the voice, and that is where hearing usually goes first. The lift moves some of the loudness up there. It does not turn the announcement up.</p>
+  <div class="ways">
+    <button id="do-lift" class="play" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Lift the treble and listen</span></button>
+    <button id="replay-before" class="plain" type="button">Hear it without the lift</button>
+    <p id="lift-state" class="sound-state"></p>
+  </div>
+  <div class="strip-wrap"><canvas id="strip-after" class="strip" role="img"></canvas></div>
+  <div id="lift-result" hidden>
+    <h3 id="lift-verdict" tabindex="-1"></h3>
+    <dl id="lift-words" class="lift-words"></dl>
+    <p id="second"></p>
+    <div id="sign-wrap" hidden>
+      <h3>Whatever the sound does, put it on a screen too.</h3>
+      <div id="sign" class="sign"></div>
+      <p class="soft" id="sign-note"></p>
+    </div>
+  </div>
+</section>
+
+<section id="own" aria-labelledby="own-h">
+  <h2 id="own-h">Try an announcement of your own.</h2>
+  <p>Up to 20 seconds. The recording stays on your device: the speech models run in this page. The first time, they need a <span id="model-size">large</span> download. The words, not the sound, are sent to Claude Haiku to write the question.</p>
+  <form id="own-form">
+    <div class="own-in">
+      <button id="record" type="button" class="record"><span class="glyph" aria-hidden="true"></span><span class="label">Record</span></button>
+      <label class="file">or choose a sound file<input id="file" type="file" accept="audio/*,video/mp4,video/webm"></label>
+    </div>
+    <p id="own-have" class="sound-state" role="status"></p>
+    <div class="settings">
+      <fieldset><legend>Whose hearing</legend>
+        <label><input type="radio" name="hearing" value="typical60s">Typical for the 60s</label>
+        <label><input type="radio" name="hearing" value="typical70s">Typical for 70 and over</label>
+        <label><input type="radio" name="hearing" value="quarter70s" checked>Worse than three in four people over 70</label>
+      </fieldset>
+      <fieldset><legend>The place</legend>
+        <label><input type="radio" name="room" value="quiet">Quiet</label>
+        <label><input type="radio" name="room" value="busy" checked>Busy</label>
+        <label><input type="radio" name="room" value="packed">Packed, noise as loud as the voice</label>
+      </fieldset>
+    </div>
+    <label class="said">What does it say? <span class="soft">Optional. Leave it empty and the speech model’s reading of the clear recording is used.</span>
+      <textarea id="typed" rows="2" maxlength="600"></textarea></label>
+    <button id="go" class="go" type="submit" disabled>Find the lost words</button>
+    <button id="cancel" class="plain" type="button" hidden>Stop</button>
+  </form>
+  <div id="work" class="work" role="status" hidden><p id="work-text"></p><progress id="work-bar" max="1"></progress></div>
+  <p id="own-error" class="error" role="alert"></p>
+</section>
+
+<section id="trust" aria-labelledby="trust-h">
+  <h2 id="trust-h">Can I trust this?</h2>
+  <div id="trust-body"></div>
+</section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
