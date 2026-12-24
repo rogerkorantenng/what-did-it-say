@@ -5,6 +5,7 @@ import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
 import { scene } from './ui/water.js';
+import { enter, mountLater } from './later/index.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -12,6 +13,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const LINE = $('line').textContent;
 let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
+
+// The later screens build themselves first, so that everything below finds its buttons.
+mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop() { if (view === 'play') listen(); else { press++; stop(); } }, back });
+/** Puts the scene back as it was when a later screen was opened over it. */
+function back() {
+  if (!S?.answered) return opening();
+  sea.wordless(false, true); sea.write(S.result.words.map(w => w.word)); go(view);
+  if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
+}
 
 const nothing = { write() {}, room() {}, set() {}, wordless() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
 function measure() {
@@ -120,7 +130,7 @@ $('to-sign').onclick = async () => {
 };
 $('restart').onclick = () => show(S);
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
-for (const k of ['own', 'trust']) $('open-' + k).onclick = () => { if (view === 'play') listen(); $(k).showModal(); };
+for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
 export async function show(item) {

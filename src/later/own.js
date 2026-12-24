@@ -20,7 +20,7 @@ export function mountOwnRoom(app) {
 <div class="slip"><textarea id="typed" rows="3" maxlength="600" spellcheck="false" aria-labelledby="confirm-h"></textarea></div><button id="confirmed" class="main" type="submit">Yes, these are the words</button>`;
   const error = el('p', { id: 'own-error', className: 'error' }), stopped = el('p', { id: 'own-stopped' }); error.setAttribute('role', 'alert'); stopped.setAttribute('role', 'status');
   const privacy = el('p', { className: 'privacy', textContent: 'Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 90 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.' });
-  const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, privacy]), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
+  const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, privacy, el('div', { id: 'picker', hidden: true })]), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
 
   let step = '', lit = -1;
   const lamps = share => { const n = Math.round(share * LAMPS); if (n === lit) return; for (let i = 0; i < LAMPS; i++) if ((i < n) !== (i < lit)) app.sea.set(i, i < n ? 'up' : 'off', still.matches); lit = n; };
