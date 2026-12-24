@@ -1,0 +1,27 @@
+{"id":"grandcentral-track15","text":"514, train the Stanford, Harrison first stop, train the part from trying 15 on the upper level.","lost":[0,0,1,1,0,0,0,0,1,1,0,1,0,0,0,0,0]}
+{"id":"evacuate-stairs","text":"Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry-lifejackets","text":"Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"starflyte-gangway","text":"Take a quick look around to ensure you have all of your belongings and take care when using the gangways as they can move unexpectedly.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry-docking","text":"During docking, staying off the stairs, rams, and landings until the ferry has come to a complete stop at the terminal.","lost":[0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry-emergency","text":"In case of an emergency, listen for announcements and instructions from the crew.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry-crew","text":"For assistance, see uniformed crew members located on each deck.","lost":[0,0,0,0,0,0,0,0,0,0]}
+{"id":"evacuate-emergency","text":"Ladies and gentlemen, your attention please. There is an emergency situation in the building.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"emergency-over","text":"Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"grandcentral-track20","text":"522 shooting, the wave and Stanford first stop. We're showing the part for 20, we have the level.","lost":[0,1,1,1,1,1,0,0,1,1,1,1,1,1,0,1,0,1,0]}
+{"id":"grandcentral-bicycles","text":"Attention customers. Return to peak fares and we would like to remind you that bicycles are not permitted on peak trains.","lost":[0,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry2-stairways","text":"Stay off all stairways and landings while the ferry is approaching the terminal and docking.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry2-help","text":"If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"ferry2-emergency","text":"In case of emergency, you will receive instructions over the public address system or by crew members directing your action.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]}
+{"id":"ferry2-belongings","text":"At no time are you allowed to leave any personal belongings unattended on the ferry?","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"starflyte-seated","text":"who you are on safety please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.","lost":[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"starflyte-bins","text":"Please help us dispose of plants responsibly. Let's order your items and to the creek bands.","lost":[0,0,0,0,0,1,0,1,1,0,0,1,0,1,1]}
+{"id":"starflyte-emergency","text":"In the event of an emergency, please remain calm and await instructions from the crew.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"starflyte-lifejackets","text":"Life jackets are carried for everyone on board. Should they be required, Alkora on hand to assist.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0]}
+{"id":"starflyte-nosmoking","text":"We operate a nose-moping policy onboard. This includes the use of electronic and back devices.","lost":[0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0]}
+{"id":"flight-remain-seated","text":"for your safety and convenience will request to please remain seated until the aircraft stop completely.","lost":[0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0]}
+{"id":"flight-connecting","text":"If you are connecting to any other spy ship flight, please contact our airport team.","lost":[0,0,0,0,0,0,0,1,0,0,0,0,0,0]}
+{"id":"pa-test","text":"Public Address System Test. This is a functional test of systems operation in the building. Please do not be alarmed. Thank you.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+{"id":"stena-assembly","text":"If the signal is mounted, you should proceed to the US-dest increase station, if you've not already seen another concrete station.","lost":[0,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,1,1,1,0]}
+{"id":"stena-blasts","text":"The signal consists of 7 or more short blasts, followed by a single long blast on the ship's queso.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]}
+{"id":"stena-lift","text":"No more than 3 people are commended in the left at any one time.","lost":[0,0,0,1,0,0,1,0,0,1,0,0,0,0]}
+{"id":"stena-staff","text":"Please ask a member of staff for assistance in the event of an incident.","lost":[0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
