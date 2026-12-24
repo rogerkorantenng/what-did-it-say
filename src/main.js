@@ -131,7 +131,7 @@ async function answer(choice) {
   if (choice && !still) await wait(300);
   press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
-  $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
+  $('reveal-h').textContent = !asked ? 'Here is what the speech model lost.' : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
   $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
