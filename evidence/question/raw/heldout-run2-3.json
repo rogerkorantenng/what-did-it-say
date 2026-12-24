@@ -1,0 +1,50 @@
+{
+  "ferry2-belongings": {
+    "ask": true,
+    "about": "personal belongings",
+    "question": "What were you told not to leave unattended on the ferry?",
+    "choices": ["Personal belongings", "Bicycles", "Pushchairs"],
+    "answer": "Personal belongings",
+    "sign": "At no time leave personal belongings unattended on the ferry."
+  },
+  "starflyte-seated": {
+    "ask": true,
+    "about": "seated",
+    "question": "What should you do for your own safety?",
+    "choices": ["Remain seated", "Stand up", "Go to the lounge"],
+    "answer": "Remain seated",
+    "sign": "For your own safety, remain seated. If standing, hold handrails until safely alongside."
+  },
+  "starflyte-bins": {
+    "ask": true,
+    "about": "correct bins",
+    "question": "Where should you sort your items?",
+    "choices": ["Into the correct bins", "Into any bin", "Into lost property"],
+    "answer": "Into the correct bins",
+    "sign": "Please sort your items into the correct bins."
+  },
+  "starflyte-emergency": {
+    "ask": true,
+    "about": "crew",
+    "question": "Whose instructions should you wait for in an emergency?",
+    "choices": ["Instructions from the crew", "Instructions from passengers", "Instructions from bar staff"],
+    "answer": "Instructions from the crew",
+    "sign": "In an emergency, remain calm and await instructions from the crew."
+  },
+  "starflyte-lifejackets": {
+    "ask": true,
+    "about": "crew",
+    "question": "Who will help you if life jackets are needed?",
+    "choices": ["Our crew", "The ticket office", "The car park staff"],
+    "answer": "Our crew",
+    "sign": "Life jackets are carried for everyone. If needed, our crew will assist."
+  },
+  "starflyte-nosmoking": {
+    "ask": true,
+    "about": "No smoking",
+    "question": "What is not allowed on board?",
+    "choices": ["No smoking", "No bicycles", "No pets"],
+    "answer": "No smoking",
+    "sign": "No smoking on board. This includes electronic and vape devices."
+  }
+}

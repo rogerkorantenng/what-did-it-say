@@ -1,0 +1,50 @@
+{
+  "flight-remain-seated": {
+    "ask": true,
+    "about": "remain seated",
+    "question": "What should you do until the aircraft stops completely?",
+    "choices": ["Remain seated", "Stand up", "Go to the galley"],
+    "answer": "Remain seated",
+    "sign": "For safety, remain seated until the aircraft stops completely."
+  },
+  "flight-connecting": {
+    "ask": true,
+    "about": "airport team",
+    "question": "Who should you contact if you are connecting to another flight?",
+    "choices": ["Our airport team", "Baggage claim", "Check-in desk"],
+    "answer": "Our airport team",
+    "sign": "If connecting to another SpiceJet flight, contact our airport team."
+  },
+  "stena-assembly": {
+    "ask": true,
+    "about": "nearest assembly station",
+    "question": "Where should you go when the signal sounds?",
+    "choices": ["Nearest assembly station", "Car deck", "Engine room"],
+    "answer": "Nearest assembly station",
+    "sign": "If signal sounds, go to the nearest assembly station if not already there."
+  },
+  "stena-blasts": {
+    "ask": true,
+    "about": "seven or more",
+    "question": "How many short blasts come before the long blast?",
+    "choices": ["Seven or more short blasts", "Eleven or more short blasts", "Five or more short blasts"],
+    "answer": "Seven or more short blasts",
+    "sign": "Seven or more short blasts, then a single long blast on the ship's whistle."
+  },
+  "stena-lift": {
+    "ask": true,
+    "about": "two",
+    "question": "How many people are permitted in the lift at any one time?",
+    "choices": ["No more than two", "No more than one", "No more than ten"],
+    "answer": "No more than two",
+    "sign": "No more than two people in the lift at any one time."
+  },
+  "stena-staff": {
+    "ask": true,
+    "about": "member of staff",
+    "question": "Who should you ask for assistance in an incident?",
+    "choices": ["A member of staff", "A fellow passenger", "A taxi driver"],
+    "answer": "A member of staff",
+    "sign": "In an incident, ask a member of staff for assistance."
+  }
+}

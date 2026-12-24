@@ -1,0 +1,50 @@
+{
+  "emergency-over": {
+    "ask": false,
+    "about": "",
+    "question": "",
+    "choices": [],
+    "answer": "",
+    "sign": ""
+  },
+  "grandcentral-track20": {
+    "ask": true,
+    "about": "20",
+    "question": "Which track should you go to?",
+    "choices": ["20", "12", "30"],
+    "answer": "20",
+    "sign": "5:22 train to New Haven. Track 20, upper level."
+  },
+  "grandcentral-bicycles": {
+    "ask": true,
+    "about": "bicycles",
+    "question": "What were you told not to take on peak trains?",
+    "choices": ["Bicycles", "Suitcases", "Prams"],
+    "answer": "Bicycles",
+    "sign": "Bicycles are not permitted on peak trains."
+  },
+  "ferry2-stairways": {
+    "ask": true,
+    "about": "stairways",
+    "question": "What should you stay off while the ferry is docking?",
+    "choices": ["Stay off all stairways", "Use all stairways", "Stay off the lift"],
+    "answer": "Stay off all stairways",
+    "sign": "Stay off all stairways and landings while the ferry docks."
+  },
+  "ferry2-help": {
+    "ask": true,
+    "about": "crew",
+    "question": "Who should you contact if you need assistance?",
+    "choices": ["Crew members", "Ticket office", "Shop staff"],
+    "answer": "Crew members",
+    "sign": "If you need assistance, contact crew members on station."
+  },
+  "ferry2-emergency": {
+    "ask": true,
+    "about": "public address system",
+    "question": "Over which system will you receive emergency instructions?",
+    "choices": ["Public address system", "Fire alarm", "Ticket barrier"],
+    "answer": "Public address system",
+    "sign": "In case of emergency, instructions come over the public address system or from crew."
+  }
+}
