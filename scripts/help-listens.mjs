@@ -1,7 +1,8 @@
 #!/usr/bin/env node
+// Every listen is saved as it is made, so it can be stopped and carried on at any point.
 // Listens to the louder and slower versions of every announcement. Rules: evidence/help/RULE.md
 //   WP_MODELS=/path ORT_THREADS=2 SHARD=0/3 node scripts/help-listens.mjs whisper|second      writes evidence/help/listens/<judge>/<id>.json
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { align, splitWords } from '../src/engine/align.js';
 import { loadSecond, loadWhisper } from '../src/engine/models.js';
@@ -21,14 +22,20 @@ if (judge === 'whisper') {
 } else throw new Error('whisper or second?');
 
 const out = `evidence/help/listens/${judge}`; mkdirSync(out, { recursive: true });
+const work = resolve(process.env.WORK || '.help-listens'); mkdirSync(work, { recursive: true });
 const { clips } = JSON.parse(readFileSync('evidence/real-lift/frozen.json', 'utf8'));
 for (const c of clips.filter((_, i) => i % parts === part)) {
   const file = `${out}/${c.id}.json`;
   if (existsSync(file)) continue;
   const words = splitWords(c.words), options = {};
+  const part = `${work}/${judge}-${c.id}.jsonl`, saved = existsSync(part) ? readFileSync(part, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
   for (const o of OPTIONS) {
     options[o] = [];
-    for (let seed = 1; seed <= 20; seed++) { const text = await listen(sound(c, o, seed)); options[o].push({ seed, text, lost: align(words, splitWords(text)).map((w) => +w.lost) }); }
+    for (let seed = 1; seed <= 20; seed++) {
+      let text = saved.find((r) => r.option === o && r.seed === seed)?.text;
+      if (text === undefined) { text = await listen(sound(c, o, seed)); appendFileSync(part, JSON.stringify({ option: o, seed, text }) + '\n'); }
+      options[o].push({ seed, text, lost: align(words, splitWords(text)).map((w) => +w.lost) });
+    }
   }
   writeFileSync(file, JSON.stringify({ id: c.id, judge, words, options }));
   console.log(judge, c.id);

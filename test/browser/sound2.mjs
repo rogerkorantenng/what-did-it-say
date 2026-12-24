@@ -6,7 +6,7 @@ const b = await launch();
 const tap = p => p.addInitScript(() => {
   const orig = AudioNode.prototype.connect; window.__got = []; let sink;
   AudioNode.prototype.connect = function (to, ...r) {
-    if (to instanceof AudioDestinationNode) { if (!sink) { sink = this.context.createScriptProcessor(4096, 1, 1); sink.onaudioprocess = e => window.__got.push(new Float32Array(e.inputBuffer.getChannelData(0))); orig.call(sink, to); } orig.call(this, sink); }
+    if (to instanceof AudioDestinationNode && this.context instanceof AudioContext) { if (!sink) { sink = this.context.createScriptProcessor(4096, 1, 1); sink.onaudioprocess = e => window.__got.push(new Float32Array(e.inputBuffer.getChannelData(0))); orig.call(sink, to); } orig.call(this, sink); }
     return orig.call(this, to, ...r);
   };
 });
