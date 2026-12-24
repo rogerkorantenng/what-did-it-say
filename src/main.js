@@ -1,183 +1,145 @@
-import '@fontsource/hammersmith-one/400.css';
-import '@fontsource/cabin/400.css';
-import '@fontsource/cabin/600.css';
 import './styles.css';
-import { drawStrip, describeStrip } from './ui/strip.js';
-import { play, stop, playing, toBuffer } from './ui/player.js';
-import { gaps, phrases, lostWords, answerLine, manyListens, noiseAlone, notOnSign } from './ui/words.js';
+import { play, stop, toBuffer } from './ui/player.js';
+import { gaps, lostWords, manyListens, notOnSign } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
+import { scene } from './ui/water.js';
 
 const $ = id => document.getElementById(id);
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let S = null;       // the announcement on the platform now
-let turn = 0;
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
 
-const PEOPLE = {
-  typical60s: 'someone in their 60s with typical hearing for that age',
-  typical70s: 'someone over 70 with typical hearing for that age',
-  quarter70s: 'someone whose hearing is worse than three in four people over 70',
-};
-const SHORT = {
-  typical60s: 'Typical hearing for the 60s',
-  typical70s: 'Typical hearing over 70',
-  quarter70s: 'Hearing worse than three in four people over 70',
-};
-const PLACES = { quiet: 'in a quiet place', busy: 'in a busy place', packed: 'in a packed place' };
-
-function label(btn, text, on) { btn.querySelector('.label').textContent = text; btn.classList.toggle('on', !!on); }
-const secs = t => t.toFixed(1);
-const tell = t => { $('live').textContent = t; };
-
-function redraw() {
-  if (!S) return;
-  drawStrip($('strip-before'), S.result.strip.before);
+const nothing = { write() {}, room() {}, set() {}, wordless() {}, sail() {}, lookUp() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
+function measure() {
+  if (view === 'open') { const b = $('big').getBoundingClientRect(); sea.room({ x: b.left - 8, y: b.top, w: b.width + 16, h: b.height }, true); return notes(); }
+  const r = $('space').getBoundingClientRect(), side = innerWidth < 700 ? 22 : Math.max(48, innerWidth * .055);
+  sea.room({ x: side, y: r.top, w: innerWidth - 2 * side, h: Math.max(80, r.height - 16) }); notes();
 }
-
-async function buffer(which) {
-  S.buffers[which] ??= toBuffer(S.audio[which]);
-  try { return await S.buffers[which]; } catch (e) { S.buffers[which] = null; throw e; }
+// What was caught in place of a lost word, set in the gap it left. Shown only once the answer is known.
+function notes() {
+  const out = [], W = S?.result?.words ?? [];
+  for (let i = 0; shown && i < W.length; i++) {
+    if (!W[i][shown[i]].lost) continue;
+    let k = i; while (k + 1 < W.length && W[k + 1][shown[k + 1]].lost && shown[k + 1] === shown[i] && sea.sameLine(i, k + 1)) k++;
+    const at = sea.where(i, k), heard = W.slice(i, k + 1).map((w, n) => w[shown[i + n]].heardAs).filter(Boolean).join(' '), text = heard ? `“${heard}”` : 'nothing';
+    if (at) { const n = el('span', { textContent: text }), size = Math.max(15, Math.min(38, at.size * .36, (at.w + at.size * .3) / (text.length * .47))); n.style.cssText = `left:${at.x}px;top:${at.y}px;font-size:${size}px`; if (!heard) n.className = 'none'; out.push(n); }
+    i = k;
+  }
+  $('notes').replaceChildren(...out);
 }
-
-let press = 0, loadingKey = null;
-async function playWhich(which, { btn, state, canvas, strip, idle, span, against }) {
-  const key = which + (span ? span.join() : '');
-  if (playing() === key) { stop(); return false; }
-  if (loadingKey === key) { press++; loadingKey = null; state.textContent = 'Stopped.'; if (btn) label(btn, btn.dataset.first || idle, false); return false; }
-  stop();
-  const mine = S, me = ++press;
-  loadingKey = key; state.textContent = 'Loading the sound.'; if (btn) label(btn, 'Stop', true);
-  let done = false, ok = true;
-  try {
-    const b = await buffer(which);
-    if (mine !== S || me !== press) return false;
-    loadingKey = null;
-    tell('Playing.');
-    done = await play(b, {
-      key, from: span?.[0], to: span?.[1],
-      tick: (t, d) => { if (canvas) drawStrip(canvas, strip, { at: t, against }); state.textContent = `Playing, ${secs(t)} of ${secs(d)} seconds`; },
-    });
-    if (mine === S) { state.textContent = done ? 'Finished playing.' : 'Stopped.'; tell(state.textContent); }
-  } catch { ok = false; if (me === press) loadingKey = null; if (mine === S && me === press) { state.textContent = 'The sound did not load. Check your connection and press again, or read it with the gaps.'; tell(state.textContent); } }
-  if (mine !== S) return false;
-  if (btn) label(btn, ok ? idle : btn.dataset.first || idle, false);
-  if (canvas) drawStrip(canvas, strip, { against });
-  return ok;
+function go(name) {
+  view = name; document.body.dataset.view = name;
+  $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
+  $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = 'main big';
+  $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
+  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open' || name === 'sign'); $('sentence').hidden = name === 'open' || name === 'sign';
+  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : .5);
+  measure();
 }
+// As heard by a screen reader: after the answer, every lost word says that it was lost and what the model wrote.
+const told = when => S.result.words.map(w => w[when].lost ? `${w.word.replace(/[.,]$/, '')} (lost, ${w[when].heardAs ? `the model wrote “${w[when].heardAs}”` : 'the model wrote nothing'})` : w.word).join(' ');
+const said = when => S.answered ? told(when) : gaps(S.result.words.map(w => ({ ...w, before: w[when] }))).map(g => g.gap ? (g.heardAs ? `[gap, heard as “${g.heardAs}”]` : '[gap]') : g.text).join(' ');
 
-function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
+async function buffer(which) { S.buffers[which] ??= toBuffer(S.audio[which]); try { return await S.buffers[which]; } catch (e) { S.buffers[which] = null; throw e; } }
 
-export async function show(item) {
-  stop(); press++; loadingKey = null;
-  for (const b of ['hear-loss', 'hear-young']) label($(b), 'Hear this one', false);
-  if (item.id === 'own') $('stage').before($('own')); else $('stage').after($('own'));
-  $('picker').hidden = item.id === 'own' && !$('picker').children.length;
-  const id = ++turn;
-  S = { ...item, buffers: {}, lifted: false, question: undefined, answered: false };
-  const { result } = S;
-  for (const s of ['waiting', 'act', 'reveal', 'sign-wrap']) $(s).hidden = true;
-  $('give-up').hidden = false; $('gaps').hidden = true; $('read-gaps').setAttribute('aria-expanded', 'false');
-  $('play-before').disabled = $('read-gaps').disabled = false;
-  label($('play-before'), 'Listen', false);
-  $('sound-state').textContent = 'Sound is off until you press Listen.';
-  $('who').textContent = `${S.where ? S.where + ' ' : ''}You will hear it roughly as ${PEOPLE[result.settings.hearing]} might, ${PLACES[result.settings.room]}.`;
-  const c = $('strip-before'); c.setAttribute('aria-label', describeStrip(result.strip.before));
-  for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
-  const box = $('gaps'); box.replaceChildren();
-  const p = el('p');
-  for (const g of gaps(result.words)) p.append(g.gap ? el('span', { className: 'gap' }, el('span', { className: 'sr', textContent: 'gap, ' }), g.heardAs ? `“${g.heardAs}”` : 'nothing clear') : el('span', { textContent: g.text }), ' ');
-  box.append(p);
-  requestAnimationFrame(redraw);
-  S.question = getQuestion(result).catch(() => null);
-  await S.question;
-  if (id !== turn) return;
+/** Plays one version. Every word comes up, or goes under, at the moment it is spoken. */
+async function speak(which) {
+  const mine = S, me = ++press, words = S.result.words; stop(); $('sound-state').textContent = '';
+  for (const k of ['before', 'normal']) $('ear-' + k).classList.remove('on');
+  let b; try { b = await buffer(which); } catch { if (me === press) { $('sound-state').textContent = 'The sound did not load. Check your connection and press again.'; go(S.answered ? 'compare' : 'open'); if (!S.answered) opening(); } return false; }
+  if (mine !== S || me !== press) return false;
+  // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
+  const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
+  const step = i => { sea.set(i, words[i][which].lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
+  $('ear-' + which).classList.add('on');
+  const done = await play(b, { key: which, tick: (t, d) => {
+    while (next < words.length && t >= words[next].start - .06) step(next++);
+    sea.sail(t / d); $('play').dataset.at = t / d; $('rail').style.transform = `scaleX(${t / d})`;
+  } });
+  if (mine !== S || me !== press) return false;
+  if (S.answered) settle(which); else $('live').textContent = 'Finished playing.';
+  return done;
 }
-
+function settle(which) {
+  S.result.words.forEach((w, i) => sea.set(i, w[which].lost ? (S.answered ? 'under' : 'gone') : 'up', true));
+  shown = S.result.words.map(() => which); notes(); for (const k of ['before', 'normal']) $('ear-' + k).classList.remove('on');
+  $('sentence').textContent = said(which); $('live').textContent = 'Finished playing.';
+}
+function opening() {
+  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = 'Did you catch it?'.split(' '); sea.write(w, true); w.forEach((_, i) => sea.set(i, 'up', true)); go('open');
+}
+async function listen() {
+  byEar = true;
+  if (view === 'play') { press++; stop(); opening(); $('play').focus(); return; }
+  shown = null; $('sentence').textContent = ''; sea.wordless(true, true); sea.write(S.result.words.map(w => w.word)); go('play');
+  if (await speak('before')) { await wait(still ? 200 : 1100); if (view === 'play') ask(); }
+}
+// For anyone who cannot listen, or would rather not: the same announcement as text, with the gaps left in.
+function read() { byEar = false; press++; stop(); sea.wordless(false, true); sea.write(S.result.words.map(w => w.word)); go('read'); settle('before'); ask(); }
 async function ask() {
-  if (S.answered || !$('act').hidden) return;
-  const mine = S, wait = setTimeout(() => { if (mine === S && !S.answered) { $('waiting').hidden = false; tell('Writing a question about this announcement.'); } }, 400);
-  const q = await S.question;
-  clearTimeout(wait);
-  if (mine !== S || S.answered) return;
-  $('waiting').hidden = true;
-  if (!q?.question) { reveal(null, q); return; }
+  const mine = S; $('live').textContent = 'Writing a question about this announcement.';
+  const q = Q = await Promise.race([S.question, wait(12000)]); if (mine !== S) return;
+  $('live').textContent = '';
+  if (!q?.question) return answer(null);
   $('act-h').textContent = q.question;
-  const signs = q.choices.every(c => c.length <= 5);
-  $('choices').className = 'choices' + (signs ? ' numbers' : '');
-  $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'platform', textContent: c, onclick: () => reveal(c, q) })));
-  $('act').hidden = false;
-  $('act-h').focus({ preventScroll: true });
-  $('act').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' });
+  $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'plate', textContent: c, onclick: () => answer(c) })), $('give-up'));
+  go('ask'); $('act-h').focus({ preventScroll: true });
 }
-
-// The announcement as the speech model caught it with one kind of hearing. Every piece can be played.
-function board(root, when) {
-  root.replaceChildren();
-  for (const x of phrases(S.result.words, when)) {
-    const b = el('button', { type: 'button', className: 'word' + (x.lost ? ' lost' : '') }, el('span', { className: 'said', textContent: x.text }));
-    if (x.lost) b.append(' ', el('span', { className: 'as', textContent: x.heardAs ? `“${x.heardAs}”` : 'nothing' }));
-    b.onclick = () => playWhich(when, { state: $('board-note'), span: [Math.max(0, x.start - .12), x.end + .12] });
-    root.append(b, ' ');
-  }
-}
-
-function reveal(choice, q) {
-  if (S.answered) return;
-  S.answered = true; stop();
-  const { result } = S, asked = !!q?.question, right = asked && choice === q.answer, lost = lostWords(result.words, 'before');
-  for (const b of $('choices').children) {
-    b.disabled = true;
-    if (b.textContent === q?.answer) b.classList.add('right');
-    if (b.textContent === choice && !right) b.classList.add('wrong');
-  }
-  $('give-up').hidden = true;
-  $('reveal-h').textContent = !asked ? (result.transcriptSource === 'confirmed' ? 'The words you confirmed.' : 'The whole announcement.') : right ? `Yes: “${q.answer}”.` : choice ? `The answer is “${q.answer}”. You chose “${choice}”.` : `The answer is “${q.answer}”.`;
-  $('reveal-sub').textContent = asked ? answerLine(result.words, q.answer) : ['live-off', 'nothing-to-act-on'].includes(q?.reason) ? '' : q?.message || '';
-  board($('board-words'), 'before'); board($('young-words'), 'normal');
-  $('board-loss-h').textContent = `${SHORT[result.settings.hearing]}, ${PLACES[result.settings.room]}`;
-  $('loss-count').textContent = `${lost.length} of ${result.words.length} words lost`;
-  $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${result.words.length} words lost`;
-  $('match').textContent = (result.notes || []).find(t => t.startsWith('The typed words')) || ''; $('match').hidden = !$('match').textContent;
-  $('board-young-h').textContent = `Typical young hearing, same place${result.settings.room === 'quiet' ? '' : ', same noise'}`;
-  $('noise-alone').textContent = noiseAlone(result.words, result.settings.room);
-  $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
-  $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not a person’s. Press any part to hear how it sounded.`;
+async function answer(choice) {
+  if (S.answered) return; S.answered = true; press++; stop(); sea.wordless(false);
+  const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
+  $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
+  $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
+  $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
-  $('reveal').hidden = false;
-  $('sign').value = q?.sign || result.transcript; $('sign-wrap').hidden = false;
-  $('sign-note').textContent = q?.sign ? 'Claude Haiku wrote the short sign. Show the full wording with it.' : 'This starts as the full wording. Shorten it if you like.';
-  checkSign();
-  $('reveal-h').focus({ preventScroll: true });
-  $('reveal').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+  $('sign').value = q?.sign || result.transcript; checkSign();
+  go('compare'); $('reveal-h').focus({ preventScroll: true });
+  ear('before', true); await wait(2600); if (view !== 'compare' || byHand || mine !== S) return;
+  // Someone who chose to read hears nothing they did not ask for.
+  if (byEar) return ear('normal');
+  ear('normal', true);
 }
-
-// Marks, in the full wording, the words that were lost in the listening and are not on the sign.
+let byHand = false, byEar = false;
+function ear(which, silent) {
+  for (const k of ['before', 'normal']) $('ear-' + k).setAttribute('aria-pressed', String(k === which));
+  if (silent) settle(which); else speak(which);
+}
+for (const k of ['before', 'normal']) $('ear-' + k).onclick = () => { byHand = true; if ($('ear-' + k).classList.contains('on')) { press++; stop(); settle(k); $('live').textContent = 'Stopped.'; } else ear(k); };
+// Speaks up only when a word that carries meaning is missing from the sign.
+const SMALL = /^(a|an|the|at|on|in|to|of|for|and|or|is|are|be|you|your|we|our|this|that|it|any|please)$/i;
 function checkSign() {
-  const { words } = S.result, off = notOnSign(words, $('sign').value), k = off.filter(Boolean).length;
-  $('full').replaceChildren(...words.flatMap((w, i) => [off[i] ? el('mark', { textContent: w.word }) : w.word, ' ']));
-  $('sign-check').textContent = k ? `Marked: ${k === 1 ? '1 word that was' : `${k} words that were`} lost in the listening and ${k === 1 ? 'is' : 'are'} not on the sign. This compares words, not meaning.` : 'Every word that was lost in the listening is on the sign. This compares words, not meaning.';
+  const off = notOnSign(S.result.words, $('sign').value), miss = S.result.words.filter((_, i) => off[i]).map(w => w.word.replace(/[.,!?;:]+$/, '')).filter(w => !SMALL.test(w));
+  $('sign-check').textContent = miss.length ? `Not on the sign: ${miss.map(w => `“${w}”`).join(', ')}.` : '';
 }
 $('sign').oninput = checkSign;
+$('to-sign').onclick = async () => {
+  press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => sea.set(i, 'up', true)); sea.calm(.1); document.body.dataset.view = 'whole';
+  await wait(still ? 0 : 1500); go('sign'); S.result.words.forEach((_, i) => sea.set(i, 'off')); $('sign-h').focus({ preventScroll: true });
+};
+$('restart').onclick = () => show(S);
+$('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
+for (const k of ['own', 'trust']) $('open-' + k).onclick = () => { if (view === 'play') listen(); $(k).showModal(); };
+for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
-const beforeOpts = () => ({ btn: $('play-before'), idle: 'Listen again', state: $('sound-state'), canvas: $('strip-before'), strip: S.result.strip.before });
-$('play-before').onclick = async () => { const mine = S; if (await playWhich('before', beforeOpts()) && mine === S) ask(); };
-$('read-gaps').onclick = () => { const g = $('gaps'); g.hidden = !g.hidden; $('read-gaps').setAttribute('aria-expanded', String(!g.hidden)); if (!g.hidden) ask(); };
-$('give-up').onclick = async () => reveal(null, await S.question);
-$('skip-question').onclick = () => { $('waiting').hidden = true; reveal(null, { message: 'You went on without a question.' }); };
-for (const [id, which] of [['hear-loss', 'before'], ['hear-young', 'normal']])
-  $(id).onclick = () => playWhich(which, { btn: $(id), idle: 'Hear this one', state: $('board-note') });
-new ResizeObserver(() => { if (!playing()) redraw(); }).observe(document.querySelector('main'));
-
-async function start() {
-  try {
-    const list = await (await fetch('/samples/index.json')).json();
-    mountTrust($('trust-body'), list);
-    const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });
-    if (list.length > 1) $('picker').replaceChildren(...list.map(m => { const b = el('button', { type: 'button', textContent: m.title, onclick: async () => { try { show(await load(m)); } catch { $('sound-state').textContent = 'That announcement did not load. Try again.'; } } }); b.dataset.id = m.id; return b; }));
-    await show(await load(list[0]));
-  } catch { $('play-before').disabled = $('read-gaps').disabled = true; $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own below.'; }
+export async function show(item) {
+  stop(); press++; byHand = false; Q = null; $('own').close();
+  S = { ...item, buffers: {}, answered: false };
+  for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
+  $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result).catch(() => null); buffer('before').catch(() => {}); opening();
 }
-mountOwn(show, () => { if (S?.id === 'own') { stop(); for (const id of ['act', 'reveal', 'sign-wrap', 'waiting']) $(id).hidden = true; } });
-mountTrust($('trust-body'));
+async function start() {
+  await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});
+  try { sea = scene($('water'), $('lettering'), { still }); } catch (e) { console.warn(e.message); sea = nothing; document.body.classList.add('plain'); }
+  new ResizeObserver(measure).observe($('space'));
+  mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); S.answered = false; opening(); } }); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
+  try {
+    const list = await (await fetch('/samples/index.json')).json(); mountTrust($('trust-body'), list);
+    const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });
+    $('picker').replaceChildren(...list.map(m => { const b = el('button', { type: 'button', className: 'second', textContent: m.title, onclick: async () => { try { show(await load(m)); } catch { $('own-error').textContent = 'That announcement did not load. Try again.'; } } }); b.dataset.id = m.id; return b; }));
+    show(await load(list[0]));
+  } catch { opening(); $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own.'; }
+}
 start();

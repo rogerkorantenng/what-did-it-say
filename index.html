@@ -5,85 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Did It Say?</title>
 <meta name="description" content="Hear an announcement roughly as someone with hearing loss might, act on it, then see which words went missing.">
-<meta name="theme-color" content="#0a4a37">
+<meta name="theme-color" content="#0b1c26">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
-<a class="skip" href="#listen">Skip to the announcement</a>
-<header class="canopy">
-  <h1 class="nameboard">What Did It Say?</h1>
-  <nav aria-label="Page">
-    <a href="#own">Use your own</a>
-    <a href="#trust">Can I trust this?</a>
-  </nav>
+<canvas id="water" aria-hidden="true"></canvas>
+<svg id="ferry" viewBox="0 0 440 104" aria-hidden="true"><defs><linearGradient id="fh" x2="1"><stop stop-color="#2a1714"/><stop offset=".6" stop-color="#5b2c1b"/><stop offset="1" stop-color="#a3512a"/></linearGradient><linearGradient id="fd" x2="1"><stop stop-color="#241512"/><stop offset="1" stop-color="#7e3d22"/></linearGradient></defs>
+<path fill="#0b1016" d="M4 82h432l-16 22H20z"/><path fill="url(#fh)" d="M2 70h436l-5 13H7z"/><path fill="url(#fd)" d="M18 53h404v18H18z"/><path fill="url(#fh)" d="M14 51h412v3H14z"/><path fill="url(#fd)" d="M40 36h360v16H40z"/><path fill="url(#fh)" d="M34 34h372v3H34z"/>
+<path fill="url(#fd)" d="M58 22h30l3 13H54zM352 22h30l4 13h-37z"/><path fill="url(#fh)" d="M54 19h38v3.500H54zM348 19h38v3.500h-38z"/><path fill="#17181d" d="M196 12h48l5 23h-58z"/><path fill="url(#fh)" d="M196 12h48l1.500 7h-51z"/>
+<path fill="#1b1c22" d="M72 3h2v17h-2zM366 3h2v17h-2zM120 26h22v9h-22zM298 26h22v9h-22zM40 29h360v1H40zM60 29h1v6h-1zM100 29h1v6h-1zM160 29h1v6h-1zM280 29h1v6h-1zM340 29h1v6h-1z"/>
+<g fill="#ffc978"><path d="M28 57h7v8h-7z"/><path d="M39 57h7v8h-7z"/><path d="M50 57h7v8h-7z"/><path d="M61 57h7v8h-7z"/><path d="M72 57h7v8h-7z"/><path d="M83 57h7v8h-7z"/><path d="M94 57h7v8h-7z"/><path d="M105 57h7v8h-7z"/><path d="M116 57h7v8h-7z"/><path d="M127 57h7v8h-7z"/><path d="M138 57h7v8h-7z"/><path d="M149 57h7v8h-7z"/><path d="M160 57h7v8h-7z"/><path d="M171 57h7v8h-7z"/><path d="M182 57h7v8h-7z"/><path d="M193 57h7v8h-7z"/><path d="M204 57h7v8h-7z"/><path d="M215 57h7v8h-7z"/><path d="M226 57h7v8h-7z"/><path d="M237 57h7v8h-7z"/><path d="M248 57h7v8h-7z"/><path d="M259 57h7v8h-7z"/><path d="M270 57h7v8h-7z"/><path d="M281 57h7v8h-7z"/><path d="M292 57h7v8h-7z"/><path d="M303 57h7v8h-7z"/><path d="M314 57h7v8h-7z"/><path d="M325 57h7v8h-7z"/><path d="M336 57h7v8h-7z"/><path d="M347 57h7v8h-7z"/><path d="M358 57h7v8h-7z"/><path d="M369 57h7v8h-7z"/><path d="M380 57h7v8h-7z"/><path d="M391 57h7v8h-7z"/><path d="M402 57h7v8h-7z"/><path d="M413 57h7v8h-7z"/></g><g fill="#ffbe6a" opacity=".85"><path d="M48 40h5v7h-5z"/><path d="M57 40h5v7h-5z"/><path d="M66 40h5v7h-5z"/><path d="M75 40h5v7h-5z"/><path d="M84 40h5v7h-5z"/><path d="M93 40h5v7h-5z"/><path d="M102 40h5v7h-5z"/><path d="M111 40h5v7h-5z"/><path d="M120 40h5v7h-5z"/><path d="M129 40h5v7h-5z"/><path d="M138 40h5v7h-5z"/><path d="M147 40h5v7h-5z"/><path d="M156 40h5v7h-5z"/><path d="M165 40h5v7h-5z"/><path d="M174 40h5v7h-5z"/><path d="M183 40h5v7h-5z"/><path d="M192 40h5v7h-5z"/><path d="M201 40h5v7h-5z"/><path d="M210 40h5v7h-5z"/><path d="M219 40h5v7h-5z"/><path d="M228 40h5v7h-5z"/><path d="M237 40h5v7h-5z"/><path d="M246 40h5v7h-5z"/><path d="M255 40h5v7h-5z"/><path d="M264 40h5v7h-5z"/><path d="M273 40h5v7h-5z"/><path d="M282 40h5v7h-5z"/><path d="M291 40h5v7h-5z"/><path d="M300 40h5v7h-5z"/><path d="M309 40h5v7h-5z"/><path d="M318 40h5v7h-5z"/><path d="M327 40h5v7h-5z"/><path d="M336 40h5v7h-5z"/><path d="M345 40h5v7h-5z"/><path d="M354 40h5v7h-5z"/><path d="M363 40h5v7h-5z"/><path d="M372 40h5v7h-5z"/><path d="M381 40h5v7h-5z"/><path d="M390 40h5v7h-5z"/></g><g fill="#ffe2b4"><path d="M61 25h24v5H61zM355 25h24v5h-24z"/></g></svg>
+<canvas id="lettering" aria-hidden="true"></canvas>
+<div id="notes" aria-hidden="true"></div>
+<a class="skip" href="#dock">Skip to the announcement</a>
+<header>
+  <p class="name">What Did It Say?</p>
+  <nav aria-label="Page"><button type="button" id="open-own">Your own</button><button type="button" id="open-trust">About</button></nav>
 </header>
-
 <p id="live" class="sr" role="status"></p>
 <main>
-<div id="stage">
-<section id="listen" aria-labelledby="listen-h">
-  <div class="intro">
-    <h2 id="listen-h">Catch this announcement with someone else’s hearing.</h2>
-    <p id="who"></p>
+    <p id="sentence" class="sr"></p>
+  <div id="space"><h1 id="line"><span>Your ferry is making an announcement.</span> <b id="big">Did you catch it?</b></h1></div>
+  <div id="dock" tabindex="-1">
+    <div class="edge" aria-hidden="true"><i id="rail"></i></div>
+    <section id="listen" aria-label="The announcement">
+      <p id="cue" class="cue" hidden>Listen for what you’re told.</p>
+      <button id="play" class="main big" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Listen</span></button>
+      <button id="read" class="second" type="button">Read instead</button>
+      <p id="sound-state" class="error" role="alert"></p>
+    </section>
+    <section id="act" aria-labelledby="act-h" hidden>
+      <h2 id="act-h" tabindex="-1"></h2>
+      <div id="choices"></div>
+      <button id="give-up" class="plate unsure" type="button">I couldn’t tell</button>
+      <p class="less"><button id="again" class="text" type="button">Listen again</button></p>
+    </section>
+    <section id="reveal" aria-labelledby="reveal-h" hidden>
+      <h2 id="reveal-h" tabindex="-1"></h2>
+      <div class="row">
+      <div class="ears" role="group" aria-label="Hear the same announcement with">
+        <button id="ear-before" type="button" aria-pressed="false"><b>Hearing loss</b><span id="loss-count"></span></button>
+        <button id="ear-normal" type="button" aria-pressed="false"><b>Young hearing</b><span id="young-count"></span></button>
+      </div>
+      <button id="to-sign" class="main" type="button">See it written down</button>
+      </div>
+
+    </section>
+    <section id="sign-wrap" aria-labelledby="sign-h" hidden>
+      <h2 id="sign-h" class="sr" tabindex="-1">The announcement as a sign</h2>
+      <div class="post"><label for="sign" class="sr">A short sign. You can change the words.</label>
+      <textarea id="sign" rows="3" maxlength="600" spellcheck="false" aria-describedby="sign-check"></textarea></div>
+      <p id="sign-check"></p>
+      <button id="restart" class="second" type="button">Start again</button>
+    </section>
+    <p class="approx">Approximate simulation, not a hearing test.</p>
   </div>
+</main>
+<dialog id="own" aria-labelledby="own-h">
+  <button class="shut" type="button" data-shut>Close</button>
   <div id="picker" class="picker" role="group" aria-label="Choose an announcement"></div>
-  <div class="ways">
-    <button id="play-before" data-first="Listen" class="play" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Listen</span></button>
-    <button id="read-gaps" class="plain" type="button" aria-expanded="false" aria-controls="gaps">Read it with the gaps</button>
-    <p id="sound-state" class="sound-state">Sound is off until you press Listen.</p>
-  </div>
-  <div class="strip-wrap"><canvas id="strip-before" class="strip" role="img"></canvas></div>
-  <p class="key"><span class="pair"><span class="k raised" aria-hidden="true"></span>Sound that gets through</span> <span class="pair"><span class="k worn" aria-hidden="true"></span>Sound that was spoken but is lost</span> <span class="soft">Low notes at the bottom, high at the top.</span></p>
-  <div id="gaps" class="gaps" hidden></div>
-  <p class="soft approx">This is an approximate simulation, not a hearing test. Where you read it with the gaps, the words in quotes are a speech model’s guess at the sound.</p>
-</section>
-
-<section id="waiting" hidden>
-  <p class="wait">Writing a question about this announcement.</p>
-  <button id="skip-question" class="plain" type="button">Go on without it</button>
-</section>
-
-<section id="act" aria-labelledby="act-h" hidden>
-  <h2 id="act-h" tabindex="-1"></h2>
-  <div id="choices" class="choices"></div>
-  <button id="give-up" class="plain" type="button">I couldn’t tell</button>
-</section>
-
-<section id="reveal" aria-labelledby="reveal-h" hidden>
-  <h2 id="reveal-h" tabindex="-1"></h2>
-  <p id="reveal-sub"></p>
-  <p id="match" class="error" hidden></p>
-  <div class="boards">
-    <div class="board" id="board-loss">
-      <h3 id="board-loss-h"></h3>
-      <p class="board-ways"><button id="hear-loss" class="plain" type="button" aria-describedby="board-loss-h"><span class="label">Hear this one</span></button> <span id="loss-count"></span></p>
-      <p id="board-words" class="board-words"></p>
-    </div>
-    <div class="board young" id="board-young">
-      <h3 id="board-young-h">Typical young hearing, same place, same noise</h3>
-      <p class="board-ways"><button id="hear-young" class="plain" type="button" aria-describedby="board-young-h"><span class="label">Hear this one</span></button> <span id="young-count"></span></p>
-      <p id="young-words" class="board-words"></p>
-    </div>
-  </div>
-  <p id="noise-alone" class="wrote"></p>
-  <p id="wrote"></p>
-  <p id="many"></p>
-  <p id="board-note" class="soft"></p>
-</section>
-
-<section id="sign-wrap" aria-labelledby="sign-h" hidden>
-  <h2 id="sign-h">Written down, all of it is there to read.</h2>
-  <label for="sign">A short sign. You can change the words.</label>
-  <textarea id="sign" class="sign" rows="3" maxlength="600" spellcheck="false" aria-describedby="sign-check"></textarea>
-  <h3>The full wording</h3>
-  <p id="full" class="full"></p>
-  <p id="sign-check"></p>
-  <p id="sign-note" class="soft"></p>
-</section>
-
-</div>
-
-<section id="own" aria-labelledby="own-h">
   <h2 id="own-h">Try an announcement of your own.</h2>
   <p>Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 90 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.</p>
   <form id="own-form">
@@ -116,13 +96,13 @@
     <textarea id="typed" rows="3" maxlength="600" aria-labelledby="confirm-h"></textarea>
     <button id="confirmed" class="go" type="submit">Yes, these are the words</button>
   </form>
-</section>
-
-<section id="trust" aria-labelledby="trust-h">
+</dialog>
+<dialog id="trust" aria-labelledby="trust-h">
+  <button class="shut" type="button" data-shut>Close</button>
   <h2 id="trust-h">Can I trust this?</h2>
+  <p id="many"></p>
   <div id="trust-body"></div>
-</section>
-</main>
+</dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
