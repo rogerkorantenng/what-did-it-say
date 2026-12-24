@@ -41,7 +41,7 @@ test('the line about the answer comes from the lost phrase', () => {
 test('repeat listens are reported for the words the answer rests on', () => {
   const x = [w('use', true, true), w('the', true, true), w('lifts.', true, true)];
   const l = { draws: 20, shown: 1, loss: [12, 4, 20], young: [0, 0, 3], middleLoss: 2, middleYoung: 0, nearlyAll: 9 };
-  assert.equal(manyListens(x, l, 'Lifts'), 'This is pair 1 of 20, each with fresh noise. We show it because the simulated hearing loss cost a middling number of words. Over all 20, “lifts” was lost 20 times with the hearing loss and 3 times without it. In 9 of them the model caught almost nothing with the hearing loss.');
+  assert.equal(manyListens(x, l, 'Lifts'), 'We played it to the model 20 times each way, with fresh noise every time. This is a typical one. Over all 20, “lifts” was lost 20 times with the hearing loss and 3 times without it. In 9 of them the model caught almost nothing with the hearing loss.');
   assert.match(manyListens(x, l, ''), /2 of 3 words lost with the hearing loss and 0 without/);
   assert.match(manyListens(x, undefined, 'Lifts'), /can come out differently/);
 });

@@ -133,7 +133,7 @@ function reveal(choice, q) {
   }
   $('give-up').hidden = true;
   $('reveal-h').textContent = !asked ? (result.transcriptSource === 'confirmed' ? 'The words you confirmed.' : 'The whole announcement.') : right ? `Yes: “${q.answer}”.` : choice ? `The answer is “${q.answer}”. You chose “${choice}”.` : `The answer is “${q.answer}”.`;
-  $('reveal-sub').textContent = asked ? answerLine(result.words, q.answer) : q?.reason === 'live-off' ? '' : q?.message || '';
+  $('reveal-sub').textContent = asked ? answerLine(result.words, q.answer) : ['live-off', 'nothing-to-act-on'].includes(q?.reason) ? '' : q?.message || '';
   board($('board-words'), 'before'); board($('young-words'), 'normal');
   $('board-loss-h').textContent = `${SHORT[result.settings.hearing]}, ${PLACES[result.settings.room]}`;
   $('loss-count').textContent = `${lost.length} of ${result.words.length} words lost`;
@@ -141,7 +141,7 @@ function reveal(choice, q) {
   $('match').textContent = (result.notes || []).find(t => t.startsWith('The typed words')) || ''; $('match').hidden = !$('match').textContent;
   $('noise-alone').textContent = noiseAlone(result.words);
   $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
-  $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not something a person with hearing loss reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.`;
+  $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not a person’s. Press any part to hear how it sounded.`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('reveal').hidden = false;
   $('sign').value = q?.sign || result.transcript; $('sign-wrap').hidden = false;

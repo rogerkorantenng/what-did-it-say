@@ -52,8 +52,8 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 export function manyListens(words, l, answer) {
   if (!l) return 'This is one listen. A hard recording can come out differently each time.';
   const want = new Set(bare(answer || '').map(x => x.replace(/s$/, '')));
-  const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), loss: l.loss[i], young: l.young[i] })).filter(x => bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
-  const head = `This is pair ${l.shown} of ${l.draws}, each with fresh noise. We show it because the simulated hearing loss cost a middling number of words. `;
+  const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), loss: l.loss[i], young: l.young[i], lost: w.before.lost })).filter(x => x.lost && bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
+  const head = `We played it to the model ${l.draws} times each way, with fresh noise every time. This is a typical one. `;
   const main = hit.length ? `Over all ${l.draws}, ${list(hit.map(x => `“${x.t}” was lost ${n(x.loss, 'time')} with the hearing loss and ${n(x.young, 'time')} without it`))}.` : `Over all ${l.draws}, the middle result was ${l.middleLoss} of ${words.length} words lost with the hearing loss and ${l.middleYoung} without it.`;
   return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them the model caught almost nothing with the hearing loss.` : '');
 }
