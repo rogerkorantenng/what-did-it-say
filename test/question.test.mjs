@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import Anthropic from '@anthropic-ai/sdk';
-import { answerCameThrough, check, lostNegatives, lostNumbers, unsupported } from '../server/check.mjs';
+import { answerCameThrough, answerGivenAway, check, lostNegatives, lostNumbers, unsupported } from '../server/check.mjs';
 import { makeServer } from '../server/index.mjs';
 import { findSaved, inOrder, limiter, liveIsOn, makeHandler, readInput } from '../server/question.mjs';
 import { contains, normalise } from '../server/words.mjs';
@@ -77,6 +77,18 @@ test('the answer must rest on a lost word when any choice does', () => {
   assert.equal(answerCameThrough({ about: 'Please', choices: ['Exit staircase', 'Main doors'], answer: 'Exit staircase' }, E, lost), false);
   const bus = 'The last bus is at quarter to eleven.';
   assert.equal(answerCameThrough({ about: 'quarter to eleven', choices: ['10:45', '7:45'], answer: '10:45' }, bus, [{ word: 'eleven.', lost: true }]), false);
+});
+
+test('a word that came through must not single out the answer', () => {
+  const F = 'Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.';
+  const lost = ['life', 'ferry.', 'marked', 'lockers', 'bins'].map((word) => ({ word, lost: true, heardAs: null }));
+  const away = (answer, others, l = lost, t = F) => answerGivenAway({ answer, choices: [answer, ...others] }, t, l);
+  assert.deepEqual(away('Life jackets', ['Lifebuoys', 'Fire extinguishers']), ['jackets']);
+  assert.deepEqual(away('Life jackets', ['Light jackets', 'Warm jackets']), []);
+  assert.deepEqual(away('Marked lockers and bins', ['Engine room', 'Upper deck']), []);
+  assert.deepEqual(away('Cabin walls', ['Upper deck']), []); // nothing in it was lost: the earlier rule covers this
+  assert.deepEqual(away('15', ['5', '50'], W, T), []);
+  assert.deepEqual(away('Platform 15', ['Gate 5'], W, T), ['platform']);
 });
 
 test('what the browser sends is checked and trimmed', () => {

@@ -1,6 +1,6 @@
 // Code checks on every reply, live or saved. The model writes; this decides
 // whether the page may show it.
-import { contains, normalise, numbersIn, sameNumber, tokens } from './words.mjs';
+import { contains, isNumber, normalise, numbersIn, sameNumber, tokens } from './words.mjs';
 
 // Ordinary words a sign may use even if the speaker did not say them.
 // Any other word with a capital letter counts as a name and must have been said.
@@ -78,6 +78,21 @@ export function answerCameThrough({ choices, answer, about }, transcript, words)
   return !rests(answer) && (rests(about ?? '') || choices.some(rests));
 }
 
+/**
+ * Words of the answer that came through and that no other choice has. If "jackets" was heard
+ * and only one choice says "jackets", missing "life" does not matter. Applies when the answer
+ * rests on a lost word; with nothing important lost, every answer came through.
+ */
+export function answerGivenAway({ choices, answer }, transcript, words) {
+  const count = (list) => { const m = new Map(); for (const t of list) m.set(stem(t), (m.get(stem(t)) ?? 0) + 1); return m; };
+  const gone = count(words.filter((w) => w.lost).flatMap((w) => tokens(w.word))), all = count(tokens(transcript));
+  const said = spoken(transcript, answer).filter((t) => (t.length > 2 || isNumber(t)) && !FILLER.has(t) && !PLAIN.has(t));
+  const through = said.filter((t) => (all.get(stem(t)) ?? 0) > (gone.get(stem(t)) ?? 0));
+  if (through.length === said.length) return [];
+  const others = new Set(choices.filter((c) => c !== answer).flatMap((c) => [...tokens(c), ...spoken(transcript, c)]).map(stem));
+  return through.filter((t) => !others.has(stem(t)));
+}
+
 /** The words that were said for a phrase, so "10:45" gives "quarter to eleven". */
 export function spoken(transcript, phrase) {
   const w = transcript.split(/\s+/);
@@ -110,6 +125,7 @@ export function check(reply, transcript, words = []) {
   if (!choices.includes(answer)) p.push(bad('answer-not-a-choice', answer));
   if (!contains(transcript, answer)) p.push(bad('answer-not-said', answer));
   if (answerCameThrough(reply, transcript, words)) p.push(bad('answer-came-through', answer));
+  for (const w of answerGivenAway(reply, transcript, words)) p.push(bad('answer-given-away', w));
   if (contains(question, answer)) p.push(bad('question-gives-answer', answer));
   for (const f of unsupported(sign, transcript)) p.push(bad('sign-not-said', f));
   for (const n of lostNegatives(sign, transcript)) p.push(bad('sign-lost-negative', n));

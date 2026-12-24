@@ -51,6 +51,7 @@ const FIX = {
   'choices-repeat': 'Two choices meant the same thing.',
   'choices-count': 'Give 2 to 4 choices.',
   'answer-came-through': 'The answer must be something that was lost, not something that came through. Ask about the lost word.',
+  'answer-given-away': 'A word of the answer came through, and no other choice has it, so the answer can be picked without the lost word. Ask about something that was lost completely, or put that word in every choice.',
   'sign-not-said': '"sign" had a name, number, time or "am"/"pm" that is not in the announcement.',
   'sign-lacks-answer': '"sign" must include the answer, in the same words.',
   'sign-lost-negative': '"sign" lost a "not", "no" or "never" that is in the announcement. Keep it, about the same thing.',
