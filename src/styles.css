@@ -180,3 +180,6 @@ main{overflow:clip}
 @media(max-width:700px){#dock{box-shadow:0 -4px 14px #020a0f80}}
 /* Short phones: the opening words stay below the ferry */
 @media(max-width:700px) and (max-height:760px){#line{font-size:min(52px,13.4vw);padding-bottom:12px}}
+/* The ferry steps out where there is no room for it: behind the low wall of a short window, and behind running text on a short phone */
+@media(max-height:799px){[data-view=sign] #ferry,body:has(dialog.wall[open]) #ferry{opacity:0}}
+@media(max-height:760px) and (max-width:700px){.flat #ferry{opacity:0}}
