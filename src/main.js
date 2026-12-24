@@ -105,7 +105,7 @@ async function answer(choice) {
   $('reveal-h').textContent = !asked ? 'Here is what went missing.' : right ? 'Yes. Here is what you were missing.' : `It was “${q.answer}”.`;
   $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
-  $('beside').textContent = noiseAlone(result.words); $('many').textContent = manyListens(result.words, S.listens, q?.answer);
+  $('beside').textContent = noiseAlone(result.words, result.settings.room); $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('sign').value = q?.sign || result.transcript; checkSign();
   go('compare'); $('reveal-h').focus({ preventScroll: true });
   ear('before', true); await wait(2600); if (view !== 'compare' || byHand || mine !== S) return;
@@ -143,7 +143,7 @@ async function start() {
   await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});
   try { sea = scene($('water'), $('lettering'), { still }); } catch (e) { console.warn(e.message); sea = nothing; document.body.classList.add('plain'); }
   new ResizeObserver(measure).observe($('space'));
-  mountOwn(show); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
+  mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); } }); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
   try {
     const list = await (await fetch('/samples/index.json')).json(); mountTrust($('trust-body'), list);
     const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });

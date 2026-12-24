@@ -54,13 +54,15 @@ export function manyListens(words, l, answer) {
   const want = new Set(bare(answer || '').map(x => x.replace(/s$/, '')));
   const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), loss: l.loss[i], young: l.young[i], lost: w.before.lost })).filter(x => x.lost && bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
   const head = `We played it to the model ${l.draws} times each way, with fresh noise every time. This is a typical one. `;
-  const main = hit.length ? `Over all ${l.draws}, ${list(hit.map(x => `“${x.t}” was lost ${n(x.loss, 'time')} with the hearing loss and ${n(x.young, 'time')} without it`))}.` : `Over all ${l.draws}, the middle result was ${l.middleLoss} of ${words.length} words lost with the hearing loss and ${l.middleYoung} without it.`;
+  const main = hit.length ? `Over all ${l.draws}, ${list(hit.map(x => `“${x.t}” was lost ${n(x.loss, 'time')} with the hearing loss and ${n(x.young, 'time')} without it`))}.` : `Over all ${l.draws}, the middle result was about ${l.middleLoss} of ${words.length} words lost with the hearing loss and ${l.middleYoung} without it.`;
   return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them the model caught almost nothing with the hearing loss.` : '');
 }
 
 // How much of the loss is the noise, and how much the hearing setting adds.
-export function noiseAlone(words) {
+export function noiseAlone(words, room = 'busy') {
   const a = lostWords(words, 'normal').length, b = lostWords(words, 'before').length;
+  // Nothing is added in a quiet place, so noise cannot be blamed there.
+  if (room === 'quiet') return b > a ? `${a ? `The speech model missed ${n(a, 'word')} even with typical young hearing.` : 'With typical young hearing nothing was lost.'} The simulated hearing loss cost ${a ? `${b - a} more` : n(b, 'word')}.` : 'Here the simulated hearing loss did no extra harm.';
   if (b > a) return a ? `The noise alone cost ${n(a, 'word')}. The simulated hearing loss cost ${b - a} more.` : `The noise alone cost nothing. The simulated hearing loss cost ${n(b, 'word')}.`;
   if (b === a) return a ? `Both lost ${n(a, 'word')}, so here the noise did the damage, not the hearing loss.` : 'Neither lost a word here.';
   return `Here the simulated hearing loss did no extra harm: ${n(b, 'word')} lost with it and ${a} without it. The noise did the damage.`;

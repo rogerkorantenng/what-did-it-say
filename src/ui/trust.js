@@ -9,7 +9,7 @@ export function mountTrust(root, samples = []) {
 <div class="trust-cols">
 <div>
   <h3>Is it the noise, or the hearing loss?</h3>
-  <p>Both take words away, so we measured them apart. We played ${clips} real announcements to Whisper 20 times each way, always in the same noise.</p>
+  <p>Both take words away, so we measured them apart. We played ${clips} real announcements to Whisper 20 times each way. Each time, both kinds of hearing got the same noise.</p>
   <p class="line"><b>${n(one.young)} in 100</b> words reached Whisper with typical young hearing.</p>
   <p class="line"><b>${n(one.loss)} in 100</b> reached it with the simulated hearing loss.</p>
   <p>So in our simulation the hearing loss took ${n(added.points)} more of every 100 words from Whisper than the noise alone, with a likely range of ${n(added.by_recording[0])} to ${n(added.by_recording[1])}.</p>
@@ -23,7 +23,7 @@ export function mountTrust(root, samples = []) {
 <div>
   <h3>What you are hearing</h3>
   <p>An approximate simulation, not a hearing test or medical advice. Sounds that would be too soft to hear are covered with noise. How soft is too soft comes from real hearing tests in a US health survey.</p>
-  <p>Both listeners stand in the same place: the same recording at the same volume, with the same background noise, 6 decibels softer than the voice. Only the hearing changes.</p>
+  <p>Both listeners stand in the same place: the same recording with the same background noise, 6 decibels softer than the voice. Only the hearing changes. The page plays both to you at one comfortable loudness.</p>
   <h3>How we chose the example</h3>
   <p>We played 26 real announcements 20 times each, with and without the hearing loss, and a rule written beforehand picked the one that opens the page.</p>
   <h3>Who does what</h3>

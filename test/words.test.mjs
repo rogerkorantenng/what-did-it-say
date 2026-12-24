@@ -62,3 +62,9 @@ test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
     [{ gap: false, text: 'to platform' }, { gap: true, count: 2, heardAs: 'fifty' }, { gap: false, text: 'Leeds' }]);
 });
+
+test('in a quiet place the noise is not blamed', () => {
+  const w = (l, y) => ({ word: 'x', start: 0, end: 1, before: { lost: l, heardAs: null }, normal: { lost: y, heardAs: null } });
+  assert.doesNotMatch(noiseAlone([w(true, true), w(true, false)], 'quiet'), /noise/i);
+  assert.match(noiseAlone([w(true, true), w(true, false)], 'quiet'), /missed 1 word .* cost 1 more/);
+});

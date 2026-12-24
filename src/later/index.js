@@ -17,7 +17,7 @@ export function enter(name) {
   const was = document.querySelector('dialog.later[open]');
   if (!was) { from = document.activeElement; app.stop(); }
   was?.classList.add('moving'); was?.close(); was?.classList.remove('moving');
-  document.body.classList.add('away'); app.sea.calm(.14); app.sea.dim(.5);
+  document.body.classList.add('away'); app.sea?.calm(.14); app.sea?.dim(.5);
   room.showModal(); room.querySelector('.stage').scrollTop = 0; room.querySelector('h2')?.focus({ preventScroll: true });
   room.dispatchEvent(new Event('enter'));
 }
