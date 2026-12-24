@@ -8,10 +8,10 @@ export function mountTrust(root, samples = []) {
 <div class="trust-cols">
 <div>
   <h3>Is it the noise, or the hearing loss?</h3>
-  <p>In our simulation, mostly the hearing loss. We played ${clips} real announcements to the speech model 20 times each way, always in the same noise.</p>
-  <p class="line"><b>${n(kept.noise_only)} in 100</b> words came through with typical young hearing.</p>
-  <p class="line"><b>${n(kept.noise_and_hearing_loss)} in 100</b> came through with the simulated hearing loss.</p>
-  <p>The hearing loss took ${n(added.points)} more of every 100 words than the noise alone, with a likely range of ${n(added.by_recording[0])} to ${n(added.by_recording[1])}.</p>
+  <p>Both take words away, so we measured them apart. We played ${clips} real announcements to Whisper 20 times each way, always in the same noise.</p>
+  <p class="line"><b>${n(kept.noise_only)} in 100</b> words reached Whisper with typical young hearing.</p>
+  <p class="line"><b>${n(kept.noise_and_hearing_loss)} in 100</b> reached it with the simulated hearing loss.</p>
+  <p>So in our simulation the hearing loss took ${n(added.points)} more of every 100 words from Whisper than the noise alone, with a likely range of ${n(added.by_recording[0])} to ${n(added.by_recording[1])}.</p>
   <h3>Does a speech model miss the words people miss?</h3>
   <p>Mostly. We compared the model used here, Whisper, with ${v('listeners')} people with hearing loss. They wore hearing aids and repeated ${v('recordings')} recorded sentences played in noise.</p>
   <p class="line"><b>${v('missed_when_whisper_missed_percent')} in 100</b> words the model missed were missed by the listener too.</p>
