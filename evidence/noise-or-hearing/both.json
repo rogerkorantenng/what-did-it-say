@@ -1,0 +1,36 @@
+{
+ "clips": 27,
+ "listens_per_setting": 540,
+ "words_kept_percent": {
+  "whisper": {
+   "untouched": 88.97,
+   "young": 71.47,
+   "loss": 30.19,
+   "more_lost": 41.28,
+   "more_lost_range95_by_recording": [
+    30.93,
+    51
+   ],
+   "clips_where_loss_took_more": 27,
+   "empty_listens": {
+    "young": 16,
+    "loss": 198
+   }
+  },
+  "second_model": {
+   "untouched": 76.51,
+   "young": 55.94,
+   "loss": 39.82,
+   "more_lost": 16.12,
+   "more_lost_range95_by_recording": [
+    10.3,
+    22.15
+   ],
+   "clips_where_loss_took_more": 27,
+   "empty_listens": {
+    "young": 0,
+    "loss": 6
+   }
+  }
+ }
+}
