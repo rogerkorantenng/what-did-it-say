@@ -1,8 +1,16 @@
 # What Did It Say?
 
-A ferry announcement says "At no time are you allowed to leave any personal belongings unattended on the ferry." In a busy place, with typical young hearing, a speech model catches nearly all of it. With a simulated hearing loss, in the same noise, it writes "leave any personal warnings on a ten-minute lockdown."
+An announcement on a ferry is said once, over the engines, and then it is gone. This page lets someone who hears well find out what that is like when some of the words do not arrive, and then shows the same message written down.
 
-This page lets you hear a real announcement roughly as someone with hearing loss might, and asks you to act on it. Then it puts two listeners side by side, in the same place and the same noise, and shows which words each one lost. It ends with the announcement written down: a short sign you can edit, with the full wording under it. The page names the lost words that are not on the sign, and asks you to check any number or “not” that is missing. All 27 announcements from our tests can be explored too.
+Try it: https://what-did-it-say.vercel.app
+
+1. **Listen.** A real Staten Island Ferry safety message plays through an approximate simulation of hearing loss, in the noise of a busy place. "Read instead" goes through the same steps without sound.
+2. **Answer.** "What were you told not to leave on the ferry?"
+3. **See what was lost.** The wording appears on the water: "At no time are you allowed to leave any personal belongings unattended on the ferry." The words a speech model lost lie under the surface, with what it wrote in their place: "warnings" for "belongings", "a ten-minute lockdown" for "the ferry".
+4. **Hear it with young hearing.** The same announcement plays in the same noise, and the words rise.
+5. **See it written down.** A short sign you can change or print, with the full wording under it. The page names the lost words that are not on the sign, and asks you to check any number or “not” that is missing.
+
+"Another announcement" goes through ten, and nine of them have a question. "All 27" lists every announcement from our tests.
 
 You can also record or upload an announcement of your own. You confirm the wording first, and the recording never leaves your device.
 
