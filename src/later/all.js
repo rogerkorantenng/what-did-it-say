@@ -15,7 +15,7 @@ export function mountAll() {
   function build(d) {
     if (built) return; built = true;
     say.textContent = `${d.clips.length} real announcements, each played ${d.clips[0].draws} times to a speech model. Press one to read and hear it.`;
-    for (const b of ears.children) b.lastChild.textContent = `${Math.round(d.all.whisper[b.dataset.who])} in 100 words caught`;
+    for (const b of ears.children) b.lastChild.replaceChildren(`${Math.round(d.all.whisper[b.dataset.who])} in 100`, el('span', { className: 'unit', textContent: ' words' }), ' caught');
     for (const c of d.clips) {
       const words = c.words.map((w, i) => { const s = el('span', { className: 'w', textContent: w }); s.style.setProperty('--i', i); return s; });
       const share = el('b'), more = el('div', { className: 'more', hidden: true });
