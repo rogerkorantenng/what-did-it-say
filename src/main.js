@@ -46,7 +46,7 @@ function go(name) {
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
   $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
-  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open' || name === 'sign'); $('sentence').hidden = name === 'open' || name === 'sign';
+  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign';
   sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : .5);
   measure();
 }

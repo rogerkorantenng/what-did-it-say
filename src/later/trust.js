@@ -4,7 +4,7 @@ import { el, frame } from './index.js';
 export function mountTrustRoom(app) {
   const many = el('p', { id: 'many' }), body = el('div', { id: 'trust-body' }), list = el('div', { className: 'asks' });
   body.hidden = true;
-  const room = frame('trust', 'An approximate simulation, not a hearing test or medical advice.', [el('p', { className: 'say', textContent: 'The misheard words are a speech model’s, not a person’s.' }), list, body]);
+  const room = frame('trust', 'How far to trust it', [el('p', { className: 'say', textContent: 'An approximate simulation, not a hearing test or medical advice. The misheard words are a speech model’s, not a person’s.' }), list, body], null, true);
   // Every heading of the original text is a question, and what follows it is the answer.
   const build = () => {
     const parts = []; for (const n of body.querySelectorAll('h3, p, ul')) { if (n.matches('h3')) parts.push([n.textContent, []]); else if (!n.closest('ul p')) parts.at(-1)?.[1].push(n.cloneNode(true)); }

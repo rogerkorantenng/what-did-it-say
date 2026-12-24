@@ -24,8 +24,19 @@ export function mountOwnRoom(app) {
 <div class="slip"><textarea id="typed" rows="3" maxlength="600" spellcheck="false" aria-labelledby="confirm-h"></textarea></div>`;
   const error = el('p', { id: 'own-error', className: 'error' }), stopped = el('p', { id: 'own-stopped' }); error.setAttribute('role', 'alert'); stopped.setAttribute('role', 'status');
   const privacy = el('p', { className: 'privacy', textContent: 'Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 90 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.' });
-  const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, el('div', { id: 'picker', hidden: true })], [act, privacy]), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
+  const room = frame('own', HEAD.start, [form, work, confirm, stopped, error, el('div', { id: 'picker', hidden: true })], [act, privacy], true), $ = id => room.querySelector('#' + id), h = room.querySelector('h2');
 
+  // The lamp brightens with the sound that reaches the microphone.
+  const md = navigator.mediaDevices, open = md?.getUserMedia?.bind(md);
+  function meter(stream) {
+    const ctx = new AudioContext(), ear = ctx.createAnalyser(), buf = new Float32Array(ear.fftSize = 1024); ctx.createMediaStreamSource(stream).connect(ear); let level = 0;
+    (function tick() {
+      if (!stream.active) { ctx.close(); room.style.removeProperty('--level'); return; }
+      ear.getFloatTimeDomainData(buf); let sum = 0; for (const x of buf) sum += x * x;
+      level += (Math.min(1, Math.sqrt(sum / buf.length) * 7) - level) * .25; room.style.setProperty('--level', level.toFixed(3)); requestAnimationFrame(tick);
+    })();
+  }
+  $('record').addEventListener('click', () => { if (!open) return; md.getUserMedia = async want => { md.getUserMedia = open; const s = await open(want); try { meter(s); } catch {} return s; }; }, true);
   // The lamp fills as the seconds or the megabytes go by. With nothing to count it breathes.
   let step = '';
   const fill = share => { room.style.setProperty('--p', share ?? 0); if (room.classList.contains('breathe') !== (share == null)) room.classList.toggle('breathe'); };
@@ -37,7 +48,7 @@ export function mountOwnRoom(app) {
       if (small !== (rec.parentNode === act)) { small ? act.insertBefore(rec, file) : room.querySelector('.ways').append(rec); if (had) rec.focus(); } }
     if (now === 'record') fill((parseFloat($('own-have').textContent.match(/\d+/)?.[0]) || 0) / 20);
     if (now === 'work') fill($('work-bar').hasAttribute('value') ? $('work-bar').value : null);
-    if (now === 'start') fill(0);
+    if (now === 'start' || now === 'ready' || now === 'confirm') fill(0);
   }
   new MutationObserver(look).observe(room, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden', 'disabled', 'value'] });
   room.addEventListener('enter', () => { step = ''; look(); });
