@@ -100,21 +100,25 @@
      "heardAs": null
     },
     {
+     "word": "the",
+     "lost": true,
+     "heardAs": "feel"
+    },
+    {
      "word": "lifts.",
      "lost": true,
      "heardAs": "good"
     }
    ],
    "model": "claude-haiku-5-5",
-   "from": "samples-5.json",
+   "from": "evidence/question/more-replies.json",
    "reply": {
     "ask": true,
-    "about": "lifts",
-    "question": "What were you told not to use?",
+    "question": "What were you told not to use during the evacuation?",
     "choices": [
-     "Lifts",
-     "Staircase",
-     "Fire doors"
+     "Staircases",
+     "Exits",
+     "Lifts"
     ],
     "answer": "Lifts",
     "sign": "Do not use the lifts. Evacuate by nearest exit staircase. Obey fire wardens."
@@ -224,6 +228,616 @@
     "choices": [],
     "answer": "",
     "sign": ""
+   }
+  }
+ ],
+ "we operate a no smoking policy on board this includes the use of electronic and vape devices": [
+  {
+   "transcript": "We operate a no smoking policy on board. This includes the use of electronic and vape devices.",
+   "words": [
+    {
+     "word": "We",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "operate",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "a",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "no",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "smoking",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "policy",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "on",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "board.",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "This",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "includes",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "the",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "use",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "of",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "electronic",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "and",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "vape",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "devices.",
+     "lost": true,
+     "heardAs": null
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "What should you do about smoking on board?",
+    "choices": [
+     "No smoking",
+     "Smoking allowed",
+     "Smoke on deck"
+    ],
+    "answer": "No smoking",
+    "sign": "No smoking on board. Includes electronic and vape devices."
+   }
+  }
+ ],
+ "in the event of an emergency please remain calm and await instructions from the crew": [
+  {
+   "transcript": "In the event of an emergency, please remain calm and await instructions from the crew.",
+   "words": [
+    {
+     "word": "In",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "the",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "event",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "of",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "an",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "emergency,",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "please",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "remain",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "calm",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "and",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "await",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "instructions",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "from",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "the",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "crew.",
+     "lost": true,
+     "heardAs": null
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "What should you do in an emergency?",
+    "choices": [
+     "Await instructions from the crew",
+     "Go to the lifts",
+     "Leave immediately"
+    ],
+    "answer": "Await instructions from the crew",
+    "sign": "Emergency: remain calm and await instructions from the crew."
+   }
+  }
+ ],
+ "if you are in need of assistance please contact 1 of the crew members that are on station while the ferry is in operation": [
+  {
+   "transcript": "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.",
+   "words": [
+    {
+     "word": "If",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "you",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "are",
+     "lost": true,
+     "heardAs": "The"
+    },
+    {
+     "word": "in",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "need",
+     "lost": true,
+     "heardAs": "United"
+    },
+    {
+     "word": "of",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "assistance,",
+     "lost": true,
+     "heardAs": "States"
+    },
+    {
+     "word": "please",
+     "lost": true,
+     "heardAs": "Police"
+    },
+    {
+     "word": "one",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "of",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "the",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "crew",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "members",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "that",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "are",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "on",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "station",
+     "lost": true,
+     "heardAs": "1-4-0-6"
+    },
+    {
+     "word": "ferry",
+     "lost": true,
+     "heardAs": "jury"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "Who should you contact for help while on the ferry?",
+    "choices": [
+     "Passengers",
+     "Crew members",
+     "Car park staff"
+    ],
+    "answer": "Crew members",
+    "sign": "Need help? Contact crew members on station while ferry is in operation."
+   }
+  }
+ ],
+ "for assistance see uniformed crew members located on each deck": [
+  {
+   "transcript": "For assistance, see uniformed crew members located on each deck.",
+   "words": [
+    {
+     "word": "For",
+     "lost": true,
+     "heardAs": "Four"
+    },
+    {
+     "word": "assistance,",
+     "lost": true,
+     "heardAs": "systems"
+    },
+    {
+     "word": "see",
+     "lost": true,
+     "heardAs": "take you to"
+    },
+    {
+     "word": "uniformed",
+     "lost": true,
+     "heardAs": "one"
+    },
+    {
+     "word": "crew",
+     "lost": true,
+     "heardAs": "group and"
+    },
+    {
+     "word": "members",
+     "lost": true,
+     "heardAs": "first look"
+    },
+    {
+     "word": "located",
+     "lost": true,
+     "heardAs": "at it"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "Who should you look for on each deck if you need help?",
+    "choices": [
+     "Uniformed crew members",
+     "Ticket staff",
+     "Other passengers"
+    ],
+    "answer": "Uniformed crew members",
+    "sign": "For assistance, see uniformed crew members on each deck."
+   }
+  }
+ ],
+ "in case of an emergency listen for announcements and instructions from the crew": [
+  {
+   "transcript": "In case of an emergency, listen for announcements and instructions from the crew.",
+   "words": [
+    {
+     "word": "an",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "listen",
+     "lost": true,
+     "heardAs": "with"
+    },
+    {
+     "word": "for",
+     "lost": true,
+     "heardAs": "support"
+    },
+    {
+     "word": "announcements",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "from",
+     "lost": true,
+     "heardAs": "for"
+    },
+    {
+     "word": "crew.",
+     "lost": true,
+     "heardAs": "room"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "What should you do in an emergency?",
+    "choices": [
+     "Listen for announcements",
+     "Stay in your cabin",
+     "Use the lifts"
+    ],
+    "answer": "Listen for announcements",
+    "sign": "Emergency: listen for announcements and instructions from the crew"
+   }
+  }
+ ],
+ "for your own safety please remain seated if standing ensure you hold on to the handrails until the vessel is safely alongside": [
+  {
+   "transcript": "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.",
+   "words": [
+    {
+     "word": "For",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "your",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "own",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "safety,",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "please",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "remain",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "seated.",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "If",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "standing,",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "ensure",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "you",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "hold",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "on",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "to",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "the",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "handrails",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "until",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "the",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "vessel",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "is",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "safely",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "alongside.",
+     "lost": true,
+     "heardAs": null
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "What were passengers asked to do while the ferry was sailing?",
+    "choices": [
+     "Go to the deck",
+     "Stand up",
+     "Remain seated"
+    ],
+    "answer": "Remain seated",
+    "sign": "Remain seated. If standing, hold handrails until vessel safely alongside."
+   }
+  }
+ ],
+ "for your safety and convenience we request you to please remain seated until the aircraft stops completely": [
+  {
+   "transcript": "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.",
+   "words": [
+    {
+     "word": "convenience,",
+     "lost": true,
+     "heardAs": "forgiveness"
+    },
+    {
+     "word": "request",
+     "lost": true,
+     "heardAs": "are"
+    },
+    {
+     "word": "you",
+     "lost": true,
+     "heardAs": "going"
+    },
+    {
+     "word": "please",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "remain",
+     "lost": true,
+     "heardAs": "be"
+    },
+    {
+     "word": "seated",
+     "lost": true,
+     "heardAs": "motivated"
+    },
+    {
+     "word": "until",
+     "lost": true,
+     "heardAs": "under"
+    },
+    {
+     "word": "stops",
+     "lost": true,
+     "heardAs": "stop"
+    },
+    {
+     "word": "completely.",
+     "lost": true,
+     "heardAs": "something big"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "evidence/question/more-replies.json",
+   "reply": {
+    "ask": true,
+    "question": "What should you do until the aircraft stops completely?",
+    "choices": [
+     "Stand up",
+     "Go to the door",
+     "Remain seated"
+    ],
+    "answer": "Remain seated",
+    "sign": "Remain seated until the aircraft stops completely."
    }
   }
  ]

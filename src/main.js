@@ -44,7 +44,8 @@ function measure() {
   let flat = false; if (!fit() || (reading && size < (wide() ? 40 : 26))) { top = 62; flat = !fit(); }
   box.style.top = top + Math.max(0, (end - top - box.offsetHeight) / 2) + 'px';
   spots(box, false); notes();
-  if (reading && (flat || (!wide() && (view === 'ask' || size < 26)) || (view === 'ask' && crowded()))) { flow(); document.body.classList.add('flat'); sea.put([...box.children].map(() => ({ x: -999, y: -999, w: 1, size: 1 })), true); } // nothing left on the water
+  const none = view === 'ask' && S.result.words.every(w => w.before.lost && !w.before.heardAs);
+  if (reading && (flat || none || (!wide() && (view === 'ask' || size < 26)) || (view === 'ask' && crowded()))) { flow(); document.body.classList.add('flat'); sea.put([...box.children].map(() => ({ x: -999, y: -999, w: 1, size: 1 })), true); } // nothing left on the water
 }
 /** Does a "heard" label sit on a word that is showing? */
 function crowded() {
@@ -61,6 +62,8 @@ function flow() {
     if (S.answered) out.push(el('s', { textContent: W.slice(i, k + 1).map(w => w.word).join(' ') }), ' ');
     out.push(el('i', { textContent: heard ? `heard “${heard}”` : 'not heard' }), ' '); i = k;
   }
+  // Nothing at all got through: say so, instead of showing one long gap.
+  if (!S.answered && W.every((_, i) => at(i).lost && !at(i).heardAs)) out.splice(0, out.length, 'The speech model caught nothing.');
   $('flow').replaceChildren(...out);
 }
 let panel = 0; // the tallest the panel has been in this visit, so the words keep their place
@@ -109,7 +112,7 @@ function go(name) {
 }
 // As heard by a screen reader: after the answer, every lost word says that it was lost and what the model wrote.
 const told = when => S.result.words.map(w => w[when].lost ? `${w.word.replace(/[.,]$/, '')} (lost, ${w[when].heardAs ? `the model wrote “${w[when].heardAs}”` : 'the model wrote nothing'})` : w.word).join(' ');
-const said = when => S.answered ? told(when) : gaps(S.result.words.map(w => ({ ...w, before: w[when] }))).map(g => g.gap ? (g.heardAs ? `[gap, heard as “${g.heardAs}”]` : '[gap]') : g.text).join(' ');
+const said = when => S.answered ? told(when) : S.result.words.every(w => w[when].lost && !w[when].heardAs) ? 'The speech model caught nothing.' : gaps(S.result.words.map(w => ({ ...w, before: w[when] }))).map(g => g.gap ? (g.heardAs ? `[gap, heard as “${g.heardAs}”]` : '[gap]') : g.text).join(' ');
 
 async function buffer(which) { S.buffers[which] ??= toBuffer(S.audio[which]); try { return await S.buffers[which]; } catch (e) { S.buffers[which] = null; throw e; } }
 

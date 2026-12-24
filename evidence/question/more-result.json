@@ -1,0 +1,69 @@
+{
+ "asked": 14,
+ "kept": 8,
+ "dropped": 6,
+ "clips": [
+  {
+   "id": "ferry2-stairways",
+   "kept": false,
+   "why": "rejected by the reader: The sign says only 'while docking', but the announcement also covers the approach to the terminal, so people would not know to stay off the stairs early enough."
+  },
+  {
+   "id": "starflyte-gangway",
+   "kept": false,
+   "why": "rejected by the reader: The sign says gangways 'move unexpectedly', but the announcement says they 'can move unexpectedly'."
+  },
+  {
+   "id": "starflyte-nosmoking",
+   "kept": true
+  },
+  {
+   "id": "stena-blasts",
+   "kept": false,
+   "why": "rejected by the reader: '1 long blast' is partly true, because the signal does end with a single long blast."
+  },
+  {
+   "id": "starflyte-emergency",
+   "kept": true
+  },
+  {
+   "id": "ferry2-help",
+   "kept": true
+  },
+  {
+   "id": "evacuate-stairs",
+   "kept": true
+  },
+  {
+   "id": "ferry-crew",
+   "kept": true
+  },
+  {
+   "id": "starflyte-bins",
+   "kept": false,
+   "why": "rejected by the reader: All three choices begin with 'Into', and the nearest bin could also be the correct bin, so that choice is not plainly wrong."
+  },
+  {
+   "id": "ferry2-emergency",
+   "kept": false,
+   "why": "rejected by the reader: The sign tells people to 'listen', which was not said: the announcement says they will receive instructions, including from crew directing their actions."
+  },
+  {
+   "id": "ferry-emergency",
+   "kept": true
+  },
+  {
+   "id": "starflyte-seated",
+   "kept": true
+  },
+  {
+   "id": "flight-remain-seated",
+   "kept": true
+  },
+  {
+   "id": "starflyte-lifejackets",
+   "kept": false,
+   "why": "no reply (unavailable)"
+  }
+ ]
+}

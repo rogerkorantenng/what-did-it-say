@@ -32,7 +32,7 @@ export function mountTrust(root, samples = []) {
 </div>
 <h3>The recordings</h3>
 <ul id="credits"></ul>`;
-  for (const s of samples) {
+  for (const s of samples.filter((x, i) => samples.findIndex(y => y.page === x.page) === i)) { // several clips can come from one recording
     const li = document.createElement('li'), a = document.createElement('a'), l = document.createElement('a');
     a.href = s.page; a.textContent = s.credit; l.href = s.licenceUrl; l.textContent = s.licence;
     li.append(a, ` by ${s.by}, `, l, '. Shortened, with noise and simulated hearing loss added.');

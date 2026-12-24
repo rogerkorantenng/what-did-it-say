@@ -37,8 +37,8 @@ export function mountSign(root, app) {
   new MutationObserver(() => { if (!root.hidden) { full.value = app.item()?.result.transcript ?? ''; check(); fit(); root.closest('main').scrollTop = 0; } }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
   root.querySelector('#sign-edit').onclick = () => { sign.focus(); sign.setSelectionRange(sign.value.length, sign.value.length); };
   root.querySelector('#sign-print').onclick = () => print();
-  // The other announcements that can be answered are the buttons the page keeps in #picker.
-  root.querySelector('#sign-next').onclick = () => { const next = document.querySelector('#picker [aria-pressed=false]'); next ? next.click() : enter('all'); };
+  // The announcements that can be answered are the buttons the page keeps in #picker. They come round in order, so none is skipped.
+  root.querySelector('#sign-next').onclick = () => { const all = [...document.querySelectorAll('#picker button')], next = all[(all.findIndex(b => b.getAttribute('aria-pressed') === 'true') + 1) % all.length]; next ? next.click() : enter('all'); };
   root.querySelector('#sign-own').onclick = () => enter('own');
   root.querySelector('#sign-more').onclick = () => enter('all');
 }

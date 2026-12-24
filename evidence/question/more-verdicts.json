@@ -1,0 +1,119 @@
+[
+ {
+  "id": "ferry2-stairways",
+  "accept": false,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": false,
+  "why": "The sign says only 'while docking', but the announcement also covers the approach to the terminal, so people would not know to stay off the stairs early enough."
+ },
+ {
+  "id": "starflyte-gangway",
+  "accept": false,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": false,
+  "why": "The sign says gangways 'move unexpectedly', but the announcement says they 'can move unexpectedly'."
+ },
+ {
+  "id": "starflyte-nosmoking",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "The answer, wrong choices and sign all match the announcement, including electronic and vape devices."
+ },
+ {
+  "id": "stena-blasts",
+  "accept": false,
+  "a": true,
+  "b": false,
+  "c": true,
+  "d": true,
+  "why": "'1 long blast' is partly true, because the signal does end with a single long blast."
+ },
+ {
+  "id": "starflyte-emergency",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "The answer is what was said, the wrong choices are plainly wrong, and the sign keeps both instructions."
+ },
+ {
+  "id": "ferry2-help",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "Crew members are the only people named, and the sign keeps who to contact and when."
+ },
+ {
+  "id": "evacuate-stairs",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "Lifts are the only thing forbidden, staircases and exits are what people were told to use, and the sign keeps every instruction."
+ },
+ {
+  "id": "ferry-crew",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "Uniformed crew members are the only people named, and the sign matches the announcement."
+ },
+ {
+  "id": "starflyte-bins",
+  "accept": false,
+  "a": true,
+  "b": false,
+  "c": false,
+  "d": true,
+  "why": "All three choices begin with 'Into', and the nearest bin could also be the correct bin, so that choice is not plainly wrong."
+ },
+ {
+  "id": "ferry2-emergency",
+  "accept": false,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": false,
+  "why": "The sign tells people to 'listen', which was not said: the announcement says they will receive instructions, including from crew directing their actions."
+ },
+ {
+  "id": "ferry-emergency",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "The answer is what was said, neither wrong choice was mentioned, and the sign keeps the full instruction."
+ },
+ {
+  "id": "starflyte-seated",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "Remaining seated is what was asked, neither wrong choice was asked for, and the sign keeps the handrail instruction and when it ends."
+ },
+ {
+  "id": "flight-remain-seated",
+  "accept": true,
+  "a": true,
+  "b": true,
+  "c": true,
+  "d": true,
+  "why": "The answer is what was said, both wrong choices contradict it, and the sign matches the announcement."
+ }
+]
