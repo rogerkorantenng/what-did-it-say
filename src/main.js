@@ -5,12 +5,23 @@ import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
 import { scene } from './ui/water.js';
+import { enter, mountLater } from './later/index.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const FIRST = $('line').firstElementChild.textContent;
 let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
+
+// The later screens build themselves first, so that everything below finds its buttons.
+mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop() { if (view === 'play') listen(); else { press++; stop(); } }, back });
+/** Puts the scene back as it was when a later screen was opened over it. */
+function back() {
+  if (!S?.answered) return opening();
+  sea.wordless(false, true); sea.write(S.result.words.map(w => w.word)); go(view);
+  if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
+}
 
 const nothing = { write() {}, room() {}, set() {}, wordless() {}, sail() {}, lookUp() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
 function measure() {
@@ -35,7 +46,7 @@ function go(name) {
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
   $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
-  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open' || name === 'sign'); $('sentence').hidden = name === 'open' || name === 'sign';
+  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign';
   sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : .5);
   measure();
 }
@@ -121,20 +132,21 @@ $('to-sign').onclick = async () => {
 };
 $('restart').onclick = () => show(S);
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
-for (const k of ['own', 'trust']) $('open-' + k).onclick = () => { if (view === 'play') listen(); $(k).showModal(); };
+for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
 export async function show(item) {
   stop(); press++; byHand = false; Q = null; $('own').close();
   S = { ...item, buffers: {}, answered: false };
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
+  $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST; $('big').textContent = S.id === 'own' ? 'Would you catch it?' : 'Did you catch it?';
   $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result).catch(() => null); buffer('before').catch(() => {}); opening();
 }
 async function start() {
   await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});
   try { sea = scene($('water'), $('lettering'), { still }); } catch (e) { console.warn(e.message); sea = nothing; document.body.classList.add('plain'); }
   new ResizeObserver(measure).observe($('space'));
-  mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); S.answered = false; opening(); } }); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
+  mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); } }); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
   try {
     const list = await (await fetch('/samples/index.json')).json(); mountTrust($('trust-body'), list);
     const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });
