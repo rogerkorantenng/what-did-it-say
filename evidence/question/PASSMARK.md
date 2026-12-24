@@ -19,3 +19,5 @@ Counted but not part of the pass: whether the answer covers a lost word. In ever
 **Awkward inputs** (`cases-awkward.json`) each have their own expected result in the `want` field. All must behave as written.
 
 **Model.** Replies are made by Claude Haiku 5.5 helper agents given the production prompt from `server/saved.mjs prompt`, up to six announcements in a file, answered separately. That is not the same as the API: no enforced schema, and a different surrounding prompt.
+
+**Before the 24 were run:** the prompt was changed once, after the 10 tuning announcements (`raw/old-*.json`, then `raw/old-v2-*.json`). The scorer was also fixed so that "10:45" counts as covering "quarter to eleven" and "65" as covering "sixty five". Prompt and scorer are fixed from here.

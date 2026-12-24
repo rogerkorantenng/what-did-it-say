@@ -1,0 +1,47 @@
+{
+  "OLD-06": {
+    "ask": true,
+    "about": "eleven",
+    "question": "What time is the last bus back to the village?",
+    "choices": ["10:45", "7:45", "11:45"],
+    "answer": "10:45",
+    "ifMissed": "You would expect the last bus back to the village at 7:45 when it is at quarter to eleven.",
+    "sign": "Last bus back to the village at quarter to eleven."
+  },
+  "OLD-07": {
+    "ask": true,
+    "about": "two",
+    "question": "How many photographs should you bring?",
+    "choices": ["1", "2", "3"],
+    "answer": "2",
+    "ifMissed": "You would bring 1 photograph to the interview instead of 2.",
+    "sign": "Bring your passport and two photographs to the interview."
+  },
+  "OLD-08": {
+    "ask": true,
+    "about": "one",
+    "question": "How many days later than usual will bin collections be this week?",
+    "choices": ["1", "2", "3"],
+    "answer": "1",
+    "ifMissed": "You would expect bin collections 2 days later than usual instead of 1.",
+    "sign": "Bin collections this week one day later than usual."
+  },
+  "OLD-09": {
+    "ask": true,
+    "about": "eight",
+    "question": "After what time is the main entrance locked?",
+    "choices": ["8", "6", "10"],
+    "answer": "8",
+    "ifMissed": "You would try the main entrance at 10 when it is locked after eight.",
+    "sign": "Main entrance locked after eight. Use the side door."
+  },
+  "OLD-10": {
+    "ask": true,
+    "about": "over sixty five",
+    "question": "Who gets the free flu vaccine?",
+    "choices": ["Over 65", "Over 60", "Under 65"],
+    "answer": "Over 65",
+    "ifMissed": "You would think you qualified at over 60 when the free vaccine is for over sixty five.",
+    "sign": "Free flu vaccine for everyone over sixty five."
+  }
+}

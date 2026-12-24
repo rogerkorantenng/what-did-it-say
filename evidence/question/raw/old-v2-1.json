@@ -1,0 +1,47 @@
+{
+  "OLD-01": {
+    "ask": true,
+    "about": "seven",
+    "question": "Which bay does the Oxford coach leave from?",
+    "choices": ["7", "11", "17"],
+    "answer": "7",
+    "ifMissed": "You would wait at bay 11 while the Oxford coach left from bay 7.",
+    "sign": "Oxford coach leaves from bay 7 at twenty past six."
+  },
+  "OLD-02": {
+    "ask": true,
+    "about": "ambulance",
+    "question": "If you have chest pain, what should you call for?",
+    "choices": ["An ambulance", "A doctor", "A taxi"],
+    "answer": "An ambulance",
+    "ifMissed": "You would call for a doctor when the announcement said to call for an ambulance.",
+    "sign": "Chest pain: hang up and call for an ambulance."
+  },
+  "OLD-03": {
+    "ask": true,
+    "about": "Monday",
+    "question": "Which day will the swimming pool be shut?",
+    "choices": ["Monday", "Sunday", "Tuesday"],
+    "answer": "Monday",
+    "ifMissed": "You would plan a visit for Sunday while the pool is shut on Monday.",
+    "sign": "Swimming pool shut on Monday for cleaning."
+  },
+  "OLD-04": {
+    "ask": true,
+    "about": "third",
+    "question": "Which floor has your blood test been moved to?",
+    "choices": ["3", "1", "2"],
+    "answer": "3",
+    "ifMissed": "You would go to floor 1 while your blood test had been moved to floor 3.",
+    "sign": "Blood test moved to the third floor."
+  },
+  "OLD-05": {
+    "ask": true,
+    "about": "bags",
+    "question": "What should you keep with you at all times?",
+    "choices": ["Bags", "Coats", "Phones"],
+    "answer": "Bags",
+    "ifMissed": "You would keep your coats with you instead of your bags.",
+    "sign": "Keep your bags with you at all times."
+  }
+}
