@@ -23,7 +23,7 @@ Failures in run 1:
 - starflyte-gangway: the sign said the gangways "move unexpectedly". The announcement said they "can".
 
 Run 2: the same two with no question; both Grand Central signs left out the first stop (caught by the code); stena-blasts overlapped again.
-Run 3: the same two with no question; ferry-docking and starflyte-bins used words that were not said (caught); stena-assembly's false alarm again.
+Run 3: the same two with no question; ferry-docking and starflyte-bins used words that were not said (caught); stena-assembly's false alarm again. The scorer also flagged grandcentral-track15, taking the wrong choice "5" as said because of "5:14"; read by hand, that question is fine and it counts as a pass. Without that, run 3 is 18.
 
 The code caught 3, 2 and 3 replies in the three runs. The route would ask once more for those. That retry was not tested here.
 
@@ -51,6 +51,18 @@ The code caught 3, 2 and 3 replies in the three runs. The route would ask once m
 **Against the full transcript.** The transcript drops nothing. The sign is about 7 words shorter, roughly 40%, and in each run some signs lose a fact. Two announcements, one of them "There is an emergency situation in the building", get no sign. So the sign should not stand alone: the full transcript belongs beside it.
 
 **Steadiness.** The same answer in all three runs for 14 of 24 announcements, and the same sign word for word for 7 of 24. Most of the changes to signs are wording only.
+
+## A check added after the test, prompted by a page clip
+
+It does not change any score above. On the ferry page clip, "jackets" came through and only one choice said "jackets", so a listener could pick "Life jackets" without the lost word. The new check rejects a question when a word of the answer came through and no other choice has it.
+
+| Held-out replies | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Questions asked | 22 | 22 | 22 |
+| Rejected by the new check | 5 | 5 | 6 |
+| Of those, had passed every other code check | 4 | 5 | 5 |
+
+That is 16 of 66. Four announcements fail in all three runs: ferry-crew ("crew members"), ferry2-belongings ("personal"), flight-connecting ("airport") and stena-assembly ("station"). It can be too strict: in run 1 it rejected ferry-docking because "off" came through. Run `later-rule.mjs` for the list.
 
 ## Limits
 - Replies came from Haiku 5.5 helper agents given the production prompt with six announcements to a file. That is not the API: no enforced schema, and different surrounding instructions.

@@ -1,0 +1,11 @@
+{
+ "note": "Read by hand by the person who wrote the prompt. Everything else in heldout-result.json is counted by heldout-json.mjs.",
+ "questionFails": {
+  "1": { "ferry-emergency": "two choices could be right", "stena-blasts": "7 or more and 5 or more overlap", "starflyte-gangway": "sign says they move unexpectedly, speaker said they can" },
+  "2": { "stena-blasts": "seven or more and five or more overlap" },
+  "3": {}
+ },
+ "questionCleared": { "3": { "grandcentral-track15": "the scorer took the wrong choice 5 as said, because of 5:14" } },
+ "signCarriesAll": { "1": 19, "2": 17, "3": 19 },
+ "signUnsaid": { "1": 1, "2": 0, "3": 0 }
+}

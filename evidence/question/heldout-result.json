@@ -1,0 +1,30 @@
+{
+ "question": {
+  "announcements": 24,
+  "passed": 16,
+  "mark": 22,
+  "runs": [
+   16,
+   19,
+   19
+  ]
+ },
+ "sign": {
+  "announcements": 24,
+  "carriesAll": 18,
+  "byHand": 19,
+  "mark": 22,
+  "runs": [
+   18,
+   17,
+   18
+  ],
+  "noSign": 2,
+  "unsaid": 1,
+  "handRead": [
+   "byHand",
+   "unsaid"
+  ],
+  "from": "evidence/question/HELDOUT-RESULT.md"
+ }
+}
