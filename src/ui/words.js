@@ -48,23 +48,31 @@ export function answerLine(words, answer) {
 
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 
-// One listen is only an example, so say how often the words that matter were lost over many.
+// One pair of listens is only an example, so say how often the words that matter were lost over many.
 export function manyListens(words, l, answer) {
   if (!l) return 'This is one listen. A hard recording can come out differently each time.';
   const want = new Set(bare(answer || '').map(x => x.replace(/s$/, '')));
-  const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), k: l.lostIn[i] })).filter(x => bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
-  const head = `This is listen ${l.shown} of ${l.draws}, each with fresh noise. We show it because it lost a middling number of words. `;
-  const main = hit.length ? `Over all ${l.draws}, the model lost ${list(hit.map(x => `“${x.t}” ${x.k === l.draws ? 'every time' : n(x.k, 'time')}`))}.` : `Over all ${l.draws}, the model lost between ${l.fewest} and ${l.most} of the ${words.length} words.`;
-  return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them it caught almost nothing.` : '');
+  const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), loss: l.loss[i], young: l.young[i] })).filter(x => bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
+  const head = `This is pair ${l.shown} of ${l.draws}, each with fresh noise. We show it because the simulated hearing loss cost a middling number of words. `;
+  const main = hit.length ? `Over all ${l.draws}, ${list(hit.map(x => `“${x.t}” was lost ${n(x.loss, 'time')} with the hearing loss and ${n(x.young, 'time')} without it`))}.` : `Over all ${l.draws}, the middle result was ${l.middleLoss} of ${words.length} words lost with the hearing loss and ${l.middleYoung} without it.`;
+  return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them the model caught almost nothing with the hearing loss.` : '');
+}
+
+// How much of the loss is the noise, and how much the hearing setting adds.
+export function noiseAlone(words) {
+  const a = lostWords(words, 'normal').length, b = lostWords(words, 'before').length;
+  if (b > a) return `${a ? `The noise alone cost ${n(a, 'word')}.` : 'The noise alone cost nothing.'} The simulated hearing loss cost ${b - a} more.`;
+  if (b === a) return a ? `Both lost ${n(a, 'word')}, so here the noise did the damage, not the hearing loss.` : 'Neither lost a word here.';
+  return `Here the simulated hearing loss did no extra harm: ${n(b, 'word')} lost with it and ${a} without it. The noise did the damage.`;
 }
 
 // The announcement in the pieces a listener would mishear: neighbouring lost words belong together, up to the end of a sentence.
-export function phrases(words) {
+export function phrases(words, when = 'before') {
   const out = [];
   for (const w of words) {
-    const last = out[out.length - 1], lost = w.before.lost;
-    if (lost && last?.lost && !last.ended) { last.text += ' ' + w.word; last.heard.push(w.before.heardAs); last.end = w.end; last.count++; }
-    else out.push({ lost, text: w.word, heard: lost ? [w.before.heardAs] : [], start: w.start, end: w.end, count: 1 });
+    const last = out[out.length - 1], lost = w[when].lost;
+    if (lost && last?.lost && !last.ended) { last.text += ' ' + w.word; last.heard.push(w[when].heardAs); last.end = w.end; last.count++; }
+    else out.push({ lost, text: w.word, heard: lost ? [w[when].heardAs] : [], start: w.start, end: w.end, count: 1 });
     out[out.length - 1].ended = /[.!?]$/.test(w.word);
   }
   return out.map(({ heard, ended, ...p }) => ({ ...p, heardAs: heard.filter(Boolean).join(' ') }));

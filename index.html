@@ -20,6 +20,7 @@
 
 <p id="live" class="sr" role="status"></p>
 <main>
+<div id="stage">
 <section id="listen" aria-labelledby="listen-h">
   <div class="intro">
     <h2 id="listen-h">Catch this announcement with someone else’s hearing.</h2>
@@ -51,10 +52,20 @@
 <section id="reveal" aria-labelledby="reveal-h" hidden>
   <h2 id="reveal-h" tabindex="-1"></h2>
   <p id="reveal-sub"></p>
-  <div class="board">
-    <p id="board-words" class="board-words"></p>
+  <div class="boards">
+    <div class="board" id="board-loss">
+      <h3 id="board-loss-h"></h3>
+      <p class="board-ways"><button id="hear-loss" class="plain" type="button"><span class="label">Hear this one</span></button> <span id="loss-count"></span></p>
+      <p id="board-words" class="board-words"></p>
+    </div>
+    <div class="board young" id="board-young">
+      <h3>Typical young hearing, same place, same noise</h3>
+      <p class="board-ways"><button id="hear-young" class="plain" type="button"><span class="label">Hear this one</span></button> <span id="young-count"></span></p>
+      <p id="young-words" class="board-words"></p>
+    </div>
   </div>
-  <p id="wrote" class="wrote"></p>
+  <p id="noise-alone" class="wrote"></p>
+  <p id="wrote"></p>
   <p id="many"></p>
   <p id="board-note" class="soft"></p>
 </section>
@@ -85,9 +96,11 @@
   </details>
 </section>
 
+</div>
+
 <section id="own" aria-labelledby="own-h">
   <h2 id="own-h">Try an announcement of your own.</h2>
-  <p>Up to 20 seconds. The recording stays on your device: the speech models run in this page. The first time, they need a download of about 110 MB. The words, not the sound, are sent to Claude Haiku to write the question.</p>
+  <p>Up to 20 seconds. The recording stays on your device: the speech model runs in this page. The first time, that takes a download of about 95 MB. Once you have confirmed the wording, the words are sent to Claude Haiku to write the question. The sound is not.</p>
   <form id="own-form">
     <div class="own-in">
       <button id="record" type="button" class="record"><span class="glyph" aria-hidden="true"></span><span class="label">Record</span></button>
@@ -106,13 +119,17 @@
         <label><input type="radio" name="room" value="packed">Packed, noise as loud as the voice</label>
       </fieldset>
     </div>
-    <label class="said">What does it say? <span class="soft">Optional. Leave it empty and the speech model’s reading of the clear recording is used.</span>
-      <textarea id="typed" rows="2" maxlength="600"></textarea></label>
-    <button id="go" class="go" type="submit" disabled>Find the lost words</button>
+    <button id="go" class="go" type="submit" disabled>Read my recording</button>
     <button id="cancel" class="plain" type="button" hidden>Stop</button>
   </form>
   <div id="work" class="work" role="status" hidden><p id="work-text"></p><progress id="work-bar" max="1"></progress></div>
   <p id="own-error" class="error" role="alert"></p>
+  <form id="confirm" class="confirm" hidden>
+    <h3 id="confirm-h" tabindex="-1">Is this exactly what it says?</h3>
+    <p id="confirm-note"></p>
+    <textarea id="typed" rows="3" maxlength="600" aria-labelledby="confirm-h"></textarea>
+    <button id="confirmed" class="go" type="submit">Yes, these are the words</button>
+  </form>
 </section>
 
 <section id="trust" aria-labelledby="trust-h">

@@ -54,6 +54,41 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 
 It is an approximate simulation, not a hearing test or medical advice. No one with hearing loss has checked its results.
 
-## Recordings and data
+## Credits and licences
 
-Every recording, with its creator, licence and source page, is listed in [media/SOURCES.json](media/SOURCES.json). The clips keep their own licences. Listener data used in the tests comes from the Clarity project and is not copied here.
+The code is under the [MIT licence](LICENSE). Everything below keeps its own licence.
+
+### Recordings
+
+We cut each recording into short clips, changed it to 16 kHz mono, and added noise and a simulated hearing loss to the versions on the page. Clips made from CC BY-SA recordings are shared under the same licence. Every clip is listed in [media/SOURCES.json](media/SOURCES.json).
+
+| Recording | By | From | Licence |
+|---|---|---|---|
+| [190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central](https://archive.org/details/aporee_56097_64137) | Carlo Patrao | radio aporee, Internet Archive | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Emergency evacuation announcement, School of Law, Singapore Management University](https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm) | Smuconlaw (Wikimedia Commons user Sgconlaw) | Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Staten Island Ferry, New York, USA - Safety announcement](https://archive.org/details/aporee_66325_76950) | Peter Stets | radio aporee, Internet Archive | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Starflyte Arrival](https://commons.wikimedia.org/wiki/File:Starflyte_Arrival.ogg) | Aebion | Wikimedia Commons | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Emergency under control announcement, School of Law, Singapore Management University](https://commons.wikimedia.org/wiki/File:Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm) | Smuconlaw (Wikimedia Commons user Sgconlaw) | Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Upper Bay - Safety Announcement, Staten Island Ferry](https://archive.org/details/aporee_40381_46115) | Carlo Patrao | radio aporee, Internet Archive | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Starflyte Departure](https://commons.wikimedia.org/wiki/File:Starflyte_Departure.ogg) | Aebion | Wikimedia Commons | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Flight announcement-06March2013](https://commons.wikimedia.org/wiki/File:Flight_announcement-06March2013.ogg) | Subhashish Panigrahi | Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Flight cabin announcement-14February2013](https://commons.wikimedia.org/wiki/File:Flight_cabin_announcement-14February2013.ogg) | Subhashish Panigrahi | Wikimedia Commons | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [Testing of the public address system, School of Law, Singapore Management University](https://commons.wikimedia.org/wiki/File:Testing_of_the_public_address_system%2C_School_of_Law%2C_Singapore_Management_University_-_20161227.webm) | Smuconlaw (Wikimedia Commons user Sgconlaw) | Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [W Bank Rd, Belfast BT3 9BY, UK - Stenaline Ferry – Belfast to Cairnryan – Pandemic Intercom](https://archive.org/details/aporee_53806_61512) | Sylvia Shale | radio aporee, Internet Archive | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Pennsylvania Station, Baltimore, MD, USA - penn station (including sound of train announcement)](https://archive.org/details/aporee_34371_71581) | mzhou | radio aporee, Internet Archive | [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/) |
+
+### Speech models
+
+The browser downloads these; they are not in this repository.
+
+- **Whisper base.en** by OpenAI, [Apache-2.0](https://huggingface.co/openai/whisper-base.en). We use the 8-bit ONNX conversion by [onnx-community](https://huggingface.co/onnx-community/whisper-base.en_timestamped), whose page names OpenAI's model as its source but states no licence of its own.
+- **stt_en_conformer_ctc_small** by NVIDIA, [CC BY 4.0](https://huggingface.co/nvidia/stt_en_conformer_ctc_small). We use the 8-bit ONNX conversion by [BranchKit](https://huggingface.co/branchkit/nemo-ctc-en-conformer-small-onnx), under the same licence. Used for the prepared clips and in our tests.
+
+### Data
+
+- **Listener results** in our test of Whisper come from the [2nd Clarity Prediction Challenge dataset](https://doi.org/10.5281/zenodo.17045970), listed on Zenodo as CC BY 4.0. A README inside the archive says CC BY-SA 4.0. The recordings and listener answers are not copied here; `evidence/browser-whisper/` holds what Whisper wrote for each one. Please cite: J. Barker, M. A. Akeroyd, W. Bailey, T. J. Cox, J. F. Culling, J. Firth, S. Graetzer and G. Naylor, "The 2nd Clarity Prediction Challenge: A Machine Learning Challenge for Hearing Aid Intelligibility Prediction".
+- **Hearing profiles** come from NHANES, a public health survey by the US National Center for Health Statistics.
+
+### Fonts and libraries
+
+Hammersmith One and Cabin, both under the SIL Open Font License, through Fontsource. Transformers.js (Apache-2.0) and ONNX Runtime Web (MIT) run the models.

@@ -1,12 +1,12 @@
-import { decode, startAnalysis } from './live.js';
+import { decode, startAnalysis, startTranscribe } from './live.js';
 const $ = id => document.getElementById(id);
-const STAGES = { loading: 'Fetching the speech models', listening: 'Listening', lifting: 'Lifting the treble', checking: 'Asking the second model' };
+const STAGES = { loading: 'Fetching the speech models', listening: 'Listening' };
 
 export function mountOwn(show) {
   let samples = null, rec = null, job = null;
   const fail = m => { $('own-error').textContent = m || ''; };
   const take = async (blob, name) => {
-    fail(); samples = null; $('go').disabled = true;
+    fail(); samples = null; $('go').disabled = true; $('confirm').hidden = true;
     try {
       samples = await decode(blob);
       $('own-have').textContent = `${name}, ${(samples.length / 16000).toFixed(1)} seconds. Ready.`;
@@ -29,21 +29,43 @@ export function mountOwn(show) {
     } catch { rec = null; fail('The microphone is not available. Allow it in the browser, or choose a sound file.'); }
   };
   $('cancel').onclick = () => job?.cancel();
-  $('own-form').onsubmit = async e => {
-    e.preventDefault(); if (!samples || job) return;
+
+  // Runs one step in the worker, with its progress on the page. Gives undefined if it failed or was stopped.
+  async function run(start) {
     fail();
-    const f = new FormData(e.target);
-    $('work').hidden = false; $('cancel').hidden = false; $('go').disabled = true;
+    $('work').hidden = false; $('cancel').hidden = false; $('go').disabled = $('confirmed').disabled = true;
     const bar = $('work-bar'); bar.removeAttribute('value'); $('work-text').textContent = 'Starting';
+    const mb = b => (b / 1e6).toFixed(0);
     try {
-      job = startAnalysis(samples, { hearing: f.get('hearing'), room: f.get('room'), transcript: $('typed').value.trim() || undefined }, s => {
-        $('work-text').textContent = (STAGES[s.stage] || 'Working') + (s.total ? `, ${(s.loaded / 1e6).toFixed(0)} of ${(s.total / 1e6).toFixed(0)} MB` : '');
+      job = start(s => {
+        $('work-text').textContent = s.retrying ? `The connection dropped at ${mb(s.loaded)} of ${mb(s.total)} MB. Trying again from there.`
+          : (STAGES[s.stage] || 'Working') + (s.total ? `, ${mb(s.loaded)} of ${mb(s.total)} MB` : '');
         if (s.total) bar.value = s.loaded / s.total; else bar.removeAttribute('value');
       });
-      const { result, audio } = await job.done;
-      await Promise.race([show({ id: 'own', where: 'This is your own announcement.', result, audio }), new Promise(r => setTimeout(r, 300))]);
-      $('listen').scrollIntoView(); $('play-before').focus({ preventScroll: true });
+      return await job.done;
     } catch (err) { fail(err?.name === 'AbortError' ? 'Stopped.' : err?.message || 'The speech model stopped. Try a shorter clip.'); }
-    job = null; $('work').hidden = true; $('cancel').hidden = true; $('go').disabled = !samples;
+    finally { job = null; $('work').hidden = $('cancel').hidden = true; $('go').disabled = !samples; $('confirmed').disabled = false; }
+  }
+
+  $('own-form').onsubmit = async e => {
+    e.preventDefault(); if (!samples || job) return;
+    $('confirm').hidden = true;
+    const heard = await run(tell => startTranscribe(samples, tell));
+    if (!heard) return;
+    $('typed').value = heard.text;
+    $('confirm-note').textContent = heard.text ? 'A speech model wrote this from your clear recording, and it makes mistakes. Check every number, name and “not”, and correct anything that is wrong.'
+      : 'The speech model could not make out the words. Type exactly what the recording says.';
+    $('confirm').hidden = false; $('confirm-h').focus();
+  };
+  // Nothing is judged, and no question or sign is written, until a person has confirmed the words.
+  $('confirm').onsubmit = async e => {
+    e.preventDefault(); if (!samples || job) return;
+    const transcript = $('typed').value.trim();
+    if (!transcript) { fail('Type what the recording says first.'); $('typed').focus(); return; }
+    const f = new FormData($('own-form'));
+    const got = await run(tell => startAnalysis(samples, { hearing: f.get('hearing'), room: f.get('room'), transcript }, tell));
+    if (!got) return;
+    await Promise.race([show({ id: 'own', where: 'This is your own announcement.', result: got.result, audio: got.audio }), new Promise(r => setTimeout(r, 300))]);
+    $('listen').scrollIntoView(); $('play-before').focus({ preventScroll: true });
   };
 }

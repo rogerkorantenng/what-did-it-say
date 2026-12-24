@@ -62,12 +62,18 @@ button,.file{font-family:var(--text)}
 .platform:focus-visible{outline:5px solid var(--ink)}
 .platform:disabled{background:var(--asphalt);outline-color:var(--asphalt);cursor:default}
 .platform.right{background:var(--malachite);outline-color:var(--malachite)}
+.platform.right,.platform.wrong{margin-bottom:2.4rem}
 .platform.right::after,.platform.wrong::after{position:absolute;inset:auto 0 -2.2rem;font:600 1rem/1.4 var(--text);color:var(--ink);text-align:center}
 .platform.right::after{content:"The answer"}.platform.wrong::after{content:"Your choice"}
 #act:has(:disabled){padding-bottom:1.6rem}
 
 .board{background:var(--enamel);border:6px solid var(--malachite);border-radius:12px;padding:clamp(1rem,3vw,2rem);margin-top:1.4rem}
-.board-words{max-width:none;margin:0;display:flex;flex-wrap:wrap;gap:.35em .1em;align-items:flex-start;font:400 clamp(1.6rem,4.4vw,3rem)/1.1 var(--disp)}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:1.4rem;max-width:none}
+.board h3{margin:0 0 .6rem}
+.board.young{border-color:var(--asphalt)}
+.board-ways{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin:0 0 1.2rem;max-width:none}
+.confirm textarea{width:min(100%,48rem);display:block;margin:.6rem 0 1rem}
+.board-words{max-width:none;margin:0;display:flex;flex-wrap:wrap;gap:.35em .1em;align-items:flex-start;font:400 clamp(1.5rem,2.7vw,2.1rem)/1.1 var(--disp)}
 .word{font:inherit;color:inherit;background:none;border:0;border-radius:5px;padding:.08em .14em;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start}
 .word:hover{background:var(--sky)}
 .word.lost .said{color:transparent;-webkit-text-stroke:1.4px var(--asphalt);border-bottom:4px dotted var(--signal);padding-bottom:.05em}

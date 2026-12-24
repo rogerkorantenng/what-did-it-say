@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens } from '../src/ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens, noiseAlone } from '../src/ui/words.js';
 const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
 
 test('sorts words by what the lift did', () => {
@@ -40,15 +40,17 @@ test('the line about the answer comes from the lost phrase', () => {
 });
 test('repeat listens are reported for the words the answer rests on', () => {
   const x = [w('use', true, true), w('the', true, true), w('lifts.', true, true)];
-  const l = { draws: 20, lostIn: [12, 4, 20], fewest: 1, most: 3, nearlyAll: 9, shown: 1 };
-  assert.equal(manyListens(x, l, 'Lifts'), 'This is listen 1 of 20, each with fresh noise. We show it because it lost a middling number of words. Over all 20, the model lost “lifts” every time. In 9 of them it caught almost nothing.');
-  assert.match(manyListens(x, l, ''), /between 1 and 3 of the 3 words/);
+  const l = { draws: 20, shown: 1, loss: [12, 4, 20], young: [0, 0, 3], middleLoss: 2, middleYoung: 0, nearlyAll: 9 };
+  assert.equal(manyListens(x, l, 'Lifts'), 'This is pair 1 of 20, each with fresh noise. We show it because the simulated hearing loss cost a middling number of words. Over all 20, “lifts” was lost 20 times with the hearing loss and 3 times without it. In 9 of them the model caught almost nothing with the hearing loss.');
+  assert.match(manyListens(x, l, ''), /2 of 3 words lost with the hearing loss and 0 without/);
   assert.match(manyListens(x, undefined, 'Lifts'), /can come out differently/);
 });
-test('joining words are not counted as part of the answer', () => {
-  const x = [w('marked', true, true), w('lockers', true, true), w('and', false, false), w('bins', true, true)];
-  const l = { draws: 20, lostIn: [20, 18, 5, 20], fewest: 1, most: 4, nearlyAll: 0, shown: 3 };
-  assert.equal(manyListens(x, l, 'Marked lockers and bins'), 'This is listen 3 of 20, each with fresh noise. We show it because it lost a middling number of words. Over all 20, the model lost “marked” every time, “lockers” 18 times and “bins” every time.');
+test('the noise gets its share of the blame', () => {
+  const y = (young, loss) => ({ word: 'x', normal: { lost: young }, before: { lost: loss } });
+  assert.equal(noiseAlone([y(true, true), y(false, true), y(false, true)]), 'The noise alone cost 1 word. The simulated hearing loss cost 2 more.');
+  assert.match(noiseAlone([y(true, true), y(false, false)]), /the noise did the damage, not the hearing loss/);
+  assert.match(noiseAlone([y(true, false), y(true, true)]), /no extra harm/);
+  assert.match(noiseAlone([y(false, false)]), /Neither/);
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
