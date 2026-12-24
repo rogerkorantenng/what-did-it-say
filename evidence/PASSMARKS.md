@@ -1,0 +1,74 @@
+# Rules set before the tests
+
+Each rule below was written and committed before its test was run. Rules are never edited after a result. Anything learned later is added at the bottom as a dated note.
+
+## A. Is the browser's Whisper as good as the one we tested?
+Written 2026-12-24T16:41:59Z. No output from the browser version had been seen.
+
+**Known already.** Whisper base.en through faster-whisper gave a correlation of 0.773 with the share of words each listener got, on 313 clips from 15 listeners with hearing loss. When it missed a word, the listener missed it 75% of the time. When it got the word, 19%.
+
+**Test.** The same 313 clips, same better-ear choice, same conversion to 16 kHz, same peak level (0.9), same word scoring. Only the speech model changes: the 8-bit ONNX copy through @huggingface/transformers in Node, greedy, no timestamps. If the app's engine later turns out to call Whisper with other settings, the clips are run again with the app's settings and those numbers are the ones quoted.
+
+**Verdict.**
+- SAME: correlation within 0.03 of 0.773, the 95% interval of the paired difference (resampling listeners) stays inside -0.06 to +0.06, and both percentages are within 5 points of the old ones.
+- USABLE BUT DIFFERENT: not SAME, but correlation at least 0.70 and the two percentages are at least 40 points apart.
+- FAIL: anything else. The page then may not quote either version as support for what it shows.
+- In every case the page quotes the browser version's numbers, not the old ones.
+
+**Intervals.** 95%, 10,000 resamples. For the two percentages: whole listeners. For correlations: clips, and separately whole listeners.
+
+**Lead over HASPI and STOI.** Browser correlation minus theirs (better ear by the larger score, from the saved g1 files), paired on the same resamples.
+- The page may say "more closely than" for a measure only if the interval is above 0 both by clips and by listeners. If only one is above 0, or neither, it may say "about as closely as", provided the difference is at least -0.05.
+
+## B. Should lost words be graded instead of yes/no?
+Written 2026-12-24T16:41:59Z, before any graded output.
+
+**Test.** Same 313 clips and same browser Whisper. Each clip is heard three times, each time with a different draw of added noise shaped like that clip's own spectrum. A word's grade is how many of the three listens lost it, 0 to 3. Added noise is 15, 10 or 5 dB below the clip. For each held-out listener the level is chosen on the other 14 (highest area under the curve), so no listener picks their own setting.
+
+**Compared with** the plain yes/no from one listen without added noise, and from one listen with it (first draw). The stronger of the two is the bar.
+
+**Worth 3 times the wait only if all of these hold:**
+1. Area under the curve for "the listener missed this word" rises by at least 0.03, with a listener-resampled 95% interval above 0.
+2. Squared error of the predicted chance of a miss (Brier score, rates learned on the other 14 listeners) falls by at least 5%, interval above 0.
+3. The share missed by listeners rises at every step from grade 0 to grade 3, with at least 100 words in each grade.
+
+If any fails, the app keeps yes/no. Extra, not deciding: one plain listen plus two noisy ones, and each noise level by itself.
+
+## C. Does the treble lift help on real recordings?
+Written 2026-12-24T16:41:59Z. At this time media/clips/ did not exist, src/engine/ was empty, and no real announcement had been tested.
+
+**Clips.** Everything listed in media/SOURCES.json, except by these rules, applied without listening to any model:
+- no written words, fewer than 4 words, or not English;
+- longer than the app's 20 second limit or shorter than 1 second;
+- a duplicate of the same audio;
+- licence missing or not allowing this use.
+Nothing is excluded for sounding bad. The clip list, words and a SHA-256 of each file are frozen and committed before the first run. If a transcript is later found wrong, the main result still uses the frozen one and a corrected result is shown beside it.
+
+**Main test.** Hearing quarter70s, room busy (the app's defaults). The app's own engine code makes every sound and lines up the words. Judge: the second model (NeMo Conformer). Eight noise draws per clip, seeds 1 to 8, the same draws for every version. Score of a clip: share of its words kept, averaged over the draws. Main number: lifted minus original, averaged over clips.
+
+**Equal loudness, checked separately from the engine.** K-weighted level is measured with our own filter code, and with ffmpeg as a second opinion, where speech meets the room noise. If the engine resets the level inside hear(), it is measured after that. The room noise must be identical in both versions. The lifted version may not be more than 0.2 dB louder than the original. If it is louder on any clip, the main result is not a verdict until the engine is corrected and the test is run again; both runs are published. If it is quieter, it is tested as shipped and reported.
+
+**"You only turned it up."**
+- Flat control: the original scaled to exactly the lifted version's K-weighted loudness. This should be the original itself. If the level needed differs by more than 0.1 dB on any clip, lifted minus this control is reported beside the main number.
+- Exploratory: the original made 6 dB louder, no treble change, same room noise. Reported whatever it shows. If it does as well as the lift, the page must say that turning it up works too.
+
+**Intervals.** 95%, 10,000 resamples, by clip and by source. "Source" is the recording or uploader the clips came from.
+
+**Verdict.**
+- TOO FEW TO TELL: fewer than 12 clips or fewer than 6 sources. Results are described, no general claim either way.
+- PASS: gain at least +5 points of words kept, and both intervals above 0.
+- SMALL HELP: both intervals above 0, gain under +5. The page may say it helps a little, with the number.
+- MAKES IT WORSE: both intervals below 0.
+- FAIL: not one of the above, and both intervals end below +5.
+- NOT SETTLED: everything else.
+
+**What the page may say.** PASS: "On N real announcements, in our simulation, a second speech model caught X more words in every 100 after the lift; it got worse on M of them." Never that it helps people, because no person judged it. FAIL, NOT SETTLED or TOO FEW: no general claim; only what happened to the clip on screen. MAKES IT WORSE: the page says so and the lift is not offered as a remedy by default.
+
+**Always reported.** Every clip that got worse, words newly lost, and the other eight combinations of hearing and room. Whisper's result at the defaults, marked as the same model that does the marking. A second count of kept words by separate code (jiwer), to check the engine's own word matching.
+- Newly lost, for a clip: a word the original kept in at least 6 of 8 draws and the lifted version kept in at most 2 of 8. Won back is the reverse.
+
+**Weak recordings.** Decided by measurement on the original file:
+- Low bandwidth: no third-octave band centred at 4 kHz or above is within 40 dB of the strongest band.
+- Already noisy: the 90th percentile of 20 ms frame levels is less than 20 dB above the 10th percentile.
+We expect the lift to do worse on these. Groups are compared in words only if each side has at least 5 clips; otherwise listed clip by clip.
+We also report, without excluding anything, the result on clips where the second model reads at least 60% of the words in the untouched recording. If it cannot read the original, it cannot judge the lift.
