@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liftGroups, verdict, secondOpinion, gaps } from '../src/ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases } from '../src/ui/words.js';
 const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
 
 test('sorts words by what the lift did', () => {
@@ -28,6 +28,10 @@ test('second opinion ignores words it never understood', () => {
   const ok = w('a', true, false, '', [true, false]);
   assert.match(secondOpinion([ok, ok, bad(ok)]), /Of the 2 words/);
   assert.match(secondOpinion([ok, bad(ok), bad(ok)]), /cannot check/);
+});
+test('misheard words are shown as the phrase they became', () => {
+  const p = phrases([w('Please', true, true, 'The U.S is'), w('evacuate', true, true, 'activated'), w('by', false, false), w('wardens.', true, true, 'order'), w('Please', true, true, 'They'), w('use', true, true, null)]);
+  assert.deepEqual(p.map(x => [x.text, x.lost, x.heardAs, x.count]), [['Please evacuate', true, 'The U.S is activated', 2], ['by', false, '', 1], ['wardens.', true, 'order', 1], ['Please use', true, 'They', 2]]);
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),

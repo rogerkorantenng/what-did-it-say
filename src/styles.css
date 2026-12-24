@@ -45,7 +45,7 @@ button,.file{font-family:var(--text)}
 .strip{display:block;width:100%}
 .key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;font-size:1rem;margin-top:.7rem;max-width:none}
 .k{width:.95rem;height:.95rem;border-radius:50%;display:inline-block}
-.k.raised{background:var(--ink)}.k.worn{border:2px solid var(--asphalt);margin-left:1rem}
+.k.raised{background:var(--ink)}.k.second,.k.gone{margin-left:1rem}.k.regained{background:#fff;border:2px solid var(--ink)}.k.gone{color:var(--signal);font:700 1.6rem/.9rem var(--text);width:auto;height:auto}.k.worn{border:2px solid var(--asphalt);margin-left:1rem}
 .key .soft{margin-left:1rem}
 .gaps{background:var(--enamel);border-radius:6px;padding:.6rem 1.4rem;margin-top:1rem}
 .gaps p{font-size:clamp(1.3rem,2.8vw,1.75rem);line-height:1.6;max-width:36ch}
@@ -67,6 +67,7 @@ button,.file{font-family:var(--text)}
 .word{font:inherit;color:inherit;background:none;border:0;border-radius:5px;padding:.08em .14em;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start}
 .word:hover{background:var(--sky)}
 .word.lost .said{color:transparent;-webkit-text-stroke:1.4px var(--asphalt);border-bottom:4px dotted var(--signal);padding-bottom:.05em}
+.wrote{font-size:1.25rem;max-width:60ch;margin-top:1.2rem}
 .word .as{font:600 1rem/1.3 var(--text);color:var(--signal);margin-top:.3rem}
 
 .lift-words{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.4rem;margin:1rem 0;font-size:1.25rem}
@@ -80,7 +81,10 @@ button,.file{font-family:var(--text)}
 .own-in{display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center;margin-top:1.3rem}
 .record{display:inline-flex;align-items:center;gap:.7rem;background:var(--enamel);border:2px solid var(--ink);border-radius:6px;font-size:1.15rem;font-weight:600;padding:.75rem 1.3rem;cursor:pointer;color:var(--ink);min-height:3.2rem}
 .record .glyph{width:1rem;height:1rem;border-radius:50%;background:var(--signal)}.record.on .glyph{border-radius:1px}
-.file input{display:block;font:inherit;font-size:1rem;margin-top:.3rem;max-width:100%}
+.own-in>*{max-width:100%}
+.file{min-width:0}
+.file input{display:block;font:inherit;font-size:1rem;margin-top:.3rem;width:100%;max-width:22rem}
+#listen h2{max-width:22ch}
 .settings{display:flex;flex-wrap:wrap;gap:1.4rem 3.5rem;margin:1.3rem 0}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:.3rem}
 fieldset label{display:flex;gap:.6rem;align-items:center;padding:.35rem 0;cursor:pointer}
@@ -92,7 +96,10 @@ textarea{display:block;width:100%;font:inherit;font-weight:400;padding:.7rem;bor
 .error{color:var(--signal);font-weight:600}.error:empty{display:none}
 
 #trust{background:var(--malachite);color:var(--enamel);padding-bottom:4rem}
-#trust .soft{color:#cfe0da}
+.trust-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:0 4rem}
+#trust .line{font-size:1.35rem;line-height:1.35}#trust .line b{font:400 2rem/1 var(--disp);color:var(--yellow);margin-right:.2em}
+#credits{padding-left:1.1rem;max-width:75ch}
+#trust :focus-visible{outline-color:var(--yellow);box-shadow:none}
 #trust h3{margin-top:2rem}
 @media(max-width:560px){.play,.plain{width:100%;justify-content:center}.key .soft{margin-left:0;width:100%}.numbers .platform{flex:1 1 40%}.lift-words{grid-template-columns:1fr;gap:.1rem}.lift-words dd{margin-bottom:.7rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

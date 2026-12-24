@@ -18,10 +18,11 @@ export function fold(strip, maxCols) {
   return { ...strip, cols, level, heard, secondsPerCol: strip.secondsPerCol * by };
 }
 
-export function drawStrip(canvas, strip, { at = -1, from = null, mix = 1 } = {}) {
+export function drawStrip(canvas, strip, { at = -1, from = null, mix = 1, against = null } = {}) {
   const w = canvas.clientWidth;
   if (!w || !strip) return;
   const s = fold(strip, Math.floor(w / (w > 700 ? 15 : 9))), f = from && fold(from, Math.floor(w / (w > 700 ? 15 : 9)));
+  const was = against && fold(against, Math.floor(w / (w > 700 ? 15 : 9)));
   const cell = w / s.cols, size = Math.min(cell, 20), h = Math.round(size * s.rows + size);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -38,12 +39,20 @@ export function drawStrip(canvas, strip, { at = -1, from = null, mix = 1 } = {})
       const i = r * s.cols + c, x = (c + .5) * cell;
       const o = f && i < f.heard.length ? f.heard[i] : s.heard[i];
       const heard = o + (s.heard[i] - o) * mix, level = s.level[i];
+      if (was && was.level[i] >= .08 && was.heard[i] >= .05 && (heard < .05 || level < .08)) {
+        const d = size * .26; g.strokeStyle = '#a81e16'; g.lineWidth = Math.max(1.4, size * .15);
+        g.beginPath(); g.moveTo(x - d, y - d); g.lineTo(x + d, y + d); g.moveTo(x + d, y - d); g.lineTo(x - d, y + d); g.stroke(); continue;
+      }
       if (level < .08) { g.fillStyle = 'rgba(19,38,31,.2)'; g.beginPath(); g.arc(x, y, size * .07, 0, 7); g.fill(); continue; }
       if (heard < .05) {
         g.strokeStyle = 'rgba(19,38,31,.62)'; g.lineWidth = Math.max(.8, size * .08);
         g.beginPath(); g.arc(x, y, size * .24, 0, 7); g.stroke(); continue;
       }
       const R = size * (.26 + .2 * heard);
+      if (was && was.heard[i] < .05) {
+        g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = Math.max(1, size * .12);
+        g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); g.stroke(); continue;
+      }
       g.fillStyle = INK; g.beginPath(); g.arc(x, y, R, 0, 7); g.fill();
       if (size > 7) { g.fillStyle = '#fff3c4'; g.beginPath(); g.arc(x - R * .3, y - R * .34, R * .26, 0, 7); g.fill(); }
     }

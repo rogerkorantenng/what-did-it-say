@@ -35,14 +35,26 @@ export function secondOpinion(words) {
   return head + 'The two do not agree, so treat this result with care.';
 }
 
-// Runs of lost words become one gap, showing what was heard in its place.
-export function gaps(words) {
+// The announcement in the pieces a listener would mishear: neighbouring lost words belong together, up to the end of a sentence.
+export function phrases(words) {
   const out = [];
   for (const w of words) {
-    const last = out[out.length - 1];
-    if (!w.before.lost) { if (last && !last.gap) last.text += ' ' + w.word; else out.push({ gap: false, text: w.word }); continue; }
-    const h = w.before.heardAs || '';
-    if (last?.gap) { if (h && !last.heard.includes(h)) last.heard.push(h); last.count++; } else out.push({ gap: true, count: 1, heard: h ? [h] : [] });
+    const last = out[out.length - 1], lost = w.before.lost;
+    if (lost && last?.lost && !last.ended) { last.text += ' ' + w.word; last.heard.push(w.before.heardAs); last.end = w.end; last.count++; }
+    else out.push({ lost, text: w.word, heard: lost ? [w.before.heardAs] : [], start: w.start, end: w.end, count: 1 });
+    out[out.length - 1].ended = /[.!?]$/.test(w.word);
   }
-  return out.map(o => o.gap ? { gap: true, count: o.count, heardAs: o.heard.join(' ') } : o);
+  return out.map(({ heard, ended, ...p }) => ({ ...p, heardAs: heard.filter(Boolean).join(' ') }));
+}
+
+// The announcement with a gap wherever a phrase was lost, showing what was heard in its place.
+export function gaps(words) {
+  const out = [];
+  for (const p of phrases(words)) {
+    const last = out[out.length - 1];
+    if (p.lost) out.push({ gap: true, count: p.count, heardAs: p.heardAs });
+    else if (last && !last.gap) last.text += ' ' + p.text;
+    else out.push({ gap: false, text: p.text });
+  }
+  return out;
 }

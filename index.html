@@ -48,12 +48,19 @@
   <div class="board">
     <p id="board-words" class="board-words"></p>
   </div>
+  <p id="wrote" class="wrote"></p>
   <p id="board-note" class="soft"></p>
 </section>
 
+<section id="sign-wrap" aria-labelledby="sign-h" hidden>
+  <h2 id="sign-h">Put it where people can read it.</h2>
+  <div id="sign" class="sign"></div>
+  <p id="sign-note"></p>
+</section>
+
 <section id="lift" aria-labelledby="lift-h" hidden>
-  <h2 id="lift-h">Would raising the treble help?</h2>
-  <p>It is the obvious thing to try. Consonants such as s, f and t sit high in the voice, where hearing usually goes first. This moves some of the loudness up there without turning the announcement up.</p>
+  <h2 id="lift-h">Try the obvious fix.</h2>
+  <p>Raise the treble. Consonants such as s, f and t sit high in the voice, where hearing usually goes first. This moves some of the loudness up there without turning the announcement up.</p>
   <div class="ways">
     <button id="do-lift" class="play" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Raise the treble and listen</span></button>
     <button id="replay-before" class="plain" type="button">Hear it without</button>
@@ -61,17 +68,12 @@
   </div>
   <div class="strip-wrap"><canvas id="strip-after" class="strip" role="img"></canvas></div>
   <div id="lift-result" hidden>
+    <p class="key"><span class="k regained" aria-hidden="true"></span>Came through again <span class="k gone" aria-hidden="true">×</span>Newly lost <span class="k raised second" aria-hidden="true"></span>No change</p>
     <h3 id="lift-verdict"></h3>
     <dl id="lift-words" class="lift-words"></dl>
     <p id="second"></p>
     <ul id="lift-notes" class="soft notes"></ul>
   </div>
-</section>
-
-<section id="sign-wrap" aria-labelledby="sign-h" hidden>
-  <h2 id="sign-h">Put it where people can read it.</h2>
-  <div id="sign" class="sign"></div>
-  <p id="sign-note"></p>
 </section>
 
 <section id="own" aria-labelledby="own-h">

@@ -1,5 +1,22 @@
 [
- {"id":"evacuate-stairs","title":"Building alarm","where":"A real evacuation message, recorded in a university building in Singapore.","credit":"Emergency evacuation announcement, School of Law, Singapore Management University"},
- {"id":"ferry-lifejackets","title":"Ferry","where":"A real safety message, recorded on the Staten Island Ferry in New York.","credit":"Staten Island Ferry safety announcement"},
- {"id":"grandcentral-track15","title":"Station","where":"A real train announcement, recorded in Grand Central Terminal in New York.","credit":"Grand Central Terminal"}
+ {
+  "id": "evacuate-stairs",
+  "title": "Building alarm",
+  "where": "A real evacuation message, recorded in a university building in Singapore.",
+  "credit": "Emergency evacuation announcement, School of Law, Singapore Management University",
+  "by": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "page": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "ferry-lifejackets",
+  "title": "Ferry",
+  "where": "A real safety message, recorded on the Staten Island Ferry in New York.",
+  "credit": "Staten Island Ferry, New York, USA - Safety announcement",
+  "by": "Peter Stets",
+  "page": "https://archive.org/details/aporee_66325_76950",
+  "licence": "Public Domain Mark 1.0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+ }
 ]

@@ -1,10 +1,10 @@
-# Which Platform?
+# What Did It Say? (first planned as "Which Platform?")
 
 Hear an announcement roughly as someone with hearing loss might. Act on it. Then see which words went missing, lift the treble, and let a second speech model check whether they came back.
 
 ## What we may claim
-- Allowed: "In 313 recordings of sentences in noise, heard by 15 people with hearing loss who wore hearing aids, when Whisper missed a word the listener missed it 75% of the time; when Whisper got it, 19%." Always with that context. Never as a rate for station announcements.
-- Allowed: Whisper followed the listeners' scores more closely than HASPI and STOI (0.773 v 0.703 and 0.695) in our own set-up of those measures.
+- Allowed: "In 313 recordings of sentences in noise, heard by 15 people with hearing loss who wore hearing aids, when Whisper missed a word the listener missed it 74% of the time; when Whisper got it, 19%." Always with that context. Never as a rate for station announcements.
+- Allowed: Whisper followed the listeners' scores about as closely as HASPI and STOI, two standard measures, in our own set-up of them. Not "better than".
 - Allowed: what happened to the clip on screen.
 - Not allowed: any count of people; any general claim for the lift, until evidence/REAL-LIFT.md says so; any claim that a person with hearing loss has checked it; "hearing test", "diagnosis".
 - The hearing simulation is approximate, and the page says so beside the play button.

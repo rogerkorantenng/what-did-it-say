@@ -4,7 +4,7 @@ import '@fontsource/cabin/600.css';
 import './styles.css';
 import { drawStrip, describeStrip } from './ui/strip.js';
 import { play, stop, playing, toBuffer } from './ui/player.js';
-import { liftGroups, verdict, secondOpinion, gaps, lostWords } from './ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
@@ -27,7 +27,7 @@ const secs = t => t.toFixed(1);
 function redraw() {
   if (!S) return;
   drawStrip($('strip-before'), S.result.strip.before);
-  if (!$('lift').hidden) drawStrip($('strip-after'), S.lifted ? S.result.strip.after : S.result.strip.before);
+  if (!$('lift').hidden) S.lifted ? drawStrip($('strip-after'), S.result.strip.after, { against: S.result.strip.before }) : drawStrip($('strip-after'), S.result.strip.before);
 }
 
 async function buffer(which) {
@@ -35,7 +35,7 @@ async function buffer(which) {
   try { return await S.buffers[which]; } catch (e) { S.buffers[which] = null; throw e; }
 }
 
-async function playWhich(which, { btn, state, canvas, strip, idle, span }) {
+async function playWhich(which, { btn, state, canvas, strip, idle, span, against }) {
   const key = which + (span ? span.join() : '');
   if (playing() === key) { stop(); return; }
   stop();
@@ -47,12 +47,12 @@ async function playWhich(which, { btn, state, canvas, strip, idle, span }) {
     if (btn) label(btn, 'Stop', true);
     done = await play(b, {
       key, from: span?.[0], to: span?.[1],
-      tick: (t, d) => { drawStrip(canvas, strip, { at: t }); state.textContent = `Playing, ${secs(t)} of ${secs(d)} seconds`; },
+      tick: (t, d) => { drawStrip(canvas, strip, { at: t, against }); state.textContent = `Playing, ${secs(t)} of ${secs(d)} seconds`; },
     });
     if (mine === S) state.textContent = done ? 'Finished playing.' : 'Stopped.';
   } catch (e) { state.textContent = e.message || 'The sound did not play. Try again.'; }
   if (btn) label(btn, idle, false);
-  if (mine === S) drawStrip(canvas, strip);
+  if (mine === S) drawStrip(canvas, strip, { against });
 }
 
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
@@ -74,7 +74,7 @@ export async function show(item) {
   for (const g of gaps(result.words)) p.append(g.gap ? el('span', { className: 'gap' }, el('span', { className: 'sr', textContent: 'gap, ' }), g.heardAs ? `sounds like “${g.heardAs}”` : 'nothing clear') : el('span', { textContent: g.text }), ' ');
   box.append(p);
   requestAnimationFrame(redraw);
-  S.question = getQuestion(result).then(q => q?.question ? q : null, () => null);
+  S.question = getQuestion(result).catch(() => null);
   await S.question;
   if (id !== turn) return;
 }
@@ -83,7 +83,7 @@ async function ask() {
   if (S.answered || !$('act').hidden) return;
   const mine = S, q = await S.question;
   if (mine !== S || S.answered) return;
-  if (!q) { reveal(null, null); return; }
+  if (!q?.question) { reveal(null, q); return; }
   $('act-h').textContent = q.question;
   const signs = q.choices.every(c => c.length <= 5);
   $('choices').className = 'choices' + (signs ? ' numbers' : '');
@@ -96,23 +96,24 @@ async function ask() {
 function reveal(choice, q) {
   if (S.answered) return;
   S.answered = true; stop();
-  const { result } = S, right = q && choice === q.answer, lost = lostWords(result.words, 'before');
+  const { result } = S, asked = !!q?.question, right = asked && choice === q.answer, lost = lostWords(result.words, 'before');
   for (const b of $('choices').children) {
     b.disabled = true;
     if (b.textContent === q?.answer) b.classList.add('right');
     if (b.textContent === choice && !right) b.classList.add('wrong');
   }
   $('give-up').hidden = true;
-  $('reveal-h').textContent = !q ? 'Here is what was said.' : right ? `Yes, ${q.answer}.` : choice ? `It was ${q.answer}. You chose ${choice}.` : `It was ${q.answer}.`;
-  $('reveal-sub').textContent = q ? q.ifMissed : 'There was no single thing to act on, or the question could not be written just now. The word check below still works.';
+  $('reveal-h').textContent = !asked ? 'Here is what was said.' : right ? `Yes, ${q.answer}.` : choice ? `It was ${q.answer}. You chose ${choice}.` : `It was ${q.answer}.`;
+  $('reveal-sub').textContent = asked ? q.ifMissed : q?.message || '';
   const w = $('board-words'); w.replaceChildren();
-  result.words.forEach((x, i) => {
-    const b = el('button', { type: 'button', className: 'word' + (x.before.lost ? ' lost' : '') }, el('span', { className: 'said', textContent: x.word }));
-    if (x.before.lost) b.append(el('span', { className: 'as', textContent: x.before.heardAs ? `heard “${x.before.heardAs}”` : 'not heard' }));
+  phrases(result.words).forEach(x => {
+    const b = el('button', { type: 'button', className: 'word' + (x.lost ? ' lost' : '') }, el('span', { className: 'said', textContent: x.text }));
+    if (x.lost) b.append(' ', el('span', { className: 'as', textContent: x.heardAs ? `heard “${x.heardAs}”` : 'not heard' }));
     b.onclick = () => playWhich('before', { state: $('board-note'), canvas: $('strip-before'), strip: result.strip.before, span: [Math.max(0, x.start - .12), x.end + .12] });
     w.append(b, ' ');
   });
-  $('board-note').textContent = `This is what a speech model heard through the simulation, not what a listener reported. It lost ${lost.length} of ${result.words.length} words. Press any word to hear how it sounded.${result.transcriptSource === 'model' ? ' The full wording is the model’s own reading of the clear recording, so it may contain mistakes.' : ''}`;
+  $('wrote').textContent = result.heard.before.trim() ? `Read in one go, it came out as: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing at all.';
+  $('board-note').textContent = `This is what a speech model heard through the simulation, not what a listener reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.${result.transcriptSource === 'model' ? ' The full wording is the model’s own reading of the clear recording, so it may contain mistakes.' : ''}`;
   $('reveal').hidden = false; $('lift').hidden = false;
   label($('do-lift'), 'Raise the treble and listen', false);
   $('lift-state').textContent = '';
@@ -129,10 +130,10 @@ function reveal(choice, q) {
 
 function rise() {
   const { before, after } = S.result.strip, c = $('strip-after');
-  if (still.matches) { drawStrip(c, after); return Promise.resolve(); }
+  if (still.matches) { drawStrip(c, after, { against: before }); return Promise.resolve(); }
   const t0 = performance.now(), mine = S;
   return new Promise(done => {
-    const f = t => { if (mine !== S) return done(); const k = Math.min(1, Math.max(0, (t - t0) / 700)); drawStrip(c, after, { from: before, mix: 1 - (1 - k) ** 3 }); k < 1 ? requestAnimationFrame(f) : done(); };
+    const f = t => { if (mine !== S) return done(); const k = Math.min(1, Math.max(0, (t - t0) / 700)); drawStrip(c, after, { from: before, mix: 1 - (1 - k) ** 3 }); if (k < 1) requestAnimationFrame(f); else { drawStrip(c, after, { against: before }); done(); } };
     requestAnimationFrame(f);
   });
 }
@@ -148,7 +149,7 @@ function showLiftResult() {
   $('second').textContent = s || ''; $('second').hidden = !s;
   $('lift-result').hidden = false;
   const notes = [...(result.notes || [])];
-  if (!result.heard.after.trim()) notes.unshift('With the treble raised, the speech model wrote down nothing at all. A person would probably still catch something.');
+  if (!result.heard.after.trim()) notes.push('With the treble raised, the speech model wrote down nothing at all. A person would probably still catch something.');
   $('lift-notes').replaceChildren(...notes.map(t => el('li', { textContent: t })));
 }
 
@@ -160,14 +161,15 @@ $('do-lift').onclick = async () => {
   if (playing() === 'after') { stop(); return; }
   stop();
   if (!S.lifted) { S.lifted = true; await rise(); showLiftResult(); }
-  playWhich('after', { btn: $('do-lift'), idle: 'Listen with raised treble', state: $('lift-state'), canvas: $('strip-after'), strip: S.result.strip.after });
+  playWhich('after', { btn: $('do-lift'), idle: 'Listen with raised treble', state: $('lift-state'), canvas: $('strip-after'), strip: S.result.strip.after, against: S.result.strip.before });
 };
-$('replay-before').onclick = () => playWhich('before', { state: $('lift-state'), canvas: $('strip-after'), strip: S.result.strip.before }).then(() => { if (S.lifted && !playing()) drawStrip($('strip-after'), S.result.strip.after); });
+$('replay-before').onclick = () => playWhich('before', { state: $('lift-state'), canvas: $('strip-after'), strip: S.result.strip.before }).then(() => { if (S.lifted && !playing()) drawStrip($('strip-after'), S.result.strip.after, { against: S.result.strip.before }); });
 new ResizeObserver(() => { if (!playing()) redraw(); }).observe(document.querySelector('main'));
 
 async function start() {
   try {
     const list = await (await fetch('/samples/index.json')).json();
+    mountTrust($('trust-body'), list);
     const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, after: `/samples/${m.id}/after.wav` } });
     if (list.length > 1) $('picker').replaceChildren(...list.map(m => { const b = el('button', { type: 'button', textContent: m.title, onclick: async () => { try { show(await load(m)); } catch { $('sound-state').textContent = 'That announcement did not load. Try again.'; } } }); b.dataset.id = m.id; return b; }));
     await show(await load(list[0]));
