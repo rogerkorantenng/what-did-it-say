@@ -101,7 +101,7 @@ const parts = {
   },
   async tour() { // every announcement, in order, by way of "Another announcement": its question, its counts and its sign match the files
     const saved = Object.values(JSON.parse(readFileSync(new URL('../../server/saved.json', import.meta.url), 'utf8'))).flat();
-    for (const [w, h] of [[1440, 900], [390, 844]]) {
+    for (const [w, h] of [[1440, 900], [1280, 720], [390, 844]]) {
       const p = await page({ w, h });
       for (const [i, c] of list.entries()) {
         const r = await get(`/samples/${c.id}/result.json`), reply = saved.find(s => s.transcript === r.transcript)?.reply, name = `${w} ${c.id}`, none = r.words.every(x => x.before.lost && !x.before.heardAs);
@@ -117,7 +117,7 @@ const parts = {
         ok(`${name}: its counts match its file`, (await txt(p, '#loss-count')).includes(`${r.words.filter(x => x.before.lost).length} of ${r.words.length}`), await txt(p, '#loss-count')); await layout(p, `tour-${w}-${i}-compare`);
         await p.click('#hear-young'); await wait(p, 300); await p.click('#to-sign'); await wait(p, 2400);
         ok(`${name}: its sign`, await p.inputValue('#sign') === (reply?.ask ? reply.sign : r.transcript), await p.inputValue('#sign')); await layout(p, `tour-${w}-${i}-sign`);
-        if (h >= 700) ok(`${name}: the line about the simulation is on the first screen`, await p.evaluate(() => { const r = document.querySelector('#dock .approx').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight; }));
+        if (h >= 700) ok(`${name}: the line about the simulation is on the first screen`, await p.evaluate(() => { const r = document.querySelector('#dock .approx').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight && document.querySelector('main').scrollTop === 0 && scrollY === 0; }));
         await p.click('#sign-next'); await wait(p, 1300);
       }
       ok(`${w}: after the last one, the first comes back`, await p.locator('#picker [aria-pressed=true]').getAttribute('data-id') === list[0].id); ok(`${w}: no errors on the way round`, !p.errors.length, p.errors); await p.context().close();
