@@ -176,7 +176,7 @@ for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
 export async function show(item) {
-  stop(); press++; byHand = false; Q = null; $('own').close();
+  stop(); press++; byHand = false; Q = null; $('own').close(); document.body.classList.remove('away'); // now, not on the close event: a hidden page cannot take the focus
   S = { ...item, buffers: {}, answered: false };
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
   $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST;

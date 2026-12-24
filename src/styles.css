@@ -147,6 +147,8 @@ header{z-index:3}
 #notes span,#notes .none{font:700 20px/1 'Hanken Grotesk',sans-serif;color:#ffd9a8;transform:translate(-50%,0);text-shadow:0 0 4px #04121a,0 0 10px #04121a,0 1px 14px #04121a;}#notes .new{animation:rise2 .35s both}#notes .in{transform:translate(-50%,-50%)}
 #line{z-index:1;transition:transform .4s cubic-bezier(.4,0,.8,.4),opacity .38s}[data-view=leave] #line{animation:none;transform:translateY(16px);opacity:0}[data-view=leave] main{padding-top:0}[data-view=leave] .name{visibility:hidden}
 button.name{appearance:none;background:none;border:0;color:inherit;font:400 21px/1 Gloock,serif;min-height:48px;padding:0 6px;margin-left:-6px;cursor:pointer}button.name:hover{color:#ffd6a0}
+/* The overhang below is for the rail's rise. It must never be somewhere to scroll to. */
+main{overflow:clip}
 #dock::after{content:'';position:absolute;top:100%;left:0;right:0;height:420px;background:#0d2733}
 #choices{grid-template-columns:repeat(3,minmax(0,420px));justify-content:center}.plate{white-space:normal}.plate.chosen{background:#ffe9cc;color:#1a0f05}.plate.chosen::before{content:'\2713';margin-right:10px}
 .less{display:flex;justify-content:center;gap:14px;margin:14px 0 0}.less .plate{width:240px;min-height:56px;font-size:18px}
