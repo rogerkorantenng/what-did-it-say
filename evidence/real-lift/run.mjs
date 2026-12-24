@@ -41,7 +41,8 @@ const db = (v) => 10 ** (v / 20)
 for (const c of frozen.clips.filter((_, i) => i % parts === part)) {
   if (sha(fs.readFileSync(c.file)) !== c.sha256) throw new Error(`${c.file} has changed since the freeze`)
   const x = readWav(c.file), y = lift(x), ref = splitWords(c.words)
-  const versions = { lifted: y, flat: x.map((v) => v * db(kLevel(y) - kLevel(x))), louder: x.map((v) => v * db(6)) }
+  const same = db(kLevel(y) - kLevel(x)), up = db(6)
+  const versions = { lifted: y, flat: x.map((v) => v * same), louder: x.map((v) => v * up) }
   const note = async (row, sound) => {
     if (done.has(key(row))) return
     const { text } = await listen(sound)

@@ -1,0 +1,38 @@
+{
+  "NEG-1": {
+    "ask": true,
+    "about": "not",
+    "question": "What were you told to avoid with the horses?",
+    "choices": ["Do not feed the horses", "Do not touch the horses", "Do not ride the horses"],
+    "answer": "Do not feed the horses",
+    "ifMissed": "You would feed the horses, which you were told not to do.",
+    "sign": "Do not feed the horses. Keep children behind the fence."
+  },
+  "NEG-2": {
+    "ask": true,
+    "about": "not",
+    "question": "What were you told about drinking the water from this tap?",
+    "choices": ["Not safe to drink", "Safe to wash in", "Safe to cook with"],
+    "answer": "Not safe to drink",
+    "ifMissed": "You would drink the water from this tap, which is unsafe.",
+    "sign": "Tap water is not safe to drink. Use bottled water at reception."
+  },
+  "NEG-3": {
+    "ask": true,
+    "about": "Never",
+    "question": "When were you told to avoid opening the train doors?",
+    "choices": ["Never before the train has stopped", "Always before the train has stopped", "Only at the platform end"],
+    "answer": "Never before the train has stopped",
+    "ifMissed": "You would open the doors before the train had stopped.",
+    "sign": "Never open the train doors before the train has stopped."
+  },
+  "NEG-4": {
+    "ask": true,
+    "about": "no",
+    "question": "Which gate were you told not to enter by?",
+    "choices": ["No entry through gate two", "No entry through gate six", "No entry through gate one"],
+    "answer": "No entry through gate two",
+    "ifMissed": "You would go through gate two, which has no entry.",
+    "sign": "No entry through gate two. Go round to gate six."
+  }
+}
