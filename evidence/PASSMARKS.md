@@ -96,3 +96,37 @@ We also report, without excluding anything, the result on clips where the second
 - the lift matched in plain RMS, as in the synthetic tests, which is louder to the ear;
 - the original with no treble change, turned up to the same K-weighted level as that RMS-matched lift: is any gain there only loudness?
 These clips have now been seen. Any new lift chosen from this needs new clips before the page can make a claim for it.
+
+**2026-12-24T17:45Z, runs stopped early.** The treble lift was taken off the app's main path after its verdict, and the computer was needed for the paired listens in D. Stopped, to save time and not because of anything seen in them:
+- Test C, Whisper as judge at the default settings: 689 of 918 listens done. Not scored, and nothing is concluded from them.
+- Test C, larger Conformer; the other eight combinations of hearing and room; the extra run on peak limit, tone and loudness: not started. So C covers one setting and one judge. The rules said the rest would always be reported, and it is not.
+- Test B: 160 of 2,817 listens done. Not scored. B has no result, so its rule stands as if it had failed: no claim that graded counts match listeners better than yes/no.
+
+## D. How much is lost to the noise, and how much does the simulated hearing loss add?
+Written 2026-12-24T17:46Z, before any paired listen with young hearing had been seen by the author of this rule.
+
+**Already known.** Another reader ran one such comparison with the second model: 56% of words kept over 27 clips with no hearing loss, 39% with it. The hearing-loss listens of five clips existed before this rule; the author had seen part of one (ferry-crew).
+
+**Data.** For each clip, 20 pairs of listens, seeds 1 to 20, judged by the page's Whisper. In a pair the recording, volume, room noise and seed are the same. Only the hearing setting differs: `young` (0 dB of loss at every frequency) or `quarter70s`. Also one listen by the same Whisper to the untouched recording, to show what the model misses with nothing added.
+
+**Clips.** Those in `real-lift/frozen.json` that have all 20 pairs and the same words as that file. Any other is named, with the reason. None is left out for its result.
+
+**Score.** A clip's score is the share of its words kept, averaged over its 20 listens. Clips count equally. Every word counts, including small joining words.
+- *Lost before anything is added* = 100% minus words kept in the untouched recording.
+- *Taken by the noise* = kept untouched minus kept with young hearing.
+- *Added by the hearing loss* = kept with young hearing minus kept with the loss.
+
+The three add up to all the words lost. The split depends on this order, noise first. The hearing loss on its own in a quiet room is not measured here.
+
+**Ranges.** 95%, 10,000 resamples, by recording (the one quoted) and by uploader. Clips from one recording move together.
+
+**What may be said.**
+- "The simulated hearing loss takes X more of every 100 words than the noise alone": only if the added loss is above 0 in both ranges. X is the average, quoted with its range by recording.
+- "Most of the loss comes from the noise": only if noise minus hearing loss is above 0 in both ranges. "Most of it comes from the hearing loss": only if it is below 0 in both. Otherwise the two are described with their numbers and neither is called the larger.
+- If the added loss is not above 0 in both ranges, the page must not say that its gaps show the effect of hearing loss.
+- For one clip: "hearing loss made the difference here" only if the added loss is at least 10 points and the 95% range over its 20 pairs is above 0.
+- For one word: "lost to the hearing loss" only if it was kept in at least 15 of 20 young-hearing listens and lost in at least 15 of 20 with the loss. "Lost to the noise" only if it was lost in at least 15 of 20 in both.
+- Under 12 clips or under 6 recordings: described clip by clip, nothing general.
+- Always: this is a simulation judged by a speech model. It is not a measurement of people, young or old.
+
+**Checks.** The scoring is written separately from the app's. Kept words are also counted again by other code (jiwer) from the raw text. If the two counts differ by more than 2 points on any of the averages, nothing is quoted until the reason is known and written here.
