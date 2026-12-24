@@ -15,7 +15,7 @@ vec3 sky(float e,float x){
  if(photo>.5){ float A=R.x/R.y; vec2 u=vec2(.735+(x-SX)*A*.46,1.-min(e*1.10,.985));
   u.x=1.-abs(1.-abs(u.x)); vec3 t=textureLod(sky0,u,SOFT).rgb; float l=dot(t,vec3(.3,.5,.2));
   t=pow(t,vec3(1.95,2.15,2.05))*vec3(.80,.66,.70); float g=l*l; t=mix(vec3(g*.62,g*.70,g*.80),t,.70+.18*smoothstep(.45,.85,l)); t.g=min(t.g,t.r*.66+t.b*.34);
-  t*=mix(1.,.34,smoothstep(.06,.80,e)); float dx=x-SX; t*=mix(.62,1.,exp(-dx*dx*3.5)); t+=vec3(1.,.46,.17)*.26*exp(-dx*dx*9.-e*13.);
+  t.rb-=.42*max(0.,min(t.r,t.b)-t.g); t=mix(t,vec3(.030,.105,.140),.34*(1.-smoothstep(.05,.42,dot(t,vec3(.33))))); t*=mix(1.,.42,smoothstep(.06,.80,e)); float dx=x-SX; t*=mix(.62,1.,exp(-dx*dx*3.5)); t+=vec3(1.,.46,.17)*.26*exp(-dx*dx*9.-e*13.);
   return max(t,0.); }
  vec3 c=mix(vec3(.98,.56,.27),vec3(.78,.50,.38),smoothstep(0.,.07,e));
  c=mix(c,vec3(.34,.43,.45),smoothstep(.04,.22,e));
@@ -80,7 +80,7 @@ void main(){ q=a; vec2 p=quad.xy+a*quad.zw; t=tex.xy+a*tex.zw; sy=p.y/V.y;
  float s=mix(.925,1.04,clamp((p.y-tilt.x)/tilt.y,-.2,1.2)); p.x=V.x*.5+(p.x-V.x*.5)*s;
  float w=1./s; gl_Position=vec4((p.x/V.x*2.-1.)*w,(1.-p.y/V.y*2.)*w,0.,w); }`;
 const WORD_F = HEAD + `
-in vec2 t,q; in float sy; uniform sampler2D S; uniform vec2 px; uniform float mirror,run,light,T,z,vis,seed,lit,calm,lodk; out vec4 o;` + NOISE + `
+in vec2 t,q; in float sy; uniform sampler2D S; uniform vec2 px; uniform float run,light,T,z,vis,seed,lit,calm,lodk; out vec4 o;` + NOISE + `
 void main(){
  vec2 p=q*vec2(px.x/px.y,1.)*3.;
  vec2 w=vec2(noise(p*1.7+vec2(seed,T*.55))+.5*noise(p*4.1-T*.5+seed),noise(p*1.9-vec2(T*.5,seed))+.5*noise(p*4.3+T*.45))-.75;
@@ -108,13 +108,11 @@ const WORD_FRAG = WORD_F.replace('out vec4 o;', 'uniform vec2 ts; out vec4 o; ve
  // Before the answer there are no letters here at all: only light, made from the place on the water, never from the word's shape.
  // A lamp's reflection: thin bars of light, laid down from left to right while the word is spoken.
  // A lost word starts the same way, then its bars snap into flecks and go out, leaving still, dark water.
- if(mirror>0.){ // The foot of the headline breaks on the swell and is thrown back by it.
-  float base=.655, below=(q.y-base)*2.; float wob=(noise(vec2(p.x*1.2+seed*3.,q.y*46.-T*1.3))-.5);
-  vec2 m2=vec2(t.x+wob*(.05+max(0.,below)*.40)*texScale().x*.5,t.y-(q.y-base)*2.35*ts.y);
-  float back=below>0.?textureLod(S,m2,lodk+1.+below*3.).r:0.;
-  back*=smoothstep(.50,.03,below)*(.30+.70*smoothstep(.34,.62,noise(vec2(p.x*.9+seed,q.y*62.-T*1.6))));
-  float cut=smoothstep(-.10,.0,below)*smoothstep(.03,0.,below); float foot=textureLod(S,t+vec2(wob*.07,0.)*texScale()*smoothstep(-.12,0.,below),lodk).r;
-  letters=vec4(mix(ink,ink*vec3(1.,.93,.84),cut)*foot,foot)+vec4(vec3(1.,.80,.58)*back,back)*.62*(1.-foot);
+ { // The letters stand on the page above this. Here is only what the water gives back of them.
+  float below=(q.y-.65)*2., wob=noise(vec2(p.x*1.1+seed*3.,q.y*30.-T*1.1))-.5;
+  vec2 m2=vec2(t.x+wob*.045*ts.x*(.6+max(0.,below)),t.y-(max(0.,below)*.5)*(1.+1./.55)*ts.y);
+  float back=textureLod(S,m2,lodk+.9+max(0.,below)*2.).r*step(.012,below)*smoothstep(.56,.04,below);
+  letters=vec4(vec3(1.,.90,.74)*back,back)*.36*edge*(1.-smoothstep(0.,.3,z));
  }
  vec4 shape=vec4(0);
  if(light>.001){
@@ -152,29 +150,9 @@ const FONT = '"Gloock"', PADX = .55, PADY = .5;
 const meter = document.createElement('canvas').getContext('2d');
 const ems = w => { meter.font = `200px ${FONT}, serif`; return meter.measureText(w).width / 200; };
 
-/** The largest lettering that fits the box, broken into lines that are close to even. */
-export function layout(widths, box, breaks = [], max = 190, LINE = 1.02) {
-  const space = .25, parts = [[]]; widths.forEach((_, i) => { parts.at(-1).push(i); if (breaks[i] && i < widths.length - 1) parts.push([]); });
-  const wrap = (part, size, W) => {
-    const lines = [[]]; let x = 0;
-    for (const i of part) { const w = widths[i]; if (x && (x + w) * size > W) { lines.push([]); x = 0; } lines.at(-1).push(i); x += w + space; }
-    return lines;
-  };
-  const wide = Math.max(...widths), all = s => parts.reduce((n, p) => n + wrap(p, s, box.w).length, 0);
-  let lo = 12, hi = max;
-  for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (wide * m <= box.w && all(m) * LINE * m <= box.h) lo = m; else hi = m; }
-  const size = lo, lines = parts.flatMap(p => {
-    const count = wrap(p, size, box.w).length; let a = Math.max(...p.map(i => widths[i])) * size, b = box.w;
-    for (let k = 0; k < 14; k++) { const m = (a + b) / 2; if (wrap(p, size, m).length <= count) b = m; else a = m; }
-    return wrap(p, size, b);
-  });
-  const y0 = box.y + (box.h - lines.length * LINE * size) / 2, out = [];
-  lines.forEach((l, r) => {
-    const W = l.reduce((s, i) => s + widths[i], (l.length - 1) * space) * size; let x = box.x + (box.w - W) / 2;
-    for (const i of l) { out[i] = { x, y: y0 + r * LINE * size, w: widths[i] * size, size }; x += (widths[i] + space) * size; }
-  });
-  return out;
-}
+/** The horizon while the words are on the water, in CSS pixels from the top. */
+export const seaTop = () => innerHeight * (innerWidth < 700 ? .165 : .19);
+export const ascent = size => { meter.font = `200px ${FONT}, serif`; const m = meter.measureText('H'); return { up: m.fontBoundingBoxAscent / 200 * size, down: m.fontBoundingBoxDescent / 200 * size }; };
 
 export function scene(waterEl, wordsEl, { still = false } = {}) {
   const opt = { antialias: false, alpha: false, powerPreference: 'low-power' };
@@ -183,9 +161,9 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
   const P1 = program(g1, HEAD + 'layout(location=0) in vec2 a;void main(){gl_Position=vec4(a*2.-1.,0.,1.);}', WATER), P2 = program(g2, WORD_V, WORD_FRAG);
   for (const g of [g1, g2]) { g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); }
   const tex = g2.createTexture();
-  let words = [], breaks = [], W = 1, H = 1, box = { x: 0, y: 0, w: 1, h: 1 }, calm = 1, calmTo = 1, dim = .3, quality = .8, sharp = 2, mirror = 0, slow = 0, light = 0, lightTo = 0, rings = [], horizon = 0, high = false, photo = 0, boat = .18, boatTo = .18, atlas = { w: 1, h: 1, px: 100 }, T = 40, last = 0, dirty = true;
+  let words = [], W = 1, H = 1, calm = 1, calmTo = 1, dim = .3, quality = 1, sharp = 2, slow = 0, light = 0, lightTo = 0, rings = [], horizon = 0, high = false, photo = 0, boat = .16, atlas = { w: 1, h: 1, px: 100 }, T = 40, last = 0, dirty = true;
 
-  const seaLine = () => high ? (W < 700 ? .40 : .425) : W < 700 ? .15 : .195;
+  const seaLine = () => high ? (W < 700 ? .40 : .425) : seaTop() / H;
   function resize() {
     W = innerWidth; H = innerHeight; if (still || !horizon) horizon = seaLine();
     const d = Math.min(sharp, devicePixelRatio || 1);
@@ -204,8 +182,8 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
   }
   const ferry = document.getElementById('ferry');
   const img = new Image(); img.onload = () => { const t = g1.createTexture(); g1.bindTexture(g1.TEXTURE_2D, t); g1.texImage2D(g1.TEXTURE_2D, 0, g1.RGB8, g1.RGB, g1.UNSIGNED_BYTE, img); g1.generateMipmap(g1.TEXTURE_2D); g1.texParameteri(g1.TEXTURE_2D, g1.TEXTURE_MIN_FILTER, g1.LINEAR_MIPMAP_LINEAR); for (const w of [g1.TEXTURE_WRAP_S, g1.TEXTURE_WRAP_T]) g1.texParameteri(g1.TEXTURE_2D, w, g1.CLAMP_TO_EDGE); photo = 1; dirty = true; };
-  const place = snap => { if (!words.length) return; layout(words.map(w => w.em), box, breaks, 190, mirror ? 1.28 : 1.02).forEach((p, i) => { words[i].to = p; if (snap || !words[i].now) words[i].now = { ...p }; }); dirty = true; };
-  const squeeze = y => .925 + .115 * Math.max(-.2, Math.min(1.2, (y - box.y) / box.h));
+  const place = snap => { words.forEach(w => { if (w.to && (snap || !w.now)) w.now = { ...w.to }; }); dirty = true; };
+
 
   function frame(ms) {
     requestAnimationFrame(frame);
@@ -219,18 +197,18 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
     g1.viewport(0, 0, waterEl.width, waterEl.height); g1.useProgram(P1.p);
     g1.uniform2f(P1.u('R'), waterEl.width, waterEl.height); g1.uniform1f(P1.u('T'), T); g1.uniform1f(P1.u('hz'), horizon); g1.uniform1f(P1.u('calm'), calm); g1.uniform1f(P1.u('dim'), dim);
     horizon += (seaLine() - horizon) * (still ? 1 : 1 - Math.exp(-dt * 2.4));
-    boat += (boatTo - boat) * (still ? 1 : 1 - Math.exp(-dt * 1.6)); g1.uniform1f(P1.u('photo'), photo); g1.uniform1f(P1.u('boat'), boat); ferry.style.transform = `translate(${boat * W}px, ${horizon * H + 1}px) translate(-50%, -100%)`;
+    boat = W < 700 ? .24 : .16; g1.uniform1f(P1.u('photo'), photo); g1.uniform1f(P1.u('boat'), boat); ferry.style.transform = `translate(${boat * W}px, ${horizon * H + 1}px) translate(-50%, -100%)`;
     if (high && !still && (beat -= dt) < 0) { beat = 3.4; for (const k of [0, .55, 1.1]) rings.push({ x: boat * W, y: horizon * H + 4, age: -k, k: 2 }); }
     rings = rings.filter(r => (r.age += dt) < 4.5).slice(-8);
     const rr = new Float32Array(32); rings.forEach((r, i) => rr.set([r.x / W, r.y / H, Math.max(0, r.age), still || r.age < 0 ? 0 : r.k], i * 4)); g1.uniform4fv(P1.u('rings'), rr);
     g1.drawArrays(g1.TRIANGLE_STRIP, 0, 4);
 
     g2.viewport(0, 0, wordsEl.width, wordsEl.height); g2.clearColor(0, 0, 0, 0); g2.clear(g2.COLOR_BUFFER_BIT); g2.enable(g2.BLEND); g2.blendFunc(g2.ONE, g2.ONE_MINUS_SRC_ALPHA); g2.useProgram(P2.p);
-    g2.uniform2f(P2.u('V'), W, H); g2.uniform2f(P2.u('tilt'), mirror ? -1e6 : box.y, mirror ? 1.51e6 : box.h); g2.uniform1f(P2.u('T'), T); g2.uniform1f(P2.u('calm'), calm); g2.uniform1f(P2.u('light'), light); g2.uniform1f(P2.u('mirror'), mirror);
+    g2.uniform2f(P2.u('V'), W, H); g2.uniform2f(P2.u('tilt'), -1e6, 1.51e6); g2.uniform1f(P2.u('T'), T); g2.uniform1f(P2.u('calm'), calm); g2.uniform1f(P2.u('light'), light);
     words.forEach((w, i) => {
-      const zt = w.fall > 0 ? w.zMid : w.zTo; if (w.fall > 0) w.fall -= dt;
+      if (!w.to) return; const zt = w.fall > 0 ? w.zMid : w.zTo; if (w.fall > 0) w.fall -= dt;
       const ez = still ? 1 : 1 - Math.exp(-dt * (zt > w.z ? 1.9 : 5.5));
-      w.z += (zt - w.z) * (lightTo && zt > w.z && !still ? 1 - Math.exp(-dt * 2.6) : ez); w.vis += (w.visTo - w.vis) * (still ? .35 : 1 - Math.exp(-dt * (w.visTo > w.vis ? 7 : 1.6))); w.lit *= Math.exp(-dt * 1.5);
+      w.z += (zt - w.z) * (lightTo && zt > w.z && !still ? 1 - Math.exp(-dt * 2.6) : ez); if (!lightTo && light < .02 && zt < w.z) w.z = zt; w.vis += (w.visTo - w.vis) * (still ? .35 : 1 - Math.exp(-dt * (w.visTo > w.vis ? 7 : 1.6))); w.lit *= Math.exp(-dt * 1.5);
       for (const k of ['x', 'y', 'w', 'size']) w.now[k] += (w.to[k] - w.now[k]) * (still ? 1 : lightTo ? 1 - Math.exp(-dt * 9) : e);
       if (Math.abs(w.visTo - w.vis) > .004 || w.fall > 0) busy = true;
       if (w.vis < .004) return;
@@ -253,23 +231,19 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
   const ring = k => rings.push({ x: boat * W, y: horizon * H + 4, age: 0, k }); let beat = 0;
   const info = g1.getExtension('WEBGL_debug_renderer_info'); waterEl.dataset.gpu = info ? g1.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
   return {
-    write(texts, split) { mirror = split ? 1 : 0; breaks = split ? texts.map(t => /[.?!]$/.test(t)) : []; words = texts.map(text => ({ text, em: ems(text), z: 1, zTo: 1, zMid: .5, vis: 0, visTo: 0, fall: 0, lit: 0, run: 1, dur: .3 })); if (words.length) paint(); place(true); },
-    room(b, snap) { if (b.w > 0 && (b.x !== box.x || b.y !== box.y || b.w !== box.w || b.h !== box.h)) { box = b; place(!!snap); } },
+    write(texts) { words = texts.map(text => ({ text, em: ems(text), z: 1, zTo: 1, zMid: .5, vis: 0, visTo: 0, fall: 0, lit: 0, run: 1, dur: .3 })); if (words.length) paint(); dirty = true; },
+    /** Where each word stands on the page: {x, y, w, size}, with the baseline .8 of the size below y. */
+    put(spots, snap) { words.forEach((w, i) => { w.to = spots[i]; }); place(snap); },
     /** 'up' stands on the water; 'gone' sinks past reading; 'under' lies just below, after the answer is known; 'off' is not spoken yet. */
     set(i, how, quiet, dur = 0) {
       const w = words[i]; if (!w) return; dirty = true; if (dur) { w.run = 0; w.dur = dur; if (how === 'gone') { w.zTo = 1; w.visTo = 1; come(w); w.lit = .7; w.zMid = 0; w.z = 0; w.vis = .6; w.fall = Math.min(.45, dur); return; } if (how === 'up' && lightTo) { come(w); w.z = 0; w.vis = .6; } }
-      if (how === 'up') { const back = w.zTo > 0 && !lightTo; w.zTo = 0; w.fall = 0; w.visTo = 1; w.lit = quiet ? .2 : back ? 5 : .6; if (!quiet && lightTo) ring(1); }
+      if (how === 'up') { w.zTo = 0; w.fall = 0; w.visTo = 1; w.lit = quiet ? .2 : .6; if (!quiet && lightTo) ring(1); }
       if (how === 'gone') { if (!quiet) { w.fall = .42; w.zMid = .62; } w.zTo = 1; w.visTo = lightTo ? 1 : .5; }
-      if (how === 'under') { w.zTo = .70; w.fall = 0; w.visTo = .56; }
+      if (how === 'under') { w.zTo = 1; w.fall = 0; w.visTo = 0; }
       if (how === 'off') { w.zTo = 1; w.visTo = 0; w.fall = 0; }
     },
-/** The middle of a run of words, which must share a line. */
-    where(a, b = a) { const p = words[a].to, q = words[b].to, s = squeeze(p.y + p.size), l = p.x, r = q.x + q.w; return { x: W / 2 + ((l + r) / 2 - W / 2) * s, y: p.y + p.size * .60, w: (r - l) * s, size: p.size }; },
-    sameLine: (a, b) => words[a].to.y === words[b].to.y,
     /** Light only, with no letters. `now` skips the change so that no letter is ever part-shown. */
     wordless(v, now) { lightTo = v ? 1 : 0; if (now) light = lightTo; dirty = true; },
-    /** 0 to 1: how far the ferry has crossed. */
-    sail(v) { boatTo = W < 700 ? .20 + .60 * v : .18 + .64 * v; if (!still || !v || v > .99) dirty = true; },
     /** Look out at the horizon, or down at the water. */
     lookUp(v) { high = v; dirty = true; },
     calm(v) { calmTo = v; dirty = true; }, dim(v) { dim = v; dirty = true; },
