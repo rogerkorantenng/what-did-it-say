@@ -1,0 +1,232 @@
+// The scene: dusk over open water, with the words of the announcement written on it.
+// Two layers. The water is drawn soft and small; the lettering is drawn sharp above it.
+const NOISE = `
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}`;
+const HEAD = '#version 300 es\nprecision highp float;\n';
+const WATER = HEAD + `
+uniform vec2 R; uniform float T,hz,calm,dim; uniform vec4 rings[8]; out vec4 o;` + NOISE + `
+const float SX=.7;
+vec3 sky(float e,float x){
+ e=max(e,0.);
+ vec3 c=mix(vec3(.98,.56,.27),vec3(.78,.50,.38),smoothstep(0.,.07,e));
+ c=mix(c,vec3(.34,.43,.45),smoothstep(.04,.22,e));
+ c=mix(c,vec3(.075,.17,.235),smoothstep(.16,.52,e));
+ c=mix(c,vec3(.02,.055,.095),smoothstep(.45,1.1,e));
+ float dx=(x-SX);
+ c*=mix(.62,1.,exp(-dx*dx*2.4));
+ c+=vec3(1.,.5,.2)*.75*exp(-dx*dx*16.-e*17.);
+ return c;}
+float waves(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);
+ for(int i=0;i<5;i++){s+=a*noise(p+T*vec2(.10,.34)*(1.+float(i)*.35));p=m*p*2.03+7.;a*=.5;}return s;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R; float y=1.-uv.y, asp=R.x/R.y, x=uv.x; vec3 c;
+ if(y<hz){
+  float e=(hz-y)*1.7; c=sky(e,x);
+  float cl=noise(vec2(x*asp*2.+T*.006,e*26.))*.6+noise(vec2(x*asp*5.-T*.004,e*60.))*.4;
+  c=mix(c,c*vec3(.55,.56,.66)+vec3(.09,.03,.01)*exp(-e*8.),smoothstep(.5,.78,cl)*.75*smoothstep(.015,.07,e));
+  // Two ridges, far and near, each paler where the haze lies on the water.
+  float lx0=x*asp, px1=1.4/R.y, up=hz-y;
+  float far=(.012+.030*noise(vec2(lx0*2.3+4.,3.))+.010*noise(vec2(lx0*7.,5.))+.003*noise(vec2(lx0*24.,6.)))*smoothstep(.66,.12,x);
+  float near=(.004+.022*noise(vec2(lx0*3.7,8.))+.007*noise(vec2(lx0*13.,2.))+.003*noise(vec2(lx0*41.,6.)))*smoothstep(.40,.05,x)+.017*noise(vec2(lx0*4.+9.,1.))*smoothstep(.84,1.04,x);
+  vec3 hazy=sky(.02,x)*.62;
+  c=mix(c,mix(hazy,vec3(.13,.17,.21),.45+.25*smoothstep(0.,.03,up)),smoothstep(-px1,px1,far-up)*.8);
+  c=mix(c,mix(hazy,vec3(.05,.075,.10),.62+.3*smoothstep(0.,.02,up)),smoothstep(-px1,px1,near-up)*.95);
+  c+=vec3(.9,.46,.2)*.10*exp(-up*70.);
+  float gx=lx0*34., id=floor(gx), lx=(fract(gx)-.5-.6*(hash(vec2(id,2.))-.5))/34., on=step(.62,hash(vec2(id,4.)))*smoothstep(.40,.08,x)*(.35+.65*hash(vec2(id,7.)));
+  float ly=up-.003-.007*hash(vec2(id,9.)), r2=(lx*lx+ly*ly)*810000.;
+  on*=.85+.15*sin(T*1.3+id*2.);
+  c+=on*vec3(1.,.70,.38)*(exp(-r2*.55)*.8+exp(-r2*.05)*.22);
+ } else {
+  float v=(y-hz)/(1.-hz), d=1./(v+.045);
+  vec2 p=vec2((x-.5)*asp*d*1.5,d*3.4);
+  float amp=calm*(.35+.65*smoothstep(0.,.25,v));
+  float ep=.05+.02*d;
+  float h=waves(p),hx=waves(p+vec2(ep,0)),hy=waves(p+vec2(0,ep));
+  vec2 n=vec2(hx-h,hy-h)/ep*amp;
+  for(int i=0;i<8;i++){ vec4 r=rings[i]; if(r.w<=0.)continue;
+   vec2 q=(vec2(x,y)-r.xy)*vec2(asp,2.1); float l=length(q), w=l-r.z*.23;
+   float f=sin(w*95.)*exp(-w*w*420.)*r.w*exp(-r.z*1.1); n+=normalize(q+1e-4)*f*1.5; }
+  float e=.015+v*.62+n.y*(.10+.34*v), rx=x+n.x*(.05+.16*v);
+  float fr=mix(.92,.36,smoothstep(0.,.75,v));
+  vec3 deep=mix(vec3(.012,.07,.085),vec3(.004,.026,.040),v);
+  c=sky(abs(e),rx)*fr+deep;
+  float path=exp(-pow((rx-SX)/(.05+.20*v),2.));
+  c+=vec3(1.,.55,.24)*path*pow(clamp(.5-n.y*1.1+n.x*.3,0.,1.),4.)*(1.5-v)*.95;
+  c*=mix(1.,.80,smoothstep(.0,.35,v));
+  c=mix(c,sky(0.,x)*.8,exp(-v*60.)*.6);
+  c*=1.-dim*smoothstep(.45,1.,v); c*=1.-.62*smoothstep(.70,.93,v);
+ }
+ vec2 q=uv-.5; c*=1.-dot(q,q)*.55;
+ c+=(hash(gl_FragCoord.xy+fract(T))-.5)*.012;
+ o=vec4(pow(c,vec3(.92)),1.);
+}`;
+const WORD_V = HEAD + `
+layout(location=0) in vec2 a; uniform vec4 quad,tex; uniform vec2 V,tilt; out vec2 t,q; out float sy;
+void main(){ q=a; vec2 p=quad.xy+a*quad.zw; t=tex.xy+a*tex.zw; sy=p.y/V.y;
+ float s=mix(.90,1.05,clamp((p.y-tilt.x)/tilt.y,-.2,1.2)); p.x=V.x*.5+(p.x-V.x*.5)*s;
+ float w=1./s; gl_Position=vec4((p.x/V.x*2.-1.)*w,(1.-p.y/V.y*2.)*w,0.,w); }`;
+const WORD_F = HEAD + `
+in vec2 t,q; in float sy; uniform sampler2D S; uniform vec2 px; uniform float light,T,z,vis,seed,lit,calm,lodk; out vec4 o;` + NOISE + `
+void main(){
+ vec2 p=q*vec2(px.x/px.y,1.)*3.;
+ vec2 w=vec2(noise(p*1.7+vec2(seed,T*.55))+.5*noise(p*4.1-T*.5+seed),noise(p*1.9-vec2(T*.5,seed))+.5*noise(p*4.3+T*.45))-.75;
+ float str=(.010*calm+.17*z*z);
+ vec2 d=w*str; d.x+=z*z*.10*(noise(vec2(q.y*22.,seed+T*.35))-.5);
+ vec2 u=t+d*vec2(px.y/px.x,1.)*vec2(1.)*texScale();
+ o=vec4(0);
+}`;
+// The final fragment shader for a word (kept in one place, with the texture scale passed in).
+const WORD_FRAG = WORD_F.replace('out vec4 o;', 'uniform vec2 ts; out vec4 o; vec2 texScale(){return ts;}')
+  .replace('vec2 u=t+d*vec2(px.y/px.x,1.)*vec2(1.)*texScale();\n o=vec4(0);', `vec2 u=t+d*texScale();
+ float ex=min(q.x,1.-q.x)*px.x/(px.y*.5), ey=min(q.y,1.-q.y)*2., edge=smoothstep(0.,.44,ex)*smoothstep(0.,.30,ey);
+ float body=textureLod(S,u,max(0.,lodk-.4)+z*4.3).r;
+ float tear=smoothstep(.30,.62,noise(p*vec2(3.,7.)+seed+T*.22)+(1.-z)*.75);
+ float a=body*tear*mix(1.,.72,z);
+ float halo=textureLod(S,u,lodk+4.).r, wide=textureLod(S,u+vec2(0.,-.006),lodk+5.).r;
+ float glint=noise(p*vec2(5.,16.)+vec2(0.,T*1.1));
+ vec3 top=mix(vec3(1.,.985,.95),vec3(1.,.87,.70),smoothstep(.35,.75,q.y));
+ vec3 ink=mix(top,vec3(.20,.42,.46),smoothstep(0.,.75,z));
+ float up=1.-smoothstep(0.,.45,z);
+ vec3 glow=vec3(1.,.62,.30)*(wide*.34+halo*glint*.42)*up*(.55+lit);
+ float shade=clamp(wide*.75+halo*.5,0.,.72)*up;
+ float A=a+(1.-a)*shade;
+ vec4 letters=vec4(ink*a+glow*(1.-a),A)*edge;
+ // Before the answer there are no letters here at all: only light, made from the place on the water, never from the word's shape.
+ // A lamp's reflection: thin bars of light, stacked, each drifting on the swell.
+ float X=(q.x-.5)*px.x/(px.y*.5), Y=(q.y-.5)*2., half_=max(.3,px.x/px.y-.55);
+ Y+=(noise(vec2(X*2.2+seed,T*.9))-.5)*(.10+.22*z); X+=(noise(vec2(Y*3.,T*.5+seed))-.5)*z*.7;
+ float bars=0.,rise=1.-smoothstep(0.,.8,z);
+ for(int k=-4;k<=4;k++){ float fk=float(k), y0=fk*.125+.02*fk*abs(fk)*.4, taper=pow(max(0.,1.-abs(fk)/4.7),.75);
+  float hw=half_*taper*(.45+.75*noise(vec2(fk*3.1+seed,T*.9))), off=(noise(vec2(fk*5.7+seed,T*.6))-.5)*half_*.75;
+  float u1=(X-off)/max(hw,.01), th=mix(.040,.085,z)*sqrt(max(0.,1.-u1*u1))+.0001, dy=(Y-y0)/th;
+  bars+=exp(-dy*dy)*smoothstep(1.,.6,abs(u1))*mix(.65,1.,taper); }
+ bars=min(bars,1.);
+ vec3 lc=mix(vec3(.24,.62,.66),mix(vec3(1.,.66,.33),vec3(1.,.96,.86),bars),rise);
+ float la=bars*mix(.50,1.,rise), lh=exp(-Y*Y*4.5-pow(X/(half_+.12),2.)*1.8)*mix(.16,.42+.35*lit,rise);
+ vec4 shape=vec4(lc*la+mix(vec3(.10,.42,.46),vec3(1.,.54,.24),rise)*lh*(1.-la),la+.25*lh*(1.-la))*edge;
+ o=mix(letters,shape,light)*vis;`);
+
+function program(g, vs, fs) {
+  const p = g.createProgram();
+  for (const [k, s] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]]) {
+    const h = g.createShader(k); g.shaderSource(h, s); g.compileShader(h);
+    if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(h));
+    g.attachShader(p, h);
+  }
+  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));
+  const at = {}; return { p, u: n => at[n] ??= g.getUniformLocation(p, n) };
+}
+const FONT = '"Gloock"', PADX = .55, PADY = .5, LINE = 1.02;
+const meter = document.createElement('canvas').getContext('2d');
+const ems = w => { meter.font = `200px ${FONT}, serif`; return meter.measureText(w).width / 200; };
+
+/** The largest lettering that fits the box, broken into lines that are close to even. */
+export function layout(widths, box, breaks = [], max = 190) {
+  const space = .25, parts = [[]]; widths.forEach((_, i) => { parts.at(-1).push(i); if (breaks[i] && i < widths.length - 1) parts.push([]); });
+  const wrap = (part, size, W) => {
+    const lines = [[]]; let x = 0;
+    for (const i of part) { const w = widths[i]; if (x && (x + w) * size > W) { lines.push([]); x = 0; } lines.at(-1).push(i); x += w + space; }
+    return lines;
+  };
+  const wide = Math.max(...widths), all = s => parts.reduce((n, p) => n + wrap(p, s, box.w).length, 0);
+  let lo = 12, hi = max;
+  for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (wide * m <= box.w && all(m) * LINE * m <= box.h) lo = m; else hi = m; }
+  const size = lo, lines = parts.flatMap(p => {
+    const count = wrap(p, size, box.w).length; let a = Math.max(...p.map(i => widths[i])) * size, b = box.w;
+    for (let k = 0; k < 14; k++) { const m = (a + b) / 2; if (wrap(p, size, m).length <= count) b = m; else a = m; }
+    return wrap(p, size, b);
+  });
+  const y0 = box.y + (box.h - lines.length * LINE * size) / 2, out = [];
+  lines.forEach((l, r) => {
+    const W = l.reduce((s, i) => s + widths[i], (l.length - 1) * space) * size; let x = box.x + (box.w - W) / 2;
+    for (const i of l) { out[i] = { x, y: y0 + r * LINE * size, w: widths[i] * size, size }; x += (widths[i] + space) * size; }
+  });
+  return out;
+}
+
+export function scene(waterEl, wordsEl, { still = false } = {}) {
+  const opt = { antialias: false, alpha: false, powerPreference: 'low-power' };
+  const g1 = waterEl.getContext('webgl2', opt), g2 = wordsEl.getContext('webgl2', { ...opt, alpha: true, premultipliedAlpha: true });
+  if (!g1 || !g2) throw new Error('no webgl2');
+  const P1 = program(g1, HEAD + 'layout(location=0) in vec2 a;void main(){gl_Position=vec4(a*2.-1.,0.,1.);}', WATER), P2 = program(g2, WORD_V, WORD_FRAG);
+  for (const g of [g1, g2]) { g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); }
+  const tex = g2.createTexture();
+  let words = [], breaks = [], W = 1, H = 1, box = { x: 0, y: 0, w: 1, h: 1 }, calm = 1, calmTo = 1, dim = .3, quality = .8, slow = 0, light = 0, lightTo = 0, rings = [], horizon = .2, atlas = { w: 1, h: 1, px: 100 }, T = 40, last = 0, dirty = true;
+
+  function resize() {
+    W = innerWidth; H = innerHeight; horizon = W < 700 ? .135 : .185;
+    const d = Math.min(2, devicePixelRatio || 1);
+    wordsEl.width = W * d; wordsEl.height = H * d; waterEl.width = W * quality; waterEl.height = H * quality; dirty = true;
+  }
+  function paint() {
+    const px = words.length > 40 ? 90 : 170, MAX = 4096, c = document.createElement('canvas'); let x = 0, y = 0;
+    const rh = Math.ceil(px * (1 + 2 * PADY));
+    for (const w of words) { const ww = Math.ceil((w.em + 2 * PADX) * px); if (x + ww > MAX) { x = 0; y += rh; } w.at = [x, y, ww, rh]; x += ww; }
+    c.width = MAX; c.height = Math.max(rh, y + rh);
+    const k = c.getContext('2d'); k.fillStyle = '#000'; k.fillRect(0, 0, c.width, c.height); k.fillStyle = '#fff'; k.font = `${px}px ${FONT}, serif`; k.textBaseline = 'alphabetic';
+    for (const w of words) k.fillText(w.text, w.at[0] + PADX * px, w.at[1] + (PADY + .80) * px);
+    atlas = { w: c.width, h: c.height, px };
+    g2.bindTexture(g2.TEXTURE_2D, tex); g2.texImage2D(g2.TEXTURE_2D, 0, g2.R8, g2.RED, g2.UNSIGNED_BYTE, c); g2.generateMipmap(g2.TEXTURE_2D);
+    g2.texParameteri(g2.TEXTURE_2D, g2.TEXTURE_MIN_FILTER, g2.LINEAR_MIPMAP_LINEAR); g2.texParameteri(g2.TEXTURE_2D, g2.TEXTURE_WRAP_S, g2.CLAMP_TO_EDGE); g2.texParameteri(g2.TEXTURE_2D, g2.TEXTURE_WRAP_T, g2.CLAMP_TO_EDGE);
+  }
+  const place = snap => { if (!words.length) return; layout(words.map(w => w.em), box, breaks).forEach((p, i) => { words[i].to = p; if (snap || !words[i].now) words[i].now = { ...p }; }); dirty = true; };
+  const squeeze = y => .90 + .15 * Math.max(-.2, Math.min(1.2, (y - box.y) / box.h));
+
+  function frame(ms) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.25, (ms - last) / 1000 || .016); slow = slow * .95 + (ms - last > 24 ? .05 : 0); last = ms;
+    if (slow > .6 && quality > .4 && !document.hidden) { quality -= .15; slow = 0; resize(); }
+    if (still && !dirty) return;
+    if (!still) { T += dt; calm += (calmTo - calm) * dt * 1.2; } else calm = calmTo;
+    light += (lightTo - light) * (still ? 1 : 1 - Math.exp(-dt * 3));
+    let busy = false; const e = 1 - Math.exp(-dt * 5);
+    g1.viewport(0, 0, waterEl.width, waterEl.height); g1.useProgram(P1.p);
+    g1.uniform2f(P1.u('R'), waterEl.width, waterEl.height); g1.uniform1f(P1.u('T'), T); g1.uniform1f(P1.u('hz'), horizon); g1.uniform1f(P1.u('calm'), calm); g1.uniform1f(P1.u('dim'), dim);
+    rings = rings.filter(r => (r.age += dt) < 3.2).slice(-8);
+    const rr = new Float32Array(32); rings.forEach((r, i) => rr.set([r.x / W, r.y / H, r.age, still ? 0 : r.k], i * 4)); g1.uniform4fv(P1.u('rings'), rr);
+    g1.drawArrays(g1.TRIANGLE_STRIP, 0, 4);
+
+    g2.viewport(0, 0, wordsEl.width, wordsEl.height); g2.clearColor(0, 0, 0, 0); g2.clear(g2.COLOR_BUFFER_BIT); g2.enable(g2.BLEND); g2.blendFunc(g2.ONE, g2.ONE_MINUS_SRC_ALPHA); g2.useProgram(P2.p);
+    g2.uniform2f(P2.u('V'), W, H); g2.uniform2f(P2.u('tilt'), box.y, box.h); g2.uniform1f(P2.u('T'), T); g2.uniform1f(P2.u('calm'), calm); g2.uniform1f(P2.u('light'), light);
+    words.forEach((w, i) => {
+      const zt = w.fall > 0 ? w.zMid : w.zTo; if (w.fall > 0) w.fall -= dt;
+      const ez = still ? 1 : 1 - Math.exp(-dt * (zt > w.z ? 1.9 : 5.5));
+      w.z += (zt - w.z) * ez; w.vis += (w.visTo - w.vis) * (still ? .35 : 1 - Math.exp(-dt * (w.visTo > w.vis ? 7 : 1.6))); w.lit *= Math.exp(-dt * 1.5);
+      for (const k of ['x', 'y', 'w', 'size']) w.now[k] += (w.to[k] - w.now[k]) * (still ? 1 : e);
+      if (Math.abs(w.visTo - w.vis) > .004 || w.fall > 0) busy = true;
+      if (w.vis < .004) return;
+      const n = w.now, s = n.size, bob = still ? 0 : Math.sin(T * .9 + n.x * .006 + n.y * .01) * s * .012 * calm;
+      const qx = n.x - PADX * s, qy = n.y + bob + w.z * s * .20 - PADY * s, qw = w.at[2] / atlas.px * s, qh = w.at[3] / atlas.px * s;
+      g2.uniform4f(P2.u('quad'), qx, qy, qw, qh);
+      g2.uniform4f(P2.u('tex'), w.at[0] / atlas.w, w.at[1] / atlas.h, w.at[2] / atlas.w, w.at[3] / atlas.h);
+      g2.uniform2f(P2.u('ts'), w.at[3] / atlas.w, w.at[3] / atlas.h); g2.uniform2f(P2.u('px'), qw, qh);
+      g2.uniform1f(P2.u('lodk'), Math.max(0, Math.log2(atlas.px / (s * wordsEl.width / W)))); g2.uniform1f(P2.u('z'), w.z); g2.uniform1f(P2.u('vis'), w.vis); g2.uniform1f(P2.u('seed'), i * 7.3 + 1); g2.uniform1f(P2.u('lit'), w.lit);
+      g2.drawArrays(g2.TRIANGLE_STRIP, 0, 4);
+    });
+    dirty = busy;
+  }
+  resize(); addEventListener('resize', () => { resize(); place(true); });
+  requestAnimationFrame(frame);
+  const ring = (w, k) => { const n = w.to; rings.push({ x: W / 2 + (n.x + n.w / 2 - W / 2) * squeeze(n.y), y: n.y + n.size * .62, age: 0, k }); };
+  const info = g1.getExtension('WEBGL_debug_renderer_info'); waterEl.dataset.gpu = info ? g1.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
+  return {
+    write(texts, split) { breaks = split ? texts.map(t => /[.?!]$/.test(t)) : []; words = texts.map(text => ({ text, em: ems(text), z: 1, zTo: 1, zMid: .5, vis: 0, visTo: 0, fall: 0, lit: 0 })); if (words.length) paint(); place(true); },
+    room(b) { if (b.w > 0 && (b.x !== box.x || b.y !== box.y || b.w !== box.w || b.h !== box.h)) { box = b; place(false); } },
+    /** 'up' stands on the water; 'gone' sinks past reading; 'under' lies just below, after the answer is known; 'off' is not spoken yet. */
+    set(i, how, quiet) {
+      const w = words[i]; if (!w) return; dirty = true;
+      if (how === 'up') { w.zTo = 0; w.fall = 0; w.visTo = 1; w.lit = quiet ? .2 : 1.1; if (!quiet) ring(w, 1); }
+      if (how === 'gone') { if (!quiet) { w.fall = .42; w.zMid = .62; ring(w, .55); } w.zTo = 1; w.visTo = lightTo ? .8 : .5; }
+      if (how === 'under') { w.zTo = .66; w.fall = 0; w.visTo = .62; if (!quiet) ring(w, .5); }
+      if (how === 'off') { w.zTo = 1; w.visTo = 0; w.fall = 0; }
+    },
+/** The middle of a run of words, which must share a line. */
+    where(a, b = a) { const p = words[a].to, q = words[b].to, s = squeeze(p.y + p.size), l = p.x, r = q.x + q.w; return { x: W / 2 + ((l + r) / 2 - W / 2) * s, y: p.y + p.size * .60, w: (r - l) * s, size: p.size }; },
+    sameLine: (a, b) => words[a].to.y === words[b].to.y,
+    /** Light only, with no letters. `now` skips the change so that no letter is ever part-shown. */
+    wordless(v, now) { lightTo = v ? 1 : 0; if (now) light = lightTo; dirty = true; },
+    calm(v) { calmTo = v; dirty = true; }, dim(v) { dim = v; dirty = true; },
+  };
+}
