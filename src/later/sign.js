@@ -25,9 +25,9 @@ export function mountSign(root, app) {
     if (m.added.length) out.push(`Check: the sign says ${m.added.join(' and ')}. The announcement does not.`);
     if (out.join() !== flags.dataset.now) { flags.dataset.now = out.join(); flags.replaceChildren(...out.map(t => el('p', { textContent: t }))); }
   };
-  // The words are set as large as the sign allows: three lines on a wide screen, four on a phone.
   // How far the last line, about the simulation, falls past the bottom of the window. Taken from the wall down, so neither scrolling nor the wall's rise changes it.
   const over = () => { const dock = root.closest('#dock'), last = dock.querySelector('.approx'); return document.getElementById('space').offsetHeight + last.getBoundingClientRect().bottom - dock.getBoundingClientRect().top - innerHeight + 6; };
+  // The words are set as large as the sign allows: three lines on a wide screen, four on a phone.
   const fit = () => {
     if (root.hidden) return; const phone = innerWidth < 700; let size = 0;
     root.classList.remove('snug');
