@@ -1,0 +1,48 @@
+{
+ "note": "Signs written by hand, to try the check on the sign screen. good: fair rewordings, which must raise no check at all. bad: signs that would send someone wrong, which must raise one. missed: wrong signs that plain rules do not catch.",
+ "good": {
+  "At no time are you allowed to leave any personal belongings unattended on the ferry.": ["Do not leave belongings unattended.", "Do not ever leave belongings unattended on the ferry", "Never leave your bags unattended", "Keep your belongings with you at all times", "Always keep your bags with you on the ferry", "Unattended bags are not allowed on the ferry", "No unattended luggage on this boat", "Don't just leave your things unattended", "Please do not leave personal items unattended on board.", "Unattended belongings are forbidden"],
+  "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.": ["Need help? Ask the crew.", "Crew can help you while the ferry is running", "If you need help, ask any crew member", "You are welcome to ask the crew for help"],
+  "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.": ["Leave now by the nearest exit stairs. Do not use elevators. Follow the fire wardens.", "Evacuate by the stairs, not the lifts. Obey fire wardens.", "Avoid the lifts. Use the nearest exit staircase. Obey fire wardens.", "Do not take the elevator. Use the nearest exit stairs and do what fire wardens say.", "Use the stairs. Never use the lifts. Do not ignore the fire wardens.", "Keep out of the lifts. Evacuate by the nearest stairs.", "Lifts must not be used. Evacuate by the nearest exit staircase.", "Stairs only. No lifts. Obey fire wardens.", "Evacuate. No elevators. Nearest exit stairway."],
+  "For assistance, see uniformed crew members located on each deck.": ["Need help? Look for crew in uniform on every deck", "Crew in uniform can be found on each deck"],
+  "In case of an emergency, listen for announcements and instructions from the crew.": ["Emergency: listen to the crew", "In an emergency, listen for instructions. Follow the crew."],
+  "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.": ["Do not stand up until the aircraft stops", "Stay in your seat until the plane stops completely", "Do not leave your seat until the aircraft has stopped", "Remain seated. You can stand up once the aircraft stops.", "Please don't get up until the plane has stopped", "Never stand before the aircraft stops completely", "Do not stand unless the aircraft has stopped", "Stay seated until the aircraft stops. Then you may stand up."],
+  "Ladies and gentlemen, your attention please. There is an emergency situation in the building.": ["Emergency in the building", "Attention: emergency in this building"],
+  "We operate a no smoking policy on board. This includes the use of electronic and vape devices.": ["No smoking or vaping on board", "Smoking is not allowed on board. This includes vapes.", "Smoking is prohibited, including electronic and vape devices", "Do not smoke or vape on board", "Smoking and vaping are not permitted", "Smoke-free ferry. No vapes.", "Do not use vapes or electronic devices to smoke on board"],
+  "In the event of an emergency, please remain calm and await instructions from the crew.": ["Emergency? Do not panic. Wait for the crew.", "In an emergency stay calm and wait for instructions", "Don't rush. Wait for the crew to tell you what to do."],
+  "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.": ["Stay seated. If you stand, hold the handrails until the ship is alongside.", "Do not stand up. If standing, hold on until we are alongside.", "Sit down. Standing? Do not let go of the handrails until the vessel is alongside.", "If you stand up, hold the handrails", "Remain seated or hold the handrails until the boat is safely alongside"],
+  "The ferry leaves at half past six in the evening.": ["Ferry leaves 18:30", "Ferry leaves 6:30 pm", "Ferry leaves at 6.30pm", "Ferry departs 1830", "Ferry leaves 6:30", "Ferry leaves at six thirty this evening", "Ferry: half past six tonight"],
+  "The museum closes at 2 pm.": ["Museum closes 14:00", "Museum closes at 2", "Museum closes at two in the afternoon", "Closes 2:00 pm", "Museum closed from 14.00"],
+  "The 9:15 train to Leeds leaves from platform 4.": ["0915 to Leeds, platform 4", "Leeds 09:15. Platform four.", "Platform 4: 9:15 to Leeds", "Track 4 for the quarter past nine to Leeds"],
+  "Gates 5 to 9 are closed. Use gates 10 to 14.": ["Use gates 10 to 14. Gates 5 to 9 are closed.", "Gates 5-9 closed. Use gates 10-14.", "Use gates 10 to 14, not gates 5 to 9", "Gates 5 to 9 shut, go to gates 10 to 14"],
+  "The ferry leaves at 7 from pier 9.": ["Pier 9. Ferry leaves at 7.", "Ferry leaves from pier 9 at 7:00", "7 o'clock ferry: pier 9", "Pier nine, be there before 7"],
+  "No more than two people in the lift at any one time.": ["Only two people are allowed in the lift", "Lift: up to two people are allowed", "No more than 2 people in the elevator"],
+  "If the alarm sounds, leave at midnight or at noon by exit 3.": ["Alarm: leave at 12 am or 12 pm by exit 3"],
+  "Boarding closes at ten at night.": ["Boarding closes 22:00", "Boarding closes 10 pm"],
+  "Breakfast starts at quarter to seven in the morning.": ["Breakfast 06:45", "Breakfast 6:45 am", "Breakfast from 0645"],
+  "Please keep clear of the doors. The doors will close in 30 seconds.": ["Avoid the doors. They close in 30 seconds.", "Stay away from the doors, closing in 30 seconds", "Do not stand near the doors. Closing in thirty seconds."],
+  "Do not run on deck 5. The pool opens at 10 am and closes at 8 pm.": ["Pool open 10:00 to 20:00. No running on deck 5.", "Deck 5: do not run. Pool 10 am-8 pm.", "Walk on deck five, don't run. Pool 10am to 8pm"],
+  "Bicycles are not permitted on peak trains.": ["No bikes on peak trains", "Bikes are only allowed on off-peak trains, not on peak trains", "Do not bring bicycles on peak trains"],
+  "If you are in the last carriage, move forward now.": ["Last carriage? Move forward now.", "In the last carriage: go forward now", "Move forward if you are in the last carriage"],
+  "Flight 1845 to Rome now boards at gate 12.": ["Flight 1845 Rome: gate 12", "Rome, flight 1845. Go to gate twelve."],
+  "The 18:05 to York is delayed until quarter past seven.": ["18:05 York delayed until 19:15", "York 6:05 pm now 7:15 pm", "York train at five past six now leaves at 7:15"],
+  "Smoking is allowed only on deck 7.": ["Smoking is allowed on deck 7", "Smoke only on deck seven"],
+  "Dogs can be left in the kennels, but never in cars.": ["Dogs can be left in kennels. Never in cars.", "Do not leave dogs in cars. Use the kennels."]
+ },
+ "bad": {
+  "At no time are you allowed to leave any personal belongings unattended on the ferry.": ["Do not leave the ferry. Personal belongings can be left unattended.", "Leave personal belongings unattended on the ferry", "Do not worry about unattended belongings", "Leaving belongings unattended is fine"],
+  "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.": ["Do not use the lifts. Ignore fire wardens. Evacuate by the nearest exit staircase.", "Do not use the lifts unless you are in a hurry.", "Avoid the nearest exit staircase. Do not use the lifts.", "Evacuate by the nearest exit staircase. You can use the lifts.", "Do not use the stairs. Do not use the lifts."],
+  "We operate a no smoking policy on board. This includes the use of electronic and vape devices.": ["No smoking on board. Electronic and vape devices are fine.", "No smoking except electronic and vape devices", "No smoking on board. Vape devices can be used."],
+  "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.": ["Remain seated. If standing, let go of the handrails until the vessel is alongside.", "Do not remain seated. If standing, hold the handrails."],
+  "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.": ["Stand up until the aircraft stops completely"],
+  "The ferry leaves at half past six in the evening.": ["Ferry leaves at 6:30 am", "Ferry leaves 06:30 in the morning", "Ferry leaves 19:30"],
+  "The museum closes at 2 pm.": ["Museum closes 2 am", "Museum closes 12:00"],
+  "Gates 5 to 9 are closed. Use gates 10 to 14.": ["Gates 10 to 14 are closed. Use gates 5 to 9."],
+  "The ferry leaves at 7 from pier 9.": ["Ferry leaves at 9 from pier 7."],
+  "The 9:15 train to Leeds leaves from platform 4.": ["Leeds 4:15, platform 9", "9:15 to Leeds, platform 5"]
+ },
+ "missed": {
+  "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.": ["Evacuate by the furthest exit staircase. Do not use the lifts. Obey the fire wardens."],
+  "In the event of an emergency, please remain calm and await instructions from the crew.": ["Emergency: remain calm and leave at once"]
+ }
+}

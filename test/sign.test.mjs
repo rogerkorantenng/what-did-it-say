@@ -151,3 +151,12 @@ test('a missing "no" is named in a few words', () => {
     ['If the alarm sounds do not use the lifts', 'do not use the lifts'], ['Please do not be alarmed', 'do not be alarmed'], ['never leave bags', 'never leave']]) assert.equal(refusal(clause), words);
   assert.equal(refusal('Never leave bags on deck', 'Never leave children alone'), 'Never leave bags on deck'); // true whatever else the sign says
 });
+
+test('fair rewordings raise no check, and wrong signs do', () => {
+  const { good, bad } = JSON.parse(readFileSync(new URL('./sign-wordings.json', import.meta.url), 'utf8')), problems = [];
+  const raised = (said, sign) => Object.values(missingFromSign(said, sign)).flat();
+  for (const [said, signs] of Object.entries(good)) for (const sign of [said, ...signs]) if (raised(said, sign).length) problems.push(`FALSE ALARM ${sign} -> ${JSON.stringify(missingFromSign(said, sign))}`);
+  for (const [said, signs] of Object.entries(bad)) for (const sign of signs) if (!raised(said, sign).length) problems.push(`MISSED ${sign} (${said})`);
+  assert.ok(Object.values(good).flat().length >= 30);
+  assert.deepEqual(problems, []);
+});
