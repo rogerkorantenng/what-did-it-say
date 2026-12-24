@@ -45,6 +45,11 @@ test('repeat listens are reported for the words the answer rests on', () => {
   assert.match(manyListens(x, l, ''), /between 1 and 3 of the 3 words/);
   assert.match(manyListens(x, undefined, 'Lifts'), /can come out differently/);
 });
+test('joining words are not counted as part of the answer', () => {
+  const x = [w('marked', true, true), w('lockers', true, true), w('and', false, false), w('bins', true, true)];
+  const l = { draws: 20, lostIn: [20, 18, 5, 20], fewest: 1, most: 4, nearlyAll: 0 };
+  assert.equal(manyListens(x, l, 'Marked lockers and bins'), 'This is one listen. We ran 20, each with fresh noise. The model lost “marked” in all 20, “lockers” in 18 and “bins” in all 20.');
+});
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
     [{ gap: false, text: 'to platform' }, { gap: true, count: 2, heardAs: 'fifty' }, { gap: false, text: 'Leeds' }]);

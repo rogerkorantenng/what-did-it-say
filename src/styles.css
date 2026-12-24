@@ -46,6 +46,7 @@ button,.file{font-family:var(--text)}
 .strip-wrap{margin-inline:calc(var(--edge)*-1);background:var(--yellow);border-block:5px solid var(--enamel)}
 .strip{display:block;width:100%}
 .pair{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.pair{white-space:nowrap}
 .key{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.4rem;font-size:1rem;margin-top:.7rem;max-width:none}
 .k{width:.95rem;height:.95rem;border-radius:50%;display:inline-block}
 .k.raised{background:var(--ink)}.k.regained{background:#fff;border:2px solid var(--ink)}.k.gone{color:var(--signal);font:700 1.6rem/.9rem var(--text);width:auto;height:auto}.k.worn{border:2px solid var(--asphalt);}

@@ -35,7 +35,7 @@ export function secondOpinion(words) {
   return head + 'The two do not agree, so treat this result with care.';
 }
 
-const bare = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(x => x.length > 2 || /\d/.test(x));
+const bare = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(x => /\d/.test(x) || (x.length > 2 && !/^(and|the|for|with|from|are|you|your|this|that)$/.test(x)));
 
 // What happened to the words the answer rests on. True whichever answer was chosen.
 export function answerLine(words, answer) {

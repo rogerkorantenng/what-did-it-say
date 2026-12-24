@@ -76,7 +76,7 @@ export async function show(item) {
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
   const box = $('gaps'); box.replaceChildren();
   const p = el('p');
-  for (const g of gaps(result.words)) p.append(g.gap ? el('span', { className: 'gap' }, el('span', { className: 'sr', textContent: 'gap, ' }), g.heardAs ? `sounds like “${g.heardAs}”` : 'nothing clear') : el('span', { textContent: g.text }), ' ');
+  for (const g of gaps(result.words)) p.append(g.gap ? el('span', { className: 'gap' }, el('span', { className: 'sr', textContent: 'gap, ' }), g.heardAs ? `“${g.heardAs}”` : 'nothing clear') : el('span', { textContent: g.text }), ' ');
   box.append(p);
   requestAnimationFrame(redraw);
   S.question = getQuestion(result).catch(() => null);
