@@ -84,6 +84,9 @@ export async function askLive(input, client = defaultClient(), outer) {
     attempts.push({ reply, problems });
     if (!problems.length) return { reply, attempts };
   }
+  // A sound question is kept when only the short sign was refused: the page then starts the sign from the full wording.
+  const kept = attempts.find((a) => a.reply?.ask && a.problems.length && a.problems.every((p) => p.code.startsWith('sign-')));
+  if (kept) return { reply: { ...kept.reply, sign: null }, attempts };
   const e = new Refused(502, 'failed-checks', 'The question that came back did not match the announcement, so it is not shown.');
   e.attempts = attempts;
   throw e;
@@ -153,7 +156,8 @@ export function makeHandler({ client, saved = savedReplies, env = process.env, l
       const gone = new AbortController();
       res.on?.('close', () => { if (!res.writableEnded) gone.abort(); });
       try {
-        send(200, shape((await askLive(input, client, gone.signal)).reply, 'live'));
+        const { reply } = await askLive(input, client, gone.signal);
+        send(200, reply.ask && !reply.sign && kept ? shape(kept, 'saved') : shape(reply, 'live'));
       } catch (e) {
         if (gone.signal.aborted) return;
         // Codes only in the log: no visitor text, no headers.

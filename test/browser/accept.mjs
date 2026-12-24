@@ -123,6 +123,10 @@ const parts = {
     for (const s of ['71 in 100', '30 in 100', 'approximate simulation', 'not a hearing test', 'processed by hearing aids']) ok(`says "${s}"`, all.toLowerCase().includes(s.toLowerCase())); ok('gives the second model’s 56 and 40', /\b56 in 100\b.*\b40 in 100\b/.test(all));
     for (const r of [/wore hearing aids/i, /72 in 100/, /same drop/i, /most of the (loss|words)/i, /no one with hearing loss has/i, /we have not/i, /nobody has/i, /limitation/i, /feel good/i, /undefined|NaN|null\b/]) ok(`does not say ${r}`, !r.test(all), all.match(r)?.[0]); await p.context().close();
   },
+  async zoomed() { // 400% zoom of a 1440 by 900 window: every step can still be reached by scrolling
+    const p = await page({ w: 360, h: 225 }), can = async (s, n) => { let e = null; try { await p.click(s, { timeout: 5000 }); } catch (x) { e = x.message.slice(0, 80); } ok(`400% zoom: ${n} can be pressed`, !e, e); };
+    await can('#read', 'Read instead'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 1200); await can('#give-up', 'I couldn\'t tell'); await wait(p, 4300); await can('#ear-normal', 'Young hearing'); await can('#to-sign', 'See it written down'); await wait(p, 2400); await can('#sign-next', 'Another announcement'); await p.context().close();
+  },
   async about() {
     const p = await page(); await toQuestion(p); await p.click('#open-trust'); await wait(p, 900); await p.keyboard.press('Escape'); await wait(p, 900); ok('coming back from About returns to the question', await p.isVisible('#act')); await p.click('#give-up'); await wait(p, 4200); await p.click('#open-trust'); await wait(p, 900);
     const n = await p.locator('#trust .asks section').count(); ok('About has its questions', n >= 6, n);

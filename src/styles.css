@@ -162,3 +162,5 @@ main{overflow:clip}
 #line{animation:rise2 .9s both}
 #big{position:relative}
 @media(min-width:1700px){#dock,header{zoom:1.22}}
+/* Zoomed to 400%, or a very short window: the page scrolls instead of filling the screen */
+@media(max-height:340px){html,body{height:auto;overflow:visible auto}main{height:auto;min-height:100dvh}#dock::after{display:none}}

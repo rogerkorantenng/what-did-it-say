@@ -187,6 +187,19 @@ test('live: a bad reply is retried once, then refused', async () => {
   assert.deepEqual([r.status, r.body.error, s.calls.length], [502, 'declined', 1]);
 });
 
+test('live: a sound question is kept when only its sign is refused', async () => {
+  const badSign = { ...GOOD, sign: 'Leeds, Platform 15, York' };
+  let s = await standIn([{ reply: badSign }, { reply: badSign }]);
+  let r = await post(await app({ client: s.client, env: LIVE }), { transcript: T, words: W });
+  assert.deepEqual([r.status, r.body.question, r.body.answer, r.body.sign, s.calls.length], [200, GOOD.question, '15', null, 2]);
+  r = await post(await app({ client: s.client, env: LIVE, saved: SAVED }), { transcript: T, words: W });
+  assert.equal(r.body.source, 'saved');
+  const badBoth = { ...badSign, choices: ['5', '50'] };
+  s = await standIn([{ reply: badBoth }, { reply: badBoth }]);
+  r = await post(await app({ client: s.client, env: LIVE }), { transcript: T, words: W });
+  assert.equal(r.body.error, 'failed-checks');
+});
+
 test('live: when the model fails, a saved reply is used if there is one', async () => {
   const { client } = await standIn([{ status: 400 }]);
   assert.equal((await post(await app({ client, env: LIVE }), { transcript: T, words: W })).body.error, 'unavailable');
