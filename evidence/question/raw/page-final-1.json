@@ -1,0 +1,22 @@
+{
+  "ferry2-belongings": {
+    "ask": true,
+    "about": "unattended",
+    "question": "What were you told not to leave on the ferry?",
+    "choices": [
+      "Personal belongings unattended",
+      "Personal belongings in lockers",
+      "Personal belongings on deck"
+    ],
+    "answer": "Personal belongings unattended",
+    "sign": "Do not leave personal belongings unattended on the ferry."
+  },
+  "evacuate-emergency": {
+    "ask": false,
+    "about": "",
+    "question": "",
+    "choices": [],
+    "answer": "",
+    "sign": ""
+  }
+}

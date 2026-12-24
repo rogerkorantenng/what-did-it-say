@@ -153,5 +153,78 @@
     "sign": ""
    }
   }
+ ],
+ "at no time are you allowed to leave any personal belongings unattended on the ferry": [
+  {
+   "transcript": "At no time are you allowed to leave any personal belongings unattended on the ferry.",
+   "words": [
+    {
+     "word": "At",
+     "lost": true,
+     "heardAs": "that"
+    },
+    {
+     "word": "are",
+     "lost": true,
+     "heardAs": "for"
+    },
+    {
+     "word": "belongings",
+     "lost": true,
+     "heardAs": "warnings"
+    },
+    {
+     "word": "unattended",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "ferry.",
+     "lost": true,
+     "heardAs": "lockdown"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "page-final-1.json",
+   "reply": {
+    "ask": true,
+    "about": "unattended",
+    "question": "What were you told not to leave on the ferry?",
+    "choices": [
+     "Personal belongings unattended",
+     "Personal belongings in lockers",
+     "Personal belongings on deck"
+    ],
+    "answer": "Personal belongings unattended",
+    "sign": "Do not leave personal belongings unattended on the ferry."
+   }
+  }
+ ],
+ "ladies and gentlemen your attention please there is an emergency situation in the building": [
+  {
+   "transcript": "Ladies and gentlemen, your attention please. There is an emergency situation in the building.",
+   "words": [
+    {
+     "word": "your",
+     "lost": true,
+     "heardAs": "no"
+    },
+    {
+     "word": "please.",
+     "lost": true,
+     "heardAs": "to this"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "page-final-1.json",
+   "reply": {
+    "ask": false,
+    "about": "",
+    "question": "",
+    "choices": [],
+    "answer": "",
+    "sign": ""
+   }
+  }
  ]
 }
