@@ -73,7 +73,7 @@ button,.file{font-family:var(--text)}
 .lift-words dt{font-weight:600}.lift-words dd{margin:0}
 .lift-words .newly{color:var(--signal)}
 #lift-result{padding-top:1.4rem}
-#sign-wrap{margin-top:2rem}
+.notes{padding-left:1.2rem;max-width:62ch}.notes:empty{display:none}
 .sign{background:var(--ink);color:var(--yellow);font:400 clamp(1.4rem,3.6vw,2.4rem)/1.25 var(--disp);padding:1.1rem 1.5rem;border-radius:4px;margin-top:.9rem;max-width:30ch;white-space:pre-line}
 
 #own{margin-top:clamp(3rem,8vw,6rem);background:var(--enamel);padding-bottom:clamp(2.5rem,6vw,4.5rem)}

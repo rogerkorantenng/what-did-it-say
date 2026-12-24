@@ -21,8 +21,8 @@ export function fold(strip, maxCols) {
 export function drawStrip(canvas, strip, { at = -1, from = null, mix = 1 } = {}) {
   const w = canvas.clientWidth;
   if (!w || !strip) return;
-  const s = fold(strip, Math.floor(w / 9)), f = from && fold(from, Math.floor(w / 9));
-  const cell = w / s.cols, size = Math.min(cell, 18), h = Math.round(size * s.rows + size);
+  const s = fold(strip, Math.floor(w / (w > 700 ? 15 : 9))), f = from && fold(from, Math.floor(w / (w > 700 ? 15 : 9)));
+  const cell = w / s.cols, size = Math.min(cell, 20), h = Math.round(size * s.rows + size);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); canvas.style.height = h + 'px';

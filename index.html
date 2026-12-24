@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which Platform?</title>
+<title>What Did It Say?</title>
 <meta name="description" content="Hear an announcement roughly as someone with hearing loss might, act on it, then see which words went missing.">
 <meta name="theme-color" content="#0a4a37">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#listen">Skip to the announcement</a>
 <header class="canopy">
-  <h1 class="nameboard">Which Platform?</h1>
+  <h1 class="nameboard">What Did It Say?</h1>
   <nav aria-label="Page">
     <a href="#own">Use your own</a>
     <a href="#trust">Can I trust this?</a>
@@ -52,24 +52,26 @@
 </section>
 
 <section id="lift" aria-labelledby="lift-h" hidden>
-  <h2 id="lift-h">Now lift the treble.</h2>
-  <p>Many consonants, such as s, f and t, sit high in the voice, and that is where hearing usually goes first. The lift moves some of the loudness up there. It does not turn the announcement up.</p>
+  <h2 id="lift-h">Would raising the treble help?</h2>
+  <p>It is the obvious thing to try. Consonants such as s, f and t sit high in the voice, where hearing usually goes first. This moves some of the loudness up there without turning the announcement up.</p>
   <div class="ways">
-    <button id="do-lift" class="play" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Lift the treble and listen</span></button>
-    <button id="replay-before" class="plain" type="button">Hear it without the lift</button>
+    <button id="do-lift" class="play" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Raise the treble and listen</span></button>
+    <button id="replay-before" class="plain" type="button">Hear it without</button>
     <p id="lift-state" class="sound-state"></p>
   </div>
   <div class="strip-wrap"><canvas id="strip-after" class="strip" role="img"></canvas></div>
   <div id="lift-result" hidden>
-    <h3 id="lift-verdict" tabindex="-1"></h3>
+    <h3 id="lift-verdict"></h3>
     <dl id="lift-words" class="lift-words"></dl>
     <p id="second"></p>
-    <div id="sign-wrap" hidden>
-      <h3>Whatever the sound does, put it on a screen too.</h3>
-      <div id="sign" class="sign"></div>
-      <p class="soft" id="sign-note"></p>
-    </div>
+    <ul id="lift-notes" class="soft notes"></ul>
   </div>
+</section>
+
+<section id="sign-wrap" aria-labelledby="sign-h" hidden>
+  <h2 id="sign-h">Put it where people can read it.</h2>
+  <div id="sign" class="sign"></div>
+  <p id="sign-note"></p>
 </section>
 
 <section id="own" aria-labelledby="own-h">

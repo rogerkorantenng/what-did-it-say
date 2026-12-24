@@ -1,0 +1,5 @@
+[
+ {"id":"evacuate-stairs","title":"Building alarm","where":"A real evacuation message, recorded in a university building in Singapore.","credit":"Emergency evacuation announcement, School of Law, Singapore Management University"},
+ {"id":"ferry-lifejackets","title":"Ferry","where":"A real safety message, recorded on the Staten Island Ferry in New York.","credit":"Staten Island Ferry safety announcement"},
+ {"id":"grandcentral-track15","title":"Station","where":"A real train announcement, recorded in Grand Central Terminal in New York.","credit":"Grand Central Terminal"}
+]

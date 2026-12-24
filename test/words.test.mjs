@@ -10,11 +10,11 @@ test('verdict never calls a loss a win', () => {
   const v = (b, s, n) => verdict({ back: Array(b).fill('x'), still: Array(s).fill('x'), newly: Array(n).fill('x') });
   assert.equal(v(3, 2, 0), '3 of 5 lost words came back.');
   assert.equal(v(3, 2, 1), '3 of 5 lost words came back, and 1 went missing.');
-  assert.match(v(1, 0, 2), /made it worse/);
+  assert.match(v(1, 0, 2), /got worse/);
   assert.match(v(1, 1, 1), /No better/);
   assert.match(v(0, 4, 0), /did not help/);
   assert.match(v(0, 1, 0), /The lost word is still lost/);
-  assert.match(v(0, 2, 1), /made it worse/);
+  assert.match(v(0, 2, 1), /got worse/);
   assert.match(v(0, 0, 0), /Nothing was lost/);
   assert.match(v(0, 0, 1), /1 word went missing/);
 });
@@ -22,6 +22,12 @@ test('second opinion says when the models disagree', () => {
   assert.match(secondOpinion([w('a', true, false, '', [true, false])]), /agree on the direction/);
   assert.match(secondOpinion([w('a', true, false, '', [false, true])]), /do not agree/);
   assert.equal(secondOpinion([w('a', true, false)]), null);
+});
+test('second opinion ignores words it never understood', () => {
+  const bad = x => ({ ...x, second: { ...x.second, clear: { lost: true } } });
+  const ok = w('a', true, false, '', [true, false]);
+  assert.match(secondOpinion([ok, ok, bad(ok)]), /Of the 2 words/);
+  assert.match(secondOpinion([ok, bad(ok), bad(ok)]), /cannot check/);
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
