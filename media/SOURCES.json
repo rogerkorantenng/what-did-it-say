@@ -472,19 +472,19 @@
   "sha256_raw": "6595dc2178125d8a75d379048d5c3fb8c9aad8a85976431319b7fb202f93403c",
   "date_fetched": "2026-12-24",
   "trim_start": 49.1,
-  "trim_end": 54.1,
-  "seconds": 5.0,
+  "trim_end": 55.3,
+  "seconds": 6.2,
   "bandwidth": {
    "source_sample_rate": 44100,
    "upper_edge_hz": 17500,
    "energy_99pct_below_hz": 4300,
    "level_db_re_peak_band": {
-    "2-4k": -8.7,
-    "4-6k": -19.8,
+    "2-4k": -8.9,
+    "4-6k": -20.4,
     "6-8k": -33.5
    }
   },
-  "words": "Stay off all stairways and landings while the ferry is approaching",
+  "words": "Stay off all stairways and landings while the ferry is approaching the terminal and docking.",
   "unsure_words": [],
   "act_on": "keep off the stairs"
  },
@@ -604,5 +604,447 @@
   "words": "At no time are you allowed to leave any personal belongings unattended on the ferry.",
   "unsure_words": [],
   "act_on": "do not leave bags"
+ },
+ {
+  "id": "starflyte-seated",
+  "title": "Starflyte Arrival",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Arrival.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Starflyte_Arrival.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-arrival.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the end of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-arrival.ogg",
+  "clip_file": "media/clips/starflyte-seated.wav",
+  "sha256_raw": "b5f67512f5365dbdb44b2b1372a6c6e210a5d52103a8180ad7de1b58cbd17173",
+  "date_fetched": "2026-12-24",
+  "trim_start": 3.85,
+  "trim_end": 12.0,
+  "seconds": 8.15,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 14100,
+   "energy_99pct_below_hz": 2300,
+   "level_db_re_peak_band": {
+    "2-4k": -36.5,
+    "4-6k": -36.1,
+    "6-8k": -34.7
+   }
+  },
+  "words": "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.",
+  "unsure_words": [],
+  "act_on": "stay seated, or hold the handrail"
+ },
+ {
+  "id": "starflyte-gangway",
+  "title": "Starflyte Arrival",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Arrival.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Starflyte_Arrival.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-arrival.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the end of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-arrival.ogg",
+  "clip_file": "media/clips/starflyte-gangway.wav",
+  "sha256_raw": "b5f67512f5365dbdb44b2b1372a6c6e210a5d52103a8180ad7de1b58cbd17173",
+  "date_fetched": "2026-12-24",
+  "trim_start": 12.15,
+  "trim_end": 19.9,
+  "seconds": 7.75,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13300,
+   "energy_99pct_below_hz": 1800,
+   "level_db_re_peak_band": {
+    "2-4k": -36.3,
+    "4-6k": -35.7,
+    "6-8k": -35.4
+   }
+  },
+  "words": "Take a quick look around to ensure you have all of your belongings, and take care when using the gangways as they can move unexpectedly.",
+  "unsure_words": [],
+  "act_on": "the gangway can move"
+ },
+ {
+  "id": "starflyte-bins",
+  "title": "Starflyte Arrival",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Arrival.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Starflyte_Arrival.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-arrival.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the end of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-arrival.ogg",
+  "clip_file": "media/clips/starflyte-bins.wav",
+  "sha256_raw": "b5f67512f5365dbdb44b2b1372a6c6e210a5d52103a8180ad7de1b58cbd17173",
+  "date_fetched": "2026-12-24",
+  "trim_start": 20.05,
+  "trim_end": 25.3,
+  "seconds": 5.25,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 15300,
+   "energy_99pct_below_hz": 2700,
+   "level_db_re_peak_band": {
+    "2-4k": -39.1,
+    "4-6k": -37.5,
+    "6-8k": -34.3
+   }
+  },
+  "words": "Please help us dispose of waste responsibly by sorting your items into the correct bins.",
+  "unsure_words": [],
+  "act_on": "sort your rubbish"
+ },
+ {
+  "id": "starflyte-emergency",
+  "title": "Starflyte Departure",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Departure.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Starflyte_Departure.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-departure.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the beginning of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-departure.ogg",
+  "clip_file": "media/clips/starflyte-emergency.wav",
+  "sha256_raw": "a014bc3c5d6fe5c8bb02352350a26da17468943c8071eec2184ddf28a72e3d90",
+  "date_fetched": "2026-12-24",
+  "trim_start": 4.15,
+  "trim_end": 9.6,
+  "seconds": 5.45,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 12900,
+   "energy_99pct_below_hz": 1400,
+   "level_db_re_peak_band": {
+    "2-4k": -39.0,
+    "4-6k": -37.0,
+    "6-8k": -36.8
+   }
+  },
+  "words": "In the event of an emergency, please remain calm and await instructions from the crew.",
+  "unsure_words": [],
+  "act_on": "wait for the crew"
+ },
+ {
+  "id": "starflyte-lifejackets",
+  "title": "Starflyte Departure",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Departure.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Starflyte_Departure.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-departure.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the beginning of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-departure.ogg",
+  "clip_file": "media/clips/starflyte-lifejackets.wav",
+  "sha256_raw": "a014bc3c5d6fe5c8bb02352350a26da17468943c8071eec2184ddf28a72e3d90",
+  "date_fetched": "2026-12-24",
+  "trim_start": 9.75,
+  "trim_end": 15.8,
+  "seconds": 6.05,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13000,
+   "energy_99pct_below_hz": 1500,
+   "level_db_re_peak_band": {
+    "2-4k": -37.3,
+    "4-6k": -38.4,
+    "6-8k": -36.0
+   }
+  },
+  "words": "Life jackets are carried for everyone on board. Should they be required, our crew are on hand to assist.",
+  "unsure_words": [],
+  "act_on": "the crew have life jackets"
+ },
+ {
+  "id": "starflyte-nosmoking",
+  "title": "Starflyte Departure",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Departure.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Starflyte_Departure.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-departure.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the beginning of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-departure.ogg",
+  "clip_file": "media/clips/starflyte-nosmoking.wav",
+  "sha256_raw": "a014bc3c5d6fe5c8bb02352350a26da17468943c8071eec2184ddf28a72e3d90",
+  "date_fetched": "2026-12-24",
+  "trim_start": 15.85,
+  "trim_end": 22.2,
+  "seconds": 6.35,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13800,
+   "energy_99pct_below_hz": 1400,
+   "level_db_re_peak_band": {
+    "2-4k": -39.8,
+    "4-6k": -40.1,
+    "6-8k": -37.0
+   }
+  },
+  "words": "We operate a no smoking policy on board. This includes the use of electronic and vape devices.",
+  "unsure_words": [],
+  "act_on": "no smoking or vaping"
+ },
+ {
+  "id": "flight-remain-seated",
+  "title": "Flight announcement-06March2013",
+  "creator": "Subhashish Panigrahi",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Flight_announcement-06March2013.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Flight_announcement-06March2013.ogg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "recorded": "2013-03-06",
+  "shares_source_with": "spicejet-2013-03-06.ogg",
+  "source_description": "Flight announcement in SpiceJet flight from Delhi to Guwahati on 06 March 2013.",
+  "voice": "Not stated. Sounds in the transcript like cabin crew speaking live, but the source does not say.",
+  "background": "aircraft cabin noise",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "speaker not identified by the source"
+  ],
+  "raw_file": "media/raw/spicejet-2013-03-06.ogg",
+  "clip_file": "media/clips/flight-remain-seated.wav",
+  "sha256_raw": "98228c065da4bb24974c3e3ce99c4c68b55ffa833cea9998cde0d7d8ae5de3a1",
+  "date_fetched": "2026-12-24",
+  "trim_start": 88.95,
+  "trim_end": 95.4,
+  "seconds": 6.45,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 18800,
+   "energy_99pct_below_hz": 3600,
+   "level_db_re_peak_band": {
+    "2-4k": -11.3,
+    "4-6k": -26.9,
+    "6-8k": -32.7
+   }
+  },
+  "words": "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.",
+  "unsure_words": [
+   "stops (heard as 'stop')"
+  ],
+  "act_on": "stay seated until the plane stops"
+ },
+ {
+  "id": "flight-connecting",
+  "title": "Flight announcement-06March2013",
+  "creator": "Subhashish Panigrahi",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Flight_announcement-06March2013.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Flight_announcement-06March2013.ogg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "recorded": "2013-03-06",
+  "shares_source_with": "spicejet-2013-03-06.ogg",
+  "source_description": "Flight announcement in SpiceJet flight from Delhi to Guwahati on 06 March 2013.",
+  "voice": "Not stated. Sounds in the transcript like cabin crew speaking live, but the source does not say.",
+  "background": "aircraft cabin noise",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "speaker not identified by the source"
+  ],
+  "raw_file": "media/raw/spicejet-2013-03-06.ogg",
+  "clip_file": "media/clips/flight-connecting.wav",
+  "sha256_raw": "98228c065da4bb24974c3e3ce99c4c68b55ffa833cea9998cde0d7d8ae5de3a1",
+  "date_fetched": "2026-12-24",
+  "trim_start": 96.1,
+  "trim_end": 100.6,
+  "seconds": 4.5,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 18800,
+   "energy_99pct_below_hz": 3000,
+   "level_db_re_peak_band": {
+    "2-4k": -16.1,
+    "4-6k": -31.7,
+    "6-8k": -37.7
+   }
+  },
+  "words": "If you are connecting to any other SpiceJet flight, please contact our airport team.",
+  "unsure_words": [
+   "SpiceJet"
+  ],
+  "act_on": "connecting passengers: see the airport team"
+ },
+ {
+  "id": "flight-seatback",
+  "title": "Flight announcement-06March2013",
+  "creator": "Subhashish Panigrahi",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Flight_announcement-06March2013.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Flight_announcement-06March2013.ogg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "recorded": "2013-03-06",
+  "shares_source_with": "spicejet-2013-03-06.ogg",
+  "source_description": "Flight announcement in SpiceJet flight from Delhi to Guwahati on 06 March 2013.",
+  "voice": "Not stated. Sounds in the transcript like cabin crew speaking live, but the source does not say.",
+  "background": "aircraft cabin noise",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "speaker not identified by the source"
+  ],
+  "raw_file": "media/raw/spicejet-2013-03-06.ogg",
+  "clip_file": "media/clips/flight-seatback.wav",
+  "sha256_raw": "98228c065da4bb24974c3e3ce99c4c68b55ffa833cea9998cde0d7d8ae5de3a1",
+  "date_fetched": "2026-12-24",
+  "trim_start": 29.4,
+  "trim_end": 34.6,
+  "seconds": 5.2,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 18800,
+   "energy_99pct_below_hz": 3000,
+   "level_db_re_peak_band": {
+    "2-4k": -15.9,
+    "4-6k": -28.6,
+    "6-8k": -33.2
+   }
+  },
+  "words": "Please keep your seat [unclear] and seat back upright. Cabin crew, please be seated for landing.",
+  "unsure_words": [
+   "seat [unclear], possibly 'belts fastened'"
+  ],
+  "act_on": "seat back upright"
+ },
+ {
+  "id": "flight-check-seat",
+  "title": "Flight cabin announcement-14February2013",
+  "creator": "Subhashish Panigrahi",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Flight_cabin_announcement-14February2013.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Flight_cabin_announcement-14February2013.ogg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "recorded": "2013-02-14",
+  "shares_source_with": "indigo-2013-02-14.ogg",
+  "source_description": "Flight announcement in GoIndigo flight from Delhi to Pune on 14 February 2013.",
+  "voice": "Not stated. Sounds in the transcript like cabin crew speaking live, but the source does not say.",
+  "background": "aircraft cabin noise",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "speaker not identified by the source"
+  ],
+  "raw_file": "media/raw/indigo-2013-02-14.ogg",
+  "clip_file": "media/clips/flight-check-seat.wav",
+  "sha256_raw": "e2fd93214dd48bbb3378f81df483a786079a1387bc69b3cd61f0316706ddefa6",
+  "date_fetched": "2026-12-24",
+  "trim_start": 39.3,
+  "trim_end": 47.95,
+  "seconds": 8.65,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 18800,
+   "energy_99pct_below_hz": 3600,
+   "level_db_re_peak_band": {
+    "2-4k": -22.1,
+    "4-6k": -29.0,
+    "6-8k": -39.9
+   }
+  },
+  "words": "We request you to help us by taking a moment to check your seating area, seat back pockets for any bottles, [unclear], used papers or any items that you may wish to discard.",
+  "unsure_words": [
+   "request you",
+   "seat back pockets",
+   "[unclear]",
+   "used papers"
+  ],
+  "act_on": "clear rubbish from your seat"
+ },
+ {
+  "id": "pa-test",
+  "title": "Testing of the public address system, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Testing_of_the_public_address_system%2C_School_of_Law%2C_Singapore_Management_University_-_20161227.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Testing_of_the_public_address_system%2C_School_of_Law%2C_Singapore_Management_University_-_20161227.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2016-12-27",
+  "shares_source_with": "smu-pa-test.webm",
+  "source_description": "The public address system being tested in the new School of Law Building of the Singapore Management University.",
+  "voice": "Not stated. Probably the building's pre-recorded message.",
+  "background": "indoor room echo",
+  "words_checked_by": "faster-whisper base.en only; the message repeats and both readings agree; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building"
+  ],
+  "raw_file": "media/raw/smu-pa-test.webm",
+  "clip_file": "media/clips/pa-test.wav",
+  "sha256_raw": "bb79e2044c383a5bbea74f72b3e78e77e31be937dc4351683b8f4af362e1f756",
+  "date_fetched": "2026-12-24",
+  "trim_start": 4.3,
+  "trim_end": 14.1,
+  "seconds": 9.8,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13100,
+   "energy_99pct_below_hz": 4800,
+   "level_db_re_peak_band": {
+    "2-4k": -18.6,
+    "4-6k": -28.9,
+    "6-8k": -34.6
+   }
+  },
+  "words": "Public address system test. This is a functional test of systems operation in the building. Please do not be alarmed. Thank you.",
+  "unsure_words": [
+   "systems"
+  ],
+  "act_on": "it is only a test"
  }
 ]
