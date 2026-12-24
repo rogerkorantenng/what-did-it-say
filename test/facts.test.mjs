@@ -19,7 +19,7 @@ test('no page file has a figure typed in by hand', () => {
 test('README and submission text agree with it', () => {
   for (const f of docs) for (const p of read(f).split(/\n+/)) if (/27 (real )?announcements/.test(p) && /young hearing/.test(p) && /\d+ (in|of every) 100/.test(p)) {
     assert.match(p, new RegExp(`\\b${W.young}\\b`), `${f} should say ${W.young}`); assert.match(p, new RegExp(`\\b${W.loss}\\b`), `${f} should say ${W.loss}`);
-    if (/second (speech )?model/i.test(p)) { assert.match(p, new RegExp(`\\b${T.young}\\b`), `${f}: second model ${T.young}`); assert.match(p, new RegExp(`\\b${T.loss}\\b`), `${f}: second model ${T.loss}`); }
+    if (/second (speech )?model|two speech models/i.test(p)) { assert.match(p, new RegExp(`\\b${T.young}\\b`), `${f}: second model ${T.young}`); assert.match(p, new RegExp(`\\b${T.loss}\\b`), `${f}: second model ${T.loss}`); }
     assert.doesNotMatch(p, new RegExp(`\\b(${W.young + 1}|${T.loss - 1})\\b`), f);
   }
   assert.match(read('README.md'), new RegExp(`caught ${W.young} in 100 .* and ${W.loss} in 100`)); assert.match(read('README.md'), new RegExp(`caught ${T.young} and ${T.loss}`));
