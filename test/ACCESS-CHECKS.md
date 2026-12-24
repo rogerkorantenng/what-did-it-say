@@ -5,6 +5,7 @@ Run these on every new look, with the page served locally. `BASE` is its address
 ```
 BASE=http://127.0.0.1:5198/ TEST_OUT=<folder> node test/browser/access-look.mjs
 BASE=http://127.0.0.1:5198/ TEST_OUT=<folder> node test/browser/accept.mjs keys about zoomed
+TEST_OUT=<folder> BASE=<a built copy> node test/browser/early.mjs    # presses that come before the page is ready
 BASE=http://127.0.0.1:5198/ node test/browser/contrast.mjs 1440     # then 1920 and 390: every screen, over the picture
 ```
 
