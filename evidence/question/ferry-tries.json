@@ -1,0 +1,80 @@
+{
+ "note": "New questions for the ferry clip on the front page. On 24 December 2026 two judges found the first question too easy to guess, because all three answers began \"Personal belongings\". For these three tries the writing instructions were changed as shown in ferry-instructions.diff, so that the choices must not all begin with the same word. Try 1 passed the site's checks and is the question now on the page, unedited. Tries 2 and 3 were refused by the checks after the built-in second attempt, so the site gave its older saved reply, which is what is recorded here. Because two of three were refused, the changed instructions were not kept: visitors' own clips use the instructions the held-out test measured.",
+ "tries": [
+  {
+   "id": "ferry2-belongings",
+   "at": "2026-12-24T20:26:36.175Z",
+   "seconds": 7.6,
+   "status": 200,
+   "lost": [
+    "At",
+    "are",
+    "belongings",
+    "unattended",
+    "the",
+    "ferry."
+   ],
+   "reply": {
+    "question": "In what state must you never leave your belongings on the ferry?",
+    "choices": [
+     "Unattended",
+     "Unclaimed",
+     "Unlocked"
+    ],
+    "answer": "Unattended",
+    "sign": "At no time leave personal belongings unattended on the ferry.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "ferry2-belongings",
+   "at": "2026-12-24T20:26:57.344Z",
+   "seconds": 16.7,
+   "status": 200,
+   "lost": [
+    "At",
+    "are",
+    "belongings",
+    "unattended",
+    "the",
+    "ferry."
+   ],
+   "reply": {
+    "question": "What were you told not to leave on the ferry?",
+    "choices": [
+     "Personal belongings unattended",
+     "Personal belongings on deck",
+     "Personal belongings in lockers"
+    ],
+    "answer": "Personal belongings unattended",
+    "sign": "Do not leave personal belongings unattended on the ferry.",
+    "source": "saved"
+   }
+  },
+  {
+   "id": "ferry2-belongings",
+   "at": "2026-12-24T20:27:22.448Z",
+   "seconds": 15.3,
+   "status": 200,
+   "lost": [
+    "At",
+    "are",
+    "belongings",
+    "unattended",
+    "the",
+    "ferry."
+   ],
+   "reply": {
+    "question": "What were you told not to leave on the ferry?",
+    "choices": [
+     "Personal belongings unattended",
+     "Personal belongings on deck",
+     "Personal belongings in lockers"
+    ],
+    "answer": "Personal belongings unattended",
+    "sign": "Do not leave personal belongings unattended on the ferry.",
+    "source": "saved"
+   }
+  }
+ ]
+}
