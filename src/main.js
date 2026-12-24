@@ -60,7 +60,7 @@ function flow() {
     let k = i; while (k + 1 < W.length && at(k + 1).lost) k++;
     const heard = W.slice(i, k + 1).map((_, n) => at(i + n).heardAs).filter(Boolean).join(' ');
     if (S.answered) out.push(el('s', { textContent: W.slice(i, k + 1).map(w => w.word).join(' ') }), ' ');
-    out.push(el('i', { textContent: heard ? `heard “${heard}”` : 'not heard' }), ' '); i = k;
+    out.push(el('i', { textContent: heard ? `heard “${heard}”` : 'not heard', className: heard.length > 20 ? 'long' : '' }), ' '); i = k; // a long one may run over two lines
   }
   // Nothing at all got through: say so, instead of showing one long gap.
   if (!S.answered && W.every((_, i) => at(i).lost && !at(i).heardAs)) out.splice(0, out.length, 'The speech model caught nothing.');
