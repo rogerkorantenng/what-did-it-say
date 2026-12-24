@@ -1,0 +1,8 @@
+{
+  "emergency-over": {"ask": false, "about": "", "question": "", "choices": [], "answer": "", "sign": ""},
+  "grandcentral-track20": {"ask": true, "about": "20", "question": "Which track does the train leave from?", "choices": ["20", "30", "12"], "answer": "20", "sign": "5:22 to New Haven, Stamford first stop. Track 20, upper level."},
+  "grandcentral-bicycles": {"ask": true, "about": "bicycles", "question": "What were you told not to bring on peak trains?", "choices": ["Bicycles", "Scooters", "Suitcases"], "answer": "Bicycles", "sign": "Bicycles are not permitted on peak trains."},
+  "ferry2-stairways": {"ask": true, "about": "stairways", "question": "What should you stay off while the ferry is docking?", "choices": ["Stairways", "Lifts", "Car deck"], "answer": "Stairways", "sign": "Stay off all stairways and landings while approaching the terminal and docking."},
+  "ferry2-help": {"ask": true, "about": "crew", "question": "Who should you contact if you need assistance?", "choices": ["Crew members", "Terminal staff", "Other passengers"], "answer": "Crew members", "sign": "If you need assistance, contact one of the crew members on station."},
+  "ferry2-emergency": {"ask": true, "about": "instructions", "question": "In an emergency, what will you be given?", "choices": ["Instructions", "Refunds", "Tickets"], "answer": "Instructions", "sign": "Emergency: you will receive instructions over public address or from crew members."}
+}

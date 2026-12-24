@@ -1,0 +1,8 @@
+{
+  "ferry2-belongings": {"ask": true, "about": "belongings", "question": "What were you told not to leave unattended on the ferry?", "choices": ["Personal belongings", "Bicycles", "Pushchairs"], "answer": "Personal belongings", "sign": "At no time leave personal belongings unattended on the ferry."},
+  "starflyte-seated": {"ask": true, "about": "seated", "question": "What should you do for your own safety?", "choices": ["Remain seated", "Stand by the doors", "Go to the upper deck"], "answer": "Remain seated", "sign": "Remain seated. If standing, hold on to the handrails until the vessel is safely alongside."},
+  "starflyte-bins": {"ask": true, "about": "sorting", "question": "What should you do with your items?", "choices": ["Sorting into correct bins", "Putting everything in one bin", "Leaving items on the seat"], "answer": "Sorting into correct bins", "sign": "Please sort your items into the correct bins."},
+  "starflyte-emergency": {"ask": true, "about": "crew", "question": "In an emergency, whose instructions should you wait for?", "choices": ["The crew", "The captain", "Other passengers"], "answer": "The crew", "sign": "In an emergency, remain calm and await instructions from crew."},
+  "starflyte-lifejackets": {"ask": true, "about": "Life jackets", "question": "What is carried for everyone on board?", "choices": ["Life jackets", "Blankets", "Water bottles"], "answer": "Life jackets", "sign": "Life jackets carried for everyone on board. Crew on hand to assist."},
+  "starflyte-nosmoking": {"ask": true, "about": "no smoking", "question": "What should you do about smoking on board?", "choices": ["No smoking", "Smoking on deck", "Vaping on deck"], "answer": "No smoking", "sign": "No smoking on board, including electronic and vape devices."}
+}

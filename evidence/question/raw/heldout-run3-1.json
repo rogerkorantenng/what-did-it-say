@@ -1,0 +1,8 @@
+{
+  "grandcentral-track15": {"ask": true, "about": "15", "question": "Which track does the train leave from?", "choices": ["15", "50", "5"], "answer": "15", "sign": "5:14 to Stamford, Harrison first stop. Track 15, upper level."},
+  "starflyte-gangway": {"ask": true, "about": "gangways", "question": "When using what should you take care?", "choices": ["Gangways", "Stairs", "Lifts"], "answer": "Gangways", "sign": "Take care using gangways, they can move unexpectedly. Check your belongings."},
+  "ferry-docking": {"ask": true, "about": "complete stop", "question": "When can you go onto the stairs, ramps and landings?", "choices": ["After a complete stop", "During docking", "Before docking"], "answer": "After a complete stop", "sign": "Stay off stairs, ramps, landings until ferry has come to complete stop."},
+  "ferry-emergency": {"ask": true, "about": "listen", "question": "What should you do if there is an emergency?", "choices": ["Listen for announcements", "Leave the ferry", "Go to the car deck"], "answer": "Listen for announcements", "sign": "In an emergency, listen for announcements and instructions from crew."},
+  "ferry-crew": {"ask": true, "about": "uniformed", "question": "Who should you look for to get help?", "choices": ["Uniformed crew members", "Terminal staff", "Security guards"], "answer": "Uniformed crew members", "sign": "For assistance, see uniformed crew members on each deck."},
+  "evacuate-emergency": {"ask": false, "about": "", "question": "", "choices": [], "answer": "", "sign": ""}
+}
