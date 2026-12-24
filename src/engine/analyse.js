@@ -1,5 +1,5 @@
 // One recording in, one Result out. The same code runs in the browser worker and in scripts/precompute.mjs.
-import { hearPair, peak, rms } from './hear.js';
+import { hearThree, peak, rms } from './hear.js';
 import { liftWithInfo } from './lift.js';
 import { audible } from './audible.js';
 import { alignDetailed, splitWords } from './align.js';
@@ -36,20 +36,36 @@ function timing(ref, timed, seconds) {
 }
 
 /**
- * @param models {whisper, second?}: functions from loadWhisper and loadSecond (second may be null)
- * @param saveAs what storing the sound does to it, so the models hear what is played back from a file
- * @returns {Promise<{result, audio: {original, lifted, before, after}}>}
+ * What was said, for the visitor to check before anything is measured against it.
+ * @returns {Promise<{text, words: [{word, start, end}], unsure: boolean, clear}>} text is '' when no speech was found, or
+ * when the model made something up or got stuck. `clear` goes back into analyseWith, to save hearing the recording twice.
  */
-export async function analyseWith(models, samples, { hearing = 'quarter70s', room = 'busy', seed = 1, transcript, saveAs = (x) => x } = {}, onStage = () => {}) {
+export async function transcribeWith(models, samples, onStage = () => {}) {
   checkSound(samples);
-  const seconds = samples.length / RATE, settings = { hearing, room, seed }, notes = [];
-  const total = models.second ? 6 : 3; let step = 0;
+  onStage('listening', { step: 1, steps: 1, detail: 'the recording as it is' });
+  const clear = await models.whisper(samples, { times: true }), timed = clear.invented || clear.looped ? [] : heardWords(clear);
+  return { text: timed.map((w) => w.word).join(' '), words: timed.map(({ word, start, end }) => ({ word, start: round(start), end: round(end) })), unsure: !timed.length || clear.sure < UNSURE, clear };
+}
+/** Mean log probability per token below which the reading is marked unsure. Clear announcements score about -0.1 to -0.3; OpenAI's own decoder gives up at -1. */
+export const UNSURE = -0.5;
+const heardWords = (clear) => (clear.words ?? []).filter((w) => splitWords(w.word).length);
+
+/**
+ * @param models {whisper, second?}: functions from loadWhisper and loadSecond (second may be null)
+ * @param options.lift false: no raised treble and no second model, only the room without and with the hearing loss
+ * @param options.transcript the words that were said; `source` says who vouches for them ('typed' or 'confirmed')
+ * @param options.clear from transcribeWith, if it has already run on these samples
+ * @param options.saveAs what storing the sound does to it, so the models hear what is played back from a file
+ * @returns {Promise<{result, audio: {original, normal, before, lifted?, after?}}>}
+ */
+export async function analyseWith(models, samples, { hearing = 'quarter70s', room = 'busy', seed = 1, transcript, source = 'typed', lift = true, clear, saveAs = (x) => x } = {}, onStage = () => {}) {
+  checkSound(samples);
+  const seconds = samples.length / RATE, settings = { hearing, room, seed }, notes = [], second = lift && models.second ? models.second : null;
+  const total = (clear ? 0 : 1) + (lift ? 3 : 2) + (second ? 3 : 0); let step = 0;
   const stage = async (name, detail) => { onStage(name, { step: ++step, steps: total, detail }); await new Promise((r) => setTimeout(r)); };
 
-  await stage('listening', 'the recording as it is');
-  const clear = await models.whisper(samples, { times: true });
-  const typed = splitWords(transcript ?? '');
-  const timed = (clear.words ?? []).filter((w) => splitWords(w.word).length);
+  if (!clear) { await stage('listening', 'the recording as it is'); clear = await models.whisper(samples, { times: true }); }
+  const typed = splitWords(transcript ?? ''), timed = heardWords(clear);
   if (!typed.length && (clear.invented || !timed.length)) throw new ClipError('No speech was found in that clip. Try one where the voice is clearer, or type the words yourself.');
   if (!typed.length && clear.looped) throw new ClipError('The speech model got stuck repeating itself on that clip. Type the words yourself and try again.');
   const ref = typed.length ? typed : timed.map((w) => w.word);
@@ -59,32 +75,34 @@ export async function analyseWith(models, samples, { hearing = 'quarter70s', roo
   }
   const times = timing(ref, clear.invented || clear.looped || !timed.length ? [{ word: '\u0000', start: 0, end: seconds }] : timed, seconds);
 
-  onStage('lifting', { step, steps: total });
-  const { samples: lifted, loudnessChange } = liftWithInfo(samples), pair = hearPair(samples, lifted, settings);
-  const before = saveAs(pair.before), after = saveAs(pair.after);
-  if (loudnessChange < -0.5) notes.push(`The copy with raised treble is ${Math.abs(loudnessChange).toFixed(1)} dB quieter, because making it equally loud would have pushed its peaks above the original's.`);
-  const strip = { before: pack(audible(samples, { ...settings, noiseFrom: samples })), after: pack(audible(lifted, { ...settings, noiseFrom: samples })) };
-
-  await stage('listening', 'as it might be heard');
-  const one = await models.whisper(before);
-  await stage('listening', 'as it might be heard, lifted');
-  const two = await models.whisper(after);
-  let second = null;
-  if (models.second) {
-    second = {};
-    for (const [key, sound] of [['clear', samples], ['before', before], ['after', after]]) { await stage('checking', key); second[key] = (await models.second(sound)).text; }
+  let raised = null;
+  if (lift) {
+    onStage('lifting', { step, steps: total });
+    raised = liftWithInfo(samples);
+    if (raised.loudnessChange < -0.5) notes.push(`The copy with raised treble is ${Math.abs(raised.loudnessChange).toFixed(1)} dB quieter, because making it equally loud would have pushed its peaks above the original's.`);
   }
-  const v = { before: verdicts(ref, one.text), after: verdicts(ref, two.text) };
-  const s = second && { clear: verdicts(ref, second.clear), before: verdicts(ref, second.before), after: verdicts(ref, second.after) };
+  const sounds = Object.fromEntries(Object.entries(hearThree(samples, raised?.samples, settings)).filter(([, x]) => x).map(([k, x]) => [k, saveAs(x)]));
+  const strip = { before: pack(audible(samples, { ...settings, noiseFrom: samples })), ...(raised ? { after: pack(audible(raised.samples, { ...settings, noiseFrom: samples })) } : {}) };
+
+  const said = {}, verdict = {};
+  for (const [key, detail] of [['normal', 'the same room, without the hearing loss'], ['before', 'as it might be heard'], ['after', 'as it might be heard, treble raised']]) {
+    if (!sounds[key]) continue;
+    await stage('listening', detail);
+    said[key] = await models.whisper(sounds[key]);
+    verdict[key] = verdicts(ref, said[key].text);
+  }
+  let texts = null; const opinion = {};
+  if (second) {
+    texts = {};
+    for (const [key, sound] of [['clear', samples], ['before', sounds.before], ['after', sounds.after]]) { await stage('checking', key); texts[key] = (await second(sound)).text; opinion[key] = verdicts(ref, texts[key]); }
+  }
+  const each = (o, i) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v[i]]));
   const result = {
-    transcript: ref.join(' '), transcriptSource: typed.length ? 'typed' : 'model',
-    words: ref.map((word, i) => ({
-      word, start: round(times[i].start), end: round(times[i].end), before: v.before[i], after: v.after[i],
-      second: s && { clear: s.clear[i], before: s.before[i], after: s.after[i] },
-    })),
-    heard: { clear: clear.text, before: one.text, after: two.text }, second,
-    settings, seconds: round(seconds), strip, lift: { loudnessChange }, notes,
-    checks: Object.fromEntries(Object.entries({ clear, before: one, after: two }).map(([k, r]) => [k, { noSpeech: round(r.lead, 3), meanLogProb: round(r.sure), looped: r.looped, invented: r.invented, ...(r.looped || r.invented ? { raw: r.raw } : {}) }])),
+    transcript: ref.join(' '), transcriptSource: typed.length ? source : 'model',
+    words: ref.map((word, i) => ({ word, start: round(times[i].start), end: round(times[i].end), ...each(verdict, i), ...(lift ? { second: second && each(opinion, i) } : {}) })),
+    heard: { clear: clear.text, ...Object.fromEntries(Object.entries(said).map(([k, r]) => [k, r.text])) }, ...(lift ? { second: texts } : {}),
+    settings, seconds: round(seconds), strip, ...(raised ? { lift: { loudnessChange: raised.loudnessChange } } : {}), notes,
+    checks: Object.fromEntries(Object.entries({ clear, ...said }).map(([k, r]) => [k, { noSpeech: round(r.lead, 3), meanLogProb: round(r.sure), looped: r.looped, invented: r.invented, ...(r.looped || r.invented ? { raw: r.raw } : {}) }])),
   };
-  return { result, audio: { original: samples, lifted, before, after } };
+  return { result, audio: { original: samples, ...(raised ? { lifted: raised.samples } : {}), ...sounds } };
 }

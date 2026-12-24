@@ -1,15 +1,17 @@
-// The whole analysis, off the page. In: {type:'analyse', samples, settings}. Out: {type:'stage'|'done'|'error'}.
-// The recording stays in this worker. Only the speech models are fetched.
+// A visitor's own clip, off the page, in two steps.
+// {type:'transcribe', samples} -> {type:'transcribed', text, words, unsure}. The visitor checks the words.
+// {type:'analyse', samples, settings, transcript} -> {type:'done', result, audio}. Also sends {type:'stage'} and {type:'error', message}.
+// The recording stays in this worker. Only the speech model is fetched.
 import * as transformers from '@huggingface/transformers';
 import * as ort from 'onnxruntime-web/webgpu';
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import mjs from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 // WebAssembly only. On the one graphics chip we tried, WebGPU took twice as long with these 8-bit models.
-import { analyseWith, checkSound, ClipError } from './engine/analyse.js';
-import { loadSecond, loadWhisper, SECOND, WHISPER } from './engine/models.js';
+import { analyseWith, checkSound, ClipError, transcribeWith } from './engine/analyse.js';
+import { loadWhisper, WHISPER } from './engine/models.js';
 import { steadyFetch } from './engine/resume.js';
 
-// VITE_MODEL_BASE: a folder with base/ and second-small/ in it, for local tests or our own hosting. Unset: Hugging Face.
+// VITE_MODEL_BASE: a folder with base/ in it, for local tests or our own hosting. Unset: Hugging Face.
 const BASE = import.meta.env.VITE_MODEL_BASE && new URL(import.meta.env.VITE_MODEL_BASE, self.location.origin).href;
 
 ort.env.wasm.wasmPaths = { wasm: new URL(wasm, self.location.href).href, mjs: new URL(mjs, self.location.href).href };
@@ -29,24 +31,10 @@ if (BASE) { transformers.env.remoteHost = BASE; transformers.env.remotePathTempl
 
 const post = (type, data, move) => self.postMessage({ type, ...data }, move ?? []);
 
-async function fetchKept(url, onBytes) {
-  const kept = await caches?.open('which-platform-models').catch(() => null);
-  let r = await kept?.match(url);
-  const fresh = !r;
-  if (fresh) r = await get(url);
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  const chunks = []; let n = 0;
-  for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); onBytes(n += value.length); }
-  const all = new Uint8Array(n); let at = 0;
-  for (const c of chunks) { all.set(c, at); at += c.length; }
-  if (fresh) await kept?.put(url, new Response(all)).catch(() => {}); // storage full: fetch again next time
-  return all;
-}
-
 let loading = null;
 function load() {
   return loading ??= (async () => {
-    const got = {}, total = WHISPER.bytes + SECOND.bytes;
+    const got = {}, total = WHISPER.bytes;
     let last = 0;
     progress = () => post('stage', { stage: 'loading', loaded: Math.min(total, Object.values(got).reduce((a, b) => a + b, 0)), total, ...(stuck ? { retrying: true } : {}) });
     const tell = (file, n) => {
@@ -57,24 +45,34 @@ function load() {
     progress();
     const t0 = performance.now();
     const whisper = await loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell });
-    const from = BASE ? BASE + 'second-small/' : SECOND.url;
-    const [model, tokens] = [await fetchKept(from + 'model.int8.onnx', (n) => tell('second', n)), await fetchKept(from + 'tokens.txt', () => {})];
-    const second = await loadSecond(ort, model, new TextDecoder().decode(tokens));
-    return { whisper, second, loadMs: Math.round(performance.now() - t0) };
+    return { whisper, loadMs: Math.round(performance.now() - t0) };
   })().catch((e) => { loading = null; throw e; }).finally(() => { progress = null; });
 }
 
+let heard = null; // the last recording and what Whisper made of it, so the second step need not listen again
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
 self.onmessage = async ({ data }) => {
-  if (data.type !== 'analyse') return;
+  if (data.type !== 'transcribe' && data.type !== 'analyse') return;
   try {
-    checkSound(data.samples); // before 100 MB of models are fetched for nothing
+    const { samples } = data;
+    if (data.type === 'analyse' && !String(data.transcript ?? '').trim()) throw new ClipError('Check the words first, or type what was said.');
+    checkSound(samples); // before 80 MB of models are fetched for nothing
     let models;
     try { models = await load(); }
-    catch (e) { console.error(e); throw new ClipError('The speech models could not be fetched. Check the connection and try again.'); }
-    const t0 = performance.now(), marks = [];
-    const { result, audio } = await analyseWith(models, data.samples, data.settings, (stage, more) => { marks.push([stage, Math.round(performance.now() - t0)]); post('stage', { stage, ...more }); });
-    result.timing = { threads: ort.env.wasm.numThreads, loadMs: models.loadMs, totalMs: Math.round(performance.now() - t0), marks };
-    post('done', { result, audio }, Object.values(audio).map((a) => a.buffer));
+    catch (e) { console.error(e); throw new ClipError('The speech model could not be fetched. Check the connection and try again.'); }
+    const t0 = performance.now(), onStage = (stage, more) => post('stage', { stage, ...more });
+    const timing = () => ({ threads: ort.env.wasm.numThreads, loadMs: models.loadMs, totalMs: Math.round(performance.now() - t0) });
+    if (data.type === 'transcribe') {
+      const { clear, ...said } = await transcribeWith(models, samples, onStage);
+      heard = { samples, clear };
+      post('transcribed', { ...said, timing: timing() });
+      return;
+    }
+    const clear = heard && same(heard.samples, samples) ? heard.clear : undefined;
+    const { result, audio } = await analyseWith(models, samples, { ...data.settings, transcript: data.transcript, source: 'confirmed', lift: false, clear }, onStage);
+    result.timing = timing();
+    post('done', { result, audio });
   } catch (e) {
     if (!(e instanceof ClipError)) console.error(e);
     post('error', { message: e instanceof ClipError ? e.message : 'The speech model stopped part way. Try a shorter clip, or close other tabs and try again.' });

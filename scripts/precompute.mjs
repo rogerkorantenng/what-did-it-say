@@ -47,5 +47,5 @@ mkdirSync(dir, { recursive: true });
 for (const [name, samples] of Object.entries(audio)) writeFileSync(join(dir, `${name}.wav`), wav(samples));
 writeFileSync(join(dir, 'result.json'), JSON.stringify(result));
 const lost = (k) => result.words.filter((w) => w[k].lost).length;
-console.log(JSON.stringify({ id, words: result.words.length, lostBefore: lost('before'), lostAfter: lost('after'), heard: result.heard, second: result.second, notes: result.notes, checks: result.checks, seconds: Math.round((performance.now() - started) / 100) / 10 }, null, 1));
+console.log(JSON.stringify({ id, words: result.words.length, lostNormal: lost('normal'), lostBefore: lost('before'), lostAfter: lost('after'), heard: result.heard, second: result.second, notes: result.notes, checks: result.checks, seconds: Math.round((performance.now() - started) / 100) / 10 }, null, 1));
 process.exit(0);

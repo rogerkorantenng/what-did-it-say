@@ -6,7 +6,7 @@ import { lift, liftWithInfo, loudness, treble } from '../src/engine/lift.js';
 import { CLEAR_DB, ROWS, audible } from '../src/engine/audible.js';
 import { features } from '../src/engine/fbank.js';
 import { isInvented, unloop } from '../src/engine/models.js';
-import { analyseWith, checkSound } from '../src/engine/analyse.js';
+import { analyseWith, checkSound, transcribeWith } from '../src/engine/analyse.js';
 
 const RATE = 16000;
 const tone = (f, seconds, a = 0.2) => Float32Array.from({ length: Math.round(seconds * RATE) }, (_, i) => a * Math.sin(2 * Math.PI * f * i / RATE));
@@ -169,18 +169,42 @@ test('silent, very short and very long clips get a plain message', () => {
 const pretend = (answers) => { let i = 0; return async () => ({ lead: 0, sure: -0.1, looped: false, invented: false, raw: '', ...answers[i++] }); };
 const clear = { text: 'Platform 15 for Leeds.', words: [['Platform', 0.2, 0.6], ['15', 0.6, 1], ['for', 1, 1.2], ['Leeds.', 1.2, 1.8]].map(([word, start, end]) => ({ word, start, end })) };
 
-test('analyse: joins times, verdicts and the second model', async () => {
+const four = [clear, { text: 'platform fifteen for leeds' }, { text: 'platform fifty for' }, { text: 'platform 15 for leeds' }];
+
+test('analyse: joins times, verdicts, normal hearing and the second model', async () => {
   const stages = [];
-  const { result, audio } = await analyseWith({ whisper: pretend([clear, { text: 'platform fifty for' }, { text: 'platform fifteen for leeds' }]), second: pretend([{ text: 'platform fifteen for leeds' }, { text: 'form' }, { text: 'platform' }]) }, voice(2), {}, (s) => stages.push(s));
-  assert.deepEqual(result.words[1], { word: '15', start: 0.6, end: 1, before: { lost: true, heardAs: 'fifty' }, after: { lost: false, heardAs: null },
-    second: { clear: { lost: false, heardAs: null }, before: { lost: true, heardAs: null }, after: { lost: true, heardAs: null } } });
+  const { result, audio } = await analyseWith({ whisper: pretend(four), second: pretend([{ text: 'platform fifteen for leeds' }, { text: 'form' }, { text: 'platform' }]) }, voice(2), {}, (s) => stages.push(s));
+  const got = { lost: false, heardAs: null }, gone = { lost: true, heardAs: null };
+  assert.deepEqual(result.words[1], { word: '15', start: 0.6, end: 1, normal: got, before: { lost: true, heardAs: 'fifty' }, after: got, second: { clear: got, before: gone, after: gone } });
   assert.equal(result.transcriptSource, 'model');
-  assert.deepEqual(Object.keys(audio), ['original', 'lifted', 'before', 'after']);
-  assert.deepEqual(stages, ['listening', 'lifting', 'listening', 'listening', 'checking', 'checking', 'checking']);
+  assert.deepEqual(result.heard, { clear: clear.text, normal: four[1].text, before: four[2].text, after: four[3].text });
+  assert.deepEqual(Object.keys(result.checks), ['clear', 'normal', 'before', 'after']);
+  assert.deepEqual(Object.keys(audio).sort(), ['after', 'before', 'lifted', 'normal', 'original']);
+  assert.deepEqual(stages, ['listening', 'lifting', 'listening', 'listening', 'listening', 'checking', 'checking', 'checking']);
+});
+
+test('analyse: normal hearing differs from "before" only in the ear', async () => {
+  const x = voice(2), { audio } = await analyseWith({ whisper: pretend(four) }, x, { hearing: 'young' });
+  assert.deepEqual(audio.normal, audio.before);
+  const real = await analyseWith({ whisper: pretend(four) }, x);
+  assert.notDeepEqual(real.audio.normal, real.audio.before);
+});
+
+test('analyse without the lift: two sounds, no trace of the lift or the second model', async () => {
+  const never = async () => { throw new Error('the second model must not run'); }, steps = [];
+  const { result, audio } = await analyseWith({ whisper: pretend(four), second: never }, voice(2), { lift: false, transcript: 'Platform 15 for Leeds', source: 'confirmed' }, (s, d) => steps.push([s, d.step, d.steps]));
+  assert.deepEqual(Object.keys(result.words[1]), ['word', 'start', 'end', 'normal', 'before']);
+  assert.equal(result.words[1].before.heardAs, 'fifty');
+  assert.deepEqual(Object.keys(result.strip), ['before']);
+  for (const k of ['lift', 'second']) assert.ok(!(k in result), k);
+  assert.deepEqual(Object.keys(result.heard), ['clear', 'normal', 'before']);
+  assert.deepEqual(Object.keys(audio).sort(), ['before', 'normal', 'original']);
+  assert.equal(result.transcriptSource, 'confirmed');
+  assert.deepEqual(steps, [['listening', 1, 3], ['listening', 2, 3], ['listening', 3, 3]]);
 });
 
 test('analyse: a typed transcript is the reference, takes its times from the recording, and a mismatch is noted', async () => {
-  const run = (transcript) => analyseWith({ whisper: pretend([clear, { text: '' }, { text: '' }]) }, voice(2), { transcript }).then((r) => r.result);
+  const run = (transcript) => analyseWith({ whisper: pretend([clear, { text: '' }, { text: '' }, { text: '' }]) }, voice(2), { transcript }).then((r) => r.result);
   const good = await run('Platform fifteen, for Leeds');
   assert.equal(good.transcriptSource, 'typed');
   assert.deepEqual(good.words.map((w) => [w.start, w.end]), [[0.2, 0.6], [0.6, 1], [1, 1.2], [1.2, 1.8]]);
@@ -192,4 +216,21 @@ test('analyse: a typed transcript is the reference, takes its times from the rec
 test('analyse: no speech on the clear recording is an error, not a result', async () => {
   await assert.rejects(analyseWith({ whisper: pretend([{ text: '', words: [], invented: true }]) }, voice(2)), /No speech was found/);
   await assert.rejects(analyseWith({ whisper: pretend([{ ...clear, looped: true }]) }, voice(2)), /stuck repeating/);
+});
+
+test('transcribe: the words for the visitor to check, and an empty text when they cannot be trusted', async () => {
+  const run = (r) => transcribeWith({ whisper: pretend([r]) }, voice(2));
+  const good = await run(clear);
+  assert.equal(good.text, 'Platform 15 for Leeds.'); assert.equal(good.unsure, false); assert.deepEqual(good.words, clear.words);
+  assert.equal((await run({ ...clear, sure: -0.7 })).unsure, true);
+  for (const bad of [{ invented: true }, { looped: true }, { words: [] }]) { const r = await run({ ...clear, ...bad }); assert.equal(r.text, ''); assert.deepEqual(r.words, []); assert.equal(r.unsure, true); }
+  await assert.rejects(run.call(null, clear).then(() => transcribeWith({ whisper: pretend([clear]) }, new Float32Array(32000))), /silent/);
+});
+
+test('step two reuses step one: the recording is not heard twice, and the times are the same', async () => {
+  const x = voice(2), one = await transcribeWith({ whisper: pretend([clear]) }, x);
+  const { result } = await analyseWith({ whisper: pretend(four.slice(1)) }, x, { lift: false, clear: one.clear, transcript: 'Platform 50 for Leeds', source: 'confirmed' });
+  assert.deepEqual(result.words.map((w) => [w.start, w.end]), [[0.2, 0.6], [0.6, 1], [1, 1.2], [1.2, 1.8]]);
+  assert.equal(result.words[1].word, '50');
+  assert.equal(result.words[1].normal.heardAs, 'fifteen');
 });
