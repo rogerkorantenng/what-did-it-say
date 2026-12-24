@@ -72,3 +72,6 @@ Nothing is excluded for sounding bad. The clip list, words and a SHA-256 of each
 - Already noisy: the 90th percentile of 20 ms frame levels is less than 20 dB above the 10th percentile.
 We expect the lift to do worse on these. Groups are compared in words only if each side has at least 5 clips; otherwise listed clip by clip.
 We also report, without excluding anything, the result on clips where the second model reads at least 60% of the words in the untouched recording. If it cannot read the original, it cannot judge the lift.
+
+## Dated notes
+**2026-12-24T16:53:51Z, before any output from the browser Whisper.** The project's ONNX runtime (1.30.0) is still downloading. Tests A and B start on runtime 1.24.3 with the same model files. Test A is then run again in full on the project's own version, and that second run decides A and supplies the quoted numbers. If more than 1% of word verdicts differ between the two runtimes, B is run again as well.
