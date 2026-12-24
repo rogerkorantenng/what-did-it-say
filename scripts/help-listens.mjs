@@ -24,7 +24,8 @@ if (judge === 'whisper') {
 const out = `evidence/help/listens/${judge}`; mkdirSync(out, { recursive: true });
 const work = resolve(process.env.WORK || '.help-listens'); mkdirSync(work, { recursive: true });
 const { clips } = JSON.parse(readFileSync('evidence/real-lift/frozen.json', 'utf8'));
-for (const c of clips.filter((_, i) => i % parts === part)) {
+const mine = clips.filter((_, i) => i % parts === part); if (process.env.FROM_END) mine.reverse(); // two processes can meet in the middle
+for (const c of mine) {
   const file = `${out}/${c.id}.json`;
   if (existsSync(file)) continue;
   const words = splitWords(c.words), options = {};
