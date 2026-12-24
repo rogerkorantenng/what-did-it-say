@@ -1,0 +1,666 @@
+[
+ {
+  "id": "OLD-01",
+  "transcript": "The coach to Oxford leaves from bay seven at twenty past six.",
+  "keys": [
+   "oxford",
+   "coach",
+   "seven",
+   "twenty",
+   "six"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "coach",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Oxford",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "leaves",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bay",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "seven",
+    "lost": true,
+    "heardAs": "eleven"
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "twenty",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "past",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "six",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-02",
+  "transcript": "If you have chest pain please hang up and call for an ambulance.",
+  "keys": [
+   "chest",
+   "pain",
+   "hang",
+   "call",
+   "ambulance"
+  ],
+  "words": [
+   {
+    "word": "If",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "have",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "chest",
+    "lost": true,
+    "heardAs": "just"
+   },
+   {
+    "word": "pain",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "hang",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "up",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "call",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "an",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ambulance",
+    "lost": true,
+    "heardAs": "balance"
+   }
+  ]
+ },
+ {
+  "id": "OLD-03",
+  "transcript": "The swimming pool will be shut on Monday for cleaning.",
+  "keys": [
+   "swimming",
+   "pool",
+   "shut",
+   "monday"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "swimming",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "pool",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "be",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "shut",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Monday",
+    "lost": true,
+    "heardAs": "sunday"
+   },
+   {
+    "word": "for",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "cleaning",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-04",
+  "transcript": "Your blood test has been moved to the third floor.",
+  "keys": [
+   "blood",
+   "test",
+   "third",
+   "floor"
+  ],
+  "words": [
+   {
+    "word": "Your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "blood",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "test",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "has",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "been",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "moved",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "third",
+    "lost": true,
+    "heardAs": "first"
+   },
+   {
+    "word": "floor",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-05",
+  "transcript": "Please keep your bags with you at all times.",
+  "keys": [
+   "keep",
+   "bags",
+   "with"
+  ],
+  "words": [
+   {
+    "word": "Please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "keep",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bags",
+    "lost": true,
+    "heardAs": "backs"
+   },
+   {
+    "word": "with",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "all",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "times",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-06",
+  "transcript": "The last bus back to the village is at quarter to eleven.",
+  "keys": [
+   "last",
+   "bus",
+   "village",
+   "quarter",
+   "eleven"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "last",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bus",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "back",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "village",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "quarter",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "eleven",
+    "lost": true,
+    "heardAs": "seven"
+   }
+  ]
+ },
+ {
+  "id": "OLD-07",
+  "transcript": "Bring your passport and two photographs to the interview.",
+  "keys": [
+   "bring",
+   "passport",
+   "two",
+   "photographs",
+   "interview"
+  ],
+  "words": [
+   {
+    "word": "Bring",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "passport",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "two",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "photographs",
+    "lost": true,
+    "heardAs": "autographs"
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "interview",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-08",
+  "transcript": "Bin collections this week will be one day later than usual.",
+  "keys": [
+   "one",
+   "day",
+   "week"
+  ],
+  "words": [
+   {
+    "word": "Bin",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "collections",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "this",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "week",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "be",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "one",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "day",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "later",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "than",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "usual",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-09",
+  "transcript": "The main entrance is locked after eight so use the side door.",
+  "keys": [
+   "main",
+   "entrance",
+   "eight",
+   "side",
+   "door"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "main",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "entrance",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "locked",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "after",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "eight",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "so",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "use",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "side",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "door",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "OLD-10",
+  "transcript": "The flu vaccine is free for everyone over sixty five.",
+  "keys": [
+   "flu",
+   "vaccine",
+   "free",
+   "sixty",
+   "five"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "flu",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "vaccine",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "free",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "everyone",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "over",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "sixty",
+    "lost": true,
+    "heardAs": "sixteen"
+   },
+   {
+    "word": "five",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ }
+]

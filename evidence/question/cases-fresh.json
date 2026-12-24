@@ -1,0 +1,1776 @@
+[
+ {
+  "id": "FRESH-01",
+  "transcript": "The ferry to Dublin will board from gate twelve at half past eight.",
+  "keys": [
+   "ferry",
+   "dublin",
+   "gate",
+   "twelve",
+   "half",
+   "eight"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ferry",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Dublin",
+    "lost": true,
+    "heardAs": "doubling"
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "board",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "gate",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "twelve",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "half",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "past",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "eight",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-02",
+  "transcript": "The pharmacy is now closed and will open again tomorrow at ten.",
+  "keys": [
+   "pharmacy",
+   "closed",
+   "tomorrow",
+   "ten"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "pharmacy",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "now",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "closed",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "open",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "again",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "tomorrow",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ten",
+    "lost": true,
+    "heardAs": "two"
+   }
+  ]
+ },
+ {
+  "id": "FRESH-03",
+  "transcript": "Passengers in the rear two coaches must move forward to leave at Dover.",
+  "keys": [
+   "rear",
+   "two",
+   "move",
+   "forward",
+   "dover"
+  ],
+  "words": [
+   {
+    "word": "Passengers",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "rear",
+    "lost": true,
+    "heardAs": "near"
+   },
+   {
+    "word": "two",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "coaches",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "must",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "move",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "forward",
+    "lost": true,
+    "heardAs": "four"
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "leave",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Dover",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-04",
+  "transcript": "Your appointment with the nurse has been changed to Wednesday morning.",
+  "keys": [
+   "appointment",
+   "nurse",
+   "changed",
+   "wednesday",
+   "morning"
+  ],
+  "words": [
+   {
+    "word": "Your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "appointment",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "with",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "nurse",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "has",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "been",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "changed",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Wednesday",
+    "lost": true,
+    "heardAs": "when"
+   },
+   {
+    "word": "morning",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-05",
+  "transcript": "There is ice on the car park steps so please use the lower path.",
+  "keys": [
+   "ice",
+   "steps",
+   "lower",
+   "path"
+  ],
+  "words": [
+   {
+    "word": "There",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ice",
+    "lost": true,
+    "heardAs": "nice"
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "car",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "park",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "steps",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "so",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "use",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "lower",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "path",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-06",
+  "transcript": "To speak to the repairs team press four and then hold the line.",
+  "keys": [
+   "repairs",
+   "press",
+   "four",
+   "hold",
+   "line"
+  ],
+  "words": [
+   {
+    "word": "To",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "speak",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "repairs",
+    "lost": true,
+    "heardAs": "pears"
+   },
+   {
+    "word": "team",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "press",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "four",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "then",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "hold",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "line",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-07",
+  "transcript": "The river is rising quickly and you should move your car tonight.",
+  "keys": [
+   "river",
+   "rising",
+   "move",
+   "car",
+   "tonight"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "river",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "rising",
+    "lost": true,
+    "heardAs": "rice"
+   },
+   {
+    "word": "quickly",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "should",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "move",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "car",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "tonight",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-08",
+  "transcript": "School will finish at noon today because the heating has broken.",
+  "keys": [
+   "school",
+   "noon",
+   "today",
+   "heating"
+  ],
+  "words": [
+   {
+    "word": "School",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "finish",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "noon",
+    "lost": true,
+    "heardAs": "new"
+   },
+   {
+    "word": "today",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "because",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "heating",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "has",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "broken",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-09",
+  "transcript": "The nine forty to Cardiff is cancelled and the next train is at ten.",
+  "keys": [
+   "nine",
+   "forty",
+   "cardiff",
+   "cancelled",
+   "next",
+   "ten"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "nine",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "forty",
+    "lost": true,
+    "heardAs": "fourteen"
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Cardiff",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "cancelled",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "next",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ten",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-10",
+  "transcript": "Please do not eat or drink for six hours before your operation.",
+  "keys": [
+   "eat",
+   "drink",
+   "six",
+   "hours",
+   "operation"
+  ],
+  "words": [
+   {
+    "word": "Please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "do",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "not",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "eat",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "or",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "drink",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "six",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "hours",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "before",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "operation",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-11",
+  "transcript": "The food bank has moved to the church hall on Station Road.",
+  "keys": [
+   "food",
+   "bank",
+   "moved",
+   "church",
+   "hall",
+   "station"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "food",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bank",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "has",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "moved",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "church",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "hall",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Station",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Road",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-12",
+  "transcript": "Doors on this train will open on the left hand side at Reading.",
+  "keys": [
+   "doors",
+   "open",
+   "left",
+   "reading"
+  ],
+  "words": [
+   {
+    "word": "Doors",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "this",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "open",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "left",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "hand",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "side",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Reading",
+    "lost": true,
+    "heardAs": "leading"
+   }
+  ]
+ },
+ {
+  "id": "FRESH-13",
+  "transcript": "Voting is open until ten tonight and you must bring photo identification.",
+  "keys": [
+   "voting",
+   "open",
+   "ten",
+   "tonight",
+   "bring",
+   "photo"
+  ],
+  "words": [
+   {
+    "word": "Voting",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "open",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "until",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ten",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "tonight",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "must",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bring",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "photo",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "identification",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-14",
+  "transcript": "Take one tablet twice a day with food for the next week.",
+  "keys": [
+   "one",
+   "tablet",
+   "twice",
+   "day",
+   "food",
+   "week"
+  ],
+  "words": [
+   {
+    "word": "Take",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "one",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "tablet",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "twice",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "a",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "day",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "with",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "food",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "next",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "week",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-15",
+  "transcript": "There will be no hot water in this building until Tuesday evening.",
+  "keys": [
+   "no",
+   "hot",
+   "water",
+   "tuesday",
+   "evening"
+  ],
+  "words": [
+   {
+    "word": "There",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "be",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "no",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "hot",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "water",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "this",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "building",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "until",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Tuesday",
+    "lost": true,
+    "heardAs": "thursday"
+   },
+   {
+    "word": "evening",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-16",
+  "transcript": "The number eleven bus is not running and you can use the tram instead.",
+  "keys": [
+   "eleven",
+   "bus",
+   "not",
+   "running",
+   "tram"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "number",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "eleven",
+    "lost": true,
+    "heardAs": "seven"
+   },
+   {
+    "word": "bus",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "not",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "running",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "can",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "use",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "tram",
+    "lost": true,
+    "heardAs": "train"
+   },
+   {
+    "word": "instead",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-17",
+  "transcript": "Smoke has been seen in the kitchen so leave the building now.",
+  "keys": [
+   "smoke",
+   "kitchen",
+   "leave",
+   "building",
+   "now"
+  ],
+  "words": [
+   {
+    "word": "Smoke",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "has",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "been",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "seen",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "kitchen",
+    "lost": true,
+    "heardAs": "chicken"
+   },
+   {
+    "word": "so",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "leave",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "building",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "now",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-18",
+  "transcript": "The eye clinic is on level two next to the blue lifts.",
+  "keys": [
+   "eye",
+   "clinic",
+   "level",
+   "two",
+   "blue",
+   "lifts"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "eye",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "clinic",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "level",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "two",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "next",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "blue",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "lifts",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-19",
+  "transcript": "Your parcel will arrive between three and five this afternoon.",
+  "keys": [
+   "parcel",
+   "afternoon",
+   "three",
+   "five"
+  ],
+  "words": [
+   {
+    "word": "Your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "parcel",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "arrive",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "between",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "three",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "five",
+    "lost": true,
+    "heardAs": "nine"
+   },
+   {
+    "word": "this",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "afternoon",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-20",
+  "transcript": "Swimmers should stay out of the sea because of strong currents.",
+  "keys": [
+   "stay",
+   "out",
+   "sea",
+   "strong",
+   "currents"
+  ],
+  "words": [
+   {
+    "word": "Swimmers",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "should",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "stay",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "out",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "sea",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "because",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "strong",
+    "lost": true,
+    "heardAs": "long"
+   },
+   {
+    "word": "currents",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-21",
+  "transcript": "Tickets for the evening show are half price from the front desk.",
+  "keys": [
+   "tickets",
+   "evening",
+   "show",
+   "half",
+   "price",
+   "front",
+   "desk"
+  ],
+  "words": [
+   {
+    "word": "Tickets",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "evening",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "show",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "half",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "price",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "front",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "desk",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-22",
+  "transcript": "The bridge will be closed to lorries from midnight until Sunday.",
+  "keys": [
+   "bridge",
+   "closed",
+   "lorries",
+   "midnight",
+   "sunday"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bridge",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "be",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "closed",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "lorries",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "midnight",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "until",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Sunday",
+    "lost": true,
+    "heardAs": "monday"
+   }
+  ]
+ },
+ {
+  "id": "FRESH-23",
+  "transcript": "Please return your library books by Saturday to avoid a fine.",
+  "keys": [
+   "return",
+   "library",
+   "books",
+   "saturday",
+   "fine"
+  ],
+  "words": [
+   {
+    "word": "Please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "return",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "library",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "books",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "by",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Saturday",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "avoid",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "a",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "fine",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "FRESH-24",
+  "transcript": "If the alarm sounds go straight to the grass by the south gate.",
+  "keys": [
+   "alarm",
+   "grass",
+   "south",
+   "gate"
+  ],
+  "words": [
+   {
+    "word": "If",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "alarm",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "sounds",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "go",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "straight",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "grass",
+    "lost": true,
+    "heardAs": "gas"
+   },
+   {
+    "word": "by",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "south",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "gate",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ }
+]
