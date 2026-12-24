@@ -70,9 +70,16 @@ input[type=radio]{accent-color:var(--lamp);width:20px;height:20px;margin:0 10px 
 @media(max-height:760px) and (min-width:701px){main{padding-top:90px}.big{min-height:66px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-#listen{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px}#listen .run,#listen .error{flex-basis:100%}#listen .run{flex:0 0 min(420px,70vw)}#listen:has(#run:not([hidden])){flex-direction:column}#read{min-height:66px}
+#listen{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px}#listen .run,#listen .error{flex-basis:100%}#listen .run{flex:0 0 min(420px,70vw)}#listen:has(#cue:not([hidden])){flex-direction:column;gap:6px}#read{min-height:66px}
 @media(max-width:700px){#listen{gap:16px}#read{width:100%;min-height:54px}}
 #listen .run{flex:0 0 3px!important;width:min(420px,70vw);margin:4px auto}
 #notes span{color:#ffc78b;font-size:30px;text-shadow:0 0 6px #04121a,0 0 14px #04121a,0 0 26px #04121a,0 0 40px #04121a}#notes .none{font-style:italic;color:#d8e6e4}
 .ears .on b::before{border:0!important;width:12px;height:12px;background:currentColor;margin-right:8px}
 .approx{position:relative;z-index:1}
+.cue{margin:0;font:400 clamp(26px,2.7vw,40px)/1.15 Gloock,serif;text-shadow:0 2px 18px #000}
+.quiet{appearance:none;background:none;border:0;color:var(--foam);font:400 22px/1 Gloock,serif;min-height:52px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;text-shadow:0 1px 10px #000;transition:color .15s,transform .15s}
+.quiet .glyph{width:13px;height:13px;border:0;background:var(--lamp);box-shadow:0 0 16px 3px #ff9b4a88;margin-right:12px}.quiet:hover{color:#ffd6a0}.quiet:active{transform:translateY(2px)}
+.row{display:flex;justify-content:center;align-items:stretch;gap:22px}
+@media(max-width:700px){.row{flex-direction:column;gap:14px}#beside{margin:12px 0 0}}
+#ferry{position:fixed;left:0;top:0;width:clamp(64px,6.2vw,104px);color:#15151d;pointer-events:none;overflow:visible}
+body::before{content:'';position:fixed;inset:0 0 auto;height:110px;background:linear-gradient(#0c0f18cc,#0c0f1800);z-index:1;pointer-events:none}main{z-index:2}
