@@ -1,0 +1,56 @@
+{
+  "FRESH-01": {
+    "ask": true,
+    "about": "twelve",
+    "question": "Which gate does the ferry to Dublin board from?",
+    "choices": ["11", "12", "2"],
+    "answer": "12",
+    "ifMissed": "You would go to gate 11 while the ferry to Dublin boarded from gate twelve.",
+    "sign": "Ferry to Dublin boards from gate twelve at half past eight."
+  },
+  "FRESH-02": {
+    "ask": true,
+    "about": "ten",
+    "question": "What time will the pharmacy open tomorrow?",
+    "choices": ["10", "2", "11"],
+    "answer": "10",
+    "ifMissed": "You would plan to go at 2, when the pharmacy is not due to open.",
+    "sign": "Pharmacy is closed and will open again tomorrow at ten."
+  },
+  "FRESH-03": {
+    "ask": true,
+    "about": "rear",
+    "question": "Which coaches must you move forward from to leave at Dover?",
+    "choices": ["Rear two", "Near two", "Front two"],
+    "answer": "Rear two",
+    "ifMissed": "You would move forward from the near two coaches, not the rear two.",
+    "sign": "Rear two coaches must move forward to leave at Dover."
+  },
+  "FRESH-04": {
+    "ask": true,
+    "about": "Wednesday",
+    "question": "What day is your appointment with the nurse now?",
+    "choices": ["Wednesday", "Monday", "Thursday"],
+    "answer": "Wednesday",
+    "ifMissed": "You would go on Monday, but the appointment has been changed to Wednesday morning.",
+    "sign": "Your nurse appointment has been changed to Wednesday morning."
+  },
+  "FRESH-05": {
+    "ask": true,
+    "about": "lower",
+    "question": "Which way should you go to avoid the ice on the steps?",
+    "choices": ["Lower path", "Steps", "Upper path"],
+    "answer": "Lower path",
+    "ifMissed": "You would take the Steps, which have ice on them.",
+    "sign": "Ice on the car park steps. Use the lower path."
+  },
+  "FRESH-06": {
+    "ask": true,
+    "about": "four",
+    "question": "Which key should you press to reach the repairs team?",
+    "choices": ["4", "2", "9"],
+    "answer": "4",
+    "ifMissed": "You would press 2, which is not the key to reach the repairs team.",
+    "sign": "Repairs team: press four, then hold the line."
+  }
+}

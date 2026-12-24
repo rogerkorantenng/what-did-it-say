@@ -1,0 +1,56 @@
+{
+  "FRESH-07": {
+    "ask": true,
+    "about": "tonight",
+    "question": "When should you move your car?",
+    "choices": ["Tonight", "Today", "Tomorrow"],
+    "answer": "Tonight",
+    "ifMissed": "You would wait until Tomorrow to move your car, while the river is rising.",
+    "sign": "River rising quickly. Move your car tonight."
+  },
+  "FRESH-08": {
+    "ask": true,
+    "about": "noon",
+    "question": "What time will school finish today?",
+    "choices": ["Noon", "9", "3"],
+    "answer": "Noon",
+    "ifMissed": "You would wait until 3, but school finishes at noon today.",
+    "sign": "School finishes at noon today because the heating has broken."
+  },
+  "FRESH-09": {
+    "ask": true,
+    "about": "nine forty",
+    "question": "Which train has been cancelled?",
+    "choices": ["9:40", "9:14", "10"],
+    "answer": "9:40",
+    "ifMissed": "You would go for the 9:14, but the 9:40 to Cardiff is the one cancelled.",
+    "sign": "Nine forty to Cardiff cancelled. Next train at ten."
+  },
+  "FRESH-10": {
+    "ask": true,
+    "about": "six",
+    "question": "How many hours before your operation should you stop eating and drinking?",
+    "choices": ["6", "16", "3"],
+    "answer": "6",
+    "ifMissed": "You would stop eating and drinking for 16 hours, longer than the announcement asks.",
+    "sign": "Do not eat or drink for six hours before your operation."
+  },
+  "FRESH-11": {
+    "ask": true,
+    "about": "church",
+    "question": "Which building has the food bank moved to?",
+    "choices": ["Church", "Chapel", "Library"],
+    "answer": "Church",
+    "ifMissed": "You would go to the Chapel, but the food bank has moved to the church hall.",
+    "sign": "Food bank moved to the church hall on Station Road."
+  },
+  "FRESH-12": {
+    "ask": true,
+    "about": "left",
+    "question": "Which side will the doors open on at Reading?",
+    "choices": ["Left", "Right"],
+    "answer": "Left",
+    "ifMissed": "You would wait on the Right side, where the doors will not open.",
+    "sign": "Doors open on the left hand side at Reading."
+  }
+}
