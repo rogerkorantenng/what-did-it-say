@@ -167,3 +167,4 @@ main{overflow:clip}
 /* A round lamp marks the version that is shown; a square only ever means Stop */
 .ears [aria-pressed=true] b::before{border-radius:50%!important}
 #line>span{text-shadow:0 0 5px #04121acc,0 0 14px #04121ab3}#words .up,#big span{text-shadow:0 0 3px #04121a99,0 2px 20px #04121ab3}
+#sign-wrap .second{transition:none}

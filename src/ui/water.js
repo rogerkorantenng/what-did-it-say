@@ -68,7 +68,7 @@ void main(){
   c*=mix(1.,.90,smoothstep(.0,.35,v));
   c=mix(c,sky(0.,x)*.8,exp(-v*60.)*.6);
   float bw=(x+n.x*.02-boat)*asp; c*=1.-.65*exp(-bw*bw*320.-v*34.); c+=vec3(1.,.66,.32)*exp(-bw*bw*700.-v*11.)*smoothstep(.45,.85,.5-n.y*.8)*.8;
-  c*=1.-dim*.22*smoothstep(.45,1.,v); c=mix(c,vec3(.018,.05,.075),min(.72,dim*.85)*smoothstep(.06,.3,v)); // the light stays at the horizon, so words stand on dark water
+  c*=1.-dim*.22*smoothstep(.45,1.,v); c=mix(c,vec3(.018,.05,.075),min(.78,dim*.9)*smoothstep(.0,R.x<R.y?.07:.17,v)); // the light stays at the horizon, so words stand on dark water
  }
  vec2 q=uv-.5; c*=1.-dot(q,q)*.55;
  c+=(hash(gl_FragCoord.xy+fract(T))-.5)*.012;
