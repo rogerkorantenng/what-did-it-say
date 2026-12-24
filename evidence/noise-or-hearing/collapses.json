@@ -1,0 +1,47 @@
+{
+ "listens_per_setting": 540,
+ "blank": {
+  "young": 16,
+  "loss": 198
+ },
+ "one_word_or_none": {
+  "young": 29,
+  "loss": 250
+ },
+ "pairs_where_neither_gave_up": 289,
+ "clips_with_such_pairs": 21,
+ "kept_percent_in_those_pairs": {
+  "young": 80.6,
+  "loss": 47.6
+ },
+ "added_by_hearing_loss_in_those_pairs": 33.0,
+ "collapsed_with_loss_by_clip": {
+  "emergency-over": 0,
+  "evacuate-emergency": 0,
+  "evacuate-stairs": 9,
+  "ferry-crew": 7,
+  "ferry-docking": 1,
+  "ferry-emergency": 3,
+  "ferry-lifejackets": 0,
+  "ferry2-belongings": 0,
+  "ferry2-emergency": 5,
+  "ferry2-help": 4,
+  "ferry2-stairways": 16,
+  "flight-connecting": 0,
+  "flight-remain-seated": 4,
+  "grandcentral-bicycles": 10,
+  "grandcentral-track15": 20,
+  "grandcentral-track20": 20,
+  "pa-test": 0,
+  "starflyte-bins": 16,
+  "starflyte-emergency": 19,
+  "starflyte-gangway": 18,
+  "starflyte-lifejackets": 20,
+  "starflyte-nosmoking": 20,
+  "starflyte-seated": 20,
+  "stena-assembly": 0,
+  "stena-blasts": 13,
+  "stena-lift": 5,
+  "stena-staff": 20
+ }
+}

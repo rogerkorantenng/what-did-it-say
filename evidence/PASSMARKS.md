@@ -130,3 +130,5 @@ The three add up to all the words lost. The split depends on this order, noise f
 - Always: this is a simulation judged by a speech model. It is not a measurement of people, young or old.
 
 **Checks.** The scoring is written separately from the app's. Kept words are also counted again by other code (jiwer) from the raw text. If the two counts differ by more than 2 points on any of the averages, nothing is quoted until the reason is known and written here.
+
+**2026-12-24T19:10Z, test D, after the result.** All 27 clips had 20 pairs and none was left out. pa-test was run last, at the author's request, because it was missing from the lead's list. The added loss is 41.3 points and passes in both ranges. The rules also allow "most of the loss comes from the hearing loss", but the second model's figures, known before the test, point to a smaller difference (17 points), so we advise against that sentence. After seeing the result we also counted the listens where Whisper returned nothing: 198 of 540 with the loss, 16 of 540 without. That count was not planned and decides nothing.
