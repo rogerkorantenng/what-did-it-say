@@ -48,7 +48,8 @@
    "middleLoss": 6,
    "middleYoung": 2,
    "nearlyAll": 0
-  }
+  },
+  "line": "Your ferry is making an announcement."
  },
  {
   "id": "evacuate-emergency",
@@ -97,6 +98,7 @@
    "middleLoss": 2,
    "middleYoung": 0,
    "nearlyAll": 0
-  }
+  },
+  "line": "Your building is making an announcement."
  }
 ]

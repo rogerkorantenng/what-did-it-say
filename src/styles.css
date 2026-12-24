@@ -169,3 +169,9 @@ main{overflow:clip}
 [data-view=ask] #words::before,[data-view=compare] #words::before,[data-view=whole] #words::before,[data-view=read] #words::before{opacity:.52}[data-view=open] #line::before{opacity:.4}
 #words .sunk{color:#b4e3eef2}
 @media(max-width:700px){#words::before,#line::before{filter:blur(22px)}[data-view=ask] #words::before,[data-view=compare] #words::before,[data-view=whole] #words::before,[data-view=read] #words::before{opacity:.68}[data-view=open] #line::before{opacity:.56}}
+/* No room for the words over the water: they become running text above the panel, and the page scrolls if it must */
+#flow{display:none}.flat{height:auto;overflow:visible auto}html:has(.flat){height:auto;overflow:visible auto}.flat main{height:auto;min-height:100dvh;padding-top:64px}.flat #dock::after,.flat #words,.flat #notes,.flat #space{display:none}
+.flat #flow{display:block;margin:auto;padding:18px 24px;max-width:21em;font:400 clamp(25px,3.6vw,52px)/1.42 Gloock,serif;color:#fff4e2;text-align:center;text-wrap:balance;position:relative}
+#flow::before{content:'';position:absolute;inset:0;z-index:-1;background:#04141dcc;filter:blur(24px);opacity:.8}
+#flow i{font:700 .62em/1 'Hanken Grotesk',sans-serif;color:#ffd9a8;border-bottom:2px solid #ffb45c;padding:0 .1em .12em;margin:0 .12em;white-space:nowrap;vertical-align:.12em}#flow s{color:#b4e3ee;text-decoration-thickness:2px}
+@media(max-width:700px){#flow i{font-size:max(16px,.66em)}}

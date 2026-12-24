@@ -179,24 +179,28 @@
      "heardAs": null
     },
     {
+     "word": "the",
+     "lost": true,
+     "heardAs": "a ten-minute"
+    },
+    {
      "word": "ferry.",
      "lost": true,
      "heardAs": "lockdown"
     }
    ],
    "model": "claude-haiku-5-5",
-   "from": "page-final-1.json",
+   "from": "ferry-tries.json, try 1",
    "reply": {
     "ask": true,
-    "about": "unattended",
-    "question": "What were you told not to leave on the ferry?",
+    "question": "In what state must you never leave your belongings on the ferry?",
     "choices": [
-     "Personal belongings unattended",
-     "Personal belongings in lockers",
-     "Personal belongings on deck"
+     "Unattended",
+     "Unclaimed",
+     "Unlocked"
     ],
-    "answer": "Personal belongings unattended",
-    "sign": "Do not leave personal belongings unattended on the ferry."
+    "answer": "Unattended",
+    "sign": "At no time leave personal belongings unattended on the ferry."
    }
   }
  ],
