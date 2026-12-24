@@ -26,14 +26,22 @@ export function mountSign(root, app) {
     if (out.join() !== flags.dataset.now) { flags.dataset.now = out.join(); flags.replaceChildren(...out.map(t => el('p', { textContent: t }))); }
   };
   // The words are set as large as the sign allows: three lines on a wide screen, four on a phone.
+  // How far the last line, about the simulation, falls past the bottom of the window. Taken from the wall down, so neither scrolling nor the wall's rise changes it.
+  const over = () => { const dock = root.closest('#dock'), last = dock.querySelector('.approx'); return document.getElementById('space').offsetHeight + last.getBoundingClientRect().bottom - dock.getBoundingClientRect().top - innerHeight + 6; };
   const fit = () => {
-    if (root.hidden) return; const phone = innerWidth < 700;
-    for (const [most, least, lines] of phone ? [[36, 28, 3], [30, 22, 5]] : [[84, 56, 3], [56, 36, 5]]) for (let size = most; size >= least; size--) {
-      sign.style.setProperty('--size', size + 'px'); if (sign.scrollHeight <= size * 1.08 * lines + 8 && (phone || sign.scrollHeight <= (innerHeight < 800 ? 172 : 252))) return;
+    if (root.hidden) return; const phone = innerWidth < 700; let size = 0;
+    root.classList.remove('snug');
+    pick: for (const [most, least, lines] of phone ? [[36, 28, 3], [30, 22, 5]] : [[84, 56, 3], [56, 36, 5]]) for (size = most; size >= least; size--) {
+      sign.style.setProperty('--size', size + 'px'); if (sign.scrollHeight <= size * 1.08 * lines + 8 && (phone || sign.scrollHeight <= (innerHeight < 800 ? 172 : 252))) break pick;
     }
+    // Everything belongs on the first screen: closer spacing first, then smaller lettering. In a window too short for both, the page scrolls.
+    if (over() <= 0 || innerHeight <= 340) return;
+    root.classList.add('snug'); const large = size, floor = phone ? 24 : 40;
+    while (over() > 0 && size > floor) sign.style.setProperty('--size', --size + 'px');
+    if (over() > 0) sign.style.setProperty('--size', large + 'px');
   };
   addEventListener('resize', fit); document.fonts?.ready.then(fit);
-  sign.addEventListener('input', () => { check(); fit(); });
+  sign.addEventListener('input', () => { check(); fit(); requestAnimationFrame(fit); }); // again once the page has listed the words that are missing
   new MutationObserver(() => { if (!root.hidden) { full.value = app.item()?.result.transcript ?? ''; check(); fit(); root.closest('main').scrollTop = 0; } }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
   root.querySelector('#sign-edit').onclick = () => { sign.focus(); sign.setSelectionRange(sign.value.length, sign.value.length); };
   root.querySelector('#sign-print').onclick = () => print();
