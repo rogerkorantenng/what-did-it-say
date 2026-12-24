@@ -1,5 +1,6 @@
 // The screens that come after the first listen. Each is a full window over the same water.
 import './later.css';
+import steel from './steel.webp';
 import { mountAll } from './all.js';
 import { mountHelp } from './help.js';
 import { mountOwnRoom } from './own.js';
@@ -41,5 +42,6 @@ export function frame(id, heading, stage, dock, wall) {
 
 /** Call once, before mountOwn. app: { sea, show(item), item(), stop(), back() } */
 export function mountLater(a) {
+  new Image().src = steel; // ready before the wall first rises
   app = a; mountOwnRoom(app); mountAll(app); mountTrustRoom(app); mountSign(document.getElementById('sign-wrap'), app); mountHelp(app);
 }
