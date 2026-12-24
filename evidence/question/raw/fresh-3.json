@@ -1,0 +1,56 @@
+{
+  "FRESH-13": {
+    "ask": true,
+    "about": "ten",
+    "question": "What time does voting close tonight?",
+    "choices": ["10", "11", "9"],
+    "answer": "10",
+    "ifMissed": "You would plan to vote at 11 and arrive after voting had closed.",
+    "sign": "Voting is open until ten tonight. You must bring photo identification."
+  },
+  "FRESH-14": {
+    "ask": true,
+    "about": "twice",
+    "question": "How many times a day should you take a tablet?",
+    "choices": ["Once", "Twice", "Three times"],
+    "answer": "Twice",
+    "ifMissed": "You would take the tablet once a day if you acted on Once, and so miss the second dose.",
+    "sign": "One tablet twice a day with food for the next week."
+  },
+  "FRESH-15": {
+    "ask": true,
+    "about": "Tuesday",
+    "question": "Which day will the hot water be back?",
+    "choices": ["Tuesday", "Thursday", "Monday"],
+    "answer": "Tuesday",
+    "ifMissed": "You would expect hot water on Thursday and find it still off, as it stays off until Tuesday evening.",
+    "sign": "No hot water in this building until Tuesday evening."
+  },
+  "FRESH-16": {
+    "ask": true,
+    "about": "eleven",
+    "question": "Which bus number is not running?",
+    "choices": ["11", "7", "17"],
+    "answer": "11",
+    "ifMissed": "You would think the number 7 bus was not running and miss that the 11 is the one off.",
+    "sign": "The number eleven bus is not running. Use the tram instead."
+  },
+  "FRESH-17": {
+    "ask": true,
+    "about": "leave",
+    "question": "What should you do now?",
+    "choices": ["Leave", "Stay", "Wait"],
+    "answer": "Leave",
+    "ifMissed": "You would act on Stay and remain in the building, though smoke had been seen in the kitchen.",
+    "sign": "Smoke has been seen in the kitchen. Leave the building now."
+  },
+  "FRESH-18": {
+    "ask": true,
+    "about": "two",
+    "question": "Which level is the eye clinic on?",
+    "choices": ["1", "2", "3"],
+    "answer": "2",
+    "ifMissed": "You would look for the eye clinic on level 1 and miss it, since it is on level two.",
+    "sign": "Eye clinic is on level two next to the blue lifts."
+  }
+}

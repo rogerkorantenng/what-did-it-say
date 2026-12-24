@@ -1,0 +1,56 @@
+{
+  "FRESH-19": {
+    "ask": true,
+    "about": "five",
+    "question": "What is the latest time the parcel will arrive?",
+    "choices": ["3", "5", "9"],
+    "answer": "5",
+    "ifMissed": "You would stay in until 9 and miss a parcel due by 5 this afternoon.",
+    "sign": "Parcel arrives between three and five this afternoon."
+  },
+  "FRESH-20": {
+    "ask": true,
+    "about": "stay out",
+    "question": "What should swimmers do about the sea?",
+    "choices": ["Stay out", "Go in", "Wade in"],
+    "answer": "Stay out",
+    "ifMissed": "You would go in the sea, though the announcement says swimmers should stay out.",
+    "sign": "Swimmers should stay out of the sea because of strong currents."
+  },
+  "FRESH-21": {
+    "ask": true,
+    "about": "front desk",
+    "question": "Where can you buy half-price evening show tickets?",
+    "choices": ["Front desk", "Box office", "Online"],
+    "answer": "Front desk",
+    "ifMissed": "You would go to the box office instead of the front desk, where the half-price tickets are.",
+    "sign": "Evening show tickets are half price from the front desk."
+  },
+  "FRESH-22": {
+    "ask": true,
+    "about": "Sunday",
+    "question": "Until which day is the bridge closed to lorries?",
+    "choices": ["Sunday", "Monday", "Saturday"],
+    "answer": "Sunday",
+    "ifMissed": "You would plan a lorry route across on Monday and find the bridge still closed to lorries until Sunday.",
+    "sign": "Bridge closed to lorries from midnight until Sunday."
+  },
+  "FRESH-23": {
+    "ask": true,
+    "about": "Saturday",
+    "question": "By which day must you return your library books?",
+    "choices": ["Saturday", "Sunday", "Friday"],
+    "answer": "Saturday",
+    "ifMissed": "You would return the books on Sunday, after the deadline, and so could get a fine.",
+    "sign": "Return library books by Saturday to avoid a fine."
+  },
+  "FRESH-24": {
+    "ask": true,
+    "about": "grass",
+    "question": "Where should you go if the alarm sounds?",
+    "choices": ["Grass by the south gate", "Gas by the south gate", "Grass by the north gate"],
+    "answer": "Grass by the south gate",
+    "ifMissed": "You would go to the gas by the south gate instead of the grass.",
+    "sign": "Alarm sounds: go straight to the grass by the south gate."
+  }
+}
