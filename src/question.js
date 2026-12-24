@@ -3,7 +3,7 @@
 // getQuestion(result, {signal}) never throws, except AbortError when `signal` fires. It gives
 //   {question, choices, answer, sign, source: 'live' | 'saved'}   or
 //   {question: null, reason, message}
-// reason: nothing-to-act-on | live-off | too-long | too-many | unavailable
+// reason: unconfirmed | nothing-to-act-on | live-off | too-long | too-many | unavailable
 // The page works without a question: show `message` and go on to the reveal.
 // All of these are plain text. Put them on the page with textContent.
 
@@ -18,6 +18,8 @@ export const requestFor = (result) => ({
 
 export async function getQuestion(result, { signal, timeoutMs = 30_000 } = {}) {
   signal?.throwIfAborted();
+  // Wording a speech model guessed is never sent: a person has to confirm it first.
+  if (result.transcriptSource === 'model') return none('unconfirmed', 'Check the words first. Then a question can be written.');
   const text = result.transcript?.trim() ?? '';
   if (!text) return none('nothing-to-act-on', 'No words were found, so there is no question.');
   if (text.length > MAX_CHARS) return none('too-long', 'This announcement is too long for a question.');

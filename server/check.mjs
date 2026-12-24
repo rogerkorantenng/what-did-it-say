@@ -37,13 +37,22 @@ const NEGATIVE = new Set('not no never dont cannot cant wont mustnt shouldnt isn
 const WARNS_OFF = /\b(off|out of|avoid|clos(?:ed|es|ing)|shut|locked|cancelled|stop|only|clear of|away|banned|forbidden)\b/i;
 const FILLER = new Set('a an the to be is are was were of in on at for by with and or any your you this that it please do we our time allowed permitted already use'.split(' '));
 
+const PEOPLE = new Set('you i we they passengers people customers anyone'.split(' '));
+/** Is the negative at `i` an order, even after an "if"? "If the alarm sounds do not use the lifts" is; "if you do not have a ticket" is not. */
+const isOrder = (t, i) => t[i] === 'mustnt' || t[i] === 'never' || (t[i] === 'dont' && !PEOPLE.has(t[i - 1])) ||
+  (t[i] === 'not' && (t[i - 1] === 'must' || (t[i - 1] === 'do' && !PEOPLE.has(t[i - 2]))));
+
 /** Clauses that say no, as the words that follow the negative. "If you are not..." is a condition and is skipped. */
 function negatives(text) {
   const out = [];
   for (const clause of String(text).split(/[.;:!?,]|\b(?:and|but|so|because)\b/i)) {
-    const t = tokens(clause), i = t.findIndex((w) => NEGATIVE.has(w));
-    if (i < 0 || t.slice(0, i).some((w) => ['if', 'unless', 'when', 'whether'].includes(w))) continue;
-    const words = t.slice(i + 1).filter((w) => !FILLER.has(w) && !NEGATIVE.has(w)).map(stem);
+    const t = tokens(clause);
+    const i = t.findIndex((w, k) => NEGATIVE.has(w) && (isOrder(t, k) || !t.slice(0, k).some((x) => ['if', 'unless', 'when', 'whether'].includes(x))));
+    if (i < 0) continue;
+    const plain = (list) => list.filter((w) => !FILLER.has(w) && !NEGATIVE.has(w)).map(stem);
+    // "Smoking is not allowed": what is refused comes first
+    const refused = ['allowed', 'permitted'].includes(t[i + 1]) || !plain(t.slice(i + 1)).length;
+    const words = plain(refused ? [...t.slice(0, i), ...t.slice(i + 1)] : t.slice(i + 1));
     if (words.length) out.push({ clause: clause.trim(), words });
   }
   return out;
