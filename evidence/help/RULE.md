@@ -43,4 +43,16 @@ If 1 and 2 hold and 3 does not, we say "helped one of the two speech models". If
 
 **Always say:** a speech model listened to a simulation. No people took part.
 
-Status, 24 December 2026: this test is still running. Its result will be added here when all 27 announcements have been heard.
+## Result, 24 December 2026
+
+All 27 announcements, 20 listens each way, scored by `score.mjs` into `result.json`. Key words caught in every 100, with the simulated hearing loss. Ranges are 95%, by recording and then by uploader.
+
+| Option | Whisper | Change | Ranges | Second model | Change | Ranges | By the rule |
+|---|---|---|---|---|---|---|---|
+| As it is | 26.2 | | | 31.9 | | | |
+| Louder | 52.4 | +26.2 | 12.3 to 39.7, 14.0 to 37.5 | 47.5 | +15.6 | 7.4 to 22.8, 6.7 to 26.0 | Helped |
+| Slower | 25.6 | -0.6 | -4.0 to 2.3, -3.4 to 2.6 | 31.8 | -0.1 | -1.0 to 0.9, -1.1 to 1.1 | No clear change |
+| Said twice | 33.6 | +7.4 | 3.4 to 11.0, 3.5 to 11.9 | 37.6 | +5.7 | 2.8 to 8.9, 2.8 to 9.6 | No clear change: under the 10 points asked for |
+| Louder and said twice | 56.7 | +30.5 | 15.2 to 44.5, 17.0 to 43.3 | 51.5 | +19.6 | 9.6 to 29.0, 8.8 to 33.2 | Helped |
+
+Clip by clip, with Whisper: louder helped on 16 of 27 and made none worse. Slower helped on 1 and made 3 worse.

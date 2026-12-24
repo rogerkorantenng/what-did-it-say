@@ -1,0 +1,2767 @@
+{
+ "rule": "evidence/help/RULE.md",
+ "clips": 27,
+ "recordings": 9,
+ "listens_per_option": 540,
+ "verdict": {
+  "louder": "helped",
+  "slower": "no clear change",
+  "twice": "no clear change",
+  "louderTwice": "helped"
+ },
+ "judges": {
+  "whisper": {
+   "asItIs": {
+    "key_caught": 26.2,
+    "all_caught": 30.2
+   },
+   "louder": {
+    "key_caught": 52.4,
+    "all_caught": 53.2,
+    "change": 26.2,
+    "by_recording": [
+     12.3,
+     39.7
+    ],
+    "by_uploader": [
+     14,
+     37.5
+    ]
+   },
+   "slower": {
+    "key_caught": 25.6,
+    "all_caught": 29.3,
+    "change": -0.6,
+    "by_recording": [
+     -4,
+     2.3
+    ],
+    "by_uploader": [
+     -3.4,
+     2.6
+    ]
+   },
+   "twice": {
+    "key_caught": 33.6,
+    "all_caught": 37.6,
+    "change": 7.4,
+    "by_recording": [
+     3.4,
+     11
+    ],
+    "by_uploader": [
+     3.5,
+     11.9
+    ]
+   },
+   "louderTwice": {
+    "key_caught": 56.7,
+    "all_caught": 57.2,
+    "change": 30.5,
+    "by_recording": [
+     15.2,
+     44.5
+    ],
+    "by_uploader": [
+     17,
+     43.3
+    ]
+   }
+  },
+  "second": {
+   "asItIs": {
+    "key_caught": 31.9,
+    "all_caught": 39.8
+   },
+   "louder": {
+    "key_caught": 47.5,
+    "all_caught": 54.6,
+    "change": 15.6,
+    "by_recording": [
+     7.4,
+     22.8
+    ],
+    "by_uploader": [
+     6.7,
+     26
+    ]
+   },
+   "slower": {
+    "key_caught": 31.8,
+    "all_caught": 39.8,
+    "change": -0.1,
+    "by_recording": [
+     -1,
+     0.9
+    ],
+    "by_uploader": [
+     -1.1,
+     1.1
+    ]
+   },
+   "twice": {
+    "key_caught": 37.6,
+    "all_caught": 45.4,
+    "change": 5.7,
+    "by_recording": [
+     2.8,
+     8.9
+    ],
+    "by_uploader": [
+     2.8,
+     9.6
+    ]
+   },
+   "louderTwice": {
+    "key_caught": 51.5,
+    "all_caught": 58.8,
+    "change": 19.6,
+    "by_recording": [
+     9.6,
+     29
+    ],
+    "by_uploader": [
+     8.8,
+     33.2
+    ]
+   }
+  }
+ },
+ "clips_by_verdict_whisper": {
+  "louder": {
+   "helped here": 16,
+   "no clear change here": 11,
+   "worse here": 0
+  },
+  "slower": {
+   "helped here": 1,
+   "no clear change here": 23,
+   "worse here": 3
+  },
+  "twice": {
+   "helped here": 12,
+   "no clear change here": 15,
+   "worse here": 0
+  },
+  "louderTwice": {
+   "helped here": 18,
+   "no clear change here": 9,
+   "worse here": 0
+  }
+ },
+ "per_clip": [
+  {
+   "id": "grandcentral-track15",
+   "recording": "aporee_56097_64137",
+   "uploader": "Carlo Patrao",
+   "words": 17,
+   "key_words": [
+    "5:14",
+    "Stamford,",
+    "Harrison",
+    "track",
+    "15",
+    "upper",
+    "level."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 4.3,
+      "change": 4.3,
+      "range": [
+       1.4,
+       7.1
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 8,
+      "change": 8,
+      "range": [
+       3,
+       12.7
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 8.6,
+      "change": 8.6,
+      "range": [
+       5,
+       12.9
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0.7,
+      "change": 0.7,
+      "range": [
+       0,
+       2.1
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 14.9,
+      "change": 14.9,
+      "range": [
+       8.7,
+       20.4
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "evacuate-stairs",
+   "recording": "Singapore Management University PA system, same place and day",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "words": 22,
+   "key_words": [
+    "evacuate",
+    "nearest",
+    "staircase",
+    "obey",
+    "wardens.",
+    "not",
+    "lifts."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 27.9
+     },
+     "louder": {
+      "key_caught": 62.9,
+      "change": 35,
+      "range": [
+       22.9,
+       47.1
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 38.6,
+      "change": 10.7,
+      "range": [
+       -5.7,
+       27.1
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 44.1,
+      "change": 16.3,
+      "range": [
+       12.9,
+       18.7
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 68.6,
+      "change": 40.8,
+      "range": [
+       27.7,
+       53.7
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 30.7
+     },
+     "louder": {
+      "key_caught": 72.1,
+      "change": 41.4,
+      "range": [
+       36.4,
+       46.4
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 35,
+      "change": 4.3,
+      "range": [
+       -2.9,
+       10.7
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 41.6,
+      "change": 10.9,
+      "range": [
+       8,
+       13.8
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 76.6,
+      "change": 45.9,
+      "range": [
+       41.4,
+       50.6
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry-lifejackets",
+   "recording": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "words": 24,
+   "key_words": [
+    "life",
+    "jackets",
+    "lockers",
+    "bins",
+    "cabin",
+    "walls."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 39.2
+     },
+     "louder": {
+      "key_caught": 64.2,
+      "change": 25,
+      "range": [
+       15,
+       35.8
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 15,
+      "change": -24.2,
+      "range": [
+       -34.2,
+       -14.2
+      ],
+      "verdict": "worse here"
+     },
+     "twice": {
+      "key_caught": 53.2,
+      "change": 14,
+      "range": [
+       10.1,
+       17.9
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 71.5,
+      "change": 32.3,
+      "range": [
+       22.1,
+       42.9
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 32.5
+     },
+     "louder": {
+      "key_caught": 45.8,
+      "change": 13.3,
+      "range": [
+       7.5,
+       19.2
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 19.2,
+      "change": -13.3,
+      "range": [
+       -20,
+       -6.7
+      ],
+      "verdict": "worse here"
+     },
+     "twice": {
+      "key_caught": 46.1,
+      "change": 13.6,
+      "range": [
+       9.8,
+       16.9
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 53,
+      "change": 20.5,
+      "range": [
+       13.8,
+       26.9
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "starflyte-gangway",
+   "recording": "starflyte-arrival.ogg",
+   "uploader": "Aebion",
+   "words": 25,
+   "key_words": [
+    "belongings,",
+    "care",
+    "gangways",
+    "move"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry-docking",
+   "recording": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "words": 21,
+   "key_words": [
+    "docking,",
+    "off",
+    "stairs,",
+    "ramps",
+    "landings",
+    "stop"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 68.3
+     },
+     "louder": {
+      "key_caught": 96.7,
+      "change": 28.3,
+      "range": [
+       19.2,
+       40
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 57.5,
+      "change": -10.8,
+      "range": [
+       -25,
+       3.3
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 83.9,
+      "change": 15.5,
+      "range": [
+       7.6,
+       23.6
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 99.7,
+      "change": 31.4,
+      "range": [
+       22.2,
+       41.7
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 63.3
+     },
+     "louder": {
+      "key_caught": 71.7,
+      "change": 8.3,
+      "range": [
+       1.7,
+       15.8
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 50.8,
+      "change": -12.5,
+      "range": [
+       -20,
+       -5
+      ],
+      "verdict": "worse here"
+     },
+     "twice": {
+      "key_caught": 73.3,
+      "change": 10,
+      "range": [
+       6.5,
+       13.3
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 79.3,
+      "change": 16,
+      "range": [
+       9.8,
+       22.2
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry-emergency",
+   "recording": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "words": 13,
+   "key_words": [
+    "emergency,",
+    "listen",
+    "announcements",
+    "instructions",
+    "crew."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 39
+     },
+     "louder": {
+      "key_caught": 89,
+      "change": 50,
+      "range": [
+       39,
+       62
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 64,
+      "change": 25,
+      "range": [
+       9,
+       40
+      ],
+      "verdict": "helped here"
+     },
+     "twice": {
+      "key_caught": 52.2,
+      "change": 13.2,
+      "range": [
+       7.7,
+       18.4
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 94.2,
+      "change": 55.2,
+      "range": [
+       43.3,
+       67.5
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 36
+     },
+     "louder": {
+      "key_caught": 84,
+      "change": 48,
+      "range": [
+       42,
+       55
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 48,
+      "change": 12,
+      "range": [
+       0,
+       24
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 54,
+      "change": 18,
+      "range": [
+       14.8,
+       20.7
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 97.2,
+      "change": 61.2,
+      "range": [
+       53.9,
+       68.4
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry-crew",
+   "recording": "aporee_66325_76950",
+   "uploader": "Peter Stets",
+   "words": 10,
+   "key_words": [
+    "assistance,",
+    "crew",
+    "each",
+    "deck."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 32.5
+     },
+     "louder": {
+      "key_caught": 91.3,
+      "change": 58.7,
+      "range": [
+       47.5,
+       71.2
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 42.5,
+      "change": 10,
+      "range": [
+       -7.5,
+       27.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 47.4,
+      "change": 14.9,
+      "range": [
+       10.6,
+       18
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 98.6,
+      "change": 66.1,
+      "range": [
+       55.7,
+       77.7
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 22.5
+     },
+     "louder": {
+      "key_caught": 58.8,
+      "change": 36.3,
+      "range": [
+       23.8,
+       47.5
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 27.5,
+      "change": 5,
+      "range": [
+       -2.5,
+       12.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 38.7,
+      "change": 16.2,
+      "range": [
+       12,
+       19.2
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 77,
+      "change": 54.5,
+      "range": [
+       43.7,
+       65.6
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "evacuate-emergency",
+   "recording": "Singapore Management University PA system, same place and day",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "words": 14,
+   "key_words": [
+    "emergency",
+    "building."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 72.5
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 27.5,
+      "range": [
+       17.5,
+       37.5
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 77.5,
+      "change": 5,
+      "range": [
+       -10,
+       17.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 85.5,
+      "change": 13,
+      "range": [
+       10,
+       14.6
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 27.5,
+      "range": [
+       17.5,
+       37.5
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 90
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 10,
+      "range": [
+       2.5,
+       20
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 90,
+      "change": 0,
+      "range": [
+       -12.5,
+       12.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 99.2,
+      "change": 9.2,
+      "range": [
+       2.5,
+       16.9
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 10,
+      "range": [
+       2.5,
+       20
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "emergency-over",
+   "recording": "Singapore Management University PA system, same place and day",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "words": 16,
+   "key_words": [
+    "emergency",
+    "building",
+    "under",
+    "control."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 100
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 86.3,
+      "change": -13.7,
+      "range": [
+       -18.7,
+       -8.8
+      ],
+      "verdict": "worse here"
+     },
+     "twice": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 100
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "grandcentral-track20",
+   "recording": "aporee_56097_64137",
+   "uploader": "Carlo Patrao",
+   "words": 19,
+   "key_words": [
+    "5:22",
+    "Haven,",
+    "Stamford",
+    "track",
+    "20",
+    "upper",
+    "level."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "grandcentral-bicycles",
+   "recording": "aporee_56097_64137",
+   "uploader": "Carlo Patrao",
+   "words": 22,
+   "key_words": [
+    "peak",
+    "bicycles",
+    "not",
+    "peak",
+    "trains."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 3
+     },
+     "louder": {
+      "key_caught": 10,
+      "change": 7,
+      "range": [
+       1,
+       14
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 3,
+      "change": 0,
+      "range": [
+       -5,
+       5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 5.7,
+      "change": 2.7,
+      "range": [
+       0,
+       4.6
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 17.7,
+      "change": 14.7,
+      "range": [
+       4,
+       25
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 11
+     },
+     "louder": {
+      "key_caught": 40,
+      "change": 29,
+      "range": [
+       21,
+       35
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 7,
+      "change": -4,
+      "range": [
+       -14,
+       6
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 19.4,
+      "change": 8.4,
+      "range": [
+       4.4,
+       10.6
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 40,
+      "change": 29,
+      "range": [
+       22,
+       36
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry2-stairways",
+   "recording": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "words": 15,
+   "key_words": [
+    "off",
+    "stairways",
+    "landings",
+    "docking."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 5
+     },
+     "louder": {
+      "key_caught": 88.8,
+      "change": 83.7,
+      "range": [
+       75,
+       91.3
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": -5,
+      "range": [
+       -10,
+       -1.3
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 9.2,
+      "change": 4.2,
+      "range": [
+       1.4,
+       6.3
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 95.3,
+      "change": 90.3,
+      "range": [
+       82,
+       96.3
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 56.3
+     },
+     "louder": {
+      "key_caught": 70,
+      "change": 13.7,
+      "range": [
+       6.3,
+       21.3
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 57.5,
+      "change": 1.2,
+      "range": [
+       -7.5,
+       10
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 64.6,
+      "change": 8.4,
+      "range": [
+       5.2,
+       11.9
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 74.2,
+      "change": 18,
+      "range": [
+       11.7,
+       24.6
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry2-help",
+   "recording": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "words": 24,
+   "key_words": [
+    "assistance,",
+    "contact",
+    "crew"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 33.3
+     },
+     "louder": {
+      "key_caught": 95,
+      "change": 61.7,
+      "range": [
+       48.3,
+       73.3
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 26.7,
+      "change": -6.7,
+      "range": [
+       -18.3,
+       5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 48.1,
+      "change": 14.7,
+      "range": [
+       10.8,
+       18
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 99.5,
+      "change": 66.1,
+      "range": [
+       55,
+       78
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 51.7
+     },
+     "louder": {
+      "key_caught": 66.7,
+      "change": 15,
+      "range": [
+       8.3,
+       21.7
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 36.7,
+      "change": -15,
+      "range": [
+       -23.3,
+       -6.7
+      ],
+      "verdict": "worse here"
+     },
+     "twice": {
+      "key_caught": 60.4,
+      "change": 8.7,
+      "range": [
+       6.5,
+       9.9
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 66.7,
+      "change": 15,
+      "range": [
+       8.3,
+       21.7
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry2-emergency",
+   "recording": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "words": 20,
+   "key_words": [
+    "emergency,",
+    "instructions",
+    "address",
+    "system",
+    "crew"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 38
+     },
+     "louder": {
+      "key_caught": 80,
+      "change": 42,
+      "range": [
+       32,
+       53
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 31,
+      "change": -7,
+      "range": [
+       -16,
+       3
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 51.7,
+      "change": 13.7,
+      "range": [
+       9.1,
+       17.6
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 80,
+      "change": 42,
+      "range": [
+       32,
+       53
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 86
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 14,
+      "range": [
+       10,
+       18
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 83,
+      "change": -3,
+      "range": [
+       -8,
+       2
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 90.4,
+      "change": 4.4,
+      "range": [
+       2.1,
+       5.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 14,
+      "range": [
+       10,
+       18
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferry2-belongings",
+   "recording": "aporee_40381_46115",
+   "uploader": "Carlo Patrao",
+   "words": 15,
+   "key_words": [
+    "no",
+    "leave",
+    "belongings",
+    "unattended"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 50
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 50,
+      "range": [
+       40,
+       60
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 31.3,
+      "change": -18.7,
+      "range": [
+       -35,
+       -2.5
+      ],
+      "verdict": "worse here"
+     },
+     "twice": {
+      "key_caught": 63.6,
+      "change": 13.6,
+      "range": [
+       8.5,
+       18.7
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 50,
+      "range": [
+       40,
+       60
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 60
+     },
+     "louder": {
+      "key_caught": 83.8,
+      "change": 23.8,
+      "range": [
+       15,
+       32.5
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 71.3,
+      "change": 11.3,
+      "range": [
+       2.5,
+       20
+      ],
+      "verdict": "helped here"
+     },
+     "twice": {
+      "key_caught": 68.3,
+      "change": 8.3,
+      "range": [
+       3.6,
+       12
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 89.7,
+      "change": 29.7,
+      "range": [
+       19.6,
+       39.1
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "starflyte-seated",
+   "recording": "starflyte-arrival.ogg",
+   "uploader": "Aebion",
+   "words": 22,
+   "key_words": [
+    "seated.",
+    "standing,",
+    "hold",
+    "handrails",
+    "alongside."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 1,
+      "change": 1,
+      "range": [
+       0,
+       3
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "starflyte-bins",
+   "recording": "starflyte-arrival.ogg",
+   "uploader": "Aebion",
+   "words": 15,
+   "key_words": [
+    "waste",
+    "sorting",
+    "correct",
+    "bins."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "starflyte-emergency",
+   "recording": "starflyte-departure.ogg",
+   "uploader": "Aebion",
+   "words": 15,
+   "key_words": [
+    "emergency,",
+    "calm",
+    "await",
+    "instructions",
+    "crew."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 1,
+      "change": 1,
+      "range": [
+       0,
+       3
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 2,
+      "change": 2,
+      "range": [
+       0,
+       5.7
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 1,
+      "change": 1,
+      "range": [
+       0,
+       3
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 2,
+      "change": 2,
+      "range": [
+       0,
+       5.7
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "starflyte-lifejackets",
+   "recording": "starflyte-departure.ogg",
+   "uploader": "Aebion",
+   "words": 19,
+   "key_words": [
+    "Life",
+    "jackets",
+    "everyone",
+    "crew"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 21.3,
+      "change": 21.3,
+      "range": [
+       15,
+       28.8
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 1.3,
+      "change": 1.3,
+      "range": [
+       0,
+       3.8
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 30.1,
+      "change": 30.1,
+      "range": [
+       22.4,
+       38.1
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "starflyte-nosmoking",
+   "recording": "starflyte-departure.ogg",
+   "uploader": "Aebion",
+   "words": 17,
+   "key_words": [
+    "no",
+    "smoking",
+    "electronic",
+    "vape"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 1.3,
+      "change": 1.3,
+      "range": [
+       0,
+       3.8
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 2.5,
+      "change": 2.5,
+      "range": [
+       0,
+       7.2
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 21.3
+     },
+     "louder": {
+      "key_caught": 7.5,
+      "change": -13.7,
+      "range": [
+       -20,
+       -7.5
+      ],
+      "verdict": "worse here"
+     },
+     "slower": {
+      "key_caught": 25,
+      "change": 3.8,
+      "range": [
+       0,
+       7.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 24.6,
+      "change": 3.4,
+      "range": [
+       0,
+       6.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 13,
+      "change": -8.2,
+      "range": [
+       -16.4,
+       -0.6
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "flight-remain-seated",
+   "recording": "spicejet-2013-03-06.ogg",
+   "uploader": "Subhashish Panigrahi",
+   "words": 17,
+   "key_words": [
+    "seated",
+    "until",
+    "aircraft",
+    "stops"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 23.8
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 76.3,
+      "range": [
+       65,
+       86.3
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 28.8,
+      "change": 5,
+      "range": [
+       -10,
+       20
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 40.7,
+      "change": 16.9,
+      "range": [
+       11.4,
+       22.1
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 76.3,
+      "range": [
+       63.8,
+       86.3
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 12.5
+     },
+     "louder": {
+      "key_caught": 66.3,
+      "change": 53.8,
+      "range": [
+       46.3,
+       60
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 16.3,
+      "change": 3.8,
+      "range": [
+       -5,
+       12.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 20.3,
+      "change": 7.8,
+      "range": [
+       5.8,
+       10.3
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 73.8,
+      "change": 61.3,
+      "range": [
+       54,
+       69.9
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "flight-connecting",
+   "recording": "spicejet-2013-03-06.ogg",
+   "uploader": "Subhashish Panigrahi",
+   "words": 14,
+   "key_words": [
+    "connecting",
+    "SpiceJet",
+    "contact",
+    "airport",
+    "team."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 35
+     },
+     "louder": {
+      "key_caught": 48,
+      "change": 13,
+      "range": [
+       5,
+       22
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 28,
+      "change": -7,
+      "range": [
+       -18,
+       5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 49.6,
+      "change": 14.6,
+      "range": [
+       9.9,
+       18.7
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 60.5,
+      "change": 25.5,
+      "range": [
+       14.6,
+       36.8
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 4
+     },
+     "louder": {
+      "key_caught": 25,
+      "change": 21,
+      "range": [
+       15,
+       27
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 5,
+      "change": 1,
+      "range": [
+       -6,
+       7
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 7.8,
+      "change": 3.8,
+      "range": [
+       0,
+       7.3
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 33.6,
+      "change": 29.6,
+      "range": [
+       23.1,
+       34.9
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "pa-test",
+   "recording": "smu-pa-test.webm",
+   "uploader": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+   "words": 22,
+   "key_words": [
+    "test.",
+    "test",
+    "not",
+    "alarmed."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 91.3
+     },
+     "louder": {
+      "key_caught": 100,
+      "change": 8.8,
+      "range": [
+       3.7,
+       13.7
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 87.5,
+      "change": -3.7,
+      "range": [
+       -12.5,
+       3.7
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 97.2,
+      "change": 6,
+      "range": [
+       3.3,
+       7.4
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 8.8,
+      "range": [
+       3.7,
+       13.7
+      ],
+      "verdict": "no clear change here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 97.5
+     },
+     "louder": {
+      "key_caught": 98.8,
+      "change": 1.3,
+      "range": [
+       -2.5,
+       5
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 97.5,
+      "change": 0,
+      "range": [
+       -5,
+       5
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 99.9,
+      "change": 2.4,
+      "range": [
+       0,
+       5.4
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 100,
+      "change": 2.5,
+      "range": [
+       0,
+       6.3
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  },
+  {
+   "id": "stena-assembly",
+   "recording": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "words": 21,
+   "key_words": [
+    "signal",
+    "nearest",
+    "assembly",
+    "station,",
+    "assembly",
+    "station."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 22.5
+     },
+     "louder": {
+      "key_caught": 40,
+      "change": 17.5,
+      "range": [
+       5,
+       29.2
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 25.8,
+      "change": 3.3,
+      "range": [
+       -6.7,
+       14.2
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 32.4,
+      "change": 9.9,
+      "range": [
+       6.6,
+       13.1
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 55.9,
+      "change": 33.4,
+      "range": [
+       20.5,
+       45.4
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 21.7
+     },
+     "louder": {
+      "key_caught": 56.7,
+      "change": 35,
+      "range": [
+       28.3,
+       41.7
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 25,
+      "change": 3.3,
+      "range": [
+       -3.3,
+       10.8
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 29.3,
+      "change": 7.6,
+      "range": [
+       5,
+       9.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 64.7,
+      "change": 43.1,
+      "range": [
+       35,
+       51.6
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "stena-blasts",
+   "recording": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "words": 19,
+   "key_words": [
+    "signal",
+    "seven",
+    "short",
+    "single",
+    "long",
+    "blast"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 14.2
+     },
+     "louder": {
+      "key_caught": 76.7,
+      "change": 62.5,
+      "range": [
+       50.8,
+       72.5
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 24.2,
+      "change": 10,
+      "range": [
+       -1.7,
+       21.7
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 26.1,
+      "change": 12,
+      "range": [
+       4.6,
+       18
+      ],
+      "verdict": "helped here"
+     },
+     "louderTwice": {
+      "key_caught": 83.9,
+      "change": 69.8,
+      "range": [
+       56.5,
+       80.8
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 33.3
+     },
+     "louder": {
+      "key_caught": 80,
+      "change": 46.7,
+      "range": [
+       40.8,
+       52.5
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 26.7,
+      "change": -6.7,
+      "range": [
+       -14.2,
+       1.7
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 42.1,
+      "change": 8.8,
+      "range": [
+       7.6,
+       9.6
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 82.8,
+      "change": 49.5,
+      "range": [
+       44.1,
+       55.3
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "stena-lift",
+   "recording": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "words": 14,
+   "key_words": [
+    "No",
+    "more",
+    "two",
+    "people",
+    "lift"
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 12
+     },
+     "louder": {
+      "key_caught": 39,
+      "change": 27,
+      "range": [
+       16,
+       37
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 21,
+      "change": 9,
+      "range": [
+       2,
+       17
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 17.1,
+      "change": 5.1,
+      "range": [
+       3.3,
+       5.9
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 51.2,
+      "change": 39.2,
+      "range": [
+       30.1,
+       47
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 31
+     },
+     "louder": {
+      "key_caught": 43,
+      "change": 12,
+      "range": [
+       7,
+       17
+      ],
+      "verdict": "helped here"
+     },
+     "slower": {
+      "key_caught": 36,
+      "change": 5,
+      "range": [
+       -1,
+       11
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 36.2,
+      "change": 5.2,
+      "range": [
+       3.9,
+       5.9
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 45.9,
+      "change": 14.9,
+      "range": [
+       8,
+       22.9
+      ],
+      "verdict": "helped here"
+     }
+    }
+   }
+  },
+  {
+   "id": "stena-staff",
+   "recording": "aporee_53806_61512",
+   "uploader": "Sylvia Shale",
+   "words": 14,
+   "key_words": [
+    "ask",
+    "staff",
+    "assistance",
+    "incident."
+   ],
+   "judges": {
+    "whisper": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 6.3,
+      "change": 6.3,
+      "range": [
+       2.5,
+       11.2
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 11.2,
+      "change": 11.2,
+      "range": [
+       4.9,
+       17.9
+      ],
+      "verdict": "helped here"
+     }
+    },
+    "second": {
+     "asItIs": {
+      "key_caught": 0
+     },
+     "louder": {
+      "key_caught": 3.8,
+      "change": 3.8,
+      "range": [
+       0,
+       7.5
+      ],
+      "verdict": "no clear change here"
+     },
+     "slower": {
+      "key_caught": 1.3,
+      "change": 1.3,
+      "range": [
+       0,
+       3.8
+      ],
+      "verdict": "no clear change here"
+     },
+     "twice": {
+      "key_caught": 0,
+      "change": 0,
+      "range": [
+       0,
+       0
+      ],
+      "verdict": "no clear change here"
+     },
+     "louderTwice": {
+      "key_caught": 7.1,
+      "change": 7.1,
+      "range": [
+       0,
+       13.3
+      ],
+      "verdict": "no clear change here"
+     }
+    }
+   }
+  }
+ ]
+}
