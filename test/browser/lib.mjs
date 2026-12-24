@@ -16,12 +16,14 @@ export async function open(b, { w = 1366, h = 900, tag = '', before, ...ctx } = 
   p.problems = [];
   p.on('console', m => { if (['error', 'warning'].includes(m.type())) p.problems.push(m.text()); });
   p.on('pageerror', e => p.problems.push('PAGEERROR ' + e.message));
+  await p.routeWebSocket(/.*/, () => {}); // other people's edits must not reload the page under test
   if (before) await before(p);
   await p.goto(BASE);
   await p.waitForFunction(() => document.querySelector('#who').textContent || /did not load/.test(document.querySelector('#sound-state').textContent), null, { timeout: 20000 });
   p.tag = tag;
   return p;
 }
+export const openLift = p => p.evaluate(() => { const d = document.querySelector("#treble"); if (d) d.open = true; }); // the treble part is folded away at first
 export const shot = (p, name, full = false) => p.screenshot({ path: SHOTS + name + '.png', fullPage: full });
 export const log = (...a) => console.log(...a);
 export const wait = (p, ms) => p.waitForTimeout(ms);

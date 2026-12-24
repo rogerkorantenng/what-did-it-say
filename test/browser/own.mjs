@@ -1,6 +1,6 @@
 // The visitor's own recording: files of every kind, recording, refusal, stopping, running twice, and timing.
 // Run make-clips.sh first. node own.mjs [name of one part]
-import { launch, open, shot, state, log, wait, text } from './lib.mjs';
+import { launch, open, shot, state, log, wait, text, openLift } from './lib.mjs';
 const D = process.env.HOME + '/.cache/hearing/clips-test/';
 const only = process.argv[2];
 const own = p => p.evaluate(() => ({ have: document.querySelector('#own-have').textContent, err: document.querySelector('#own-error').textContent, go: !document.querySelector('#go').disabled, work: document.querySelector('#work').hidden ? null : document.querySelector('#work-text').textContent, cancel: !document.querySelector('#cancel').hidden }));
@@ -24,7 +24,7 @@ await run('timing', async () => {
   const p = await open(b); await pick(p, 'ten.wav'); await go(p, 'first run, 10 s clip'); await shot(p, 'own-result');
   await go(p, 'second run, same page'); await p.reload(); await wait(p, 1500); await pick(p, 'ten.wav'); await go(p, 'after reload');
   log('text', await text(p, '#who')); await p.click('#read-gaps'); await wait(p, 1500); log('gaps', await text(p, '#gaps')); log(JSON.stringify(await state(p)));
-  if (await p.isVisible('#give-up')) await p.click('#give-up'); await wait(p, 800); await p.click('#do-lift'); await wait(p, 1500); await shot(p, 'own-full', true); log(JSON.stringify(await state(p)));
+  if (await p.isVisible('#give-up')) await p.click('#give-up'); await wait(p, 800); await openLift(p); await p.click('#do-lift'); await wait(p, 1500); await shot(p, 'own-full', true); log(JSON.stringify(await state(p)));
   log('problems', p.problems);
 });
 await run('odd', async () => {

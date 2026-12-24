@@ -1,5 +1,5 @@
 // Main path for every announcement at three widths, plus awkward orders of clicking.
-import { launch, open, shot, state, log, wait, text } from './lib.mjs';
+import { launch, open, shot, state, log, wait, text, openLift } from './lib.mjs';
 const b = await launch();
 const only = process.argv[2];
 const run = async (name, f) => { if (only && only !== name) return; try { log('\n== ' + name); await f(); } catch (e) { log('FAILED', name, e.message.split('\n')[0]); } };
@@ -16,8 +16,8 @@ for (const [n, w, h] of [['d', 1366, 900], ['m', 390, 844], ['s', 320, 640]]) aw
     let s = await state(p); log(JSON.stringify(s));
     const c = await p.$$('.platform'); if (c.length) { await c[c.length - 1].click(); await wait(p, 900); }
     await shot(p, `${n}-${id}-2-reveal`);
-    await p.click('#do-lift'); await wait(p, 1500); await shot(p, `${n}-${id}-3-lift`);
-    await p.click('#do-lift'); await wait(p, 300);
+    await openLift(p); await p.click('#do-lift'); await wait(p, 1500); await shot(p, `${n}-${id}-3-lift`);
+    await openLift(p); await p.click('#do-lift'); await wait(p, 300);
     s = await state(p); log(JSON.stringify(s)); log('second:', await text(p, '#second'), '| notes:', await text(p, '#lift-notes'));
     await shot(p, `${n}-${id}-4-full`, true);
   }
@@ -56,9 +56,9 @@ await run('replay-after-answer', async () => {
 await run('lift-twice', async () => {
   const p = await open(b);
   await p.click('#read-gaps'); await wait(p, 1200); if (await p.isVisible('#give-up')) await p.click('#give-up'); await wait(p, 800);
-  await p.dblclick('#do-lift'); await wait(p, 1500); log('dbl lift', JSON.stringify(await state(p)));
+  await openLift(p); await p.dblclick('#do-lift'); await wait(p, 1500); log('dbl lift', JSON.stringify(await state(p)));
   await p.click('#replay-before'); await wait(p, 700); log('without', JSON.stringify(await state(p)));
-  await p.click('#do-lift'); await wait(p, 700); log('with', JSON.stringify(await state(p)));
+  await openLift(p); await p.click('#do-lift'); await wait(p, 700); log('with', JSON.stringify(await state(p)));
   await p.click('#play-before'); await wait(p, 700); log('top play while lift', JSON.stringify(await state(p)));
 });
 await run('resize-reload', async () => {

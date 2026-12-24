@@ -1,6 +1,6 @@
 // Keyboard path, focus, names and roles, contrast, zoom, reduced motion. axe-core runs if AXE points at a copy.
 import fs from 'node:fs';
-import { launch, open, shot, state, log, wait } from './lib.mjs';
+import { launch, open, shot, state, log, wait, openLift } from './lib.mjs';
 const b = await launch();
 const AXE = process.env.AXE || process.env.HOME + '/node_modules/axe-core/axe.min.js';
 
@@ -24,6 +24,7 @@ let s = await state(p); log('focus after question', s.focus, s.shown);
 if (s.choices.length) { log('tabs to first choice', await tabTo('.platform')); log(await focusInfo(p)); await shot(p, 'kb-choice'); await p.keyboard.press('Enter'); await wait(p, 900); }
 s = await state(p); log('focus after answer', s.focus, s.shown);
 await p.keyboard.press('Tab'); log('next tab', await focusInfo(p)); await shot(p, 'kb-word');
+log('tabs to the treble fold', await tabTo('#lift-h')); await p.keyboard.press('Enter'); await wait(p, 300);
 log('tabs to lift', await tabTo('#do-lift')); await p.keyboard.press('Enter'); await wait(p, 1500); s = await state(p); log('focus after lift', s.focus, s.shown);
 await shot(p, 'kb-lift');
 log('tabs to file input', await tabTo('#file')); log(await focusInfo(p)); await shot(p, 'kb-file');
@@ -60,7 +61,7 @@ log('\n== headings and names', JSON.stringify(await p.evaluate(() => [...documen
 
 log('\n== 200% zoom of a 1366 window (683 css px) and 400% (342)');
 for (const [n, w, h] of [['zoom200', 683, 450], ['zoom400', 342, 225]]) {
-  const q = await open(b, { w, h, deviceScaleFactor: 2 }); await q.click('#read-gaps'); await wait(q, 1200); if (await q.isVisible('#give-up')) await q.click('#give-up'); await wait(q, 700); await q.click('#do-lift'); await wait(q, 1200);
+  const q = await open(b, { w, h, deviceScaleFactor: 2 }); await q.click('#read-gaps'); await wait(q, 1200); if (await q.isVisible('#give-up')) await q.click('#give-up'); await wait(q, 700); await openLift(q); await q.click('#do-lift'); await wait(q, 1200);
   log(n, 'overflow', (await state(q)).overflow); await shot(q, n, true);
 }
 log('\n== text size doubled only'); {
@@ -70,7 +71,7 @@ log('\n== text size doubled only'); {
 log('\n== reduced motion and forced colours'); {
   const q = await open(b, { reducedMotion: 'reduce' }); await q.click('#read-gaps'); await wait(q, 1200); if (await q.isVisible('#give-up')) await q.click('#give-up'); await wait(q, 300);
   log('scroll', await q.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'running animations', await q.evaluate(() => document.getAnimations().length));
-  await q.click('#do-lift'); await wait(q, 100); log('verdict at once', (await state(q)).verdict);
+  await openLift(q); await q.click('#do-lift'); await wait(q, 100); log('verdict at once', (await state(q)).verdict);
   const f = await open(b, { forcedColors: 'active' }); await f.click('#read-gaps'); await wait(f, 1200); if (await f.isVisible('#give-up')) await f.click('#give-up'); await wait(f, 700); await shot(f, 'forced-colours', true);
 }
 await b.close();
