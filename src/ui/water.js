@@ -18,8 +18,13 @@ vec3 sky(float e,float x){
  c*=mix(.62,1.,exp(-dx*dx*2.4));
  c+=vec3(1.,.5,.2)*.75*exp(-dx*dx*16.-e*17.);
  return c;}
-float waves(vec2 p){float a=.5,s=0.;mat2 m=mat2(.8,.6,-.6,.8);
- for(int i=0;i<5;i++){s+=a*noise(p+T*vec2(.10,.34)*(1.+float(i)*.35));p=m*p*2.03+7.;a*=.5;}return s;}
+// Height and slope of the swell together, so that each octave is worked out once.
+vec3 noised(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f),du=6.*f*(1.-f);
+ float a=hash(i),b=hash(i+vec2(1,0)),c=hash(i+vec2(0,1)),d=hash(i+vec2(1,1)),k=a-b-c+d;
+ return vec3(a+(b-a)*u.x+(c-a)*u.y+k*u.x*u.y,du*(vec2(b-a,c-a)+k*u.yx));}
+vec2 slope(vec2 p,float d){float a=.5,fr=1.;vec2 s=vec2(0);mat2 m=mat2(.8,.6,-.6,.8),r=mat2(1.);
+ for(int i=0;i<5;i++){vec3 n=noised(p+T*vec2(.10,.34)*(1.+float(i)*.35));float fade=1./(1.+pow(fr*d*.045,2.));
+  s+=a*fr*fade*(n.yz*r);p=m*p*2.03+7.;r=m*r;fr*=2.03;a*=.5;}return s;}
 void main(){
  vec2 uv=gl_FragCoord.xy/R; float y=1.-uv.y, asp=R.x/R.y, x=uv.x; vec3 c;
  if(y<hz){
@@ -42,9 +47,7 @@ void main(){
   float v=(y-hz)/(1.-hz), d=1./(v+.045);
   vec2 p=vec2((x-.5)*asp*d*1.5,d*3.4);
   float amp=calm*(.35+.65*smoothstep(0.,.25,v));
-  float ep=.05+.02*d;
-  float h=waves(p),hx=waves(p+vec2(ep,0)),hy=waves(p+vec2(0,ep));
-  vec2 n=vec2(hx-h,hy-h)/ep*amp;
+  vec2 n=slope(p,d)*amp*.72;
   for(int i=0;i<8;i++){ vec4 r=rings[i]; if(r.w<=0.)continue;
    vec2 q=(vec2(x,y)-r.xy)*vec2(asp,2.1); float l=length(q), w=l-r.z*.23;
    float f=sin(w*95.)*exp(-w*w*420.)*r.w*exp(-r.z*1.1); n+=normalize(q+1e-4)*f*1.5; }
@@ -65,7 +68,7 @@ void main(){
 const WORD_V = HEAD + `
 layout(location=0) in vec2 a; uniform vec4 quad,tex; uniform vec2 V,tilt; out vec2 t,q; out float sy;
 void main(){ q=a; vec2 p=quad.xy+a*quad.zw; t=tex.xy+a*tex.zw; sy=p.y/V.y;
- float s=mix(.90,1.05,clamp((p.y-tilt.x)/tilt.y,-.2,1.2)); p.x=V.x*.5+(p.x-V.x*.5)*s;
+ float s=mix(.925,1.04,clamp((p.y-tilt.x)/tilt.y,-.2,1.2)); p.x=V.x*.5+(p.x-V.x*.5)*s;
  float w=1./s; gl_Position=vec4((p.x/V.x*2.-1.)*w,(1.-p.y/V.y*2.)*w,0.,w); }`;
 const WORD_F = HEAD + `
 in vec2 t,q; in float sy; uniform sampler2D S; uniform vec2 px; uniform float light,T,z,vis,seed,lit,calm,lodk; out vec4 o;` + NOISE + `
@@ -92,19 +95,19 @@ const WORD_FRAG = WORD_F.replace('out vec4 o;', 'uniform vec2 ts; out vec4 o; ve
  vec3 glow=vec3(1.,.62,.30)*(wide*.34+halo*glint*.42)*up*(.55+lit);
  float shade=clamp(wide*.75+halo*.5,0.,.72)*up;
  float A=a+(1.-a)*shade;
- vec4 letters=vec4(ink*a+glow*(1.-a),A)*edge;
+ if(light>.999){ink=vec3(0);} vec4 letters=vec4(ink*a+glow*(1.-a),A)*edge;
  // Before the answer there are no letters here at all: only light, made from the place on the water, never from the word's shape.
  // A lamp's reflection: thin bars of light, stacked, each drifting on the swell.
  float X=(q.x-.5)*px.x/(px.y*.5), Y=(q.y-.5)*2., half_=max(.3,px.x/px.y-.55);
- Y+=(noise(vec2(X*2.2+seed,T*.9))-.5)*(.10+.22*z); X+=(noise(vec2(Y*3.,T*.5+seed))-.5)*z*.7;
+ Y+=(noise(vec2(X*2.2+seed,T*.9))-.5)*(.10+.08*z); X+=(noise(vec2(Y*3.,T*.5+seed))-.5)*z*.35;
  float bars=0.,rise=1.-smoothstep(0.,.8,z);
- for(int k=-4;k<=4;k++){ float fk=float(k), y0=fk*.125+.02*fk*abs(fk)*.4, taper=pow(max(0.,1.-abs(fk)/4.7),.75);
-  float hw=half_*taper*(.45+.75*noise(vec2(fk*3.1+seed,T*.9))), off=(noise(vec2(fk*5.7+seed,T*.6))-.5)*half_*.75;
-  float u1=(X-off)/max(hw,.01), th=mix(.040,.085,z)*sqrt(max(0.,1.-u1*u1))+.0001, dy=(Y-y0)/th;
+ if(light>.001) for(int k=-4;k<=4;k++){ float fk=float(k), y0=fk*.098+.006*fk*abs(fk), taper=pow(max(0.,1.-abs(fk)/4.7),.75);
+  float hw=half_*taper*(.45+.75*(.5+.5*sin(fk*5.3+seed*3.+T*(.9+.13*fk)))), off=sin(fk*2.9+seed*1.7+T*.8)*half_*.26;
+  float u1=(X-off)/max(hw,.01), th=mix(.034,.050,z)*sqrt(max(0.,1.-u1*u1))+.0001, dy=(Y-y0)/th;
   bars+=exp(-dy*dy)*smoothstep(1.,.6,abs(u1))*mix(.65,1.,taper); }
  bars=min(bars,1.);
- vec3 lc=mix(vec3(.24,.62,.66),mix(vec3(1.,.66,.33),vec3(1.,.96,.86),bars),rise);
- float la=bars*mix(.50,1.,rise), lh=exp(-Y*Y*4.5-pow(X/(half_+.12),2.)*1.8)*mix(.16,.42+.35*lit,rise);
+ vec3 lc=mix(vec3(.16,.50,.55),mix(vec3(1.,.66,.33),vec3(1.,.96,.86),bars),rise);
+ float la=bars*mix(.42,1.,rise), lh=exp(-Y*Y*4.5-pow(X/(half_+.12),2.)*1.8)*mix(.16,.42+.35*lit,rise);
  vec4 shape=vec4(lc*la+mix(vec3(.10,.42,.46),vec3(1.,.54,.24),rise)*lh*(1.-la),la+.25*lh*(1.-la))*edge;
  o=mix(letters,shape,light)*vis;`);
 
@@ -172,7 +175,7 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
     g2.texParameteri(g2.TEXTURE_2D, g2.TEXTURE_MIN_FILTER, g2.LINEAR_MIPMAP_LINEAR); g2.texParameteri(g2.TEXTURE_2D, g2.TEXTURE_WRAP_S, g2.CLAMP_TO_EDGE); g2.texParameteri(g2.TEXTURE_2D, g2.TEXTURE_WRAP_T, g2.CLAMP_TO_EDGE);
   }
   const place = snap => { if (!words.length) return; layout(words.map(w => w.em), box, breaks).forEach((p, i) => { words[i].to = p; if (snap || !words[i].now) words[i].now = { ...p }; }); dirty = true; };
-  const squeeze = y => .90 + .15 * Math.max(-.2, Math.min(1.2, (y - box.y) / box.h));
+  const squeeze = y => .925 + .115 * Math.max(-.2, Math.min(1.2, (y - box.y) / box.h));
 
   function frame(ms) {
     requestAnimationFrame(frame);
