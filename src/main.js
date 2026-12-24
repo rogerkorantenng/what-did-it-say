@@ -1,6 +1,6 @@
 import './styles.css';
 import { play, stop, toBuffer } from './ui/player.js';
-import { gaps, lostWords, manyListens, noiseAlone, notOnSign } from './ui/words.js';
+import { gaps, lostWords, manyListens, notOnSign } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
@@ -10,13 +10,13 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const LINE = $('line').textContent;
 let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
 
-const nothing = { write() {}, room() {}, set() {}, wordless() {}, sail() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
+const nothing = { write() {}, room() {}, set() {}, wordless() {}, sail() {}, lookUp() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
 function measure() {
+  if (view === 'open') { const b = $('big').getBoundingClientRect(); sea.room({ x: b.left - 8, y: b.top, w: b.width + 16, h: b.height }, true); return notes(); }
   const r = $('space').getBoundingClientRect(), side = innerWidth < 700 ? 22 : Math.max(48, innerWidth * .055);
-  sea.room({ x: side, y: r.top, w: innerWidth - 2 * side, h: Math.max(80, r.height) }); notes();
+  sea.room({ x: side, y: r.top, w: innerWidth - 2 * side, h: Math.max(80, r.height - 16) }); notes();
 }
 // What was caught in place of a lost word, set in the gap it left. Shown only once the answer is known.
 function notes() {
@@ -33,9 +33,9 @@ function notes() {
 function go(name) {
   view = name; document.body.dataset.view = name;
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
-  $('cue').hidden = name !== 'play'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = name === 'play' ? 'quiet' : 'main big';
+  $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
-  $('line').className = 'sr'; $('sentence').hidden = name === 'open' || name === 'sign';
+  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open' || name === 'sign'); $('sentence').hidden = name === 'open' || name === 'sign';
   sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : .5);
   measure();
 }
@@ -57,7 +57,7 @@ async function speak(which) {
   $('ear-' + which).classList.add('on');
   const done = await play(b, { key: which, tick: (t, d) => {
     while (next < words.length && t >= words[next].start - .06) step(next++);
-    sea.sail(t / d); $('play').dataset.at = t / d;
+    sea.sail(t / d); $('play').dataset.at = t / d; $('rail').style.transform = `scaleX(${t / d})`;
   } });
   if (mine !== S || me !== press) return false;
   if (S.answered) settle(which); else $('live').textContent = 'Finished playing.';
@@ -69,8 +69,7 @@ function settle(which) {
   $('sentence').textContent = said(which); $('live').textContent = 'Finished playing.';
 }
 function opening() {
-  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = LINE.split(' '); sea.write(w, true); go('open');
-  w.forEach((_, i) => still ? sea.set(i, 'up', true) : setTimeout(() => view === 'open' && sea.set(i, 'up', i % 3 !== 0), 120 + i * 90));
+  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = 'Did you catch it?'.split(' '); sea.write(w, true); w.forEach((_, i) => sea.set(i, 'up', true)); go('open');
 }
 async function listen() {
   byEar = true;
@@ -86,16 +85,16 @@ async function ask() {
   $('live').textContent = '';
   if (!q?.question) return answer(null);
   $('act-h').textContent = q.question;
-  $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'second', textContent: c, onclick: () => answer(c) })));
+  $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'plate', textContent: c, onclick: () => answer(c) })), $('give-up'));
   go('ask'); $('act-h').focus({ preventScroll: true });
 }
 async function answer(choice) {
   if (S.answered) return; S.answered = true; press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
-  $('reveal-h').textContent = !asked ? 'Here is what went missing.' : right ? 'Yes. Here is what you were missing.' : `It was “${q.answer}”.`;
+  $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
   $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
-  $('beside').textContent = noiseAlone(result.words); $('many').textContent = manyListens(result.words, S.listens, q?.answer);
+  $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('sign').value = q?.sign || result.transcript; checkSign();
   go('compare'); $('reveal-h').focus({ preventScroll: true });
   ear('before', true); await wait(2600); if (view !== 'compare' || byHand || mine !== S) return;
@@ -109,9 +108,11 @@ function ear(which, silent) {
   if (silent) settle(which); else speak(which);
 }
 for (const k of ['before', 'normal']) $('ear-' + k).onclick = () => { byHand = true; if ($('ear-' + k).classList.contains('on')) { press++; stop(); settle(k); $('live').textContent = 'Stopped.'; } else ear(k); };
+// Speaks up only when a word that carries meaning is missing from the sign.
+const SMALL = /^(a|an|the|at|on|in|to|of|for|and|or|is|are|be|you|your|we|our|this|that|it|any|please)$/i;
 function checkSign() {
-  const off = notOnSign(S.result.words, $('sign').value), miss = S.result.words.filter((_, i) => off[i]).map(w => `“${w.word.replace(/[.,!?;:]+$/, '')}”`);
-  $('sign-check').textContent = miss.length ? `Lost words not on the sign: ${miss.join(', ')}. You can edit it.` : 'Every lost word is on the sign. You can edit it.';
+  const off = notOnSign(S.result.words, $('sign').value), miss = S.result.words.filter((_, i) => off[i]).map(w => w.word.replace(/[.,!?;:]+$/, '')).filter(w => !SMALL.test(w));
+  $('sign-check').textContent = miss.length ? `Not on the sign: ${miss.map(w => `“${w}”`).join(', ')}.` : '';
 }
 $('sign').oninput = checkSign;
 $('to-sign').onclick = async () => {

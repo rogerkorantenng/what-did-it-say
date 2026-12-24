@@ -57,18 +57,18 @@ void main(){
   float amp=calm*(.35+.65*smoothstep(0.,.25,v));
   vec2 n=slope(p,d)*amp*.72;
   for(int i=0;i<8;i++){ vec4 r=rings[i]; if(r.w<=0.)continue;
-   vec2 q=(vec2(x,y)-r.xy)*vec2(asp,2.1); float l=length(q), w=l-r.z*.23;
-   float f=sin(w*95.)*exp(-w*w*420.)*r.w*exp(-r.z*1.1); n+=normalize(q+1e-4)*f*1.5; }
+   vec2 q=(vec2(x,y)-r.xy)*vec2(asp,3.4); float l=length(q), w=l-r.z*.26;
+   float f=sin(w*60.)*exp(-w*w*170.)*r.w*exp(-r.z*.75)*smoothstep(0.,.3,r.z); n+=normalize(q+1e-4)*f*.95; }
   float e=.015+v*.62+n.y*(.10+.34*v), rx=x+n.x*(.05+.16*v);
-  float fr=mix(.92,.36,smoothstep(0.,.75,v));
-  vec3 deep=mix(vec3(.012,.07,.085),vec3(.004,.026,.040),v);
+  float fr=mix(.92,.52,smoothstep(0.,.8,v));
+  vec3 deep=mix(vec3(.014,.075,.095),vec3(.016,.075,.105),v);
   c=sky(abs(e),rx)*fr+deep;
   float path=exp(-pow((rx-SX)/(.05+.20*v),2.));
-  c+=vec3(1.,.55,.24)*path*pow(clamp(.5-n.y*1.1+n.x*.3,0.,1.),4.)*(1.5-v)*.95;
-  c*=mix(1.,.80,smoothstep(.0,.35,v));
+  c+=vec3(1.,.55,.24)*path*pow(clamp(.5-n.y*1.1+n.x*.3,0.,1.),4.)*(1.5-v*.7)*(1.-dim*.75);
+  c*=mix(1.,.90,smoothstep(.0,.35,v));
   c=mix(c,sky(0.,x)*.8,exp(-v*60.)*.6);
   float bw=(x+n.x*.02-boat)*asp; c*=1.-.65*exp(-bw*bw*320.-v*34.); c+=vec3(1.,.66,.32)*exp(-bw*bw*700.-v*11.)*smoothstep(.45,.85,.5-n.y*.8)*.8;
-  c*=1.-dim*smoothstep(.45,1.,v); c*=1.-.62*smoothstep(.70,.93,v);
+  c*=1.-dim*.22*smoothstep(.45,1.,v);
  }
  vec2 q=uv-.5; c*=1.-dot(q,q)*.55;
  c+=(hash(gl_FragCoord.xy+fract(T))-.5)*.012;
@@ -80,7 +80,7 @@ void main(){ q=a; vec2 p=quad.xy+a*quad.zw; t=tex.xy+a*tex.zw; sy=p.y/V.y;
  float s=mix(.925,1.04,clamp((p.y-tilt.x)/tilt.y,-.2,1.2)); p.x=V.x*.5+(p.x-V.x*.5)*s;
  float w=1./s; gl_Position=vec4((p.x/V.x*2.-1.)*w,(1.-p.y/V.y*2.)*w,0.,w); }`;
 const WORD_F = HEAD + `
-in vec2 t,q; in float sy; uniform sampler2D S; uniform vec2 px; uniform float run,light,T,z,vis,seed,lit,calm,lodk; out vec4 o;` + NOISE + `
+in vec2 t,q; in float sy; uniform sampler2D S; uniform vec2 px; uniform float mirror,run,light,T,z,vis,seed,lit,calm,lodk; out vec4 o;` + NOISE + `
 void main(){
  vec2 p=q*vec2(px.x/px.y,1.)*3.;
  vec2 w=vec2(noise(p*1.7+vec2(seed,T*.55))+.5*noise(p*4.1-T*.5+seed),noise(p*1.9-vec2(T*.5,seed))+.5*noise(p*4.3+T*.45))-.75;
@@ -98,16 +98,24 @@ const WORD_FRAG = WORD_F.replace('out vec4 o;', 'uniform vec2 ts; out vec4 o; ve
  float a=body*tear*mix(1.,.72,z);
  float halo=textureLod(S,u,lodk+4.).r, wide=textureLod(S,u+vec2(0.,-.006),lodk+5.).r;
  float glint=noise(p*vec2(5.,16.)+vec2(0.,T*1.1));
- vec3 top=mix(vec3(1.,.985,.95),vec3(1.,.87,.70),smoothstep(.35,.75,q.y));
- vec3 ink=mix(top,vec3(.20,.42,.46),smoothstep(0.,.75,z));
+ vec3 top=mix(vec3(1.,.985,.95),vec3(1.,.93,.83),smoothstep(.35,.75,q.y));
+ vec3 ink=mix(top,vec3(.40,.68,.72),smoothstep(0.,.75,z));
  float up=1.-smoothstep(0.,.45,z);
- vec3 glow=vec3(1.,.62,.30)*(wide*.34+halo*glint*.42)*up*(.55+lit);
+ vec3 glow=vec3(1.,.62,.30)*(wide*.16+halo*glint*.20)*up*(.35+lit);
  float shade=clamp(wide*.75+halo*.5,0.,.72)*up;
  float A=a+(1.-a)*shade;
  if(light>.999){ink=vec3(0);} vec4 letters=vec4(ink*a+glow*(1.-a),A)*edge;
  // Before the answer there are no letters here at all: only light, made from the place on the water, never from the word's shape.
  // A lamp's reflection: thin bars of light, laid down from left to right while the word is spoken.
  // A lost word starts the same way, then its bars snap into flecks and go out, leaving still, dark water.
+ if(mirror>0.){ // The foot of the headline breaks on the swell and is thrown back by it.
+  float base=.655, below=(q.y-base)*2.; float wob=(noise(vec2(p.x*1.2+seed*3.,q.y*46.-T*1.3))-.5);
+  vec2 m2=vec2(t.x+wob*(.05+max(0.,below)*.40)*texScale().x*.5,t.y-(q.y-base)*2.35*ts.y);
+  float back=below>0.?textureLod(S,m2,lodk+1.+below*3.).r:0.;
+  back*=smoothstep(.50,.03,below)*(.30+.70*smoothstep(.34,.62,noise(vec2(p.x*.9+seed,q.y*62.-T*1.6))));
+  float cut=smoothstep(-.10,.0,below)*smoothstep(.03,0.,below); float foot=textureLod(S,t+vec2(wob*.07,0.)*texScale()*smoothstep(-.12,0.,below),lodk).r;
+  letters=vec4(mix(ink,ink*vec3(1.,.93,.84),cut)*foot,foot)+vec4(vec3(1.,.80,.58)*back,back)*.62*(1.-foot);
+ }
  vec4 shape=vec4(0);
  if(light>.001){
  float X=(q.x-.5)*px.x/(px.y*.5), Y=(q.y-.5)*2.+z*.20, half_=max(.3,px.x/px.y-.52);
@@ -140,12 +148,12 @@ function program(g, vs, fs) {
   g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));
   const at = {}; return { p, u: n => at[n] ??= g.getUniformLocation(p, n) };
 }
-const FONT = '"Gloock"', PADX = .55, PADY = .5, LINE = 1.02;
+const FONT = '"Gloock"', PADX = .55, PADY = .5;
 const meter = document.createElement('canvas').getContext('2d');
 const ems = w => { meter.font = `200px ${FONT}, serif`; return meter.measureText(w).width / 200; };
 
 /** The largest lettering that fits the box, broken into lines that are close to even. */
-export function layout(widths, box, breaks = [], max = 190) {
+export function layout(widths, box, breaks = [], max = 190, LINE = 1.02) {
   const space = .25, parts = [[]]; widths.forEach((_, i) => { parts.at(-1).push(i); if (breaks[i] && i < widths.length - 1) parts.push([]); });
   const wrap = (part, size, W) => {
     const lines = [[]]; let x = 0;
@@ -175,11 +183,12 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
   const P1 = program(g1, HEAD + 'layout(location=0) in vec2 a;void main(){gl_Position=vec4(a*2.-1.,0.,1.);}', WATER), P2 = program(g2, WORD_V, WORD_FRAG);
   for (const g of [g1, g2]) { g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); }
   const tex = g2.createTexture();
-  let words = [], breaks = [], W = 1, H = 1, box = { x: 0, y: 0, w: 1, h: 1 }, calm = 1, calmTo = 1, dim = .3, quality = .8, slow = 0, light = 0, lightTo = 0, rings = [], horizon = .2, photo = 0, boat = .13, boatTo = .13, atlas = { w: 1, h: 1, px: 100 }, T = 40, last = 0, dirty = true;
+  let words = [], breaks = [], W = 1, H = 1, box = { x: 0, y: 0, w: 1, h: 1 }, calm = 1, calmTo = 1, dim = .3, quality = .8, sharp = 2, mirror = 0, slow = 0, light = 0, lightTo = 0, rings = [], horizon = 0, high = false, photo = 0, boat = .18, boatTo = .18, atlas = { w: 1, h: 1, px: 100 }, T = 40, last = 0, dirty = true;
 
+  const seaLine = () => high ? (W < 700 ? .40 : .425) : W < 700 ? .15 : .195;
   function resize() {
-    W = innerWidth; H = innerHeight; horizon = W < 700 ? .135 : .185;
-    const d = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight; if (still || !horizon) horizon = seaLine();
+    const d = Math.min(sharp, devicePixelRatio || 1);
     wordsEl.width = W * d; wordsEl.height = H * d; waterEl.width = W * quality; waterEl.height = H * quality; dirty = true;
   }
   function paint() {
@@ -195,31 +204,34 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
   }
   const ferry = document.getElementById('ferry');
   const img = new Image(); img.onload = () => { const t = g1.createTexture(); g1.bindTexture(g1.TEXTURE_2D, t); g1.texImage2D(g1.TEXTURE_2D, 0, g1.RGB8, g1.RGB, g1.UNSIGNED_BYTE, img); g1.generateMipmap(g1.TEXTURE_2D); g1.texParameteri(g1.TEXTURE_2D, g1.TEXTURE_MIN_FILTER, g1.LINEAR_MIPMAP_LINEAR); for (const w of [g1.TEXTURE_WRAP_S, g1.TEXTURE_WRAP_T]) g1.texParameteri(g1.TEXTURE_2D, w, g1.CLAMP_TO_EDGE); photo = 1; dirty = true; };
-  const place = snap => { if (!words.length) return; layout(words.map(w => w.em), box, breaks).forEach((p, i) => { words[i].to = p; if (snap || !words[i].now) words[i].now = { ...p }; }); dirty = true; };
+  const place = snap => { if (!words.length) return; layout(words.map(w => w.em), box, breaks, 190, mirror ? 1.28 : 1.02).forEach((p, i) => { words[i].to = p; if (snap || !words[i].now) words[i].now = { ...p }; }); dirty = true; };
   const squeeze = y => .925 + .115 * Math.max(-.2, Math.min(1.2, (y - box.y) / box.h));
 
   function frame(ms) {
     requestAnimationFrame(frame);
-    const dt = Math.min(.25, (ms - last) / 1000 || .016); slow = slow * .95 + (ms - last > 24 ? .05 : 0); last = ms;
-    if (slow > .6 && quality > .4 && !document.hidden) { quality -= .15; slow = 0; resize(); }
+    const dt = Math.min(.25, (ms - last) / 1000 || .016); slow = slow * .96 + (ms - last > 25 ? .04 : 0); last = ms;
+    // Under 40 frames a second: draw the water smaller, then the lettering, until it is smooth again.
+    if (slow > .5 && !document.hidden) { slow = 0; if (quality > .36) { quality *= .78; resize(); } else if (sharp > 1.5) { sharp = 1.5; resize(); } }
     if (still && !dirty) return;
     if (!still) { T += dt; calm += (calmTo - calm) * dt * 1.2; } else calm = calmTo;
     light += (lightTo - light) * (still ? 1 : 1 - Math.exp(-dt * 3));
     let busy = false; const e = 1 - Math.exp(-dt * 5);
     g1.viewport(0, 0, waterEl.width, waterEl.height); g1.useProgram(P1.p);
     g1.uniform2f(P1.u('R'), waterEl.width, waterEl.height); g1.uniform1f(P1.u('T'), T); g1.uniform1f(P1.u('hz'), horizon); g1.uniform1f(P1.u('calm'), calm); g1.uniform1f(P1.u('dim'), dim);
+    horizon += (seaLine() - horizon) * (still ? 1 : 1 - Math.exp(-dt * 2.4));
     boat += (boatTo - boat) * (still ? 1 : 1 - Math.exp(-dt * 1.6)); g1.uniform1f(P1.u('photo'), photo); g1.uniform1f(P1.u('boat'), boat); ferry.style.transform = `translate(${boat * W}px, ${horizon * H + 1}px) translate(-50%, -100%)`;
-    rings = rings.filter(r => (r.age += dt) < 3.2).slice(-8);
-    const rr = new Float32Array(32); rings.forEach((r, i) => rr.set([r.x / W, r.y / H, r.age, still ? 0 : r.k], i * 4)); g1.uniform4fv(P1.u('rings'), rr);
+    if (high && !still && (beat -= dt) < 0) { beat = 3.4; for (const k of [0, .55, 1.1]) rings.push({ x: boat * W, y: horizon * H + 4, age: -k, k: 2 }); }
+    rings = rings.filter(r => (r.age += dt) < 4.5).slice(-8);
+    const rr = new Float32Array(32); rings.forEach((r, i) => rr.set([r.x / W, r.y / H, Math.max(0, r.age), still || r.age < 0 ? 0 : r.k], i * 4)); g1.uniform4fv(P1.u('rings'), rr);
     g1.drawArrays(g1.TRIANGLE_STRIP, 0, 4);
 
     g2.viewport(0, 0, wordsEl.width, wordsEl.height); g2.clearColor(0, 0, 0, 0); g2.clear(g2.COLOR_BUFFER_BIT); g2.enable(g2.BLEND); g2.blendFunc(g2.ONE, g2.ONE_MINUS_SRC_ALPHA); g2.useProgram(P2.p);
-    g2.uniform2f(P2.u('V'), W, H); g2.uniform2f(P2.u('tilt'), box.y, box.h); g2.uniform1f(P2.u('T'), T); g2.uniform1f(P2.u('calm'), calm); g2.uniform1f(P2.u('light'), light);
+    g2.uniform2f(P2.u('V'), W, H); g2.uniform2f(P2.u('tilt'), mirror ? -1e6 : box.y, mirror ? 1.51e6 : box.h); g2.uniform1f(P2.u('T'), T); g2.uniform1f(P2.u('calm'), calm); g2.uniform1f(P2.u('light'), light); g2.uniform1f(P2.u('mirror'), mirror);
     words.forEach((w, i) => {
       const zt = w.fall > 0 ? w.zMid : w.zTo; if (w.fall > 0) w.fall -= dt;
       const ez = still ? 1 : 1 - Math.exp(-dt * (zt > w.z ? 1.9 : 5.5));
       w.z += (zt - w.z) * (lightTo && zt > w.z && !still ? 1 - Math.exp(-dt * 2.6) : ez); w.vis += (w.visTo - w.vis) * (still ? .35 : 1 - Math.exp(-dt * (w.visTo > w.vis ? 7 : 1.6))); w.lit *= Math.exp(-dt * 1.5);
-      for (const k of ['x', 'y', 'w', 'size']) w.now[k] += (w.to[k] - w.now[k]) * (still ? 1 : e);
+      for (const k of ['x', 'y', 'w', 'size']) w.now[k] += (w.to[k] - w.now[k]) * (still ? 1 : lightTo ? 1 - Math.exp(-dt * 9) : e);
       if (Math.abs(w.visTo - w.vis) > .004 || w.fall > 0) busy = true;
       if (w.vis < .004) return;
       const n = w.now, s = n.size, bob = still ? 0 : Math.sin(T * .9 + n.x * .006 + n.y * .01) * s * .012 * calm;
@@ -235,17 +247,20 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
   img.src = '/dusk.jpg';
   resize(); addEventListener('resize', () => { resize(); place(true); });
   requestAnimationFrame(frame);
-  const ring = (w, k) => { const n = w.to; rings.push({ x: W / 2 + (n.x + n.w / 2 - W / 2) * squeeze(n.y), y: n.y + n.size * .62, age: 0, k }); };
+  // Each word leaves the ferry and travels down to its own place in the sentence.
+  const come = w => { if (!still) w.now = { x: boat * W - w.to.w * .06, y: horizon * H - w.to.size * .05, w: w.to.w * .12, size: w.to.size * .12 }; };
+  // Rings spread over the water from the ferry, where the voice comes from.
+  const ring = k => rings.push({ x: boat * W, y: horizon * H + 4, age: 0, k }); let beat = 0;
   const info = g1.getExtension('WEBGL_debug_renderer_info'); waterEl.dataset.gpu = info ? g1.getParameter(info.UNMASKED_RENDERER_WEBGL) : '';
   return {
-    write(texts, split) { breaks = split ? texts.map(t => /[.?!]$/.test(t)) : []; words = texts.map(text => ({ text, em: ems(text), z: 1, zTo: 1, zMid: .5, vis: 0, visTo: 0, fall: 0, lit: 0, run: 1, dur: .3 })); if (words.length) paint(); place(true); },
-    room(b) { if (b.w > 0 && (b.x !== box.x || b.y !== box.y || b.w !== box.w || b.h !== box.h)) { box = b; place(false); } },
+    write(texts, split) { mirror = split ? 1 : 0; breaks = split ? texts.map(t => /[.?!]$/.test(t)) : []; words = texts.map(text => ({ text, em: ems(text), z: 1, zTo: 1, zMid: .5, vis: 0, visTo: 0, fall: 0, lit: 0, run: 1, dur: .3 })); if (words.length) paint(); place(true); },
+    room(b, snap) { if (b.w > 0 && (b.x !== box.x || b.y !== box.y || b.w !== box.w || b.h !== box.h)) { box = b; place(!!snap); } },
     /** 'up' stands on the water; 'gone' sinks past reading; 'under' lies just below, after the answer is known; 'off' is not spoken yet. */
     set(i, how, quiet, dur = 0) {
-      const w = words[i]; if (!w) return; dirty = true; if (dur) { w.run = 0; w.dur = dur; if (how === 'gone') { w.zTo = 1; w.visTo = 1; w.lit = .7; w.zMid = 0; w.z = 0; w.vis = .6; w.fall = Math.min(.45, dur); return; } if (how === 'up' && lightTo) { w.z = 0; w.vis = .6; } }
-      if (how === 'up') { w.zTo = 0; w.fall = 0; w.visTo = 1; w.lit = quiet ? .2 : 1.1; if (!quiet) ring(w, 1); }
-      if (how === 'gone') { if (!quiet) { w.fall = .42; w.zMid = .62; ring(w, .55); } w.zTo = 1; w.visTo = lightTo ? 1 : .5; }
-      if (how === 'under') { w.zTo = .66; w.fall = 0; w.visTo = .62; if (!quiet) ring(w, .5); }
+      const w = words[i]; if (!w) return; dirty = true; if (dur) { w.run = 0; w.dur = dur; if (how === 'gone') { w.zTo = 1; w.visTo = 1; come(w); w.lit = .7; w.zMid = 0; w.z = 0; w.vis = .6; w.fall = Math.min(.45, dur); return; } if (how === 'up' && lightTo) { come(w); w.z = 0; w.vis = .6; } }
+      if (how === 'up') { const back = w.zTo > 0 && !lightTo; w.zTo = 0; w.fall = 0; w.visTo = 1; w.lit = quiet ? .2 : back ? 5 : .6; if (!quiet && lightTo) ring(1); }
+      if (how === 'gone') { if (!quiet) { w.fall = .42; w.zMid = .62; } w.zTo = 1; w.visTo = lightTo ? 1 : .5; }
+      if (how === 'under') { w.zTo = .70; w.fall = 0; w.visTo = .56; }
       if (how === 'off') { w.zTo = 1; w.visTo = 0; w.fall = 0; }
     },
 /** The middle of a run of words, which must share a line. */
@@ -254,7 +269,9 @@ export function scene(waterEl, wordsEl, { still = false } = {}) {
     /** Light only, with no letters. `now` skips the change so that no letter is ever part-shown. */
     wordless(v, now) { lightTo = v ? 1 : 0; if (now) light = lightTo; dirty = true; },
     /** 0 to 1: how far the ferry has crossed. */
-    sail(v) { boatTo = W < 700 ? .17 + .66 * v : .12 + .76 * v; if (!still || !v || v > .99) dirty = true; },
+    sail(v) { boatTo = W < 700 ? .20 + .60 * v : .18 + .64 * v; if (!still || !v || v > .99) dirty = true; },
+    /** Look out at the horizon, or down at the water. */
+    lookUp(v) { high = v; dirty = true; },
     calm(v) { calmTo = v; dirty = true; }, dim(v) { dim = v; dirty = true; },
   };
 }
