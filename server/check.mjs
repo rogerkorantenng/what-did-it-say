@@ -2,8 +2,8 @@
 // whether the page may show it.
 import { contains, normalise, numbersIn, tokens } from './words.mjs';
 
-// Ordinary words a sign may start with even if the speaker did not say them.
-// Anything else with a capital letter counts as a name and must have been said.
+// Ordinary words a sign may use even if the speaker did not say them.
+// Any other word with a capital letter counts as a name and must have been said.
 const SIGN_WORDS = new Set(`a after all an and any arrives arrive arrival at be before board boarding boards bring by call cancelled
 change changed check closed closes collect come delayed departs departure depart do dont enter exit expect find follow for from get go here if in
 is it keep last leave leaves leaving main move moved new next no not note now of on only open opens or please press return see stay stop take
@@ -24,9 +24,9 @@ export function unsupported(text, transcript) {
   const out = numbersIn(text).filter((n) => !contains(transcript, n));
   const day = halfOfDay(transcript), known = said(transcript);
   for (const h of ['am', 'pm']) if (tokens(text).includes(h) && !day.has(h)) out.push(h);
-  for (const w of String(text).match(/[A-Z][A-Za-z'’]*/g) ?? []) {
+  for (const w of String(text).match(/\p{Lu}[\p{L}'’]*/gu) ?? []) {
     const [t] = tokens(w);
-    if (!t || /^\d/.test(t) || t === 'am' || t === 'pm') continue;
+    if (!t || isFinite(t) || t === 'am' || t === 'pm') continue;
     if (!SIGN_WORDS.has(t) && !known.has(t) && !known.has(stem(t))) out.push(w);
   }
   return [...new Set(out)];

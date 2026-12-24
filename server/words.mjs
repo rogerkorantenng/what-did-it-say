@@ -4,8 +4,8 @@
 const UNITS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = { twenty: 20, thirty: 30, forty: 40, fourty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const ORDINALS = 'zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth'.split(' ');
-const unit = (w) => { const i = UNITS.indexOf(w); return i >= 0 ? i : ORDINALS.indexOf(w); };
 const TENTH = { twentieth: 20, thirtieth: 30, fortieth: 40, fiftieth: 50 };
+const unit = (w) => { const i = UNITS.indexOf(w); return i >= 0 ? i : ORDINALS.indexOf(w); };
 
 export const isNumber = (t) => /^\d+$/.test(t);
 
@@ -15,7 +15,6 @@ const split = (text) => String(text).toLowerCase()
   .replace(/['’]/g, '')
   .replace(/(\d),(?=\d{3}\b)/g, '$1')
   .replace(/(\d)(st|nd|rd|th)\b/g, '$1')
-  .replace(/(\d)(?=[a-z])|([a-z])(?=\d)/g, '$1$2 ')
   .match(/[a-z]+|\d+/g) ?? [];
 
 /** Lower-case tokens with number words turned into digits. */
@@ -44,26 +43,27 @@ export function tokens(text) {
 /** Key used to look up saved replies. */
 export const normalise = (text) => tokens(text).join(' ');
 
-const AFTER_TIME_WORD = new Set(['at', 'until', 'till', 'by', 'after', 'before', 'since', 'between', 'from']);
+const BEFORE_A_TIME = new Set(['at', 'until', 'till', 'by', 'after', 'before', 'since', 'between', 'from']);
 
-/** The transcript plus other correct ways to write the same facts. */
+/** The transcript, plus other correct ways to write the same facts. */
 function readings(text) {
   const base = tokens(text), clock = [], hour = [], joined = [];
   for (let i = 0; i < base.length; i++) {
     const [a, b, c] = [base[i], base[i + 1], base[i + 2]];
-    if ((b === 'past' || b === 'to') && isNumber(c ?? '') && (a === 'half' || a === 'quarter' || (isNumber(a) && +a < 60))) {
+    if ((b === 'past' || b === 'to') && isNumber(c ?? '') && (a === 'half' || a === 'quarter' || (isNumber(a) && +a > 0 && +a < 60))) {
       const m = a === 'half' ? 30 : a === 'quarter' ? 15 : +a, h = +c;
       if (h >= 1 && h <= 12 && !(a === 'half' && b === 'to')) {
-        clock.push(...(b === 'past' ? [`${h}`, `${m}`] : [`${h === 1 ? 12 : h - 1}`, `${60 - m}`])); i += 2; continue;
+        clock.push(...(b === 'past' ? [`${h}`, `${m}`] : [`${h === 1 ? 12 : h - 1}`, `${60 - m}`]));
+        i += 2; continue;
       }
     }
-    if (a === 'noon' || a === 'midday') clock.push('12', '0'); else if (a === 'midnight') clock.push('12', '0'); else clock.push(a);
+    if (a === 'noon' || a === 'midday' || a === 'midnight') clock.push('12', '0'); else clock.push(a);
   }
   for (let i = 0; i < base.length; i++) {
     hour.push(base[i]);
     const next = base[i + 1] ?? '';
     if (isNumber(base[i]) && +base[i] <= 24 && !isNumber(next) && next !== 'past' && next !== 'to' &&
-      (AFTER_TIME_WORD.has(base[i - 1]) || ['oclock', 'am', 'pm', 'o'].includes(next))) hour.push('0');
+      (BEFORE_A_TIME.has(base[i - 1]) || ['oclock', 'am', 'pm', 'o'].includes(next))) hour.push('0');
   }
   // digits read one at a time: "one six four" is 164
   for (let i = 0; i < base.length; i++) {
@@ -90,8 +90,9 @@ export function contains(text, phrase) {
 
 /** Every number or clock time written in a text, as phrases to look up. */
 export function numbersIn(text) {
-  const N = `(?:${[...UNITS, ...ORDINALS.filter((w) => w !== 'second'), ...Object.keys(TENS), ...Object.keys(TENTH)].join('|')})`;
-  const run = `${N}(?:[ -](?:hundred(?: and)?|oh|${N}))*`;
+  // "second" is left out: it is also a unit of time
+  const word = `(?:${[...UNITS, ...ORDINALS.filter((w) => w !== 'second'), ...Object.keys(TENS), ...Object.keys(TENTH)].sort((a, b) => b.length - a.length).join('|')})`;
+  const run = `${word}(?:[ -](?:hundred(?: and)?|oh|${word})\\b)*`;
   const re = new RegExp(`\\b(?:half|quarter|\\d{1,2}|${run}) (?:past|to) (?:\\d{1,2}|${run})\\b|\\b\\d{1,2}[:.]\\d{2}(?!\\d)|\\d+|\\b${run}\\b`, 'gi');
   return String(text).match(re) ?? [];
 }

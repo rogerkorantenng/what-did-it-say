@@ -1,0 +1,40 @@
+// Browser client for POST /api/question.
+//
+// getQuestion(result, {signal}) never throws, except AbortError when `signal` fires. It gives
+//   {question, choices, answer, ifMissed, sign, source: 'live' | 'saved'}   or
+//   {question: null, reason, message}
+// reason: nothing-to-act-on | live-off | too-long | too-many | unavailable
+// The page works without a question: show `message` and go on to the reveal.
+// All of these are plain text. Put them on the page with textContent.
+
+const MAX_CHARS = 600;
+const none = (reason, message) => ({ question: null, choices: [], answer: null, ifMissed: null, sign: null, source: null, reason, message });
+
+/** The Result from analyse(), cut down to what the route needs. */
+export const requestFor = (result) => ({
+  transcript: result.transcript,
+  words: result.words.map((w) => ({ word: w.word, lost: w.before.lost, heardAs: w.before.heardAs ?? null })),
+});
+
+export async function getQuestion(result, { signal, timeoutMs = 30_000 } = {}) {
+  signal?.throwIfAborted();
+  const text = result.transcript?.trim() ?? '';
+  if (!text) return none('nothing-to-act-on', 'No words were found, so there is no question.');
+  if (text.length > MAX_CHARS) return none('too-long', 'This announcement is too long for a question.');
+  const limit = AbortSignal.timeout(timeoutMs);
+  try {
+    const res = await fetch('/api/question', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(requestFor(result)),
+      signal: signal ? AbortSignal.any([signal, limit]) : limit,
+    });
+    const body = await res.json();
+    if (res.ok) return body;
+    const reason = { 'too-long': 'too-long', 'too-many': 'too-many' }[body.error] ?? 'unavailable';
+    return none(reason, body.message ?? 'The question could not be written.');
+  } catch {
+    if (signal?.aborted) throw signal.reason;
+    return none('unavailable', limit.aborted ? 'The question took too long to write.' : 'The question writer could not be reached.');
+  }
+}
