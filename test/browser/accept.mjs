@@ -3,7 +3,7 @@
 import { BASE, CLIPS, SHOTS, launch } from './lib.mjs';
 import { loudness } from '../../src/engine/lift.js';
 
-const only = process.argv.slice(2), b = await launch(['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']);
+const only = process.argv.slice(2), b = await launch(['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=gl-egl', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']);
 let bad = 0, good = 0;
 const ok = (name, pass, got = '') => { pass ? good++ : bad++; console.log(pass ? 'pass ' : 'FAIL ', name, pass ? '' : '-> ' + (typeof got === 'string' ? got : JSON.stringify(got)).slice(0, 400)); };
 const wait = (p, ms) => p.waitForTimeout(ms), get = async f => (await fetch(new URL(f, BASE))).json();
@@ -41,12 +41,24 @@ const layout = async (p, name) => {
   ok(`${name}: no sideways scroll`, r.over <= 0, r.over); ok(`${name}: nothing cut off at the sides`, !r.cut.length, r.cut); ok(`${name}: every control at least 44 px high`, !r.small.length, r.small);
 };
 const parts = {
+  async sync() {
+    const p = await page(); await p.evaluate(() => {
+      window.__w = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (t, ...r) { window.__t0 = t; window.__c = this.context; return go.call(this, t, ...r); };
+      let last; const el = document.querySelector('#play'), loop = () => { if (window.__c && el.dataset.word !== last) { last = el.dataset.word; window.__w.push([+last, window.__c.currentTime - window.__t0]); } requestAnimationFrame(loop); }; loop();
+    });
+    for (const [k, sel] of [['Listen', '#play'], ['young hearing', '#ear-normal']]) {
+      await p.evaluate(() => { window.__w = []; delete document.querySelector('#play').dataset.word; }); await p.click(sel); await wait(p, first.seconds * 1000 + 2500);
+      const w = (await p.evaluate(() => window.__w)).filter(x => Number.isFinite(x[0])), late = w.map(([i, t]) => Math.round(1000 * (t - first.words[i].start)));
+      ok(`${k}: strokes and sound within 0.15 s of each other`, w.length >= words - 3 && late.every(x => Math.abs(x) <= 150), late); console.log('       milliseconds after the word starts:', late.join(' ')); if (k === 'Listen') { await p.click('#give-up'); await wait(p, 10500); }
+    }
+    await p.context().close();
+  },
   async listen() {
-    const p = await page(); await layout(p, 'open'); await heard(p); await p.click('#play');
-    await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); const a = await heard(p); ok('Listen plays the whole announcement', a && Math.abs(a.seconds - first.seconds) < .6, a); ok('nothing on the page gives the answer away first', !(await p.evaluate(() => document.querySelector('main').innerText)).includes('words lost'));
+    const p = await page(); await layout(p, 'open'); await heard(p); await p.click('#play'); const told = []; for (let i = 0; i < 8; i++) { await wait(p, 600); const t = await p.evaluate(() => document.body.dataset.view === 'play' ? document.body.innerText + ' ' + [...document.querySelectorAll('#sentence,#line,#live,[aria-label]')].map(e => (e.hidden ? '' : e.textContent + ' ' + (e.getAttribute('aria-label') || ''))).join(' ') : ''); const m = t.match(/belongings|unattended|personal|ferry\./i); if (m && !/making an announcement/.test(t.slice(m.index - 20, m.index + 40))) told.push(m[0]); if (i === 4) await p.screenshot({ path: SHOTS + 'accept-playing.png' }); }
+    await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); const a = await heard(p); ok('Listen plays the whole announcement', a && Math.abs(a.seconds - first.seconds) < .6, a); ok('the page says nothing of the wording while it plays', !told.length, told); ok('nothing on the page gives the answer away first', !(await p.evaluate(() => document.querySelector('main').innerText)).includes('words lost'));
     await layout(p, 'question'); ok('focus is on the question', await focus(p) === 'act-h', await focus(p));
     const q = await p.evaluate(async r => (await fetch('/api/question', { method: 'POST', headers: { 'content-type': 'application/json' }, body: r })).json(), p.asked[0]?.body ?? '{}');
-    ok('three choices', await p.locator('#choices button').count() === q.choices?.length, q); await p.locator('#choices button', { hasText: q.answer }).click(); await wait(p, 600);
+    ok('three choices', await p.locator('#choices button:not(#give-up)').count() === q.choices?.length, q); await p.locator('#choices button', { hasText: q.answer }).click(); await wait(p, 600);
     ok('right answer is called right', /yes/i.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h')); ok('focus moves to the result', await focus(p) !== 'LOST');
     ok('hearing-loss count matches the file', (await txt(p, '#loss-count')).includes(`${lost('before')} of ${words}`), await txt(p, '#loss-count')); ok('young count matches the file', (await txt(p, '#young-count')).includes(`${lost('normal')} of ${words}`), await txt(p, '#young-count'));
     await wait(p, 11000); await layout(p, 'compare'); await heard(p); const L = {};
@@ -60,7 +72,7 @@ const parts = {
     await p.click('#restart'); await wait(p, 1500); ok('start again goes back to the opening', await p.isVisible('#play')); ok('no errors', !p.errors.length, p.errors); await p.context().close();
   },
   async answers() {
-    for (const which of ['wrong', 'could not tell']) { const p = await page(); await toQuestion(p); if (which === 'wrong') { const n = await p.locator('#choices button').count(); for (let i = 0; i < n; i++) { const c = p.locator('#choices button').nth(i); if (!/unattended/.test(await c.textContent())) { await c.click(); break; } } } else await p.click('#give-up'); await wait(p, 700); const h = await txt(p, '#reveal-h'); ok(`${which}: shows the answer, not "yes"`, /unattended/i.test(h) && !/^yes/i.test(h), h); ok(`${which}: no sound for someone who reads`, !(await heard(p))); ok(`${which}: no errors`, !p.errors.length, p.errors); await p.context().close(); }
+    for (const which of ['wrong', 'could not tell']) { const p = await page(); await toQuestion(p); if (which === 'wrong') { const n = await p.locator('#choices button:not(#give-up)').count(); for (let i = 0; i < n; i++) { const c = p.locator('#choices button').nth(i); if (!/unattended/.test(await c.textContent())) { await c.click(); break; } } } else await p.click('#give-up'); await wait(p, 700); const h = await txt(p, '#reveal-h'); ok(`${which}: shows the answer, not "yes"`, /unattended/i.test(h) && !/^yes/i.test(h), h); ok(`${which}: no sound for someone who reads`, !(await heard(p))); ok(`${which}: no errors`, !p.errors.length, p.errors); await p.context().close(); }
     const p = await page(); await p.dblclick('#play'); await wait(p, 1500); ok('pressing Listen twice quickly leaves the page usable', await p.isVisible('#play') && !p.errors.length, p.errors); await p.context().close();
   },
   async second() {

@@ -53,7 +53,7 @@ async function speak(which) {
   if (mine !== S || me !== press) return false;
   // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
   const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
-  const step = i => { sea.set(i, words[i][which].lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
+  const step = i => { $('play').dataset.word = i; sea.set(i, words[i][which].lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
   $('ear-' + which).classList.add('on');
   const done = await play(b, { key: which, tick: (t, d) => {
     while (next < words.length && t >= words[next].start - .06) step(next++);
