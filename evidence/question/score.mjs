@@ -23,6 +23,6 @@ for (const c of load(cases)) {
   n.all++; n.first += !p.length; n.key += key; n.one += !rivals.length; n.lost += lost; n.auto += !p.length && key && !rivals.length;
   console.log(`\n${c.id} ${p.length ? `FAIL ${p.map((x) => `${x.code}(${x.detail})`).join(' ')}` : 'checks ok'}${c.keys && !key ? ' NOT-A-KEY-ITEM' : ''}${rivals.length ? ` SAID-TOO: ${rivals}` : ''}${lost ? '' : ' (not a lost word)'}`);
   console.log(`  ${c.transcript.slice(0, 200)}  lost: ${c.words.filter((w) => w.lost).map((w) => `${w.word}>${w.heardAs ?? '-'}`).join(', ')}`);
-  console.log(`  ask=${r.ask} about=${r.about}\n  Q ${r.question}\n  ${r.choices.map((x) => (x === r.answer ? `[${x}]` : x)).join(' | ')}\n  if missed: ${r.ifMissed}\n  sign: ${r.sign}`);
+  console.log(`  ask=${r.ask} about=${r.about}\n  Q ${r.question}\n  ${r.choices.map((x) => (x === r.answer ? `[${x}]` : x)).join(' | ')}\n  sign: ${r.sign}`);
 }
 console.log('\n', n);

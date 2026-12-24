@@ -15,7 +15,7 @@ import { getQuestion } from '../src/question.js';
 // The replies in this file are made-up test data for the code. Real ones are in server/saved.json.
 const T = 'The ten forty two train now at platform fifteen is for Leeds.';
 const W = [{ word: 'fifteen', lost: true, heardAs: 'fifty' }];
-const GOOD = { ask: true, about: 'fifteen', question: 'Which platform do you go to?', choices: ['5', '15', '50'], answer: '15', ifMissed: 'You would wait at platform 50 and miss the train.', sign: 'Leeds 10:42, Platform 15' };
+const GOOD = { ask: true, about: 'fifteen', question: 'Which platform do you go to?', choices: ['5', '15', '50'], answer: '15', sign: 'Leeds 10:42, Platform 15' };
 const codes = (r, t = T, w = W) => check(r, t, w).map((p) => p.code);
 
 test('numbers and times match however they are written', () => {
@@ -42,8 +42,8 @@ test('a sound reply passes; each kind of fault is caught', () => {
   for (const sign of ['York, Platform 15', 'Leeds 10:43, Platform 15', 'Leeds 10:42 pm, Platform 15', 'LEEDS TO HULL PLATFORM 15', 'Platform 15 in twenty minutes'])
     assert.ok(codes({ ...GOOD, sign }).includes('sign-not-said'), sign);
   assert.ok(codes({ ...GOOD, sign: 'Leeds 10:42' }).includes('sign-lacks-answer'));
-  assert.ok(codes({ ...GOOD, ifMissed: 'You would wait 37 minutes.' }).includes('ifMissed-new-number'));
-  assert.ok(codes({ ...GOOD, ifMissed: '' }).includes('missing'));
+  assert.ok(codes({ ...GOOD, question: 'Which platform is the 37 bus at?' }).includes('question-new-number'));
+  assert.ok(codes({ ...GOOD, sign: '' }).includes('missing'));
   assert.ok(codes({ ...GOOD, choices: ['15', 5] }).includes('choices-shape'));
   for (const r of [null, 'x', {}, [], { ask: 'yes' }]) assert.deepEqual(codes(r), ['shape']);
   assert.deepEqual(unsupported('LEEDS 10:42 PLATFORM 15', T), []);
@@ -145,7 +145,7 @@ test('live: the request is the documented shape and the reply comes back', async
   const { calls, client } = await standIn([{ reply: GOOD }]);
   const r = await post(await app({ client, env: LIVE }), { transcript: T, words: W });
   assert.equal(r.status, 200);
-  assert.deepEqual(r.body, { question: GOOD.question, choices: GOOD.choices, answer: '15', ifMissed: GOOD.ifMissed, sign: GOOD.sign, source: 'live' });
+  assert.deepEqual(r.body, { question: GOOD.question, choices: GOOD.choices, answer: '15', sign: GOOD.sign, source: 'live' });
   const [q] = calls;
   assert.equal(q.model, 'claude-haiku-5-5');
   assert.equal(q.output_config.format.type, 'json_schema');
@@ -183,7 +183,7 @@ test('live: when the model fails, a saved reply is used if there is one', async 
 });
 
 test('live: nothing to act on, and too many requests', async () => {
-  const { client } = await standIn([{ reply: { ask: false, about: '', question: '', choices: [], answer: '', ifMissed: '', sign: '' } }]);
+  const { client } = await standIn([{ reply: { ask: false, about: '', question: '', choices: [], answer: '', sign: '' } }]);
   const base = await app({ client, env: LIVE, limit: limiter({ each: 1 }) });
   const r = await post(base, { transcript: 'Good morning.' });
   assert.deepEqual([r.status, r.body.question, r.body.reason], [200, null, 'nothing-to-act-on']);

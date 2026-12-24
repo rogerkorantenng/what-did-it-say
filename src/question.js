@@ -1,14 +1,14 @@
 // Browser client for POST /api/question.
 //
 // getQuestion(result, {signal}) never throws, except AbortError when `signal` fires. It gives
-//   {question, choices, answer, ifMissed, sign, source: 'live' | 'saved'}   or
+//   {question, choices, answer, sign, source: 'live' | 'saved'}   or
 //   {question: null, reason, message}
 // reason: nothing-to-act-on | live-off | too-long | too-many | unavailable
 // The page works without a question: show `message` and go on to the reveal.
 // All of these are plain text. Put them on the page with textContent.
 
 const MAX_CHARS = 600;
-const none = (reason, message) => ({ question: null, choices: [], answer: null, ifMissed: null, sign: null, source: null, reason, message });
+const none = (reason, message) => ({ question: null, choices: [], answer: null, sign: null, source: null, reason, message });
 
 /** The Result from analyse(), cut down to what the route needs. */
 export const requestFor = (result) => ({

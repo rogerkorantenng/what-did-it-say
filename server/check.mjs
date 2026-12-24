@@ -87,10 +87,9 @@ export function spoken(transcript, phrase) {
 }
 
 export const SIGN_MAX_WORDS = 18; // the prompt asks for about 12
-const IF_MISSED_MAX_WORDS = 18; // the prompt asks for under 15
 export const countWords = (s) => s.trim().split(/\s+/).length;
 
-const LIMITS = { question: 140, answer: 60, ifMissed: 220, sign: 140 };
+const LIMITS = { question: 140, answer: 60, sign: 140 };
 
 /** Returns a list of {code, detail}. Empty means the reply may be shown. */
 export function check(reply, transcript, words = []) {
@@ -105,13 +104,12 @@ export function check(reply, transcript, words = []) {
   if (!Array.isArray(reply.choices) || reply.choices.some((c) => typeof c !== 'string' || !c.trim() || c.length > LIMITS.answer)) p.push(bad('choices-shape'));
   if (p.length) return p;
 
-  const { question, choices, answer, ifMissed, sign } = reply;
+  const { question, choices, answer, sign } = reply;
   if (choices.length < 2 || choices.length > 4) p.push(bad('choices-count', String(choices.length)));
   if (new Set(choices.map(normalise)).size !== choices.length) p.push(bad('choices-repeat'));
   if (!choices.includes(answer)) p.push(bad('answer-not-a-choice', answer));
   if (!contains(transcript, answer)) p.push(bad('answer-not-said', answer));
   if (answerCameThrough(reply, transcript, words)) p.push(bad('answer-came-through', answer));
-  if (countWords(ifMissed) > IF_MISSED_MAX_WORDS) p.push(bad('ifMissed-too-long', String(countWords(ifMissed))));
   if (contains(question, answer)) p.push(bad('question-gives-answer', answer));
   for (const f of unsupported(sign, transcript)) p.push(bad('sign-not-said', f));
   for (const n of lostNegatives(sign, transcript)) p.push(bad('sign-lost-negative', n));
@@ -119,9 +117,8 @@ export function check(reply, transcript, words = []) {
   for (const n of lostNumbers(sign, transcript, words)) p.push(bad('sign-lost-number', n));
   if (countWords(sign) > SIGN_MAX_WORDS) p.push(bad('sign-too-long', String(countWords(sign))));
   if (!contains(sign, answer)) p.push(bad('sign-lacks-answer', answer));
-  // The question and the consequence may only use numbers that were said, heard or offered.
+  // The question may only use numbers that were said, heard or offered.
   const known = [transcript, ...choices, ...words.map((w) => w.heardAs ?? '')];
-  for (const [k, v] of Object.entries({ question, ifMissed }))
-    for (const n of numbersIn(v)) if (!/^(one|first)$/i.test(n) && !known.some((t) => contains(t, n))) p.push(bad(`${k}-new-number`, n));
+  for (const n of numbersIn(question)) if (!/^(one|first)$/i.test(n) && !known.some((t) => contains(t, n))) p.push(bad('question-new-number', n));
   return p;
 }

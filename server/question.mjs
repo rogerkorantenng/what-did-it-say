@@ -32,7 +32,7 @@ const NOTES = {
   'nothing-to-act-on': 'There is nothing to act on in this one, so there is no question.',
   'live-off': 'Live question writing is off here, and there is no saved question for this announcement.',
 };
-const none = (reason, source = null) => ({ question: null, choices: [], answer: null, ifMissed: null, sign: null, source, reason, message: NOTES[reason] });
+const none = (reason, source = null) => ({ question: null, choices: [], answer: null, sign: null, source, reason, message: NOTES[reason] });
 // The model tends to list the right answer first. Numbers go in order; anything else in an
 // order that depends only on the words, so the same question always looks the same.
 const scramble = (s) => createHash('sha256').update(s).digest('hex');
@@ -42,7 +42,7 @@ export const inOrder = (choices) => {
   return [...choices].sort((a, b) => (by(a) < by(b) ? -1 : 1));
 };
 const shape = (r, source) => r.ask
-  ? { question: r.question, choices: inOrder(r.choices), answer: r.answer, ifMissed: r.ifMissed, sign: r.sign, source }
+  ? { question: r.question, choices: inOrder(r.choices), answer: r.answer, sign: r.sign, source }
   : none('nothing-to-act-on', source);
 
 const lostSet = (words) => new Set(words.filter((w) => w.lost).map((w) => normalise(w.word)));

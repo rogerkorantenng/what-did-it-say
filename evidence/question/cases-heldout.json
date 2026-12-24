@@ -1,0 +1,2441 @@
+[
+ {
+  "id": "grandcentral-track15",
+  "transcript": "5:14 train to Stamford, Harrison first stop. Train will depart from track 15 on the upper level.",
+  "actOn": "track 15, upper level (sounds like 50)",
+  "keys": [
+   "5:14",
+   "stamford",
+   "harrison",
+   "track",
+   "15",
+   "upper",
+   "level"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "5:14",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Stamford,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Harrison",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "first",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "stop.",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Train",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "depart",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "track",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "15",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "upper",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "level.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "starflyte-gangway",
+  "transcript": "Take a quick look around to ensure you have all of your belongings, and take care when using the gangways as they can move unexpectedly.",
+  "actOn": "the gangway can move",
+  "keys": [
+   "belongings",
+   "care",
+   "gangways",
+   "move"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "Take",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "a",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "quick",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "look",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "around",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "ensure",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "have",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "all",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "belongings,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "take",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "care",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "when",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "using",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "gangways",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "as",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "they",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "can",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "move",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "unexpectedly.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "ferry-docking",
+  "transcript": "During docking, stay off the stairs, ramps and landings until the ferry has come to a complete stop at the terminal.",
+  "actOn": "keep off the stairs until the ferry stops",
+  "keys": [
+   "docking",
+   "off",
+   "stairs",
+   "ramps",
+   "landings",
+   "stop"
+  ],
+  "heard": "During the docking, spin off the stairs, ramps, and landing until the barrier starts to flip stop at the terminal.",
+  "words": [
+   {
+    "word": "During",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "docking,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "stay",
+    "lost": true,
+    "heardAs": "spin"
+   },
+   {
+    "word": "off",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "stairs,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ramps",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "landings",
+    "lost": true,
+    "heardAs": "landing"
+   },
+   {
+    "word": "until",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ferry",
+    "lost": true,
+    "heardAs": "barrier"
+   },
+   {
+    "word": "has",
+    "lost": true,
+    "heardAs": "starts"
+   },
+   {
+    "word": "come",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "a",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "complete",
+    "lost": true,
+    "heardAs": "flip"
+   },
+   {
+    "word": "stop",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "terminal.",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "ferry-emergency",
+  "transcript": "In case of an emergency, listen for announcements and instructions from the crew.",
+  "actOn": "listen to the crew",
+  "keys": [
+   "emergency",
+   "listen",
+   "announcements",
+   "instructions",
+   "crew"
+  ],
+  "heard": "It's the case of emergency with support and output and instructions with the group.",
+  "words": [
+   {
+    "word": "In",
+    "lost": true,
+    "heardAs": "It's the"
+   },
+   {
+    "word": "case",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "an",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "emergency,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "listen",
+    "lost": true,
+    "heardAs": "with"
+   },
+   {
+    "word": "for",
+    "lost": true,
+    "heardAs": "support and"
+   },
+   {
+    "word": "announcements",
+    "lost": true,
+    "heardAs": "output"
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "instructions",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": true,
+    "heardAs": "with"
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "crew.",
+    "lost": true,
+    "heardAs": "group"
+   }
+  ]
+ },
+ {
+  "id": "ferry-crew",
+  "transcript": "For assistance, see uniformed crew members located on each deck.",
+  "actOn": "who to ask and where",
+  "keys": [
+   "assistance",
+   "crew",
+   "each",
+   "deck"
+  ],
+  "heard": "Four systems, take it aboard the crew, members, let's take it on each deck.",
+  "words": [
+   {
+    "word": "For",
+    "lost": true,
+    "heardAs": "Four"
+   },
+   {
+    "word": "assistance,",
+    "lost": true,
+    "heardAs": "systems"
+   },
+   {
+    "word": "see",
+    "lost": true,
+    "heardAs": "take it"
+   },
+   {
+    "word": "uniformed",
+    "lost": true,
+    "heardAs": "aboard the"
+   },
+   {
+    "word": "crew",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "members",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "located",
+    "lost": true,
+    "heardAs": "let's take it"
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "each",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "deck.",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "evacuate-emergency",
+  "transcript": "Ladies and gentlemen, your attention please. There is an emergency situation in the building.",
+  "actOn": "there is an emergency in this building",
+  "keys": [
+   "emergency",
+   "building"
+  ],
+  "heard": "Ladies and gentlemen, no attention to you. There is an emergency situation in the building.",
+  "words": [
+   {
+    "word": "Ladies",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "gentlemen,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": true,
+    "heardAs": "no"
+   },
+   {
+    "word": "attention",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "please.",
+    "lost": true,
+    "heardAs": "to you"
+   },
+   {
+    "word": "There",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "an",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "emergency",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "situation",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "building.",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "emergency-over",
+  "transcript": "Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.",
+  "actOn": "the emergency is over",
+  "keys": [
+   "emergency",
+   "building",
+   "under",
+   "control"
+  ],
+  "heard": "Ladies and gentlemen, no attention to the emergency situation in the building is now under control.",
+  "words": [
+   {
+    "word": "Ladies",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "gentlemen,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": true,
+    "heardAs": "no"
+   },
+   {
+    "word": "attention",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "please.",
+    "lost": true,
+    "heardAs": "to"
+   },
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "emergency",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "situation",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "building",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "now",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "under",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "control.",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "grandcentral-track20",
+  "transcript": "5:22 train to New Haven, Stamford first stop. The train will depart from track 20 on the upper level.",
+  "actOn": "track 20, upper level",
+  "keys": [
+   "5:22",
+   "haven",
+   "stamford",
+   "track",
+   "20",
+   "upper",
+   "level"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "5:22",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "New",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Haven,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Stamford",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "first",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "stop.",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "The",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "depart",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "track",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "20",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "upper",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "level.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "grandcentral-bicycles",
+  "transcript": "Attention customers. With the return of peak fares, we would like to remind you that bicycles are not permitted on peak trains.",
+  "actOn": "no bicycles on peak trains",
+  "keys": [
+   "bicycles",
+   "not",
+   "peak",
+   "trains"
+  ],
+  "heard": "Attention, Captain. I'm trying to keep the bears in place. My face is not falling on me, train.",
+  "words": [
+   {
+    "word": "Attention",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "customers.",
+    "lost": true,
+    "heardAs": "Captain"
+   },
+   {
+    "word": "With",
+    "lost": true,
+    "heardAs": "I'm"
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": "trying"
+   },
+   {
+    "word": "return",
+    "lost": true,
+    "heardAs": "to"
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "peak",
+    "lost": true,
+    "heardAs": "keep"
+   },
+   {
+    "word": "fares,",
+    "lost": true,
+    "heardAs": "the"
+   },
+   {
+    "word": "we",
+    "lost": true,
+    "heardAs": "bears"
+   },
+   {
+    "word": "would",
+    "lost": true,
+    "heardAs": "in"
+   },
+   {
+    "word": "like",
+    "lost": true,
+    "heardAs": "place"
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "remind",
+    "lost": true,
+    "heardAs": "My"
+   },
+   {
+    "word": "you",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "that",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "bicycles",
+    "lost": true,
+    "heardAs": "face"
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": "is"
+   },
+   {
+    "word": "not",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "permitted",
+    "lost": true,
+    "heardAs": "falling"
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "peak",
+    "lost": true,
+    "heardAs": "me"
+   },
+   {
+    "word": "trains.",
+    "lost": true,
+    "heardAs": "train"
+   }
+  ]
+ },
+ {
+  "id": "ferry2-stairways",
+  "transcript": "Stay off all stairways and landings while the ferry is approaching the terminal and docking.",
+  "actOn": "keep off the stairs",
+  "keys": [
+   "off",
+   "stairways",
+   "landings",
+   "docking"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "Stay",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "off",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "all",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "stairways",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "landings",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "while",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "ferry",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "approaching",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "terminal",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "docking.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "ferry2-help",
+  "transcript": "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.",
+  "actOn": "ask the crew",
+  "keys": [
+   "assistance",
+   "contact",
+   "crew"
+  ],
+  "heard": "The jewelry aid of assistance please contact one of the full members that will save the wall of threes and operate.",
+  "words": [
+   {
+    "word": "If",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": "The"
+   },
+   {
+    "word": "in",
+    "lost": true,
+    "heardAs": "jewelry"
+   },
+   {
+    "word": "need",
+    "lost": true,
+    "heardAs": "aid"
+   },
+   {
+    "word": "of",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "assistance,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "contact",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "one",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "crew",
+    "lost": true,
+    "heardAs": "full"
+   },
+   {
+    "word": "members",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "that",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "station",
+    "lost": true,
+    "heardAs": "will"
+   },
+   {
+    "word": "while",
+    "lost": true,
+    "heardAs": "save"
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ferry",
+    "lost": true,
+    "heardAs": "wall of"
+   },
+   {
+    "word": "is",
+    "lost": true,
+    "heardAs": "threes"
+   },
+   {
+    "word": "in",
+    "lost": true,
+    "heardAs": "and"
+   },
+   {
+    "word": "operation.",
+    "lost": true,
+    "heardAs": "operate"
+   }
+  ]
+ },
+ {
+  "id": "ferry2-emergency",
+  "transcript": "In case of emergency, you will receive instructions over the public address system or by crew members directing your actions.",
+  "actOn": "listen to the speakers or the crew",
+  "keys": [
+   "emergency",
+   "instructions",
+   "address",
+   "system",
+   "crew"
+  ],
+  "heard": "The",
+  "words": [
+   {
+    "word": "In",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "case",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "emergency,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "will",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "receive",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "instructions",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "over",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "public",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "address",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "system",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "or",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "by",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "crew",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "members",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "directing",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "actions.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "ferry2-belongings",
+  "transcript": "At no time are you allowed to leave any personal belongings unattended on the ferry.",
+  "actOn": "do not leave bags",
+  "keys": [
+   "no",
+   "leave",
+   "belongings",
+   "unattended"
+  ],
+  "heard": "that no time for you will have to leave any personal warnings unattended on the surface.",
+  "words": [
+   {
+    "word": "At",
+    "lost": true,
+    "heardAs": "that"
+   },
+   {
+    "word": "no",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "time",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": "for"
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "allowed",
+    "lost": true,
+    "heardAs": "will have"
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "leave",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "any",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "personal",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "belongings",
+    "lost": true,
+    "heardAs": "warnings"
+   },
+   {
+    "word": "unattended",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ferry.",
+    "lost": true,
+    "heardAs": "surface"
+   }
+  ]
+ },
+ {
+  "id": "starflyte-seated",
+  "transcript": "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.",
+  "actOn": "stay seated, or hold the handrail",
+  "keys": [
+   "seated",
+   "standing",
+   "hold",
+   "handrails",
+   "alongside"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "For",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "own",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "safety,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "please",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "remain",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "seated.",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "If",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "standing,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "ensure",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "hold",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "handrails",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "until",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "vessel",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "safely",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "alongside.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "starflyte-bins",
+  "transcript": "Please help us dispose of waste responsibly by sorting your items into the correct bins.",
+  "actOn": "sort your rubbish",
+  "keys": [
+   "waste",
+   "sorting",
+   "correct",
+   "bins"
+  ],
+  "heard": "We've gone a bit by the last,",
+  "words": [
+   {
+    "word": "Please",
+    "lost": true,
+    "heardAs": "We've"
+   },
+   {
+    "word": "help",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "us",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "dispose",
+    "lost": true,
+    "heardAs": "gone"
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "waste",
+    "lost": true,
+    "heardAs": "a"
+   },
+   {
+    "word": "responsibly",
+    "lost": true,
+    "heardAs": "bit"
+   },
+   {
+    "word": "by",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "sorting",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "items",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "into",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "correct",
+    "lost": true,
+    "heardAs": "last"
+   },
+   {
+    "word": "bins.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "starflyte-emergency",
+  "transcript": "In the event of an emergency, please remain calm and await instructions from the crew.",
+  "actOn": "wait for the crew",
+  "keys": [
+   "emergency",
+   "calm",
+   "await",
+   "instructions",
+   "crew"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "In",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "event",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "an",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "emergency,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "please",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "remain",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "calm",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "await",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "instructions",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "from",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "crew.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "starflyte-lifejackets",
+  "transcript": "Life jackets are carried for everyone on board. Should they be required, our crew are on hand to assist.",
+  "actOn": "the crew have life jackets",
+  "keys": [
+   "life",
+   "jackets",
+   "everyone",
+   "crew"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "Life",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "jackets",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "carried",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "everyone",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "board.",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "Should",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "they",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "be",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "required,",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "our",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "crew",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "hand",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "assist.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "starflyte-nosmoking",
+  "transcript": "We operate a no smoking policy on board. This includes the use of electronic and vape devices.",
+  "actOn": "no smoking or vaping",
+  "keys": [
+   "no",
+   "smoking",
+   "electronic",
+   "vape"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "We",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "operate",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "a",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "no",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "smoking",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "policy",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "on",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "board.",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "This",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "includes",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "use",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "electronic",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "vape",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "devices.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "flight-remain-seated",
+  "transcript": "For your safety and convenience, we request you to please remain seated until the aircraft stops completely.",
+  "actOn": "stay seated until the plane stops",
+  "keys": [
+   "seated",
+   "until",
+   "aircraft",
+   "stops"
+  ],
+  "heard": "for your safety and forgiveness. Very cool as it remains debated under the aircraft's soft something.",
+  "words": [
+   {
+    "word": "For",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "your",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "safety",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "convenience,",
+    "lost": true,
+    "heardAs": "forgiveness"
+   },
+   {
+    "word": "we",
+    "lost": true,
+    "heardAs": "Very"
+   },
+   {
+    "word": "request",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": true,
+    "heardAs": "cool"
+   },
+   {
+    "word": "to",
+    "lost": true,
+    "heardAs": "as"
+   },
+   {
+    "word": "please",
+    "lost": true,
+    "heardAs": "it"
+   },
+   {
+    "word": "remain",
+    "lost": true,
+    "heardAs": "remains"
+   },
+   {
+    "word": "seated",
+    "lost": true,
+    "heardAs": "debated"
+   },
+   {
+    "word": "until",
+    "lost": true,
+    "heardAs": "under"
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "aircraft",
+    "lost": true,
+    "heardAs": "aircraft's"
+   },
+   {
+    "word": "stops",
+    "lost": true,
+    "heardAs": "soft"
+   },
+   {
+    "word": "completely.",
+    "lost": true,
+    "heardAs": "something"
+   }
+  ]
+ },
+ {
+  "id": "flight-connecting",
+  "transcript": "If you are connecting to any other SpiceJet flight, please contact our airport team.",
+  "actOn": "connecting passengers: see the airport team",
+  "keys": [
+   "connecting",
+   "spicejet",
+   "contact",
+   "airport",
+   "team"
+  ],
+  "heard": "if you're connecting to any other parts of life, contact an airport.",
+  "words": [
+   {
+    "word": "If",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "are",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "connecting",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "any",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "other",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "SpiceJet",
+    "lost": true,
+    "heardAs": "parts"
+   },
+   {
+    "word": "flight,",
+    "lost": true,
+    "heardAs": "of"
+   },
+   {
+    "word": "please",
+    "lost": true,
+    "heardAs": "life"
+   },
+   {
+    "word": "contact",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "our",
+    "lost": true,
+    "heardAs": "an"
+   },
+   {
+    "word": "airport",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "team.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "stena-assembly",
+  "transcript": "If the signal is sounded, you should proceed to the nearest assembly station, if you're not already in an assembly station.",
+  "actOn": "go to the nearest assembly station",
+  "keys": [
+   "signal",
+   "nearest",
+   "assembly",
+   "station"
+  ],
+  "heard": "Is this technical assignment you should proceed to the assessment station if you don't already know that assessment station?",
+  "words": [
+   {
+    "word": "If",
+    "lost": true,
+    "heardAs": "Is"
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": "this"
+   },
+   {
+    "word": "signal",
+    "lost": true,
+    "heardAs": "technical"
+   },
+   {
+    "word": "is",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "sounded,",
+    "lost": true,
+    "heardAs": "assignment"
+   },
+   {
+    "word": "you",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "should",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "proceed",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "nearest",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "assembly",
+    "lost": true,
+    "heardAs": "assessment"
+   },
+   {
+    "word": "station,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "if",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "you're",
+    "lost": true,
+    "heardAs": "you"
+   },
+   {
+    "word": "not",
+    "lost": true,
+    "heardAs": "don't"
+   },
+   {
+    "word": "already",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": true,
+    "heardAs": "know"
+   },
+   {
+    "word": "an",
+    "lost": true,
+    "heardAs": "that"
+   },
+   {
+    "word": "assembly",
+    "lost": true,
+    "heardAs": "assessment"
+   },
+   {
+    "word": "station.",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "stena-blasts",
+  "transcript": "The signal consists of seven or more short blasts, followed by a single long blast on the ship's whistle.",
+  "actOn": "what the alarm sounds like",
+  "keys": [
+   "signal",
+   "seven",
+   "short",
+   "single",
+   "long",
+   "blast"
+  ],
+  "heard": "They can consist of a set of more short lines, but with less single long lines on the ship's crystal.",
+  "words": [
+   {
+    "word": "The",
+    "lost": true,
+    "heardAs": "They"
+   },
+   {
+    "word": "signal",
+    "lost": true,
+    "heardAs": "can"
+   },
+   {
+    "word": "consists",
+    "lost": true,
+    "heardAs": "consist"
+   },
+   {
+    "word": "of",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "seven",
+    "lost": true,
+    "heardAs": "a set"
+   },
+   {
+    "word": "or",
+    "lost": true,
+    "heardAs": "of"
+   },
+   {
+    "word": "more",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "short",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "blasts,",
+    "lost": true,
+    "heardAs": "lines"
+   },
+   {
+    "word": "followed",
+    "lost": true,
+    "heardAs": "but"
+   },
+   {
+    "word": "by",
+    "lost": true,
+    "heardAs": "with"
+   },
+   {
+    "word": "a",
+    "lost": true,
+    "heardAs": "less"
+   },
+   {
+    "word": "single",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "long",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "blast",
+    "lost": true,
+    "heardAs": "lines"
+   },
+   {
+    "word": "on",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "ship's",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "whistle.",
+    "lost": true,
+    "heardAs": "crystal"
+   }
+  ]
+ },
+ {
+  "id": "stena-lift",
+  "transcript": "No more than two people are permitted in the lift at any one time.",
+  "actOn": "two people at most in the lift",
+  "keys": [
+   "no",
+   "more",
+   "two",
+   "people",
+   "lift"
+  ],
+  "heard": "No one is thinking for the benefit of a message in one time.",
+  "words": [
+   {
+    "word": "No",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "more",
+    "lost": true,
+    "heardAs": "one"
+   },
+   {
+    "word": "than",
+    "lost": true,
+    "heardAs": "is"
+   },
+   {
+    "word": "two",
+    "lost": true,
+    "heardAs": "thinking"
+   },
+   {
+    "word": "people",
+    "lost": true,
+    "heardAs": "for"
+   },
+   {
+    "word": "are",
+    "lost": true,
+    "heardAs": "the"
+   },
+   {
+    "word": "permitted",
+    "lost": true,
+    "heardAs": "benefit"
+   },
+   {
+    "word": "in",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": "of"
+   },
+   {
+    "word": "lift",
+    "lost": true,
+    "heardAs": "a"
+   },
+   {
+    "word": "at",
+    "lost": true,
+    "heardAs": "message"
+   },
+   {
+    "word": "any",
+    "lost": true,
+    "heardAs": "in"
+   },
+   {
+    "word": "one",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "time.",
+    "lost": false,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "stena-staff",
+  "transcript": "Please ask a member of staff for assistance in the event of an incident.",
+  "actOn": "ask staff",
+  "keys": [
+   "ask",
+   "staff",
+   "assistance",
+   "incident"
+  ],
+  "heard": "",
+  "words": [
+   {
+    "word": "Please",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "ask",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "a",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "member",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "staff",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "for",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "assistance",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "event",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "of",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "an",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "incident.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ }
+]

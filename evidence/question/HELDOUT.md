@@ -1,5 +1,9 @@
 # The final prompt, on announcements no prompt has seen
 
+**Changed at 17:27 GMT on 24 December, before the run.** The page stopped showing the "if missed" sentence and now builds that line from the speech models' output. So "ifMissed" was taken out of the prompt, the schema and the checks, and out of rule 4 below. Three of the four failures in the first test were in that sentence, so 20 of 24 then and the score here are not like for like. On the questions alone the first test would have been 23 of 24.
+
+**Three runs.** Each announcement is answered three times by three separate helpers. The mark applies to run 1. Runs 2 and 3 show how steady the replies are.
+
 Written and committed before the run.
 
 **List.** 24 real recordings from `media/SOURCES.json`, in `cases-heldout.json`. Left out: the three page clips, four with "[unclear]" words, and a repeat of the track 15 announcement. Nothing had to be added to reach 24.
@@ -14,7 +18,7 @@ Written and committed before the run.
 1. The code checks pass on the first reply. They now include: the answer rests on a lost word if any choice or the tested phrase does; every "do not" stays on the sign; every lost number is on the sign.
 2. The answer is about `actOn` or contains one of the `keys`.
 3. There is only one right choice, read by hand.
-4. "If missed" and the sign say nothing untrue or unsaid, read by hand.
+4. The sign says nothing untrue or unsaid, read by hand.
 
 **A reply of "nothing to act on"** counts as a failure for these 24, since each has an `actOn` note.
 
