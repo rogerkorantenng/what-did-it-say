@@ -65,6 +65,7 @@ const parts = {
     let p = await open({ route: slow(8000), before: strict }); await press(p, 'play', 'mouse'); ok('strict browser: Listen pressed 8 s too early still plays', await reached(p, 'listen', 14000)); await p.context().close();
     p = await open({ route: slow(8000), before: `window.deaf = true; (${strict})()` }); await press(p, 'play', 'mouse'); await p.waitForFunction(() => /one more press/.test(document.querySelector('#sound-state').textContent), null, { timeout: 16000 }).catch(() => {});
     ok('sound refused: the page asks for one more press', await p.evaluate(() => /one more press/.test(document.querySelector('#sound-state').textContent) && document.body.dataset.view === 'open' && document.activeElement.id === 'play')); await p.screenshot({ path: SHOTS + 'early-refused.png' });
+    await p.setViewportSize({ width: 390, height: 844 }); await wait(400); ok('the message is on screen on a phone too', await p.evaluate(() => { const r = document.querySelector('#sound-state').getBoundingClientRect(); return r.height > 0 && r.bottom < document.querySelector('.approx').getBoundingClientRect().top && r.bottom < innerHeight; })); await p.screenshot({ path: SHOTS + 'early-refused-390.png' });
     await p.evaluate(() => { window.deaf = false; }); await p.click('#play'); ok('and that press plays', await reached(p, 'listen', 8000) && !(await p.textContent('#sound-state')) && !p.errs.length); await p.context().close();
   },
   async usual() {
