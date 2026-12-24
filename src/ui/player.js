@@ -1,5 +1,8 @@
-// One sound at a time. Every version goes through the same fixed gain, so none can play louder than another by accident.
-const GAIN = .8;
+// One sound at a time, and every version at the same loudness, so changing from one to another is never a shock.
+// The simulated loss is added noise, which would otherwise play about 20 dB louder than the young-hearing version.
+import { levelFor } from './level.js';
+const levels = new WeakMap();
+const gainFor = b => { if (!levels.has(b)) levels.set(b, levelFor(b.getChannelData(0), b.sampleRate)); return levels.get(b); };
 let ctx, now = null;
 
 export async function toBuffer(src) {
@@ -19,7 +22,7 @@ export async function play(buffer, { key = '', from = 0, to = buffer.duration, t
   stop();
   ctx ??= new AudioContext();
   if (ctx.state !== 'running') await ctx.resume();
-  const node = ctx.createBufferSource(), gain = ctx.createGain();
+  const GAIN = gainFor(buffer), node = ctx.createBufferSource(), gain = ctx.createGain();
   node.buffer = buffer;
   const start = Math.max(0, from), end = Math.min(buffer.duration, to), t0 = ctx.currentTime + .03;
   gain.gain.setValueAtTime(0, t0); gain.gain.linearRampToValueAtTime(GAIN, t0 + .02);
