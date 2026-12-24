@@ -4,10 +4,10 @@ Run `npm run dev` and open the page. Use the "Ferry" clip, which is already sele
 
 | Time | Do | What shows |
 |---|---|---|
-| 0-12 s | Press **Listen** | The announcement plays through the simulation. The yellow paving strip shows which sounds get through. |
-| 12-20 s | Answer the question | Choose without having seen the words. |
-| 20-35 s | Read the board | Lost words are hollow, with what was heard underneath. "Marked lockers and bins" came out as "much longers of fins". Below it: how often those words were lost over 20 listens. |
-| 35-45 s | Press the hollow words "marked lockers" | That piece plays alone. |
-| 45-60 s | Read the sign | The facts in a few words, including the lockers and bins that were lost. |
+| 0-10 s | Press **Listen** | The announcement plays through the simulated hearing loss. The yellow paving strip shows which sounds get through. |
+| 10-18 s | Answer the question | Choose without having seen the words. |
+| 18-35 s | Look at the two boards | Same place, same noise. With the hearing loss, "belongings unattended on the ferry" became "warnings on a ten-minute lockdown". With typical young hearing, nearly all of it comes through. |
+| 35-45 s | Press **Hear this one** on each board | Hear the difference for yourself. |
+| 45-60 s | Edit the short sign | In the full wording below it, each lost word that is missing from the sign is marked, and the marks change as you type. |
 
 If sound cannot be used, press **Read it with the gaps** instead of Listen. It leads to the same question.

@@ -4,10 +4,9 @@ import '@fontsource/cabin/600.css';
 import './styles.css';
 import { drawStrip, describeStrip } from './ui/strip.js';
 import { play, stop, playing, toBuffer } from './ui/player.js';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords, answerLine, manyListens, noiseAlone, notOnSign } from './ui/words.js';
+import { gaps, phrases, lostWords, answerLine, manyListens, noiseAlone, notOnSign } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
-import { sign } from '../evidence/question/heldout-result.json';
 import { mountTrust } from './ui/trust.js';
 
 const $ = id => document.getElementById(id);
@@ -34,7 +33,6 @@ const tell = t => { $('live').textContent = t; };
 function redraw() {
   if (!S) return;
   drawStrip($('strip-before'), S.result.strip.before);
-  if (!$('lift').hidden) S.lifted ? drawStrip($('strip-after'), S.result.strip.after, { against: S.result.strip.before }) : drawStrip($('strip-after'), S.result.strip.before);
 }
 
 async function buffer(which) {
@@ -78,8 +76,8 @@ export async function show(item) {
   const id = ++turn;
   S = { ...item, buffers: {}, lifted: false, question: undefined, answered: false };
   const { result } = S;
-  for (const s of ['waiting', 'act', 'reveal', 'lift', 'lift-result', 'sign-wrap']) $(s).hidden = true;
-  $('give-up').hidden = false; $('treble').open = false; $('gaps').hidden = true; $('read-gaps').setAttribute('aria-expanded', 'false');
+  for (const s of ['waiting', 'act', 'reveal', 'sign-wrap']) $(s).hidden = true;
+  $('give-up').hidden = false; $('gaps').hidden = true; $('read-gaps').setAttribute('aria-expanded', 'false');
   $('play-before').disabled = $('read-gaps').disabled = false;
   label($('play-before'), 'Listen', false);
   $('sound-state').textContent = 'Sound is off until you press Listen.';
@@ -135,7 +133,7 @@ function reveal(choice, q) {
   }
   $('give-up').hidden = true;
   $('reveal-h').textContent = !asked ? (result.transcriptSource === 'confirmed' ? 'The words you confirmed.' : 'The whole announcement.') : right ? `Yes: “${q.answer}”.` : choice ? `The answer is “${q.answer}”. You chose “${choice}”.` : `The answer is “${q.answer}”.`;
-  $('reveal-sub').textContent = asked ? answerLine(result.words, q.answer) : q?.message || '';
+  $('reveal-sub').textContent = asked ? answerLine(result.words, q.answer) : q?.reason === 'live-off' ? '' : q?.message || '';
   board($('board-words'), 'before'); board($('young-words'), 'normal');
   $('board-loss-h').textContent = `${SHORT[result.settings.hearing]}, ${PLACES[result.settings.room]}`;
   $('loss-count').textContent = `${lost.length} of ${result.words.length} words lost`;
@@ -145,13 +143,9 @@ function reveal(choice, q) {
   $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
   $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not something a person with hearing loss reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
-  $('reveal').hidden = false; $('lift').hidden = !result.strip.after;
-  label($('do-lift'), 'Raise the treble and listen', false);
-  $('lift-state').textContent = '';
-  if (result.strip.after) drawStrip($('strip-after'), result.strip.before);
-  $('strip-after').setAttribute('aria-label', 'Before raising the treble. ' + describeStrip(result.strip.before));
+  $('reveal').hidden = false;
   $('sign').value = q?.sign || result.transcript; $('sign-wrap').hidden = false;
-  $('sign-note').textContent = q?.sign ? `Claude Haiku wrote the short sign. In our test on ${sign.announcements} real announcements, ${sign.carriesAll} signs kept every word we had marked as important, so always show the full wording with it.` : 'This starts as the full wording. Shorten it if you like.';
+  $('sign-note').textContent = q?.sign ? 'Claude Haiku wrote the short sign. Show the full wording with it.' : 'This starts as the full wording. Shorten it if you like.';
   checkSign();
   $('reveal-h').focus({ preventScroll: true });
   $('reveal').scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
@@ -165,32 +159,6 @@ function checkSign() {
 }
 $('sign').oninput = checkSign;
 
-function rise() {
-  const { before, after } = S.result.strip, c = $('strip-after');
-  if (still.matches) { drawStrip(c, after, { against: before }); return Promise.resolve(); }
-  const t0 = performance.now(), mine = S;
-  return new Promise(done => {
-    const f = t => { if (mine !== S) return done(); const k = Math.min(1, Math.max(0, (t - t0) / 700)); drawStrip(c, after, { from: before, mix: 1 - (1 - k) ** 3 }); if (k < 1) requestAnimationFrame(f); else { drawStrip(c, after, { against: before }); done(); } };
-    requestAnimationFrame(f);
-  });
-}
-
-function showLiftResult() {
-  const { result } = S, g = liftGroups(result.words);
-  $('strip-after').setAttribute('aria-label', 'After raising the treble. ' + describeStrip(result.strip.after));
-  $('lift-verdict').textContent = verdict(g);
-  const dl = $('lift-words'); dl.replaceChildren();
-  for (const [name, list, cls] of [['Came back', g.back, 'back'], ['Still lost', g.still, 'still'], ['Newly lost', g.newly, 'newly']])
-    if (list.length) dl.append(el('dt', { textContent: name, className: cls }), el('dd', { textContent: list.map(w => w.replace(/[.,!?;:]+$/, '')).join(', ') }));
-  const s = secondOpinion(result.words);
-  $('second').textContent = s || ''; $('second').hidden = !s;
-  $('lift-result').hidden = false;
-  const notes = [...(result.notes || [])];
-  if (!result.heard.after.trim()) notes.push('With the treble raised, the speech model wrote down nothing we could use. A person might still catch something.');
-  tell($('lift-verdict').textContent);
-  $('lift-notes').replaceChildren(...notes.map(t => el('li', { textContent: t })));
-}
-
 const beforeOpts = () => ({ btn: $('play-before'), idle: 'Listen again', state: $('sound-state'), canvas: $('strip-before'), strip: S.result.strip.before });
 $('play-before').onclick = async () => { const mine = S; if (await playWhich('before', beforeOpts()) && mine === S) ask(); };
 $('read-gaps').onclick = () => { const g = $('gaps'); g.hidden = !g.hidden; $('read-gaps').setAttribute('aria-expanded', String(!g.hidden)); if (!g.hidden) ask(); };
@@ -198,25 +166,17 @@ $('give-up').onclick = async () => reveal(null, await S.question);
 $('skip-question').onclick = () => { $('waiting').hidden = true; reveal(null, { message: 'You went on without a question.' }); };
 for (const [id, which] of [['hear-loss', 'before'], ['hear-young', 'normal']])
   $(id).onclick = () => playWhich(which, { btn: $(id), idle: 'Hear this one', state: $('board-note') });
-$('do-lift').onclick = async () => {
-  if (playing() === 'after') { stop(); return; }
-  stop();
-  if (!S.lifted) { S.lifted = true; await rise(); showLiftResult(); }
-  playWhich('after', { btn: $('do-lift'), idle: 'Listen with raised treble', state: $('lift-state'), canvas: $('strip-after'), strip: S.result.strip.after, against: S.result.strip.before });
-};
-$('replay-before').onclick = () => playWhich('before', { state: $('lift-state'), canvas: $('strip-after'), strip: S.result.strip.before }).then(() => { if (S.lifted && !playing()) drawStrip($('strip-after'), S.result.strip.after, { against: S.result.strip.before }); });
 new ResizeObserver(() => { if (!playing()) redraw(); }).observe(document.querySelector('main'));
 
 async function start() {
   try {
     const list = await (await fetch('/samples/index.json')).json();
     mountTrust($('trust-body'), list);
-    const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav`, after: `/samples/${m.id}/after.wav` } });
+    const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });
     if (list.length > 1) $('picker').replaceChildren(...list.map(m => { const b = el('button', { type: 'button', textContent: m.title, onclick: async () => { try { show(await load(m)); } catch { $('sound-state').textContent = 'That announcement did not load. Try again.'; } } }); b.dataset.id = m.id; return b; }));
     await show(await load(list[0]));
   } catch { $('play-before').disabled = $('read-gaps').disabled = true; $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own below.'; }
 }
 mountOwn(show);
-$('treble').ontoggle = () => { if ($('treble').open) redraw(); else if (S && playing()) stop(); };
 mountTrust($('trust-body'));
 start();

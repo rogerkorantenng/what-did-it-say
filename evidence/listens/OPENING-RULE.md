@@ -30,6 +30,6 @@ If no clip passes, that is the result, and it goes to the lead before anything i
 
 - **Opens the page:** ferry2-belongings. **Second:** evacuate-emergency.
 - 25 of the 26 clips had a median gap above zero. The other one, grandcentral-track20, lost every word either way.
-- Only 5 clips passed the conditions or came close to being usable: four passed. Sixteen or more were ruled out because the model caught almost nothing in more than 2 of 20 listens with the hearing loss, evacuate-stairs among them (9 of 20). They have the largest gaps, so the clips shown on the page are milder than most.
+- 4 clips met both conditions: ferry2-belongings, ferry-docking, ferry-lifejackets and evacuate-emergency. 19 were ruled out because the model caught almost nothing in more than 2 of 20 listens, evacuate-stairs among them (9 of 20). The other 3 had no must-act word that met condition 2. The clips with the largest gaps are among the 19, so the two on the page are milder than most.
 
 **A mistake in the script, corrected after the result was seen.** The rule asks for a second clip from a different place. The script first compared recording pages, and two people had recorded the Staten Island Ferry, so it named ferry-docking. It now compares places. The first clip did not change.

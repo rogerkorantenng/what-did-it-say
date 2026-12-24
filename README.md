@@ -1,10 +1,10 @@
 # What Did It Say?
 
-A ferry announcement says the life jackets are "in marked lockers and bins". Through a simulation of hearing loss, a speech model writes "in much longers of fins". That is one listen of 20, picked by a fixed rule: the one that lost the middle number of words. The wording changes each time, but over the 20 "marked" and "bins" were lost every time and "lockers" 18 times.
+A ferry announcement says "At no time are you allowed to leave any personal belongings unattended on the ferry." In a busy place, with typical young hearing, a speech model catches nearly all of it. With a simulated hearing loss, in the same noise, it writes "leave any personal warnings on a ten-minute lockdown."
 
-This page lets you hear a real announcement roughly as someone with hearing loss might, asks you to act on it, and then shows which words went missing. It ends with the announcement written down: a short sign you can edit, and the full wording, where every word that was lost in the listening and is missing from the sign is marked. That mark is a plain word check.
+This page lets you hear a real announcement roughly as someone with hearing loss might, and asks you to act on it. Then it puts two listeners side by side, in the same place and the same noise, and shows which words each one lost. It ends with the announcement written down: a short sign you can edit, and the full wording, with every lost word that is missing from the sign marked.
 
-You can also record or upload an announcement of your own.
+You can also record or upload an announcement of your own. You confirm the wording first, and the recording never leaves your device.
 
 ## Run it
 
@@ -21,15 +21,15 @@ To run the built version: `npm run build`, then `npm start`.
 
 **Live questions.** The question and the sign for a new announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. Without a key, the prepared announcements use saved replies that Haiku really wrote, and new announcements still get the word check without a question.
 
-**Speech models offline.** Your own clips need two speech models, which the browser downloads the first time. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/` and `second-small/`, and `VITE_MODEL_BASE=/models/`.
+**Speech models offline.** Your own clips need a speech model, about 80 MB, which the browser downloads the first time and then keeps. If the connection drops, the download carries on from where it stopped. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/`, and `VITE_MODEL_BASE=/models/`.
 
 ## How it works
 
 1. The recording is played at 65 dB, with noise in the shape of the voice added 6 dB below it.
 2. Sound that would be too soft for the chosen hearing profile is covered with noise. The profiles are real hearing tests from NHANES, a US health survey.
-3. Whisper listens to the result. Its words are matched against the words that were said.
+3. Whisper listens twice in the same noise: once with typical young hearing, once with the hearing loss. Its words are matched against the words that were said.
 4. Claude Haiku reads the announcement and the lost words, then writes one question and one short sign. Code checks that every number, time and name on the sign was in the announcement.
-5. An optional control raises everything above 2 kHz by 12 dB, then brings the loudness back to the original's, never above its peak. Whisper and a second model both listen again.
+5. Code marks, in the full wording, each lost word that is not on the sign. It compares words, not meaning.
 
 All sound work runs in the browser. Recordings never leave the device; only the words are sent to write the question.
 
@@ -38,21 +38,18 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 | Model | Job | Where it runs |
 |---|---|---|
 | Whisper base.en (OpenAI), 8-bit | Listens, and marks lost words | Browser |
-| Conformer-CTC (NVIDIA NeMo), 8-bit | Second opinion | Browser |
+| Conformer-CTC (NVIDIA NeMo), 8-bit | Second opinion in our tests | Node |
 | Claude Haiku 5.5 (Anthropic) | Writes the question and the sign | Server |
 
-## What is tested
+## How it was tested
 
-- Whisper against people: [evidence/BROWSER-WHISPER.md](evidence/BROWSER-WHISPER.md)
-- The rules, written before each test: [evidence/PASSMARKS.md](evidence/PASSMARKS.md)
-- The question and the sign, on 24 real announcements the prompt had not seen: **both missed the mark we set**, which was 22 of 24. 16 questions passed, and 18 signs kept every important word. So the page always shows the full wording beside the sign. [evidence/question/HELDOUT-RESULT.md](evidence/question/HELDOUT-RESULT.md)
-- The same clip heard 20 times, with fresh noise each time: [evidence/listens/](evidence/listens/), made by `scripts/many-listens.mjs`. `scripts/typical-listen.mjs` picks the one the page shows
-- Raising the treble on real announcements: [evidence/real-lift/](evidence/real-lift/)
-- Unit tests: `npm test`
+- **Against people.** We compared Whisper with 15 people with hearing loss on 313 recorded sentences. The listener also missed 74 in 100 of the words Whisper missed, and 19 in 100 of the words it caught.
+- **With and without the hearing loss.** 26 real announcements, 20 pairs of listens each, always in the same noise. A rule written beforehand picked the two on the page.
+- **Rules first.** Each test's rules and pass mark were committed before it ran.
 
-## What it is not
+Methods, full results and notes are in [evidence/](evidence/README.md). Unit tests: `npm test`.
 
-It is an approximate simulation, not a hearing test or medical advice. No one with hearing loss has checked its results.
+This is an approximate simulation, not a hearing test or medical advice. The misheard words are a speech model's.
 
 ## Credits and licences
 
