@@ -1,1 +1,110 @@
-{}
+{
+ "please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens please do not use the lifts": [
+  {
+   "transcript": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
+   "words": [
+    {
+     "word": "Please",
+     "lost": true,
+     "heardAs": "The U.S is"
+    },
+    {
+     "word": "evacuate",
+     "lost": true,
+     "heardAs": "activated"
+    },
+    {
+     "word": "obey",
+     "lost": true,
+     "heardAs": "are they"
+    },
+    {
+     "word": "wardens.",
+     "lost": true,
+     "heardAs": "order"
+    },
+    {
+     "word": "Please",
+     "lost": true,
+     "heardAs": "They"
+    },
+    {
+     "word": "use",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "lifts.",
+     "lost": true,
+     "heardAs": "good"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "samples-1.json",
+   "reply": {
+    "ask": true,
+    "about": "lifts",
+    "question": "How should you leave the building?",
+    "choices": [
+     "Exit staircase",
+     "Lifts"
+    ],
+    "answer": "Exit staircase",
+    "ifMissed": "You would use the lifts, but you must not; leave by the nearest exit staircase instead.",
+    "sign": "Do not use lifts. Evacuate by nearest exit staircase. Obey fire wardens."
+   }
+  }
+ ],
+ "please familiarize yourself with the location of life jackets on this ferry they are located in marked lockers and bins along the cabin walls": [
+  {
+   "transcript": "Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.",
+   "words": [
+    {
+     "word": "Please",
+     "lost": true,
+     "heardAs": "We"
+    },
+    {
+     "word": "life",
+     "lost": true,
+     "heardAs": "light"
+    },
+    {
+     "word": "ferry.",
+     "lost": true,
+     "heardAs": "bed"
+    },
+    {
+     "word": "marked",
+     "lost": true,
+     "heardAs": "parts and"
+    },
+    {
+     "word": "lockers",
+     "lost": true,
+     "heardAs": "monitors"
+    },
+    {
+     "word": "bins",
+     "lost": true,
+     "heardAs": "beds"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "samples-1.json",
+   "reply": {
+    "ask": true,
+    "about": "marked lockers and bins",
+    "question": "Where on this ferry should you look for the life jackets?",
+    "choices": [
+     "Marked lockers and bins",
+     "Monitors",
+     "Beds"
+    ],
+    "answer": "Marked lockers and bins",
+    "ifMissed": "You would look for life jackets in monitors or beds, but they are in marked lockers and bins along the cabin walls.",
+    "sign": "Find life jackets in marked lockers and bins along cabin walls."
+   }
+  }
+ ]
+}

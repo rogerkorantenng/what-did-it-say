@@ -1,0 +1,20 @@
+{
+  "evacuate-stairs": {
+    "ask": true,
+    "about": "lifts",
+    "question": "How should you leave the building?",
+    "choices": ["Exit staircase", "Lifts"],
+    "answer": "Exit staircase",
+    "ifMissed": "You would use the lifts, but you must not; leave by the nearest exit staircase instead.",
+    "sign": "Do not use lifts. Evacuate by nearest exit staircase. Obey fire wardens."
+  },
+  "ferry-lifejackets": {
+    "ask": true,
+    "about": "marked lockers and bins",
+    "question": "Where on this ferry should you look for the life jackets?",
+    "choices": ["Marked lockers and bins", "Monitors", "Beds"],
+    "answer": "Marked lockers and bins",
+    "ifMissed": "You would look for life jackets in monitors or beds, but they are in marked lockers and bins along the cabin walls.",
+    "sign": "Find life jackets in marked lockers and bins along cabin walls."
+  }
+}
