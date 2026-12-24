@@ -18,7 +18,12 @@ let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
 mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop() { if (view === 'play') listen(); else { press++; stop(); } }, back });
 /** Puts the scene back as it was when a later screen was opened over it. */
 function back() {
-  if (!S?.answered) return opening();
+  if (!S?.answered && view !== 'ask') return opening();
+  if (!S.answered) { // back to the question, with what was caught still on the water
+    sea.wordless(byEar, true); sea.write(S.result.words.map(w => w.word)); go('ask');
+    if (byEar) S.result.words.forEach((w, i) => sea.set(i, w.before.lost ? 'gone' : 'up', true)); else settle('before');
+    return;
+  }
   go(view);
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
