@@ -1,6 +1,6 @@
 """How many words go to the noise, and how many more to the simulated hearing loss? Rules: ../PASSMARKS.md D.
 Usage, from the project folder: python evidence/noise-or-hearing/score.py LISTENS_DIR [LISTENS_DIR ...]
-Reads every .json there that has "settings" and "listens", plus untouched.jsonl beside this file. Writes result.json."""
+LISTENS_DIR is evidence/listens/paired, made by scripts/paired-listens.mjs. Also reads untouched.jsonl beside this file. Writes result.json."""
 import glob, json, re, sys
 import numpy as np
 import jiwer
@@ -14,12 +14,12 @@ runs, problems = {}, []
 for folder in sys.argv[1:]:
     for path in sorted(glob.glob(folder + '/**/*.json', recursive=True)):
         d = json.load(open(path))
-        if not isinstance(d, dict) or 'listens' not in d or d.get('settings', {}).get('room') != 'busy':
+        if not isinstance(d, dict) or 'pairs' not in d or d['settings'] != {'young': YOUNG, 'loss': LOSS, 'room': 'busy'}:
             continue
-        k = d['id'], d['settings']['hearing']
-        if k in runs:
-            sys.exit(f'two files for {k}: {runs[k]["path"]} and {path}')
-        runs[k] = dict(d, path=path)
+        if (d['id'], YOUNG) in runs:
+            sys.exit(f'two files for {d["id"]}')
+        for side, key in ((YOUNG, 'young'), (LOSS, 'loss')):
+            runs[d['id'], side] = dict(words=d['words'], listens=[dict(p[key], seed=p['seed']) for p in d['pairs']])
 untouched = {r['id']: r for r in map(json.loads, open(HERE + 'untouched.jsonl'))}
 
 
