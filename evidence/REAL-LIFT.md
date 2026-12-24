@@ -77,4 +77,4 @@ evidence/real-lift/run-all.sh small default MODELS WORK
 python evidence/real-lift/score.py -v
 node evidence/real-lift/numbers.mjs
 ```
-`MODELS` holds `second-small/model.int8.onnx` and `tokens.txt`. The run stops if a clip or the engine has changed since the freeze. The engine has gained a young-hearing setting since then, so check out commit `54337e6` to repeat the run. Python needs numpy; jiwer is used for the second count. Sources and licences of the recordings are in `media/SOURCES.json`.
+`MODELS` holds `second-small/model.int8.onnx` and `tokens.txt`. The run stops if a clip or the engine has changed since the freeze. The engine has gained a young-hearing setting since then, so check out commit `75cbd72` to repeat the run. Python needs numpy; jiwer is used for the second count. Sources and licences of the recordings are in `media/SOURCES.json`.
