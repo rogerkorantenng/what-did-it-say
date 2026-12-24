@@ -106,3 +106,7 @@ dialog.wall[open] { animation: none; grid-template-rows: auto auto minmax(0, 1fr
 .later .top .name { font-size: 21px; min-height: 48px; padding: 0 6px; margin-left: -6px; } .later .top { padding-left: 40px; padding-right: 40px; } .later .top nav { gap: 7px; }
 @media (min-width: 1700px) { .later .top { padding-left: 49px; padding-right: 49px; padding-bottom: calc(var(--sky) + 2px - 103px) !important; } .wall .top { padding-bottom: calc(var(--wall) - 106px) !important; } }
 @media (max-width: 700px) { .later .top { padding-left: 18px; padding-right: 6px; } .later .top nav { gap: 0; } .later .top nav button { font-size: 17px; padding: 0 9px; } header nav button { padding: 0 9px !important; } }
+
+/* Short windows: a lower wall and a tighter sign, so that the links and the line about the simulation stay on the first screen */
+@media (max-height: 799px) and (min-height: 341px) { .wall, .falling, [data-view=sign] { --wall: 15dvh; } .enamel { margin-top: 42px; padding-top: 32px; padding-bottom: 24px; } .lamplight { top: 20px; } #sign-wrap .row { margin-top: 4px; } .notes { margin-top: 14px; } }
+@media (max-height: 799px) and (min-height: 341px) and (max-width: 700px) { .wall, .falling, [data-view=sign] { --wall: 14dvh; } .enamel { margin-top: 38px; padding: 24px 24px 18px; } #sign-wrap .row { gap: 10px; margin-top: 8px; } #dock .enamel #full { font-size: 18px; line-height: 1.3; } #sign-wrap .main, #sign-wrap .second { min-height: 50px; } }
