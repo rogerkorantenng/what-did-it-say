@@ -13,7 +13,7 @@
   "source_description": "Train announcements at Grand Central during rush hour.",
   "voice": "Not stated.",
   "background": "echoing station hall at rush hour",
-  "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time.",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet. The announcement is made four times on the recording. 'fifteen' was heard in most passes over all four, never 'fifty', but one cut of the fourth repeat came back as \"That's the end\".",
   "flags": [
    "echoing recording: the test model mishears parts of the untouched original",
    "voice may be a live announcer or a station system; the source does not say"
@@ -22,22 +22,21 @@
   "clip_file": "media/clips/grandcentral-track15.wav",
   "sha256_raw": "7fc1f67f4b063b1abcb4af81f2bc1ac7f5ef38de3d4b9fd4b4b4813c028278b2",
   "date_fetched": "2026-12-24",
-  "trim_start": 257.95,
-  "trim_end": 265.15,
-  "seconds": 7.2,
+  "trim_start": 107.7,
+  "trim_end": 114.8,
+  "seconds": 7.1,
   "bandwidth": {
    "source_sample_rate": 44100,
-   "upper_edge_hz": 8000,
-   "energy_99pct_below_hz": 2100,
+   "upper_edge_hz": 8300,
+   "energy_99pct_below_hz": 1800,
    "level_db_re_peak_band": {
-    "2-4k": -35.7,
-    "4-6k": -33.4,
-    "6-8k": -35.8
+    "2-4k": -37.7,
+    "4-6k": -33.1,
+    "6-8k": -36.0
    }
   },
   "words": "5:14 train to Stamford, Harrison first stop. Train will depart from track 15 on the upper level.",
   "unsure_words": [
-   "Harrison",
    "will depart from track"
   ],
   "act_on": "track 15, upper level (sounds like 50)",
@@ -1200,7 +1199,8 @@
   },
   "words": "No more than two people are permitted in the lift at any one time.",
   "unsure_words": [
-   "lift (one pass heard 'lived')"
+   "two (heard as '3' in one of three passes)",
+   "lift"
   ],
   "act_on": "two people at most in the lift",
   "suggested_for_page": false
@@ -1243,6 +1243,98 @@
   "words": "Please ask a member of staff for assistance in the event of an incident.",
   "unsure_words": [],
   "act_on": "ask staff",
+  "suggested_for_page": false
+ },
+ {
+  "id": "grandcentral-track15-repeat",
+  "title": "190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_56097_64137",
+  "file_url": "https://archive.org/download/aporee_56097_64137/GrandCentralNY.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2022-04-01 17:20",
+  "shares_source_with": "aporee_56097_64137",
+  "source_description": "Train announcements at Grand Central during rush hour.",
+  "voice": "Not stated.",
+  "background": "echoing station hall at rush hour",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet. The announcement is made four times on the recording. 'fifteen' was heard in most passes over all four, never 'fifty', but one cut of the fourth repeat came back as \"That's the end\".",
+  "flags": [
+   "echoing recording: the test model mishears parts of the untouched original",
+   "voice may be a live announcer or a station system; the source does not say"
+  ],
+  "raw_file": "media/raw/aporee_56097_64137.mp3",
+  "clip_file": "media/clips/grandcentral-track15-repeat.wav",
+  "sha256_raw": "7fc1f67f4b063b1abcb4af81f2bc1ac7f5ef38de3d4b9fd4b4b4813c028278b2",
+  "date_fetched": "2026-12-24",
+  "trim_start": 251.3,
+  "trim_end": 257.8,
+  "seconds": 6.5,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 8200,
+   "energy_99pct_below_hz": 1500,
+   "level_db_re_peak_band": {
+    "2-4k": -37.4,
+    "4-6k": -34.2,
+    "6-8k": -36.3
+   }
+  },
+  "words": "5:14 train to Stamford, Harrison first stop. Train will depart from track 15 on the upper level.",
+  "unsure_words": [
+   "5:14",
+   "Harrison",
+   "will depart from track"
+  ],
+  "act_on": "track 15, upper level (sounds like 50)",
+  "suggested_for_page": false,
+  "raw_note": "Archive-made MP3 of the uploader's 70.6 MB WAV; the MP3 is what was downloaded."
+ },
+ {
+  "id": "baltimore-boarding",
+  "title": "Pennsylvania Station, Baltimore, MD, USA - penn station (including sound of train announcement)",
+  "creator": "mzhou",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_34371_71581",
+  "file_url": "https://archive.org/download/aporee_34371_71581/penntrainannouncement.mp3",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2023-11-26 09:17",
+  "shares_source_with": "aporee_34371_71581",
+  "source_description": "penn station (including sound of train announcement)",
+  "voice": "Not stated.",
+  "background": "echoing station hall",
+  "words_checked_by": "faster-whisper base.en only, which disagreed with itself between passes; nobody has listened yet",
+  "flags": [
+   "needs a person to listen before any use",
+   "part of the wording is unknown: do not score words against this transcript"
+  ],
+  "raw_file": "media/raw/aporee_34371_71581.mp3",
+  "clip_file": "media/clips/baltimore-boarding.wav",
+  "sha256_raw": "10b089a64477e4f96e292c9959cc6611dc45fd11e75a3bc448af54a9091cb2d7",
+  "date_fetched": "2026-12-24",
+  "trim_start": 151.7,
+  "trim_end": 165.4,
+  "seconds": 13.7,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 8300,
+   "energy_99pct_below_hz": 1700,
+   "level_db_re_peak_band": {
+    "2-4k": -34.3,
+    "4-6k": -37.8,
+    "6-8k": -42.7
+   }
+  },
+  "words": "This is a boarding call for Amtrak [unclear] to Washington Union Station with [unclear] BWI airport. Passengers [unclear] gate E, track seven.",
+  "unsure_words": [
+   "[unclear]",
+   "BWI",
+   "gate E",
+   "track seven"
+  ],
+  "act_on": "gate and track (not confirmed)",
   "suggested_for_page": false
  }
 ]
