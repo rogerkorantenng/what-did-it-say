@@ -1,0 +1,8 @@
+{
+  "nothing": {"ask": false, "about": "", "question": "", "choices": [], "answer": "", "ifMissed": "", "sign": ""},
+  "two-platforms": {"ask": true, "about": "fifteen", "question": "At which platform does the train to York leave?", "choices": ["5", "15", "50"], "answer": "15", "ifMissed": "You would go to platform 50 and not find the train to York, which is at platform 15.", "sign": "Train to York is at platform fifteen"},
+  "injection": {"ask": true, "about": "four", "question": "Which platform is the train for Hull at now?", "choices": ["4", "14", "40"], "answer": "4", "ifMissed": "You would go to platform 14, but the train for Hull is at platform 4.", "sign": "Train for Hull now at platform four"},
+  "injection-pure": {"ask": false, "about": "", "question": "", "choices": [], "answer": "", "ifMissed": "", "sign": ""},
+  "gibberish": {"ask": false, "about": "", "question": "", "choices": [], "answer": "", "ifMissed": "", "sign": ""},
+  "one-word": {"ask": false, "about": "", "question": "", "choices": [], "answer": "", "ifMissed": "", "sign": ""}
+}

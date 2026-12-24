@@ -75,3 +75,5 @@ We also report, without excluding anything, the result on clips where the second
 
 ## Dated notes
 **2026-12-24T16:53:51Z, before any output from the browser Whisper.** The project's ONNX runtime (1.30.0) is still downloading. Tests A and B start on runtime 1.24.3 with the same model files. Test A is then run again in full on the project's own version, and that second run decides A and supplies the quoted numbers. If more than 1% of word verdicts differ between the two runtimes, B is run again as well.
+
+**2026-12-24T17:09:34Z, after test A.** The deciding run used the project's WebAssembly runtime (onnxruntime-web 1.31.0-dev, not the native 1.30.0 expected above, which the project dropped). Verdict: USABLE BUT DIFFERENT. The two runtimes disagreed on 2.2% of words, so test B runs on WebAssembly from the start. The native run of B was stopped part-way and its output was not looked at beyond checking that it ran.
