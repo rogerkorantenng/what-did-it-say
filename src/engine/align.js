@@ -124,7 +124,8 @@ function prepare(text) {
 
 /**
  * Full alignment. `words`: one entry per reference word. `extra`: heard words that belong to no reference word,
- * with the number of reference words before them.
+ * with the number of reference words before them. `links`: per reference word, the [start, end) heard words it was
+ * paired with (fractions when several words share them), or null.
  */
 export function alignDetailed(refWords, heardWords) {
   const R = prepare(refWords), H = prepare(heardWords), n = R.length, m = H.length;
@@ -171,10 +172,11 @@ export function alignDetailed(refWords, heardWords) {
     steps.splice(q, z - q + 1, ...Array.from({ length: s.a }, (_, x) => ({ i: s.i + x, a: 1, b: 0, j: steps[q].j, whole: x === s.a - 1 && last.j + last.b - steps[q].j })));
     k = q + s.a - 1;
   }
-  const words = R.map((r) => ({ word: r.word, lost: true, heardAs: null })), extra = [];
+  const words = R.map((r) => ({ word: r.word, lost: true, heardAs: null })), extra = [], links = R.map(() => null);
   const said = (j, k = 1) => H.slice(j, j + k).map((h) => trim(h.word));
   const heardAs = words.map(() => []);
   steps.forEach((s, at) => {
+    if (s.a && s.b) for (let k = 0; k < s.a; k++) links[s.i + k] = [s.j + s.b * k / s.a, s.j + s.b * (k + 1) / s.a];
     if (s.same) { for (let k = 0; k < s.a; k++) words[s.i + k].lost = false; return; }
     if (s.a && s.b) { heardAs[s.i].push(...said(s.j)); return; }
     if (s.whole) { heardAs[s.i].push(...said(s.j, s.whole)); return; }
@@ -189,7 +191,7 @@ export function alignDetailed(refWords, heardWords) {
   });
   for (const s of steps) if (s.lead) heardAs[s.i].unshift(...s.lead);
   heardAs.forEach((h, i) => { if (h.length) words[i].heardAs = h.join(' '); });
-  return { words, extra };
+  return { words, extra, links };
 }
 
 /** `[{word, lost, heardAs}]`, one per reference word. heardAs is null when nothing was heard in its place. */
