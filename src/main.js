@@ -1,5 +1,5 @@
 import './styles.css';
-import { play, stop, toBuffer } from './ui/player.js';
+import { play, stop, toBuffer, wake } from './ui/player.js';
 import { gaps, lostWords, manyListens, notOnSign, wroteNothing } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
@@ -11,8 +11,9 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const nothing = { write() {}, put() {}, set() {}, wordless() {}, lookUp() {}, calm() {}, dim() {} }; // stands in for the scene until there is one, and where there can be none
 const FIRST = $('line').firstElementChild.textContent;
-let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
+let S = null, Q = null, view = 'open', press = 0, sea = nothing, shown = null;
 
 // The later screens build themselves first, so that everything below finds its buttons.
 mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop() { if (view === 'play') listen(); else { press++; stop(); } }, back });
@@ -28,7 +29,6 @@ function back() {
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
 
-const nothing = { write() {}, put() {}, set() {}, wordless() {}, lookUp() {}, calm() {}, dim() {} };
 const wide = () => innerWidth >= 700;
 // One text block, one size, in the same place from the first band of light to the last word. It clears the rail, the horizon and the ferry.
 function measure() {
@@ -124,8 +124,9 @@ async function buffer(which) { S.buffers[which] ??= toBuffer(S.audio[which]); tr
 
 /** Plays one version. Every word comes up, or goes under, at the moment it is spoken. */
 async function speak(which) {
-  const mine = S, me = ++press, words = S.result.words; stop(); $('sound-state').textContent = '';
-  sounding(); let b; try { b = await buffer(which); } catch { if (me === press) { $('sound-state').textContent = 'The sound did not load. Check your connection and press again.'; go(S.answered ? 'compare' : 'open'); if (!S.answered) opening(); } return false; }
+  const mine = S, me = ++press, words = S.result.words; stop(); wake(); $('sound-state').textContent = '';
+  const failed = why => { $('sound-state').textContent = why; go(S.answered ? 'compare' : 'open'); if (!S.answered) opening(); };
+  sounding(); let b; try { b = await buffer(which); } catch { if (me === press) failed('The sound did not load. Check your connection and press again.'); return false; }
   if (mine !== S || me !== press) return false;
   // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
   const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
@@ -136,6 +137,7 @@ async function speak(which) {
     $('play').dataset.at = t / d; $('rail').style.transform = `scaleX(${t / d})`;
   } });
   if (mine !== S || me !== press) return false;
+  if (done === null) { failed('Your browser needs one more press before it plays sound. Press Listen again.'); if (S.answered) settle('before'); else $('play').focus(); return false; }
   if (S.answered) settle(which); else $('live').textContent = 'Finished playing.';
   return done;
 }
@@ -155,7 +157,7 @@ function opening() {
   shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = (S?.id === 'own' ? 'Would you catch it?' : 'Did you catch it?').split(' '); $('big').replaceChildren(...w.flatMap(t => [el('span', { textContent: t }), ' '])); sea.write(w); go('open'); w.forEach((_, i) => sea.set(i, 'up', true));
 }
 async function listen() {
-  byEar = true;
+  byEar = true; if (view !== 'play') wake();
   if (view === 'play') { press++; stop(); opening(); $('play').focus(); return; }
   shown = null; $('sentence').textContent = ''; if (view === 'open' && !still) { document.body.dataset.view = 'leave'; await wait(380); if (view !== 'open') return; }
   sea.wordless(true, true); sea.write(S.result.words.map(w => w.word)); lay(); go('play');
@@ -223,28 +225,41 @@ $('to-sign').onclick = async e => {
   if (!still) { $('words').hidden = false; await wait(700); if (mine !== S || view !== 'sign') return; $('words').hidden = true; }
   S.result.words.forEach((_, i) => sea.set(i, 'off'));
 };
-$('restart').onclick = $('name').onclick = () => { if (view === 'sign') lower(); show(S); };
+$('restart').onclick = $('name').onclick = () => { if (!S) return; if (view === 'sign') lower(); show(S); };
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
 for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
-export async function show(item) {
-  stop(); press++; byHand = false; Q = null; $('own').close(); document.body.classList.remove('away'); // now, not on the close event: a hidden page cannot take the focus
+export async function show(item, under = false) { // under: a later screen is open over it, and stays open
+  stop(); press++; byHand = false; Q = null; $('sound-state').textContent = ''; $('reload').hidden = true; if (!under) { $('own').close(); document.body.classList.remove('away'); } // now, not on the close event: a hidden page cannot take the focus
   S = { ...item, buffers: {}, answered: false }; panel = 0;
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
   $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : S.line || FIRST;
   $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result, { prepared: S.id !== 'own' }).catch(() => null); buffer('before').catch(() => {}); opening();
+  const early = window.early.ready('play', 'read'); if (early) $(early).click();
+}
+// Tries three times, for a connection that drops.
+async function get(url) {
+  for (let n = 1; ; n++) try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return await r.json(); } catch (e) { if (n > 2) throw e; await wait(n * 1000); }
 }
 async function start() {
-  await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});
+  // Your own and About need neither the lettering, the scene nor the announcements.
+  mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); } }); mountTrust($('trust-body'));
+  const first = window.early.ready('open-own', 'open-trust'); if (first) enter(first.slice(5));
+  // The scene draws with the typefaces, so it waits for them, but not for ever.
+  await Promise.race([Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {}), wait(4000)]);
   try { sea = scene($('water'), $('lettering'), { still }); } catch (e) { console.warn(e.message); sea = nothing; document.body.classList.add('plain'); }
   new ResizeObserver(measure).observe($('space')); addEventListener('resize', () => { if (S && view !== 'open') { const old = [...$('words').children].map(n => n.className); lay(); old.forEach((c, i) => { $('words').children[i].className = c; }); } measure(); });
-  mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); } }); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
   try {
-    const list = await (await fetch('/samples/index.json')).json(); mountTrust($('trust-body'), list);
-    const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });
+    const list = await get('/samples/index.json'); mountTrust($('trust-body'), list);
+    const load = async m => ({ ...m, result: await get(`/samples/${m.id}/result.json`), audio: { before: `/samples/${m.id}/before.wav`, normal: `/samples/${m.id}/normal.wav` } });
     $('picker').replaceChildren(...list.map(m => { const b = el('button', { type: 'button', className: 'second', textContent: m.title, onclick: async () => { try { show(await load(m)); } catch { $('own-error').textContent = 'That announcement did not load. Try again.'; } } }); b.dataset.id = m.id; return b; }));
-    show(await load(list[0]));
-  } catch { opening(); $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own.'; }
+    const one = await load(list[0]), under = !!document.querySelector('dialog.later[open]');
+    if (!S) show(one, under); if (under) { sea.calm(.14); sea.dim(.5); sea.lookUp(false); }
+  } catch {
+    window.early.ready('play', 'read'); if (S) return; // their own announcement is already up
+    if (!document.querySelector('dialog.later[open]')) opening();
+    $('play').disabled = $('read').disabled = true; $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own.'; $('reload').hidden = false;
+  }
 }
 start();

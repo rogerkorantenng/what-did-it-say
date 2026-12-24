@@ -7,6 +7,45 @@
 <meta name="description" content="Hear an announcement roughly as someone with hearing loss might, act on it, then see which words went missing.">
 <meta name="theme-color" content="#0b1c26">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<script>
+// Until the page's main script is ready, this keeps what was pressed, shows that it was taken, and fetches the script again if it fails.
+// src/main.js calls early.ready(...) for each button it can answer, and carries out the press it gets back.
+window.early = (() => {
+  const $ = id => document.getElementById(id), waiting = new Set(['play', 'read', 'open-own', 'open-trust']), tried = {};
+  let pressed = null, late = false, broken = false, soon = 0;
+  const say = () => {
+    const line = $('wait'); if (!line) return;
+    line.textContent = broken ? 'The page did not load completely. Check your connection, then reload.' : late ? (pressed ? 'The page is loading slowly. It will go on by itself, or you can reload it.' : 'The page is loading slowly. You can wait, or reload it.') : 'One moment. The page is still loading.';
+    line.hidden = false; $('reload').hidden = !broken && !late;
+  };
+  const drop = () => { clearTimeout(soon); const b = pressed && $(pressed); pressed = null; if (b) { b.classList.remove('taken'); b.removeAttribute('aria-busy'); } };
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button'); if (!b) return;
+    if (b.id === 'reload') return location.reload();
+    if (!waiting.has(b.id)) { if (pressed) { drop(); $('wait').hidden = !late; } return; }
+    e.preventDefault(); e.stopImmediatePropagation(); if (broken) return say();
+    drop(); pressed = b.id; b.classList.add('taken'); b.setAttribute('aria-busy', 'true'); soon = setTimeout(say, late ? 0 : 500);
+    // Sound has to be asked for during the press itself, or some browsers refuse it later.
+    if (b.id === 'play') try { early.sound = early.sound || new AudioContext(); early.sound.resume().catch(() => {}); } catch {}
+  }, true);
+  addEventListener('error', e => {
+    const t = e.target, url = t && (t.type === 'module' ? t.src : t.rel === 'stylesheet' ? t.href : ''); if (!url) return;
+    const file = url.split('?')[0], n = tried[file] = (tried[file] || 0) + 1;
+    if (n > 2) { if (t.type === 'module') { broken = true; drop(); say(); } return; }
+    setTimeout(() => { const x = document.createElement(t.tagName), again = file + '?again=' + n; if (t.type === 'module') { x.type = 'module'; x.src = again; } else { x.rel = 'stylesheet'; x.href = again; } document.head.append(x); }, n * 1000);
+  }, true);
+  const slow = setTimeout(() => { late = true; say(); }, 12000);
+  return {
+    sound: null,
+    ready(...ids) {
+      ids.forEach(id => waiting.delete(id)); const go = ids.includes(pressed) ? pressed : null; if (go) drop();
+      if (!waiting.size) { clearTimeout(slow); drop(); }
+      if (!pressed || !waiting.size) { $('wait').hidden = $('reload').hidden = true; }
+      return go;
+    },
+  };
+})();
+</script>
 </head>
 <body>
 <canvas id="water" aria-hidden="true"></canvas>
@@ -35,6 +74,8 @@
       <button id="play" class="main big" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Listen</span></button>
       <button id="read" class="second" type="button">Read instead</button>
       <p id="sound-state" class="error" role="alert"></p>
+      <p id="wait" role="status" hidden></p>
+      <button id="reload" class="second" type="button" hidden>Reload the page</button>
     </section>
     <section id="act" aria-labelledby="act-h" hidden>
       <h2 id="act-h" tabindex="-1"></h2>

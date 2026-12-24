@@ -10,7 +10,7 @@ export const OUT = path.resolve(process.env.TEST_OUT || fileURLToPath(new URL('.
 export const SHOTS = OUT + 'shots/', CLIPS = OUT + 'clips/';
 fs.mkdirSync(SHOTS, { recursive: true });
 const C = process.env.HOME + '/.cache/ms-playwright/';
-const exe = process.env.CHROME || [C + 'chromium-1259/chrome-linux64/chrome', C + 'chromium-1259/chrome-linux/chrome'].find(fs.existsSync);
+export const exe = process.env.CHROME || [C + 'chromium-1259/chrome-linux64/chrome', C + 'chromium-1259/chrome-linux/chrome'].find(fs.existsSync);
 
 export const launch = (args = []) => chromium.launch({ executablePath: exe, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required', ...args] });
 
