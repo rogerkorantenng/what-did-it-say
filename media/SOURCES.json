@@ -1,282 +1,5 @@
 [
  {
-  "id": "ferry-lifejackets",
-  "title": "Staten Island Ferry, New York, USA - Safety announcement",
-  "creator": "Peter Stets",
-  "source_site": "Internet Archive (radio aporee ::: maps collection)",
-  "page_url": "https://archive.org/details/aporee_66325_76950",
-  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
-  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
-  "licence": "Public Domain Mark 1.0",
-  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "recorded": "2024-07-02 11:03",
-  "shares_source_with": "aporee_66325_76950",
-  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
-  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message: confirm before calling it a live announcer"
-  ],
-  "raw_file": "media/raw/aporee_66325_76950.mp3",
-  "clip_file": "media/clips/ferry-lifejackets.wav",
-  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
-  "date_fetched": "2026-12-24",
-  "trim_start": 37.35,
-  "trim_end": 45.8,
-  "seconds": 8.45,
-  "bandwidth": {
-   "source_sample_rate": 48000,
-   "upper_edge_hz": 12900,
-   "energy_99pct_below_hz": 3200,
-   "level_db_re_peak_band": {
-    "2-4k": -21.0,
-    "4-6k": -33.5,
-    "6-8k": -44.7
-   }
-  },
-  "words": "Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.",
-  "unsure_words": [],
-  "act_on": "where the life jackets are"
- },
- {
-  "id": "ferry-docking",
-  "title": "Staten Island Ferry, New York, USA - Safety announcement",
-  "creator": "Peter Stets",
-  "source_site": "Internet Archive (radio aporee ::: maps collection)",
-  "page_url": "https://archive.org/details/aporee_66325_76950",
-  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
-  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
-  "licence": "Public Domain Mark 1.0",
-  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "recorded": "2024-07-02 11:03",
-  "shares_source_with": "aporee_66325_76950",
-  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
-  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message: confirm before calling it a live announcer"
-  ],
-  "raw_file": "media/raw/aporee_66325_76950.mp3",
-  "clip_file": "media/clips/ferry-docking.wav",
-  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
-  "date_fetched": "2026-12-24",
-  "trim_start": 20.7,
-  "trim_end": 28.35,
-  "seconds": 7.65,
-  "bandwidth": {
-   "source_sample_rate": 48000,
-   "upper_edge_hz": 13900,
-   "energy_99pct_below_hz": 3200,
-   "level_db_re_peak_band": {
-    "2-4k": -21.8,
-    "4-6k": -32.3,
-    "6-8k": -44.0
-   }
-  },
-  "words": "During docking, stay off the stairs, ramps and landings until the ferry has come to a complete stop at the terminal.",
-  "unsure_words": [
-   "stay (one pass gave 'staying')"
-  ],
-  "act_on": "keep off the stairs until the ferry stops"
- },
- {
-  "id": "ferry-emergency",
-  "title": "Staten Island Ferry, New York, USA - Safety announcement",
-  "creator": "Peter Stets",
-  "source_site": "Internet Archive (radio aporee ::: maps collection)",
-  "page_url": "https://archive.org/details/aporee_66325_76950",
-  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
-  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
-  "licence": "Public Domain Mark 1.0",
-  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "recorded": "2024-07-02 11:03",
-  "shares_source_with": "aporee_66325_76950",
-  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
-  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message: confirm before calling it a live announcer"
-  ],
-  "raw_file": "media/raw/aporee_66325_76950.mp3",
-  "clip_file": "media/clips/ferry-emergency.wav",
-  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
-  "date_fetched": "2026-12-24",
-  "trim_start": 32.45,
-  "trim_end": 37.2,
-  "seconds": 4.75,
-  "bandwidth": {
-   "source_sample_rate": 48000,
-   "upper_edge_hz": 13700,
-   "energy_99pct_below_hz": 3800,
-   "level_db_re_peak_band": {
-    "2-4k": -19.7,
-    "4-6k": -29.5,
-    "6-8k": -43.0
-   }
-  },
-  "words": "In case of an emergency, listen for announcements and instructions from the crew.",
-  "unsure_words": [],
-  "act_on": "listen to the crew"
- },
- {
-  "id": "ferry-crew",
-  "title": "Staten Island Ferry, New York, USA - Safety announcement",
-  "creator": "Peter Stets",
-  "source_site": "Internet Archive (radio aporee ::: maps collection)",
-  "page_url": "https://archive.org/details/aporee_66325_76950",
-  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
-  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
-  "licence": "Public Domain Mark 1.0",
-  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "recorded": "2024-07-02 11:03",
-  "shares_source_with": "aporee_66325_76950",
-  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
-  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message: confirm before calling it a live announcer"
-  ],
-  "raw_file": "media/raw/aporee_66325_76950.mp3",
-  "clip_file": "media/clips/ferry-crew.wav",
-  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
-  "date_fetched": "2026-12-24",
-  "trim_start": 50.8,
-  "trim_end": 54.95,
-  "seconds": 4.15,
-  "bandwidth": {
-   "source_sample_rate": 48000,
-   "upper_edge_hz": 12800,
-   "energy_99pct_below_hz": 3300,
-   "level_db_re_peak_band": {
-    "2-4k": -22.9,
-    "4-6k": -32.9,
-    "6-8k": -47.3
-   }
-  },
-  "words": "For assistance, see uniformed crew members located on each deck.",
-  "unsure_words": [
-   "uniformed"
-  ],
-  "act_on": "who to ask and where"
- },
- {
-  "id": "evacuate-stairs",
-  "title": "Emergency evacuation announcement, School of Law, Singapore Management University",
-  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
-  "source_site": "Wikimedia Commons",
-  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "recorded": "2017-01-22",
-  "shares_source_with": "Singapore Management University PA system, same place and day",
-  "source_description": "An emergency evacuation announcement made over the public address system at the School of Law, Singapore Management University. Due to a burst water pipe along Canning Rise, flooding had occurred in the building.",
-  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
-  "background": "indoor room echo from the building's speakers",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
-  ],
-  "raw_file": "media/raw/smu-evacuation.webm",
-  "clip_file": "media/clips/evacuate-stairs.wav",
-  "sha256_raw": "fda80996adf72db126d1af30203bb7a19a9616df07c9e08229c56722d8166adf",
-  "date_fetched": "2026-12-24",
-  "trim_start": 13.8,
-  "trim_end": 23.75,
-  "seconds": 9.95,
-  "bandwidth": {
-   "source_sample_rate": 22050,
-   "upper_edge_hz": 10200,
-   "energy_99pct_below_hz": 2800,
-   "level_db_re_peak_band": {
-    "2-4k": -22.9,
-    "4-6k": -38.9,
-    "6-8k": -42.8
-   }
-  },
-  "words": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
-  "unsure_words": [],
-  "act_on": "use the stairs, not the lifts"
- },
- {
-  "id": "evacuate-emergency",
-  "title": "Emergency evacuation announcement, School of Law, Singapore Management University",
-  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
-  "source_site": "Wikimedia Commons",
-  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "recorded": "2017-01-22",
-  "shares_source_with": "Singapore Management University PA system, same place and day",
-  "source_description": "An emergency evacuation announcement made over the public address system at the School of Law, Singapore Management University. Due to a burst water pipe along Canning Rise, flooding had occurred in the building.",
-  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
-  "background": "indoor room echo from the building's speakers",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
-  ],
-  "raw_file": "media/raw/smu-evacuation.webm",
-  "clip_file": "media/clips/evacuate-emergency.wav",
-  "sha256_raw": "fda80996adf72db126d1af30203bb7a19a9616df07c9e08229c56722d8166adf",
-  "date_fetched": "2026-12-24",
-  "trim_start": 6.4,
-  "trim_end": 13.6,
-  "seconds": 7.2,
-  "bandwidth": {
-   "source_sample_rate": 22050,
-   "upper_edge_hz": 10100,
-   "energy_99pct_below_hz": 3000,
-   "level_db_re_peak_band": {
-    "2-4k": -25.7,
-    "4-6k": -40.0,
-    "6-8k": -43.4
-   }
-  },
-  "words": "Ladies and gentlemen, your attention please. There is an emergency situation in the building.",
-  "unsure_words": [],
-  "act_on": "there is an emergency in this building"
- },
- {
-  "id": "emergency-over",
-  "title": "Emergency under control announcement, School of Law, Singapore Management University",
-  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
-  "source_site": "Wikimedia Commons",
-  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "recorded": "2017-01-22",
-  "shares_source_with": "Singapore Management University PA system, same place and day",
-  "source_description": "An \"emergency under control\" announcement made over the public address system at the School of Law, Singapore Management University.",
-  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
-  "background": "indoor room echo from the building's speakers",
-  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
-  "flags": [
-   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
-  ],
-  "raw_file": "media/raw/smu-under-control.webm",
-  "clip_file": "media/clips/emergency-over.wav",
-  "sha256_raw": "da514e4d1fce54d05052e335e4553a66baa500fc644ac5fd4dc8e91e6671de18",
-  "date_fetched": "2026-12-24",
-  "trim_start": 0,
-  "trim_end": 7.8,
-  "seconds": 7.8,
-  "bandwidth": {
-   "source_sample_rate": 48000,
-   "upper_edge_hz": 10200,
-   "energy_99pct_below_hz": 3600,
-   "level_db_re_peak_band": {
-    "2-4k": -25.6,
-    "4-6k": -36.8,
-    "6-8k": -42.7
-   }
-  },
-  "words": "Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.",
-  "unsure_words": [],
-  "act_on": "the emergency is over"
- },
- {
   "id": "grandcentral-track15",
   "title": "190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central",
   "creator": "Carlo Patrao",
@@ -317,7 +40,333 @@
    "Harrison",
    "will depart from track"
   ],
-  "act_on": "track 15, upper level (sounds like 50)"
+  "act_on": "track 15, upper level (sounds like 50)",
+  "suggested_for_page": true,
+  "raw_note": "Archive-made MP3 of the uploader's 70.6 MB WAV; the MP3 is what was downloaded."
+ },
+ {
+  "id": "evacuate-stairs",
+  "title": "Emergency evacuation announcement, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2017-01-22",
+  "shares_source_with": "Singapore Management University PA system, same place and day",
+  "source_description": "An emergency evacuation announcement made over the public address system at the School of Law, Singapore Management University. Due to a burst water pipe along Canning Rise, flooding had occurred in the building.",
+  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
+  "background": "indoor room echo from the building's speakers",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
+  ],
+  "raw_file": "media/raw/smu-evacuation.webm",
+  "clip_file": "media/clips/evacuate-stairs.wav",
+  "sha256_raw": "fda80996adf72db126d1af30203bb7a19a9616df07c9e08229c56722d8166adf",
+  "date_fetched": "2026-12-24",
+  "trim_start": 13.8,
+  "trim_end": 23.75,
+  "seconds": 9.95,
+  "bandwidth": {
+   "source_sample_rate": 22050,
+   "upper_edge_hz": 10200,
+   "energy_99pct_below_hz": 2800,
+   "level_db_re_peak_band": {
+    "2-4k": -22.9,
+    "4-6k": -38.9,
+    "6-8k": -42.8
+   }
+  },
+  "words": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
+  "unsure_words": [],
+  "act_on": "use the stairs, not the lifts",
+  "suggested_for_page": true
+ },
+ {
+  "id": "ferry-lifejackets",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-lifejackets.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 37.35,
+  "trim_end": 45.8,
+  "seconds": 8.45,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 12900,
+   "energy_99pct_below_hz": 3200,
+   "level_db_re_peak_band": {
+    "2-4k": -21.0,
+    "4-6k": -33.5,
+    "6-8k": -44.7
+   }
+  },
+  "words": "Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.",
+  "unsure_words": [],
+  "act_on": "where the life jackets are",
+  "suggested_for_page": true
+ },
+ {
+  "id": "starflyte-gangway",
+  "title": "Starflyte Arrival",
+  "creator": "Aebion",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Arrival.ogg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Starflyte_Arrival.ogg",
+  "licence": "CC0 1.0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "recorded": "2025-08-24",
+  "shares_source_with": "starflyte-arrival.ogg",
+  "source_description": "An announcement played onboard the ferry Starflyte at the end of the journey (Auckland, New Zealand)",
+  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
+  "background": "ferry cabin, steady engine",
+  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
+  "flags": [
+   "pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/starflyte-arrival.ogg",
+  "clip_file": "media/clips/starflyte-gangway.wav",
+  "sha256_raw": "b5f67512f5365dbdb44b2b1372a6c6e210a5d52103a8180ad7de1b58cbd17173",
+  "date_fetched": "2026-12-24",
+  "trim_start": 12.15,
+  "trim_end": 19.9,
+  "seconds": 7.75,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13300,
+   "energy_99pct_below_hz": 1800,
+   "level_db_re_peak_band": {
+    "2-4k": -36.3,
+    "4-6k": -35.7,
+    "6-8k": -35.4
+   }
+  },
+  "words": "Take a quick look around to ensure you have all of your belongings, and take care when using the gangways as they can move unexpectedly.",
+  "unsure_words": [],
+  "act_on": "the gangway can move",
+  "suggested_for_page": true
+ },
+ {
+  "id": "ferry-docking",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-docking.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 20.7,
+  "trim_end": 28.35,
+  "seconds": 7.65,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13900,
+   "energy_99pct_below_hz": 3200,
+   "level_db_re_peak_band": {
+    "2-4k": -21.8,
+    "4-6k": -32.3,
+    "6-8k": -44.0
+   }
+  },
+  "words": "During docking, stay off the stairs, ramps and landings until the ferry has come to a complete stop at the terminal.",
+  "unsure_words": [
+   "stay (heard as 'staying' in two of three passes)"
+  ],
+  "act_on": "keep off the stairs until the ferry stops",
+  "suggested_for_page": false
+ },
+ {
+  "id": "ferry-emergency",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-emergency.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 32.45,
+  "trim_end": 37.2,
+  "seconds": 4.75,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 13700,
+   "energy_99pct_below_hz": 3800,
+   "level_db_re_peak_band": {
+    "2-4k": -19.7,
+    "4-6k": -29.5,
+    "6-8k": -43.0
+   }
+  },
+  "words": "In case of an emergency, listen for announcements and instructions from the crew.",
+  "unsure_words": [],
+  "act_on": "listen to the crew",
+  "suggested_for_page": false
+ },
+ {
+  "id": "ferry-crew",
+  "title": "Staten Island Ferry, New York, USA - Safety announcement",
+  "creator": "Peter Stets",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_66325_76950",
+  "file_url": "https://archive.org/download/aporee_66325_76950/2407021103ManhattanSIFAbfahrtdeutlicheDurchsage.mp3",
+  "raw_note": "Archive-made MP3 of the uploader's 21.6 MB WAV; the MP3 is what was downloaded.",
+  "licence": "Public Domain Mark 1.0",
+  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "recorded": "2024-07-02 11:03",
+  "shares_source_with": "aporee_66325_76950",
+  "voice": "Not stated. Source says only: \"Safety annoucement on an undocking ferry\". Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers, on board a ferry leaving the terminal",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_66325_76950.mp3",
+  "clip_file": "media/clips/ferry-crew.wav",
+  "sha256_raw": "1df84b4345527bfe8581a29f47965068f04ddf16dcd1f0a8dbfd94bb1f42963c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 50.8,
+  "trim_end": 54.95,
+  "seconds": 4.15,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 12800,
+   "energy_99pct_below_hz": 3300,
+   "level_db_re_peak_band": {
+    "2-4k": -22.9,
+    "4-6k": -32.9,
+    "6-8k": -47.3
+   }
+  },
+  "words": "For assistance, see uniformed crew members located on each deck.",
+  "unsure_words": [
+   "uniformed"
+  ],
+  "act_on": "who to ask and where",
+  "suggested_for_page": false
+ },
+ {
+  "id": "evacuate-emergency",
+  "title": "Emergency evacuation announcement, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2017-01-22",
+  "shares_source_with": "Singapore Management University PA system, same place and day",
+  "source_description": "An emergency evacuation announcement made over the public address system at the School of Law, Singapore Management University. Due to a burst water pipe along Canning Rise, flooding had occurred in the building.",
+  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
+  "background": "indoor room echo from the building's speakers",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
+  ],
+  "raw_file": "media/raw/smu-evacuation.webm",
+  "clip_file": "media/clips/evacuate-emergency.wav",
+  "sha256_raw": "fda80996adf72db126d1af30203bb7a19a9616df07c9e08229c56722d8166adf",
+  "date_fetched": "2026-12-24",
+  "trim_start": 6.4,
+  "trim_end": 13.6,
+  "seconds": 7.2,
+  "bandwidth": {
+   "source_sample_rate": 22050,
+   "upper_edge_hz": 10100,
+   "energy_99pct_below_hz": 3000,
+   "level_db_re_peak_band": {
+    "2-4k": -25.7,
+    "4-6k": -40.0,
+    "6-8k": -43.4
+   }
+  },
+  "words": "Ladies and gentlemen, your attention please. There is an emergency situation in the building.",
+  "unsure_words": [],
+  "act_on": "there is an emergency in this building",
+  "suggested_for_page": false
+ },
+ {
+  "id": "emergency-over",
+  "title": "Emergency under control announcement, School of Law, Singapore Management University",
+  "creator": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "source_site": "Wikimedia Commons",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Emergency_under_control_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "recorded": "2017-01-22",
+  "shares_source_with": "Singapore Management University PA system, same place and day",
+  "source_description": "An \"emergency under control\" announcement made over the public address system at the School of Law, Singapore Management University.",
+  "voice": "Not stated beyond being \"made over the public address system\". Probably the building's pre-recorded message.",
+  "background": "indoor room echo from the building's speakers",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real building; the real event was flooding from a burst pipe"
+  ],
+  "raw_file": "media/raw/smu-under-control.webm",
+  "clip_file": "media/clips/emergency-over.wav",
+  "sha256_raw": "da514e4d1fce54d05052e335e4553a66baa500fc644ac5fd4dc8e91e6671de18",
+  "date_fetched": "2026-12-24",
+  "trim_start": 0,
+  "trim_end": 7.8,
+  "seconds": 7.8,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 10200,
+   "energy_99pct_below_hz": 3600,
+   "level_db_re_peak_band": {
+    "2-4k": -25.6,
+    "4-6k": -36.8,
+    "6-8k": -42.7
+   }
+  },
+  "words": "Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.",
+  "unsure_words": [],
+  "act_on": "the emergency is over",
+  "suggested_for_page": false
  },
  {
   "id": "grandcentral-track20",
@@ -360,7 +409,9 @@
    "train to New Haven",
    "track"
   ],
-  "act_on": "track 20, upper level"
+  "act_on": "track 20, upper level",
+  "suggested_for_page": false,
+  "raw_note": "Archive-made MP3 of the uploader's 70.6 MB WAV; the MP3 is what was downloaded."
  },
  {
   "id": "grandcentral-track112",
@@ -379,7 +430,8 @@
   "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time.",
   "flags": [
    "echoing recording: the test model mishears parts of the untouched original",
-   "voice may be a live announcer or a station system; the source does not say"
+   "voice may be a live announcer or a station system; the source does not say",
+   "part of the wording is unknown: do not score words against this transcript"
   ],
   "raw_file": "media/raw/aporee_56097_64137.mp3",
   "clip_file": "media/clips/grandcentral-track112.wav",
@@ -405,7 +457,9 @@
    "This train will depart from",
    "5:32"
   ],
-  "act_on": "track 112, lower level"
+  "act_on": "track 112, lower level",
+  "suggested_for_page": false,
+  "raw_note": "Archive-made MP3 of the uploader's 70.6 MB WAV; the MP3 is what was downloaded."
  },
  {
   "id": "grandcentral-bicycles",
@@ -447,7 +501,9 @@
   "unsure_words": [
    "With the return of peak fares"
   ],
-  "act_on": "no bicycles on peak trains"
+  "act_on": "no bicycles on peak trains",
+  "suggested_for_page": false,
+  "raw_note": "Archive-made MP3 of the uploader's 70.6 MB WAV; the MP3 is what was downloaded."
  },
  {
   "id": "ferry2-stairways",
@@ -486,7 +542,8 @@
   },
   "words": "Stay off all stairways and landings while the ferry is approaching the terminal and docking.",
   "unsure_words": [],
-  "act_on": "keep off the stairs"
+  "act_on": "keep off the stairs",
+  "suggested_for_page": false
  },
  {
   "id": "ferry2-help",
@@ -525,7 +582,8 @@
   },
   "words": "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.",
   "unsure_words": [],
-  "act_on": "ask the crew"
+  "act_on": "ask the crew",
+  "suggested_for_page": false
  },
  {
   "id": "ferry2-emergency",
@@ -564,7 +622,8 @@
   },
   "words": "In case of emergency, you will receive instructions over the public address system or by crew members directing your actions.",
   "unsure_words": [],
-  "act_on": "listen to the speakers or the crew"
+  "act_on": "listen to the speakers or the crew",
+  "suggested_for_page": false
  },
  {
   "id": "ferry2-belongings",
@@ -603,7 +662,8 @@
   },
   "words": "At no time are you allowed to leave any personal belongings unattended on the ferry.",
   "unsure_words": [],
-  "act_on": "do not leave bags"
+  "act_on": "do not leave bags",
+  "suggested_for_page": false
  },
  {
   "id": "starflyte-seated",
@@ -642,46 +702,8 @@
   },
   "words": "For your own safety, please remain seated. If standing, ensure you hold on to the handrails until the vessel is safely alongside.",
   "unsure_words": [],
-  "act_on": "stay seated, or hold the handrail"
- },
- {
-  "id": "starflyte-gangway",
-  "title": "Starflyte Arrival",
-  "creator": "Aebion",
-  "source_site": "Wikimedia Commons",
-  "page_url": "https://commons.wikimedia.org/wiki/File:Starflyte_Arrival.ogg",
-  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Starflyte_Arrival.ogg",
-  "licence": "CC0 1.0",
-  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/",
-  "recorded": "2025-08-24",
-  "shares_source_with": "starflyte-arrival.ogg",
-  "source_description": "An announcement played onboard the ferry Starflyte at the end of the journey (Auckland, New Zealand)",
-  "voice": "Not stated. Source says \"an announcement played onboard the ferry\", so a pre-recorded message.",
-  "background": "ferry cabin, steady engine",
-  "words_checked_by": "uploader's English captions on Wikimedia Commons, matched against faster-whisper base.en",
-  "flags": [
-   "pre-recorded PA message in a real place"
-  ],
-  "raw_file": "media/raw/starflyte-arrival.ogg",
-  "clip_file": "media/clips/starflyte-gangway.wav",
-  "sha256_raw": "b5f67512f5365dbdb44b2b1372a6c6e210a5d52103a8180ad7de1b58cbd17173",
-  "date_fetched": "2026-12-24",
-  "trim_start": 12.15,
-  "trim_end": 19.9,
-  "seconds": 7.75,
-  "bandwidth": {
-   "source_sample_rate": 48000,
-   "upper_edge_hz": 13300,
-   "energy_99pct_below_hz": 1800,
-   "level_db_re_peak_band": {
-    "2-4k": -36.3,
-    "4-6k": -35.7,
-    "6-8k": -35.4
-   }
-  },
-  "words": "Take a quick look around to ensure you have all of your belongings, and take care when using the gangways as they can move unexpectedly.",
-  "unsure_words": [],
-  "act_on": "the gangway can move"
+  "act_on": "stay seated, or hold the handrail",
+  "suggested_for_page": false
  },
  {
   "id": "starflyte-bins",
@@ -720,7 +742,8 @@
   },
   "words": "Please help us dispose of waste responsibly by sorting your items into the correct bins.",
   "unsure_words": [],
-  "act_on": "sort your rubbish"
+  "act_on": "sort your rubbish",
+  "suggested_for_page": false
  },
  {
   "id": "starflyte-emergency",
@@ -759,7 +782,8 @@
   },
   "words": "In the event of an emergency, please remain calm and await instructions from the crew.",
   "unsure_words": [],
-  "act_on": "wait for the crew"
+  "act_on": "wait for the crew",
+  "suggested_for_page": false
  },
  {
   "id": "starflyte-lifejackets",
@@ -798,7 +822,8 @@
   },
   "words": "Life jackets are carried for everyone on board. Should they be required, our crew are on hand to assist.",
   "unsure_words": [],
-  "act_on": "the crew have life jackets"
+  "act_on": "the crew have life jackets",
+  "suggested_for_page": false
  },
  {
   "id": "starflyte-nosmoking",
@@ -837,7 +862,8 @@
   },
   "words": "We operate a no smoking policy on board. This includes the use of electronic and vape devices.",
   "unsure_words": [],
-  "act_on": "no smoking or vaping"
+  "act_on": "no smoking or vaping",
+  "suggested_for_page": false
  },
  {
   "id": "flight-remain-seated",
@@ -878,7 +904,8 @@
   "unsure_words": [
    "stops (heard as 'stop')"
   ],
-  "act_on": "stay seated until the plane stops"
+  "act_on": "stay seated until the plane stops",
+  "suggested_for_page": false
  },
  {
   "id": "flight-connecting",
@@ -919,7 +946,8 @@
   "unsure_words": [
    "SpiceJet"
   ],
-  "act_on": "connecting passengers: see the airport team"
+  "act_on": "connecting passengers: see the airport team",
+  "suggested_for_page": false
  },
  {
   "id": "flight-seatback",
@@ -937,7 +965,8 @@
   "background": "aircraft cabin noise",
   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
   "flags": [
-   "speaker not identified by the source"
+   "speaker not identified by the source",
+   "part of the wording is unknown: do not score words against this transcript"
   ],
   "raw_file": "media/raw/spicejet-2013-03-06.ogg",
   "clip_file": "media/clips/flight-seatback.wav",
@@ -960,7 +989,8 @@
   "unsure_words": [
    "seat [unclear], possibly 'belts fastened'"
   ],
-  "act_on": "seat back upright"
+  "act_on": "seat back upright",
+  "suggested_for_page": false
  },
  {
   "id": "flight-check-seat",
@@ -978,7 +1008,8 @@
   "background": "aircraft cabin noise",
   "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
   "flags": [
-   "speaker not identified by the source"
+   "speaker not identified by the source",
+   "part of the wording is unknown: do not score words against this transcript"
   ],
   "raw_file": "media/raw/indigo-2013-02-14.ogg",
   "clip_file": "media/clips/flight-check-seat.wav",
@@ -1004,7 +1035,8 @@
    "[unclear]",
    "used papers"
   ],
-  "act_on": "clear rubbish from your seat"
+  "act_on": "clear rubbish from your seat",
+  "suggested_for_page": false
  },
  {
   "id": "pa-test",
@@ -1045,6 +1077,172 @@
   "unsure_words": [
    "systems"
   ],
-  "act_on": "it is only a test"
+  "act_on": "it is only a test",
+  "suggested_for_page": false
+ },
+ {
+  "id": "stena-assembly",
+  "title": "W Bank Rd, Belfast BT3 9BY, UK - Stenaline Ferry – Belfast to Cairnryan – Pandemic Intercom",
+  "creator": "Sylvia Shale",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_53806_61512",
+  "file_url": "https://archive.org/download/aporee_53806_61512/StenaLine20210712vA.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2021-06-12 10:50 (the file name says 2021-07-12)",
+  "shares_source_with": "aporee_53806_61512",
+  "source_description": "Recorded with a Sound Devices MixPre-3 and a pair of DPA 4060s.",
+  "voice": "Not stated beyond \"Pandemic Intercom\" in the title. This part is probably the ship's pre-recorded safety broadcast: an earlier speaker on the same recording introduces it as one.",
+  "background": "ship interior, intercom",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/aporee_53806_61512.mp3",
+  "clip_file": "media/clips/stena-assembly.wav",
+  "sha256_raw": "72d7d0f75b24899dd7ff6db747a9a02bcd24273f72281f095a44fe6f38542963",
+  "date_fetched": "2026-12-24",
+  "trim_start": 89.2,
+  "trim_end": 96.5,
+  "seconds": 7.3,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 10000,
+   "energy_99pct_below_hz": 4200,
+   "level_db_re_peak_band": {
+    "2-4k": -16.9,
+    "4-6k": -27.2,
+    "6-8k": -30.3
+   }
+  },
+  "words": "If the signal is sounded, you should proceed to the nearest assembly station, if you're not already in an assembly station.",
+  "unsure_words": [
+   "sounded (heard as 'mounted')",
+   "nearest (heard as 'newest')"
+  ],
+  "act_on": "go to the nearest assembly station",
+  "suggested_for_page": false
+ },
+ {
+  "id": "stena-blasts",
+  "title": "W Bank Rd, Belfast BT3 9BY, UK - Stenaline Ferry – Belfast to Cairnryan – Pandemic Intercom",
+  "creator": "Sylvia Shale",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_53806_61512",
+  "file_url": "https://archive.org/download/aporee_53806_61512/StenaLine20210712vA.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2021-06-12 10:50 (the file name says 2021-07-12)",
+  "shares_source_with": "aporee_53806_61512",
+  "source_description": "Recorded with a Sound Devices MixPre-3 and a pair of DPA 4060s.",
+  "voice": "Not stated beyond \"Pandemic Intercom\" in the title. This part is probably the ship's pre-recorded safety broadcast: an earlier speaker on the same recording introduces it as one.",
+  "background": "ship interior, intercom",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/aporee_53806_61512.mp3",
+  "clip_file": "media/clips/stena-blasts.wav",
+  "sha256_raw": "72d7d0f75b24899dd7ff6db747a9a02bcd24273f72281f095a44fe6f38542963",
+  "date_fetched": "2026-12-24",
+  "trim_start": 78.1,
+  "trim_end": 84.9,
+  "seconds": 6.8,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 9500,
+   "energy_99pct_below_hz": 3600,
+   "level_db_re_peak_band": {
+    "2-4k": -22.7,
+    "4-6k": -32.7,
+    "6-8k": -35.4
+   }
+  },
+  "words": "The signal consists of seven or more short blasts, followed by a single long blast on the ship's whistle.",
+  "unsure_words": [],
+  "act_on": "what the alarm sounds like",
+  "suggested_for_page": false
+ },
+ {
+  "id": "stena-lift",
+  "title": "W Bank Rd, Belfast BT3 9BY, UK - Stenaline Ferry – Belfast to Cairnryan – Pandemic Intercom",
+  "creator": "Sylvia Shale",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_53806_61512",
+  "file_url": "https://archive.org/download/aporee_53806_61512/StenaLine20210712vA.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2021-06-12 10:50 (the file name says 2021-07-12)",
+  "shares_source_with": "aporee_53806_61512",
+  "source_description": "Recorded with a Sound Devices MixPre-3 and a pair of DPA 4060s.",
+  "voice": "Not stated beyond \"Pandemic Intercom\" in the title. This part is probably the ship's pre-recorded safety broadcast: an earlier speaker on the same recording introduces it as one.",
+  "background": "ship interior, intercom",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/aporee_53806_61512.mp3",
+  "clip_file": "media/clips/stena-lift.wav",
+  "sha256_raw": "72d7d0f75b24899dd7ff6db747a9a02bcd24273f72281f095a44fe6f38542963",
+  "date_fetched": "2026-12-24",
+  "trim_start": 191.3,
+  "trim_end": 194.8,
+  "seconds": 3.5,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 9400,
+   "energy_99pct_below_hz": 3000,
+   "level_db_re_peak_band": {
+    "2-4k": -23.5,
+    "4-6k": -35.8,
+    "6-8k": -36.2
+   }
+  },
+  "words": "No more than two people are permitted in the lift at any one time.",
+  "unsure_words": [
+   "lift (one pass heard 'lived')"
+  ],
+  "act_on": "two people at most in the lift",
+  "suggested_for_page": false
+ },
+ {
+  "id": "stena-staff",
+  "title": "W Bank Rd, Belfast BT3 9BY, UK - Stenaline Ferry – Belfast to Cairnryan – Pandemic Intercom",
+  "creator": "Sylvia Shale",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_53806_61512",
+  "file_url": "https://archive.org/download/aporee_53806_61512/StenaLine20210712vA.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2021-06-12 10:50 (the file name says 2021-07-12)",
+  "shares_source_with": "aporee_53806_61512",
+  "source_description": "Recorded with a Sound Devices MixPre-3 and a pair of DPA 4060s.",
+  "voice": "Not stated beyond \"Pandemic Intercom\" in the title. This part is probably the ship's pre-recorded safety broadcast: an earlier speaker on the same recording introduces it as one.",
+  "background": "ship interior, intercom",
+  "words_checked_by": "faster-whisper base.en, with and without a hint; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message in a real place"
+  ],
+  "raw_file": "media/raw/aporee_53806_61512.mp3",
+  "clip_file": "media/clips/stena-staff.wav",
+  "sha256_raw": "72d7d0f75b24899dd7ff6db747a9a02bcd24273f72281f095a44fe6f38542963",
+  "date_fetched": "2026-12-24",
+  "trim_start": 143.3,
+  "trim_end": 147.3,
+  "seconds": 4.0,
+  "bandwidth": {
+   "source_sample_rate": 48000,
+   "upper_edge_hz": 9600,
+   "energy_99pct_below_hz": 3900,
+   "level_db_re_peak_band": {
+    "2-4k": -22.7,
+    "4-6k": -31.7,
+    "6-8k": -32.4
+   }
+  },
+  "words": "Please ask a member of staff for assistance in the event of an incident.",
+  "unsure_words": [],
+  "act_on": "ask staff",
+  "suggested_for_page": false
  }
 ]
