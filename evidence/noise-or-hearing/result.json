@@ -1,0 +1,772 @@
+{
+ "clips": 27,
+ "recordings": 9,
+ "left_out": [],
+ "listens_per_setting": 540,
+ "words_kept_percent": {
+  "untouched": 89.0,
+  "noise_only": 71.5,
+  "noise_and_hearing_loss": 30.2
+ },
+ "parts": {
+  "lost_before_anything_added": {
+   "points": 11.0,
+   "by_recording": [
+    4.3,
+    19.6
+   ],
+   "by_uploader": [
+    4.7,
+    15.4
+   ]
+  },
+  "taken_by_noise": {
+   "points": 17.5,
+   "by_recording": [
+    9.3,
+    26.0
+   ],
+   "by_uploader": [
+    8.5,
+    23.5
+   ]
+  },
+  "added_by_hearing_loss": {
+   "points": 41.3,
+   "by_recording": [
+    31.0,
+    51.1
+   ],
+   "by_uploader": [
+    31.3,
+    52.0
+   ]
+  },
+  "noise_minus_hearing_loss": {
+   "points": -23.8,
+   "by_recording": [
+    -36.0,
+    -8.6
+   ],
+   "by_uploader": [
+    -32.4,
+    -16.3
+   ]
+  }
+ },
+ "recount_by_jiwer_percent": [
+  87.6,
+  71.1,
+  29.5
+ ],
+ "largest_gap_between_counts": 1.41,
+ "may_say": [
+  "In our simulation, the hearing loss takes 41.3 more of every 100 words than the noise alone (31.0 to 51.1).",
+  "Most of the loss comes from the hearing loss."
+ ],
+ "per_clip": [
+  {
+   "id": "grandcentral-track15",
+   "recording": "aporee_56097_64137",
+   "words": 17,
+   "kept_untouched": 70.6,
+   "kept_noise_only": 34.1,
+   "kept_with_loss": 0.3,
+   "added_by_hearing_loss": 33.8,
+   "range_over_pairs": [
+    27.6,
+    40.3
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "Harrison",
+    "first",
+    "stop."
+   ],
+   "lost_to_noise": [
+    "to",
+    "Stamford,",
+    "will",
+    "depart",
+    "from",
+    "track",
+    "on",
+    "upper",
+    "level."
+   ]
+  },
+  {
+   "id": "evacuate-stairs",
+   "recording": "Singapore Management University PA system, same place and day",
+   "words": 22,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 98.9,
+   "kept_with_loss": 39.3,
+   "added_by_hearing_loss": 59.5,
+   "range_over_pairs": [
+    45.2,
+    73.6
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "Please",
+    "evacuate",
+    "wardens.",
+    "Please",
+    "lifts."
+   ],
+   "lost_to_noise": []
+  },
+  {
+   "id": "ferry-lifejackets",
+   "recording": "aporee_66325_76950",
+   "words": 24,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 85.8,
+   "kept_with_loss": 68.8,
+   "added_by_hearing_loss": 17.1,
+   "range_over_pairs": [
+    13.3,
+    21.0
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "ferry."
+   ],
+   "lost_to_noise": [
+    "marked"
+   ]
+  },
+  {
+   "id": "starflyte-gangway",
+   "recording": "starflyte-arrival.ogg",
+   "words": 25,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 84.8,
+   "kept_with_loss": 1.4,
+   "added_by_hearing_loss": 83.4,
+   "range_over_pairs": [
+    80.4,
+    86.0
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "Take",
+    "a",
+    "quick",
+    "look",
+    "around",
+    "to",
+    "ensure",
+    "you",
+    "have",
+    "all",
+    "of",
+    "your",
+    "and",
+    "take",
+    "care",
+    "when",
+    "using",
+    "the",
+    "as",
+    "they",
+    "can",
+    "move"
+   ],
+   "lost_to_noise": [
+    "belongings,",
+    "gangways"
+   ]
+  },
+  {
+   "id": "ferry-docking",
+   "recording": "aporee_66325_76950",
+   "words": 21,
+   "kept_untouched": 90.5,
+   "kept_noise_only": 86.9,
+   "kept_with_loss": 61.0,
+   "added_by_hearing_loss": 26.0,
+   "range_over_pairs": [
+    19.3,
+    34.3
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "landings",
+    "come",
+    "a",
+    "complete"
+   ],
+   "lost_to_noise": [
+    "stay"
+   ]
+  },
+  {
+   "id": "ferry-emergency",
+   "recording": "aporee_66325_76950",
+   "words": 13,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 92.7,
+   "kept_with_loss": 46.2,
+   "added_by_hearing_loss": 46.5,
+   "range_over_pairs": [
+    37.7,
+    56.5
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "an",
+    "listen",
+    "for",
+    "announcements",
+    "from"
+   ],
+   "lost_to_noise": []
+  },
+  {
+   "id": "ferry-crew",
+   "recording": "aporee_66325_76950",
+   "words": 10,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 82.5,
+   "kept_with_loss": 28.5,
+   "added_by_hearing_loss": 54.0,
+   "range_over_pairs": [
+    43.0,
+    65.0
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "assistance,",
+    "see",
+    "members"
+   ],
+   "lost_to_noise": []
+  },
+  {
+   "id": "evacuate-emergency",
+   "recording": "Singapore Management University PA system, same place and day",
+   "words": 14,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 96.1,
+   "kept_with_loss": 77.1,
+   "added_by_hearing_loss": 18.9,
+   "range_over_pairs": [
+    13.6,
+    24.6
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [],
+   "lost_to_noise": []
+  },
+  {
+   "id": "emergency-over",
+   "recording": "Singapore Management University PA system, same place and day",
+   "words": 16,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 99.7,
+   "kept_with_loss": 91.6,
+   "added_by_hearing_loss": 8.1,
+   "range_over_pairs": [
+    6.6,
+    9.7
+   ],
+   "hearing_loss_made_the_difference": false,
+   "lost_to_hearing_loss": [
+    "please."
+   ],
+   "lost_to_noise": []
+  },
+  {
+   "id": "grandcentral-track20",
+   "recording": "aporee_56097_64137",
+   "words": 19,
+   "kept_untouched": 31.6,
+   "kept_noise_only": 3.4,
+   "kept_with_loss": 0.0,
+   "added_by_hearing_loss": 3.4,
+   "range_over_pairs": [
+    0.8,
+    6.6
+   ],
+   "hearing_loss_made_the_difference": false,
+   "lost_to_hearing_loss": [],
+   "lost_to_noise": [
+    "5:22",
+    "train",
+    "to",
+    "New",
+    "Haven,",
+    "Stamford",
+    "first",
+    "stop.",
+    "The",
+    "train",
+    "will",
+    "depart",
+    "from",
+    "track",
+    "20",
+    "on",
+    "the",
+    "upper",
+    "level."
+   ]
+  },
+  {
+   "id": "grandcentral-bicycles",
+   "recording": "aporee_56097_64137",
+   "words": 22,
+   "kept_untouched": 86.4,
+   "kept_noise_only": 28.9,
+   "kept_with_loss": 8.9,
+   "added_by_hearing_loss": 20.0,
+   "range_over_pairs": [
+    13.0,
+    27.0
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "customers."
+   ],
+   "lost_to_noise": [
+    "With",
+    "return",
+    "of",
+    "would",
+    "like",
+    "remind",
+    "you",
+    "that",
+    "permitted",
+    "on",
+    "peak",
+    "trains."
+   ]
+  },
+  {
+   "id": "ferry2-stairways",
+   "recording": "aporee_40381_46115",
+   "words": 15,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 91.7,
+   "kept_with_loss": 7.3,
+   "added_by_hearing_loss": 84.3,
+   "range_over_pairs": [
+    77.0,
+    90.3
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "Stay",
+    "off",
+    "all",
+    "stairways",
+    "and",
+    "landings",
+    "while",
+    "the",
+    "ferry",
+    "is",
+    "approaching",
+    "the",
+    "terminal",
+    "and"
+   ],
+   "lost_to_noise": [
+    "docking."
+   ]
+  },
+  {
+   "id": "ferry2-help",
+   "recording": "aporee_40381_46115",
+   "words": 24,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 89.4,
+   "kept_with_loss": 26.5,
+   "added_by_hearing_loss": 62.9,
+   "range_over_pairs": [
+    53.3,
+    72.5
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "If",
+    "you",
+    "are",
+    "in",
+    "need",
+    "of",
+    "of",
+    "crew",
+    "members",
+    "station"
+   ],
+   "lost_to_noise": []
+  },
+  {
+   "id": "ferry2-emergency",
+   "recording": "aporee_40381_46115",
+   "words": 20,
+   "kept_untouched": 95.0,
+   "kept_noise_only": 89.5,
+   "kept_with_loss": 41.2,
+   "added_by_hearing_loss": 48.3,
+   "range_over_pairs": [
+    38.0,
+    59.0
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "system",
+    "or",
+    "directing"
+   ],
+   "lost_to_noise": [
+    "actions."
+   ]
+  },
+  {
+   "id": "ferry2-belongings",
+   "recording": "aporee_40381_46115",
+   "words": 15,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 89.3,
+   "kept_with_loss": 60.7,
+   "added_by_hearing_loss": 28.7,
+   "range_over_pairs": [
+    23.3,
+    34.3
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "At",
+    "belongings",
+    "ferry."
+   ],
+   "lost_to_noise": []
+  },
+  {
+   "id": "starflyte-seated",
+   "recording": "starflyte-arrival.ogg",
+   "words": 22,
+   "kept_untouched": 86.4,
+   "kept_noise_only": 46.8,
+   "kept_with_loss": 0.5,
+   "added_by_hearing_loss": 46.4,
+   "range_over_pairs": [
+    38.6,
+    54.1
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "safety,",
+    "safely",
+    "alongside."
+   ],
+   "lost_to_noise": [
+    "For",
+    "your",
+    "own",
+    "hold",
+    "handrails",
+    "vessel"
+   ]
+  },
+  {
+   "id": "starflyte-bins",
+   "recording": "starflyte-arrival.ogg",
+   "words": 15,
+   "kept_untouched": 60.0,
+   "kept_noise_only": 56.7,
+   "kept_with_loss": 3.3,
+   "added_by_hearing_loss": 53.3,
+   "range_over_pairs": [
+    45.7,
+    60.3
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "Please",
+    "help",
+    "us",
+    "dispose",
+    "of",
+    "responsibly",
+    "the"
+   ],
+   "lost_to_noise": [
+    "by",
+    "sorting",
+    "correct",
+    "bins."
+   ]
+  },
+  {
+   "id": "starflyte-emergency",
+   "recording": "starflyte-departure.ogg",
+   "words": 15,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 71.7,
+   "kept_with_loss": 1.3,
+   "added_by_hearing_loss": 70.3,
+   "range_over_pairs": [
+    57.7,
+    81.7
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "In",
+    "the",
+    "please",
+    "remain",
+    "calm",
+    "and",
+    "await",
+    "instructions",
+    "from",
+    "the"
+   ],
+   "lost_to_noise": [
+    "event"
+   ]
+  },
+  {
+   "id": "starflyte-lifejackets",
+   "recording": "starflyte-departure.ogg",
+   "words": 19,
+   "kept_untouched": 84.2,
+   "kept_noise_only": 38.2,
+   "kept_with_loss": 0.0,
+   "added_by_hearing_loss": 38.2,
+   "range_over_pairs": [
+    27.1,
+    48.9
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "Should"
+   ],
+   "lost_to_noise": [
+    "jackets",
+    "are",
+    "carried",
+    "our",
+    "crew",
+    "are"
+   ]
+  },
+  {
+   "id": "starflyte-nosmoking",
+   "recording": "starflyte-departure.ogg",
+   "words": 17,
+   "kept_untouched": 82.4,
+   "kept_noise_only": 77.1,
+   "kept_with_loss": 0.3,
+   "added_by_hearing_loss": 76.8,
+   "range_over_pairs": [
+    73.8,
+    79.4
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "We",
+    "operate",
+    "a",
+    "on",
+    "board.",
+    "This",
+    "includes",
+    "the",
+    "use",
+    "of",
+    "electronic",
+    "and",
+    "devices."
+   ],
+   "lost_to_noise": [
+    "no",
+    "smoking",
+    "vape"
+   ]
+  },
+  {
+   "id": "flight-remain-seated",
+   "recording": "spicejet-2013-03-06.ogg",
+   "words": 17,
+   "kept_untouched": 82.4,
+   "kept_noise_only": 81.5,
+   "kept_with_loss": 39.7,
+   "added_by_hearing_loss": 41.8,
+   "range_over_pairs": [
+    32.6,
+    52.1
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "we",
+    "please",
+    "remain",
+    "seated",
+    "until"
+   ],
+   "lost_to_noise": [
+    "request",
+    "you",
+    "stops"
+   ]
+  },
+  {
+   "id": "flight-connecting",
+   "recording": "spicejet-2013-03-06.ogg",
+   "words": 14,
+   "kept_untouched": 92.9,
+   "kept_noise_only": 83.2,
+   "kept_with_loss": 57.1,
+   "added_by_hearing_loss": 26.1,
+   "range_over_pairs": [
+    19.6,
+    32.5
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "please",
+    "airport",
+    "team."
+   ],
+   "lost_to_noise": [
+    "SpiceJet"
+   ]
+  },
+  {
+   "id": "pa-test",
+   "recording": "smu-pa-test.webm",
+   "words": 22,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 100.0,
+   "kept_with_loss": 90.0,
+   "added_by_hearing_loss": 10.0,
+   "range_over_pairs": [
+    7.0,
+    13.2
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [],
+   "lost_to_noise": []
+  },
+  {
+   "id": "stena-assembly",
+   "recording": "aporee_53806_61512",
+   "words": 21,
+   "kept_untouched": 66.7,
+   "kept_noise_only": 57.6,
+   "kept_with_loss": 29.0,
+   "added_by_hearing_loss": 28.6,
+   "range_over_pairs": [
+    23.8,
+    33.1
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "If",
+    "is",
+    "if",
+    "already"
+   ],
+   "lost_to_noise": [
+    "sounded,",
+    "nearest",
+    "assembly",
+    "you're",
+    "not",
+    "in",
+    "an",
+    "assembly"
+   ]
+  },
+  {
+   "id": "stena-blasts",
+   "recording": "aporee_53806_61512",
+   "words": 19,
+   "kept_untouched": 94.7,
+   "kept_noise_only": 83.4,
+   "kept_with_loss": 12.6,
+   "added_by_hearing_loss": 70.8,
+   "range_over_pairs": [
+    60.3,
+    80.3
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "signal",
+    "consists",
+    "of",
+    "seven",
+    "or",
+    "more",
+    "short",
+    "blasts,",
+    "a",
+    "single",
+    "long",
+    "blast",
+    "on",
+    "the",
+    "ship's"
+   ],
+   "lost_to_noise": [
+    "whistle."
+   ]
+  },
+  {
+   "id": "stena-lift",
+   "recording": "aporee_53806_61512",
+   "words": 14,
+   "kept_untouched": 78.6,
+   "kept_noise_only": 45.0,
+   "kept_with_loss": 22.5,
+   "added_by_hearing_loss": 22.5,
+   "range_over_pairs": [
+    15.4,
+    29.6
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [
+    "more",
+    "any"
+   ],
+   "lost_to_noise": [
+    "two",
+    "people",
+    "are",
+    "permitted",
+    "lift",
+    "at"
+   ]
+  },
+  {
+   "id": "stena-staff",
+   "recording": "aporee_53806_61512",
+   "words": 14,
+   "kept_untouched": 100.0,
+   "kept_noise_only": 35.0,
+   "kept_with_loss": 0.0,
+   "added_by_hearing_loss": 35.0,
+   "range_over_pairs": [
+    23.6,
+    47.1
+   ],
+   "hearing_loss_made_the_difference": true,
+   "lost_to_hearing_loss": [],
+   "lost_to_noise": [
+    "staff",
+    "for",
+    "in",
+    "event",
+    "an",
+    "incident."
+   ]
+  }
+ ]
+}

@@ -5,7 +5,7 @@ Every test here had its rules and mark written and committed before it ran: [PAS
 | Test | Result | Where |
 |---|---|---|
 | Does Whisper miss the words people miss? | Listeners missed 74% (68 to 80) of the words Whisper missed and 19% (15 to 23) of those it got. 15 listeners wearing hearing aids, 313 test sentences. About as close as HASPI and STOI, not better. It tests Whisper as a listener. It does not test our hearing simulation | [BROWSER-WHISPER.md](BROWSER-WHISPER.md) |
-| Noise, or hearing loss? | 20 pairs of listens per announcement, with and without the simulated loss | [noise-or-hearing/](noise-or-hearing/) |
+| Noise, or hearing loss? | Words kept: 89.0% untouched, 71.5% in noise with young hearing, 30.2% in the same noise with the simulated loss. The loss takes 41.3 more of every 100 words than the noise alone (31.0 to 51.1 by recording). 27 announcements, 9 recordings, 20 pairs each. Part of this is the model catching almost nothing on some listens, which a person might not do | [noise-or-hearing/](noise-or-hearing/) |
 | Which announcement opens the page | Chosen by rule from 26 | [listens/OPENING-RULE.md](listens/OPENING-RULE.md) |
 | The question and the short sign, on 24 real announcements the prompt had not seen | **Both missed the mark of 22.** 16 questions passed, and 18 signs carried every must-act word. So the page always shows the full wording with the sign | [question/HELDOUT-RESULT.md](question/HELDOUT-RESULT.md) |
 | Raising the treble, with peaks held no higher than the original's | **Made it worse:** words kept fell from 39.8% to 27.9% on 27 clips. That peak rule made 14 clips more than half a decibel quieter, and those lost most. The control was taken off the page | [REAL-LIFT.md](REAL-LIFT.md) |

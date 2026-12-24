@@ -61,7 +61,7 @@ export function manyListens(words, l, answer) {
 // How much of the loss is the noise, and how much the hearing setting adds.
 export function noiseAlone(words) {
   const a = lostWords(words, 'normal').length, b = lostWords(words, 'before').length;
-  if (b > a) return `${a ? `The noise alone cost ${n(a, 'word')}.` : 'The noise alone cost nothing.'} The simulated hearing loss cost ${b - a} more.`;
+  if (b > a) return a ? `The noise alone cost ${n(a, 'word')}. The simulated hearing loss cost ${b - a} more.` : `The noise alone cost nothing. The simulated hearing loss cost ${n(b, 'word')}.`;
   if (b === a) return a ? `Both lost ${n(a, 'word')}, so here the noise did the damage, not the hearing loss.` : 'Neither lost a word here.';
   return `Here the simulated hearing loss did no extra harm: ${n(b, 'word')} lost with it and ${a} without it. The noise did the damage.`;
 }

@@ -44,7 +44,8 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 ## How it was tested
 
 - **Against people.** We compared Whisper with 15 people with hearing loss on 313 recorded sentences. The listener also missed 74 in 100 of the words Whisper missed, and 19 in 100 of the words it caught.
-- **With and without the hearing loss.** 26 real announcements, 20 pairs of listens each, always in the same noise. A rule written beforehand picked the two on the page.
+- **Noise, or hearing loss?** We played 27 real announcements to Whisper 20 times each way, always in the same noise. It caught 72 in 100 words with typical young hearing and 30 in 100 with the simulated hearing loss. That is 41 more of every 100 words lost than to the noise alone, with a likely range of 31 to 51.
+- **The example was not hand-picked.** A rule written beforehand chose the two announcements on the page from 26.
 - **Rules first.** Each test's rules and pass mark were committed before it ran.
 
 Methods, full results and notes are in [evidence/](evidence/README.md). Unit tests: `npm test`.
