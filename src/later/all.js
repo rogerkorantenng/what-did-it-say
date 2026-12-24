@@ -40,7 +40,7 @@ export function mountAll() {
     for (const { c, words, share, wrote } of rows) {
       const n = Math.round(c.kept.whisper[k]), t = c.listens[k].text.trim(); share.textContent = `${n} in 100`;
       wrote.textContent = t ? `The speech model wrote “${t}”` : 'The speech model wrote nothing.';
-      words.forEach((s, i) => s.style.setProperty('--d', (c.lost.whisper[k][i] / c.draws).toFixed(2)));
+      words.forEach((s, i) => s.classList.toggle('cut', c.lost.whisper[k][i] * 2 > c.draws)); words.forEach((s, i) => s.style.setProperty('--d', (c.lost.whisper[k][i] / c.draws).toFixed(2)));
     }
   }
   room.addEventListener('enter', async () => {
