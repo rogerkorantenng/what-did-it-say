@@ -5,7 +5,7 @@ import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
 import { scene, seaTop, ascent } from './ui/water.js';
-import { enter, mountLater } from './later/index.js';
+import { enter, lower, mountLater } from './later/index.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -137,7 +137,7 @@ async function answer(choice) {
   if (choice && !still) await wait(300);
   press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
-  $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
+  $('reveal-h').textContent = !asked ? 'Here is what the speech model lost.' : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
   sounding();
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('sign').value = q?.sign || result.transcript; checkSign();
@@ -165,9 +165,11 @@ function checkSign() {
 $('sign').oninput = checkSign;
 $('to-sign').onclick = async () => {
   press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => { sea.set(i, 'up', true); setTimeout(() => stand(i, 'up', true), i * 40); }); sea.calm(.1); document.body.dataset.view = 'whole';
-  await wait(still ? 0 : 1500); go('sign'); S.result.words.forEach((_, i) => sea.set(i, 'off')); $('sign-h').focus({ preventScroll: true });
+  await wait(still ? 0 : 1500); go('sign'); $('sign-h').focus({ preventScroll: true });
+  if (!still) { $('words').hidden = false; await wait(700); if (view !== 'sign') return; $('words').hidden = true; }
+  S.result.words.forEach((_, i) => sea.set(i, 'off'));
 };
-$('restart').onclick = $('name').onclick = () => show(S);
+$('restart').onclick = $('name').onclick = () => { if (view === 'sign') lower(); show(S); };
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
 for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();

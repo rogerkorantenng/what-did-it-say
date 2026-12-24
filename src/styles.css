@@ -162,3 +162,5 @@ button.name{appearance:none;background:none;border:0;color:inherit;font:400 21px
 @media(min-width:1700px){#dock,header{zoom:1.22}}
 /* While one version sounds, its button says Stop */
 .ears .on b::before{display:none!important}.ears .on span{font-weight:700}.ears .on span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:9px;background:currentColor;border-radius:1px}
+/* A round lamp marks the version that is shown; a square only ever means Stop */
+.ears [aria-pressed=true] b::before{border-radius:50%!important}

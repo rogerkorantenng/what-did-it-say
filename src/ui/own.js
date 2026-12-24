@@ -74,6 +74,7 @@ export function mountOwn(show, changed = () => {}) {
     const got = await run(tell => startAnalysis(samples, { hearing: f.get('hearing'), room: f.get('room'), transcript }, tell), $('confirmed'));
     if (!got) return;
     await Promise.race([show({ id: 'own', where: 'This is your own announcement.', result: got.result, audio: got.audio }), new Promise(r => setTimeout(r, 300))]);
-    $('listen').scrollIntoView(); ($('play-before') || $('play')).focus({ preventScroll: true });
+    await new Promise(r => setTimeout(r, 80)); // the page under this screen can take focus only once the screen has gone
+    $('play').focus({ preventScroll: true });
   };
 }
