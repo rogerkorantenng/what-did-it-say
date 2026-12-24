@@ -15,7 +15,14 @@ const BASE = import.meta.env.VITE_MODEL_BASE && new URL(import.meta.env.VITE_MOD
 ort.env.wasm.wasmPaths = { wasm: new URL(wasm, self.location.href).href, mjs: new URL(mjs, self.location.href).href };
 // Several threads need cross-origin isolation headers. Without them the browser allows one.
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)) : 1;
-const get = steadyFetch();
+// `flows`: downloads under way, and whether each is waiting to try again. The page is told when none is moving.
+const flows = new Map();
+let progress = null, stuck = false;
+const get = steadyFetch(undefined, { onState(url, state) {
+  if (state === 'over') flows.delete(url); else flows.set(url, state);
+  const now = flows.size > 0 && [...flows.values()].every((f) => f === 'waiting');
+  if (now !== stuck) { stuck = now; progress?.(); }
+} });
 transformers.env.fetch = get;
 transformers.env.allowLocalModels = false;
 if (BASE) { transformers.env.remoteHost = BASE; transformers.env.remotePathTemplate = '{model}/'; }
@@ -41,19 +48,20 @@ function load() {
   return loading ??= (async () => {
     const got = {}, total = WHISPER.bytes + SECOND.bytes;
     let last = 0;
+    progress = () => post('stage', { stage: 'loading', loaded: Math.min(total, Object.values(got).reduce((a, b) => a + b, 0)), total, ...(stuck ? { retrying: true } : {}) });
     const tell = (file, n) => {
       got[file] = n;
       const now = performance.now();
-      if (now - last > 100) { last = now; post('stage', { stage: 'loading', loaded: Math.min(total, Object.values(got).reduce((a, b) => a + b, 0)), total }); }
+      if (now - last > 100) { last = now; progress(); }
     };
-    post('stage', { stage: 'loading', loaded: 0, total });
+    progress();
     const t0 = performance.now();
     const whisper = await loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell });
     const from = BASE ? BASE + 'second-small/' : SECOND.url;
     const [model, tokens] = [await fetchKept(from + 'model.int8.onnx', (n) => tell('second', n)), await fetchKept(from + 'tokens.txt', () => {})];
     const second = await loadSecond(ort, model, new TextDecoder().decode(tokens));
     return { whisper, second, loadMs: Math.round(performance.now() - t0) };
-  })().catch((e) => { loading = null; throw e; });
+  })().catch((e) => { loading = null; throw e; }).finally(() => { progress = null; });
 }
 
 self.onmessage = async ({ data }) => {
