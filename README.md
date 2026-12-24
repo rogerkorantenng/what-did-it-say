@@ -44,7 +44,7 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 ## How it was tested
 
 - **Against people.** We compared Whisper with 15 people with hearing loss on 313 recordings of sentences in noise, already processed by hearing aids. The listener also missed 74 in 100 of the words Whisper missed, and 19 in 100 of the words it caught.
-- **Noise, or hearing loss?** We played 27 real announcements to Whisper 20 times each way, always in the same noise. In this simulation the speech model caught 71 in 100 words with typical young hearing and 30 in 100 with the hearing loss. That is 41 more of every 100 words lost to the model than with the noise alone, with a likely range of 31 to 51.
+- **Noise, or hearing loss?** We played 27 real announcements to Whisper 20 times each way, always in the same noise. In this simulation the speech model caught 71 in 100 words with typical young hearing and 30 in 100 with the hearing loss. That is 41 more of every 100 words lost to the model than with the noise alone, with a likely range of 31 to 51. A second speech model heard the same sounds and caught 56 and 40. Both lost more with the hearing loss on every one of the 27.
 - **The example was not hand-picked.** A rule written beforehand chose the two announcements on the page from 26.
 - **Rules first.** Each test's rules and pass mark were committed before it ran.
 
