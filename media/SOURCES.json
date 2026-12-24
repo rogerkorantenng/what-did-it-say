@@ -275,5 +275,334 @@
   "words": "Ladies and gentlemen, your attention please. The emergency situation in the building is now under control.",
   "unsure_words": [],
   "act_on": "the emergency is over"
+ },
+ {
+  "id": "grandcentral-track15",
+  "title": "190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_56097_64137",
+  "file_url": "https://archive.org/download/aporee_56097_64137/GrandCentralNY.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2022-04-01 17:20",
+  "shares_source_with": "aporee_56097_64137",
+  "source_description": "Train announcements at Grand Central during rush hour.",
+  "voice": "Not stated.",
+  "background": "echoing station hall at rush hour",
+  "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time.",
+  "flags": [
+   "echoing recording: the test model mishears parts of the untouched original",
+   "voice may be a live announcer or a station system; the source does not say"
+  ],
+  "raw_file": "media/raw/aporee_56097_64137.mp3",
+  "clip_file": "media/clips/grandcentral-track15.wav",
+  "sha256_raw": "7fc1f67f4b063b1abcb4af81f2bc1ac7f5ef38de3d4b9fd4b4b4813c028278b2",
+  "date_fetched": "2026-12-24",
+  "trim_start": 257.95,
+  "trim_end": 265.15,
+  "seconds": 7.2,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 8000,
+   "energy_99pct_below_hz": 2100,
+   "level_db_re_peak_band": {
+    "2-4k": -35.7,
+    "4-6k": -33.4,
+    "6-8k": -35.8
+   }
+  },
+  "words": "5:14 train to Stamford, Harrison first stop. Train will depart from track 15 on the upper level.",
+  "unsure_words": [
+   "Harrison",
+   "will depart from track"
+  ],
+  "act_on": "track 15, upper level (sounds like 50)"
+ },
+ {
+  "id": "grandcentral-track20",
+  "title": "190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_56097_64137",
+  "file_url": "https://archive.org/download/aporee_56097_64137/GrandCentralNY.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2022-04-01 17:20",
+  "shares_source_with": "aporee_56097_64137",
+  "source_description": "Train announcements at Grand Central during rush hour.",
+  "voice": "Not stated.",
+  "background": "echoing station hall at rush hour",
+  "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time.",
+  "flags": [
+   "echoing recording: the test model mishears parts of the untouched original",
+   "voice may be a live announcer or a station system; the source does not say"
+  ],
+  "raw_file": "media/raw/aporee_56097_64137.mp3",
+  "clip_file": "media/clips/grandcentral-track20.wav",
+  "sha256_raw": "7fc1f67f4b063b1abcb4af81f2bc1ac7f5ef38de3d4b9fd4b4b4813c028278b2",
+  "date_fetched": "2026-12-24",
+  "trim_start": 37.3,
+  "trim_end": 43.4,
+  "seconds": 6.1,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 7800,
+   "energy_99pct_below_hz": 1300,
+   "level_db_re_peak_band": {
+    "2-4k": -38.8,
+    "4-6k": -40.4,
+    "6-8k": -43.6
+   }
+  },
+  "words": "5:22 train to New Haven, Stamford first stop. The train will depart from track 20 on the upper level.",
+  "unsure_words": [
+   "train to New Haven",
+   "track"
+  ],
+  "act_on": "track 20, upper level"
+ },
+ {
+  "id": "grandcentral-track112",
+  "title": "190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_56097_64137",
+  "file_url": "https://archive.org/download/aporee_56097_64137/GrandCentralNY.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2022-04-01 17:20",
+  "shares_source_with": "aporee_56097_64137",
+  "source_description": "Train announcements at Grand Central during rush hour.",
+  "voice": "Not stated.",
+  "background": "echoing station hall at rush hour",
+  "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time.",
+  "flags": [
+   "echoing recording: the test model mishears parts of the untouched original",
+   "voice may be a live announcer or a station system; the source does not say"
+  ],
+  "raw_file": "media/raw/aporee_56097_64137.mp3",
+  "clip_file": "media/clips/grandcentral-track112.wav",
+  "sha256_raw": "7fc1f67f4b063b1abcb4af81f2bc1ac7f5ef38de3d4b9fd4b4b4813c028278b2",
+  "date_fetched": "2026-12-24",
+  "trim_start": 155.45,
+  "trim_end": 163.6,
+  "seconds": 8.15,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 8000,
+   "energy_99pct_below_hz": 1400,
+   "level_db_re_peak_band": {
+    "2-4k": -37.6,
+    "4-6k": -37.4,
+    "6-8k": -40.7
+   }
+  },
+  "words": "5:32 train to [unclear], White Plains first stop. This train will depart from track 112 on the lower level.",
+  "unsure_words": [
+   "train to [unclear]",
+   "White Plains first stop",
+   "This train will depart from",
+   "5:32"
+  ],
+  "act_on": "track 112, lower level"
+ },
+ {
+  "id": "grandcentral-bicycles",
+  "title": "190 Park Ave, New York, NY 10017, USA - Train announcements at Grand Central",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_56097_64137",
+  "file_url": "https://archive.org/download/aporee_56097_64137/GrandCentralNY.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2022-04-01 17:20",
+  "shares_source_with": "aporee_56097_64137",
+  "source_description": "Train announcements at Grand Central during rush hour.",
+  "voice": "Not stated.",
+  "background": "echoing station hall at rush hour",
+  "words_checked_by": "faster-whisper base.en, with and without a hint listing station names; no transcript on the source page; nobody has listened yet. Without the hint the model misheard 'will depart from track' and place names, but gave the track number the same way each time.",
+  "flags": [
+   "echoing recording: the test model mishears parts of the untouched original",
+   "voice may be a live announcer or a station system; the source does not say"
+  ],
+  "raw_file": "media/raw/aporee_56097_64137.mp3",
+  "clip_file": "media/clips/grandcentral-bicycles.wav",
+  "sha256_raw": "7fc1f67f4b063b1abcb4af81f2bc1ac7f5ef38de3d4b9fd4b4b4813c028278b2",
+  "date_fetched": "2026-12-24",
+  "trim_start": 224.3,
+  "trim_end": 232.1,
+  "seconds": 7.8,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 7900,
+   "energy_99pct_below_hz": 4400,
+   "level_db_re_peak_band": {
+    "2-4k": -22.6,
+    "4-6k": -29.5,
+    "6-8k": -32.8
+   }
+  },
+  "words": "Attention customers. With the return of peak fares, we would like to remind you that bicycles are not permitted on peak trains.",
+  "unsure_words": [
+   "With the return of peak fares"
+  ],
+  "act_on": "no bicycles on peak trains"
+ },
+ {
+  "id": "ferry2-stairways",
+  "title": "Upper Bay - Safety Announcement, Staten Island Ferry",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_40381_46115",
+  "file_url": "https://archive.org/download/aporee_40381_46115/AttentionPleaseStatenIslandFerry.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2018-06-03 10:33",
+  "shares_source_with": "aporee_40381_46115",
+  "source_description": "Staten Island Ferry safety announcement.",
+  "voice": "Not stated. Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers on board",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_40381_46115.mp3",
+  "clip_file": "media/clips/ferry2-stairways.wav",
+  "sha256_raw": "6595dc2178125d8a75d379048d5c3fb8c9aad8a85976431319b7fb202f93403c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 49.1,
+  "trim_end": 54.1,
+  "seconds": 5.0,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 17500,
+   "energy_99pct_below_hz": 4300,
+   "level_db_re_peak_band": {
+    "2-4k": -8.7,
+    "4-6k": -19.8,
+    "6-8k": -33.5
+   }
+  },
+  "words": "Stay off all stairways and landings while the ferry is approaching",
+  "unsure_words": [],
+  "act_on": "keep off the stairs"
+ },
+ {
+  "id": "ferry2-help",
+  "title": "Upper Bay - Safety Announcement, Staten Island Ferry",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_40381_46115",
+  "file_url": "https://archive.org/download/aporee_40381_46115/AttentionPleaseStatenIslandFerry.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2018-06-03 10:33",
+  "shares_source_with": "aporee_40381_46115",
+  "source_description": "Staten Island Ferry safety announcement.",
+  "voice": "Not stated. Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers on board",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_40381_46115.mp3",
+  "clip_file": "media/clips/ferry2-help.wav",
+  "sha256_raw": "6595dc2178125d8a75d379048d5c3fb8c9aad8a85976431319b7fb202f93403c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 30.9,
+  "trim_end": 38.5,
+  "seconds": 7.6,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 18800,
+   "energy_99pct_below_hz": 4300,
+   "level_db_re_peak_band": {
+    "2-4k": -7.5,
+    "4-6k": -17.9,
+    "6-8k": -31.4
+   }
+  },
+  "words": "If you are in need of assistance, please contact one of the crew members that are on station while the ferry is in operation.",
+  "unsure_words": [],
+  "act_on": "ask the crew"
+ },
+ {
+  "id": "ferry2-emergency",
+  "title": "Upper Bay - Safety Announcement, Staten Island Ferry",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_40381_46115",
+  "file_url": "https://archive.org/download/aporee_40381_46115/AttentionPleaseStatenIslandFerry.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2018-06-03 10:33",
+  "shares_source_with": "aporee_40381_46115",
+  "source_description": "Staten Island Ferry safety announcement.",
+  "voice": "Not stated. Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers on board",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_40381_46115.mp3",
+  "clip_file": "media/clips/ferry2-emergency.wav",
+  "sha256_raw": "6595dc2178125d8a75d379048d5c3fb8c9aad8a85976431319b7fb202f93403c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 66.9,
+  "trim_end": 75.9,
+  "seconds": 9.0,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 18800,
+   "energy_99pct_below_hz": 4200,
+   "level_db_re_peak_band": {
+    "2-4k": -6.1,
+    "4-6k": -20.6,
+    "6-8k": -29.1
+   }
+  },
+  "words": "In case of emergency, you will receive instructions over the public address system or by crew members directing your actions.",
+  "unsure_words": [],
+  "act_on": "listen to the speakers or the crew"
+ },
+ {
+  "id": "ferry2-belongings",
+  "title": "Upper Bay - Safety Announcement, Staten Island Ferry",
+  "creator": "Carlo Patrao",
+  "source_site": "Internet Archive (radio aporee ::: maps collection)",
+  "page_url": "https://archive.org/details/aporee_40381_46115",
+  "file_url": "https://archive.org/download/aporee_40381_46115/AttentionPleaseStatenIslandFerry.mp3",
+  "licence": "CC BY 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by/3.0/",
+  "recorded": "2018-06-03 10:33",
+  "shares_source_with": "aporee_40381_46115",
+  "source_description": "Staten Island Ferry safety announcement.",
+  "voice": "Not stated. Probably a pre-recorded message played over the ferry's speakers.",
+  "background": "ferry engine and passengers on board",
+  "words_checked_by": "faster-whisper base.en only; no transcript on the source page; nobody has listened yet",
+  "flags": [
+   "probably a pre-recorded PA message: confirm before calling it a live announcer"
+  ],
+  "raw_file": "media/raw/aporee_40381_46115.mp3",
+  "clip_file": "media/clips/ferry2-belongings.wav",
+  "sha256_raw": "6595dc2178125d8a75d379048d5c3fb8c9aad8a85976431319b7fb202f93403c",
+  "date_fetched": "2026-12-24",
+  "trim_start": 76.3,
+  "trim_end": 82.2,
+  "seconds": 5.9,
+  "bandwidth": {
+   "source_sample_rate": 44100,
+   "upper_edge_hz": 17100,
+   "energy_99pct_below_hz": 4100,
+   "level_db_re_peak_band": {
+    "2-4k": -9.4,
+    "4-6k": -24.3,
+    "6-8k": -34.0
+   }
+  },
+  "words": "At no time are you allowed to leave any personal belongings unattended on the ferry.",
+  "unsure_words": [],
+  "act_on": "do not leave bags"
  }
 ]
