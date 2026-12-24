@@ -8,6 +8,8 @@ const only = process.argv.slice(2), b = await launch(['--ignore-gpu-blocklist', 
 let bad = 0, good = 0;
 const ok = (name, pass, got = '') => { pass ? good++ : bad++; console.log(pass ? 'pass ' : 'FAIL ', name, pass ? '' : '-> ' + (typeof got === 'string' ? got : JSON.stringify(got)).slice(0, 400)); };
 const wait = (p, ms) => p.waitForTimeout(ms), get = async f => (await fetch(new URL(f, BASE))).json();
+// SIZES=1280x720,390x844 keeps a part to those sizes, so that one part can be shared between several browsers.
+const sizes = all => process.env.SIZES ? all.filter(([w, h]) => process.env.SIZES.split(',').includes(`${w}x${h}`)) : all;
 const list = await get('/samples/index.json'), first = await get(`/samples/${list[0].id}/result.json`), data = await get('/explore/index.json');
 const words = first.words.length, lost = k => first.words.filter(w => w[k].lost).length;
 
@@ -101,7 +103,7 @@ const parts = {
   },
   async tour() { // every announcement, in order, by way of "Another announcement": its question, its counts and its sign match the files
     const saved = Object.values(JSON.parse(readFileSync(new URL('../../server/saved.json', import.meta.url), 'utf8'))).flat();
-    for (const [w, h] of [[1440, 900], [1280, 720], [390, 844]]) {
+    for (const [w, h] of sizes([[1440, 900], [1280, 720], [390, 844]])) {
       const p = await page({ w, h });
       for (const [i, c] of list.entries()) {
         const r = await get(`/samples/${c.id}/result.json`), reply = saved.find(s => s.transcript === r.transcript)?.reply, name = `${w} ${c.id}`, none = r.words.every(x => x.before.lost && !x.before.heardAs);
@@ -155,7 +157,7 @@ const parts = {
     await can('#read', 'Read instead'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 1200); await can('#give-up', 'I couldn\'t tell'); await wait(p, 4300); await can('#ear-normal', 'Young hearing'); await can('#to-sign', 'See it written down'); await wait(p, 2400); await can('#sign-next', 'Another announcement'); await p.context().close();
   },
   async reading() { // "Read instead": every word and label is above the panel, none on top of another, and the panel can be reached
-    for (const [w, h] of [[1440, 900], [1366, 768], [1280, 720], [1920, 1080], [820, 1180], [390, 844], [390, 664], [360, 740], [320, 640], [844, 390]]) {
+    for (const [w, h] of sizes([[1440, 900], [1366, 768], [1280, 720], [1920, 1080], [820, 1180], [390, 844], [390, 664], [360, 740], [320, 640], [844, 390]])) {
       const p = await page({ w, h }); await p.click('#read'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 1500);
       const look = () => p.evaluate(() => { const box = e => e.getBoundingClientRect(), d = box(document.querySelector('#dock')), flat = document.body.classList.contains('flat'), seen = flat ? [document.querySelector('#flow')] : [...document.querySelectorAll('#words .up,#words .sunk,#notes span')];
         const on = flat ? [] : [...document.querySelectorAll('#notes span')].filter(n => { const a = box(n); return [...document.querySelectorAll('#words .up')].some(x => { const b = box(x); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > (n.className.includes('in') ? 6 : 22); }); }).map(n => n.textContent);
