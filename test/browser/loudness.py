@@ -40,11 +40,11 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/sa
 bad = 0
 for d in sorted(glob.glob(root + '/*/')):
     r = {}
-    for v in ('original', 'lifted', 'before', 'after'):
+    for v in ('original', 'lifted', 'before', 'normal', 'after'):
         if not os.path.exists(d + v + '.wav'): continue
         x, sr, ch = read(d + v + '.wav'); w, g, m = loud(x, sr); r[v] = (w, g, m, 20 * math.log10(max(map(abs, x))))
         print(f"{os.path.basename(d[:-1]):24}{v:9} {sr}Hz {ch}ch {len(x)/sr:.2f}s peak {r[v][3]:.2f} dBFS  whole {w:.2f}  gated {g:.2f}  loudest 0.4s {m:.2f} LUFS")
-    for a, b in (('original', 'lifted'), ('before', 'after')):
+    for a, b in (('original', 'lifted'), ('before', 'after'), ('before', 'normal')):
         if a not in r or b not in r: continue
         diff = [q - p for p, q in zip(r[a], r[b])]; over = max(diff) > .1; bad += over
         print(f"   {b} minus {a}: whole {diff[0]:+.2f}, gated {diff[1]:+.2f}, loudest 0.4s {diff[2]:+.2f}, peak {diff[3]:+.2f} dB {'  LOUDER' if over else ''}")
