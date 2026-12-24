@@ -6,7 +6,8 @@ export const WHISPER = {
   licence: 'Apache-2.0', bytes: 23159173 + 53712196 + 2405679,
 };
 export const SECOND = {
-  name: 'Conformer-CTC small, English (NVIDIA NeMo), 8-bit', id: 'stt_en_conformer_ctc_small', licence: 'CC BY 4.0', bytes: 67632742,
+  name: 'Conformer-CTC small, English (NVIDIA NeMo), 8-bit', id: 'stt_en_conformer_ctc_small', licence: 'CC BY 4.0', bytes: 27419471,
+  url: 'https://huggingface.co/branchkit/nemo-ctc-en-conformer-small-onnx/resolve/4b77ce39fd7da7f1c6ea3418f97c20a4306b2145/',
 };
 const NO_SPEECH = 50361; // <|nospeech|> in the English-only Whisper vocabulary
 
