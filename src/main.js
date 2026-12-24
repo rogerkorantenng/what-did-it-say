@@ -148,20 +148,26 @@ async function answer(choice) {
   sounding();
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('sign').value = q?.sign || result.transcript; checkSign();
+  next(false); $('hear-young').textContent = byEar ? 'Hear it with young hearing' : 'See it with young hearing';
   go('compare'); $('reveal-h').focus({ preventScroll: true });
   // Each band of light opens into its own word, left to right.
   if (byEar && !still) { for (const [i, w] of result.words.entries()) setTimeout(() => { if (view === 'compare' && !byHand && mine === S) { stand(i, w.before.lost ? 'sunk' : 'up'); if (i === n - 1) settle('before'); } }, 120 + i * 70); $('ear-before').setAttribute('aria-pressed', 'true'); $('ear-normal').setAttribute('aria-pressed', 'false'); }
   else ear('before', true);
-  await wait(3600); if (view !== 'compare' || byHand || mine !== S) return;
-  // Someone who chose to read hears nothing they did not ask for.
-  if (byEar) return ear('normal');
-  ear('normal', true);
+  // It holds here, with the lost words and what was heard instead, until the visitor asks for the other hearing.
 }
 let byHand = false, byEar = false;
 function ear(which, silent) {
   for (const k of ['before', 'normal']) $('ear-' + k).setAttribute('aria-pressed', String(k === which));
+  if (which === 'normal') next(true);
+  if (!shown) settle('before'); // pressed while the words were still opening
   if (silent) settle(which); else speak(which);
 }
+/** The one main button: first the other hearing, and once that has been asked for, the sign. */
+function next(sign) { $('hear-young').hidden = sign; $('to-sign').hidden = !sign; }
+$('hear-young').onclick = e => {
+  byHand = true; const over = document.activeElement === e.currentTarget;
+  ear('normal', !byEar); if (over) $('ear-normal').focus({ preventScroll: true }); // someone who chose to read hears nothing they did not ask for
+};
 for (const k of ['before', 'normal']) $('ear-' + k).onclick = () => { byHand = true; if ($('ear-' + k).classList.contains('on')) { press++; stop(); settle(k); $('live').textContent = 'Stopped.'; } else ear(k); };
 // Speaks up only when a word that carries meaning is missing from the sign.
 const SMALL = /^(a|an|the|at|on|in|to|of|for|and|or|is|are|be|you|your|we|our|this|that|it|any|please)$/i;
@@ -170,7 +176,8 @@ function checkSign() {
   $('sign-check').textContent = miss.length ? `Not on the sign: ${miss.map(w => `“${w}”`).join(', ')}.` : '';
 }
 $('sign').oninput = checkSign;
-$('to-sign').onclick = async () => {
+$('to-sign').onclick = async e => {
+  if (e.detail > 1) return; // the second half of a double press on the button that was here before
   press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => { sea.set(i, 'up', true); setTimeout(() => stand(i, 'up', true), i * 40); }); sea.calm(.1); document.body.dataset.view = 'whole';
   // The sentence stands on the water until the wall has come up over it.
   const mine = S; await wait(still ? 0 : 1000); if (mine !== S || view !== 'compare') return;
@@ -184,7 +191,7 @@ for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
 export async function show(item) {
-  stop(); press++; byHand = false; Q = null; $('own').close();
+  stop(); press++; byHand = false; Q = null; $('own').close(); document.body.classList.remove('away'); // now, not on the close event: a hidden page cannot take the focus
   S = { ...item, buffers: {}, answered: false };
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
   $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST;
