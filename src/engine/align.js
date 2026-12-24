@@ -65,6 +65,7 @@ function digits(run) {
       while (run[i] in SCALE) {
         const s = SCALE[run[i]]; i++;
         if (s === 1000) { total += cur * 1000; cur = 0; } else cur *= 100;
+        if (run[i] in SCALE) continue;
         if (run[i] === 'and') i++;
         const at = i, more = small();
         if (typeof more !== 'number') { i = at; break; }
