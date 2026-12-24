@@ -5,8 +5,9 @@ import * as ort from 'onnxruntime-web/webgpu';
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url';
 import mjs from 'onnxruntime-web/ort-wasm-simd-threaded.mjs?url';
 // WebAssembly only. On the one graphics chip we tried, WebGPU took twice as long with these 8-bit models.
-import { analyseWith, ClipError } from './engine/analyse.js';
+import { analyseWith, checkSound, ClipError } from './engine/analyse.js';
 import { loadSecond, loadWhisper, SECOND, WHISPER } from './engine/models.js';
+import { steadyFetch } from './engine/resume.js';
 
 // VITE_MODEL_BASE: a folder with base/ and second-small/ in it, for local tests or our own hosting. Unset: Hugging Face.
 const BASE = import.meta.env.VITE_MODEL_BASE && new URL(import.meta.env.VITE_MODEL_BASE, self.location.origin).href;
@@ -14,6 +15,8 @@ const BASE = import.meta.env.VITE_MODEL_BASE && new URL(import.meta.env.VITE_MOD
 ort.env.wasm.wasmPaths = { wasm: new URL(wasm, self.location.href).href, mjs: new URL(mjs, self.location.href).href };
 // Several threads need cross-origin isolation headers. Without them the browser allows one.
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)) : 1;
+const get = steadyFetch();
+transformers.env.fetch = get;
 transformers.env.allowLocalModels = false;
 if (BASE) { transformers.env.remoteHost = BASE; transformers.env.remotePathTemplate = '{model}/'; }
 
@@ -23,7 +26,7 @@ async function fetchKept(url, onBytes) {
   const kept = await caches?.open('which-platform-models').catch(() => null);
   let r = await kept?.match(url);
   const fresh = !r;
-  if (fresh) r = await fetch(url);
+  if (fresh) r = await get(url);
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const chunks = []; let n = 0;
   for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); onBytes(n += value.length); }
@@ -31,14 +34,6 @@ async function fetchKept(url, onBytes) {
   for (const c of chunks) { all.set(c, at); at += c.length; }
   if (fresh) await kept?.put(url, new Response(all)).catch(() => {}); // storage full: fetch again next time
   return all;
-}
-
-/** Weak connections drop. Finished files are kept, so another try only fetches what is missing. */
-async function patiently(job, tries = 3) {
-  for (let i = 1; ; i++) {
-    try { return await job(); }
-    catch (e) { if (i === tries) throw e; console.warn('Fetching again:', e.message); await new Promise((r) => setTimeout(r, 1500 * i)); }
-  }
 }
 
 let loading = null;
@@ -53,9 +48,9 @@ function load() {
     };
     post('stage', { stage: 'loading', loaded: 0, total });
     const t0 = performance.now();
-    const whisper = await patiently(() => loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell }));
+    const whisper = await loadWhisper(transformers, { ...(BASE ? { id: 'base' } : { revision: WHISPER.revision }), device: 'wasm', onProgress: tell });
     const from = BASE ? BASE + 'second-small/' : SECOND.url;
-    const [model, tokens] = [await patiently(() => fetchKept(from + 'model.int8.onnx', (n) => tell('second', n))), await patiently(() => fetchKept(from + 'tokens.txt', () => {}))];
+    const [model, tokens] = [await fetchKept(from + 'model.int8.onnx', (n) => tell('second', n)), await fetchKept(from + 'tokens.txt', () => {})];
     const second = await loadSecond(ort, model, new TextDecoder().decode(tokens));
     return { whisper, second, loadMs: Math.round(performance.now() - t0) };
   })().catch((e) => { loading = null; throw e; });
@@ -64,6 +59,7 @@ function load() {
 self.onmessage = async ({ data }) => {
   if (data.type !== 'analyse') return;
   try {
+    checkSound(data.samples); // before 100 MB of models are fetched for nothing
     let models;
     try { models = await load(); }
     catch (e) { console.error(e); throw new ClipError('The speech models could not be fetched. Check the connection and try again.'); }
