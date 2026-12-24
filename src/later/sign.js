@@ -14,7 +14,7 @@ export function mountSign(root, app) {
 </div>
 <div class="notes"><div id="sign-flags" role="status"></div><p id="sign-check"></p></div>
 <div class="row"><button id="sign-next" class="main" type="button">Another announcement</button><button id="sign-own" class="second" type="button">Use your own recording</button><button id="restart" class="second" type="button">Start again</button></div>
-<div class="row small"><button id="sign-edit" class="text" type="button">Change the words</button><button id="sign-print" class="text" type="button">Print the sign</button><button id="sign-more" class="text" type="button">All 27 announcements</button></div>`;
+<div class="row small"><button id="sign-edit" class="text" type="button">Change words</button><button id="sign-print" class="text" type="button">Print</button><button id="sign-more" class="text" type="button">All 27 announcements</button></div>`;
   const sign = root.querySelector('#sign'), full = root.querySelector('#full');
   const flags = root.querySelector('#sign-flags'), quote = l => l.map(x => `“${x}”`).join(' and ');
   // It can be wrong when an order is said another way, so it asks for a look and never passes judgement.
@@ -26,7 +26,7 @@ export function mountSign(root, app) {
     if (out.join() !== flags.dataset.now) { flags.dataset.now = out.join(); flags.replaceChildren(...out.map(t => el('p', { textContent: t }))); }
   };
   sign.addEventListener('input', check);
-  new MutationObserver(() => { if (!root.hidden) { full.value = app.item()?.result.transcript ?? ''; check(); } }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(() => { if (!root.hidden) { full.value = app.item()?.result.transcript ?? ''; check(); root.closest('main').scrollTop = 0; } }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
   root.querySelector('#sign-edit').onclick = () => { sign.focus(); sign.setSelectionRange(sign.value.length, sign.value.length); };
   root.querySelector('#sign-print').onclick = () => print();
   // The other announcements that can be answered are the buttons the page keeps in #picker.
