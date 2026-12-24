@@ -1,0 +1,47 @@
+{
+  "OLD-06": {
+    "ask": true,
+    "about": "eleven",
+    "question": "What time is the last bus back to the village?",
+    "choices": ["Quarter to 11", "Quarter to 7", "Quarter past 11"],
+    "answer": "Quarter to 11",
+    "ifMissed": "You would be at the bus stop hours too early.",
+    "sign": "Last bus back to the village is at quarter to eleven."
+  },
+  "OLD-07": {
+    "ask": true,
+    "about": "photographs",
+    "question": "What did you need to bring besides your passport?",
+    "choices": ["Two photographs", "Two passports", "Two forms"],
+    "answer": "Two photographs",
+    "ifMissed": "You would bring two passports and no photographs to the interview.",
+    "sign": "Bring your passport and two photographs to the interview."
+  },
+  "OLD-08": {
+    "ask": true,
+    "about": "later",
+    "question": "When will bin collections be this week, compared with usual?",
+    "choices": ["1 day later than usual", "1 day earlier than usual", "On the usual day"],
+    "answer": "1 day later than usual",
+    "ifMissed": "You would put bins out on the usual day, missing the collection.",
+    "sign": "Bin collections this week: one day later than usual."
+  },
+  "OLD-09": {
+    "ask": true,
+    "about": "side",
+    "question": "Which door should you use instead?",
+    "choices": ["The side door", "The main entrance", "The back door"],
+    "answer": "The side door",
+    "ifMissed": "You would go to the main entrance, which is locked after eight.",
+    "sign": "Main entrance locked after eight. Use the side door."
+  },
+  "OLD-10": {
+    "ask": true,
+    "about": "flu",
+    "question": "Which vaccine is free for people over 65?",
+    "choices": ["Flu vaccine", "Shingles vaccine", "Covid vaccine"],
+    "answer": "Flu vaccine",
+    "ifMissed": "You would ask for the wrong vaccine, not the free flu one.",
+    "sign": "The flu vaccine is free for everyone over sixty five."
+  }
+}

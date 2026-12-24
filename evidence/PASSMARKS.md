@@ -90,3 +90,9 @@ We also report, without excluding anything, the result on clips where the second
 - *Level check, done after the freeze and before any model heard a clip.* The rule allows the lifted copy to be at most 0.2 dB louder. On our meter, which averages the whole clip, stena-blasts is 0.255 dB louder. ffmpeg, which skips the pauses as the loudness standard says and as the engine does, shows 0.0. So one clip breaks the rule as written, by 0.055 dB. The engine follows the standard and is not changed. Instead a PASS or SMALL HELP counts only if it also holds with stena-blasts left out, and also against the flat control, which is set to exactly the lifted copy's level. On most other clips the peak limit makes the lifted copy quieter, by up to 5.5 dB.
 - *Weak recordings.* No clip is low bandwidth by our rule. 23 of 27 count as already noisy and 4 do not, so that comparison is listed clip by clip.
 - *Peak limit.* The lifted copy is tested as shipped, even where the peak limit makes it quieter. The flat control then shows what the change in tone did apart from the drop in level.
+
+**2026-12-24T17:30Z, test C, after the main result (MAKES IT WORSE, -11.9 points) and before the extra run described here.** The verdict stands whatever this run shows. It asks why the earlier tests on synthetic speech favoured the lift. Same clips, draws, settings and judge, three more versions:
+- the lift matched in loudness with no peak limit: was the peak limit the problem?
+- the lift matched in plain RMS, as in the synthetic tests, which is louder to the ear;
+- the original with no treble change, turned up to the same K-weighted level as that RMS-matched lift: is any gain there only loudness?
+These clips have now been seen. Any new lift chosen from this needs new clips before the page can make a claim for it.
