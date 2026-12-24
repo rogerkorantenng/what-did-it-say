@@ -19,7 +19,7 @@ mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop(
 /** Puts the scene back as it was when a later screen was opened over it. */
 function back() {
   if (!S?.answered) return opening();
-  sea.wordless(false, true); sea.write(S.result.words.map(w => w.word)); go(view);
+  go(view);
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
 
@@ -104,7 +104,7 @@ function settle(which) {
   $('sentence').textContent = said(which); $('live').textContent = 'Finished playing.';
 }
 function opening() {
-  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = 'Did you catch it?'.split(' '); $('big').replaceChildren(...w.flatMap(t => [el('span', { textContent: t }), ' '])); sea.write(w); go('open'); w.forEach((_, i) => sea.set(i, 'up', true));
+  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = (S?.id === 'own' ? 'Would you catch it?' : 'Did you catch it?').split(' '); $('big').replaceChildren(...w.flatMap(t => [el('span', { textContent: t }), ' '])); sea.write(w); go('open'); w.forEach((_, i) => sea.set(i, 'up', true));
 }
 async function listen() {
   byEar = true;
@@ -160,7 +160,10 @@ function checkSign() {
 $('sign').oninput = checkSign;
 $('to-sign').onclick = async () => {
   press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => { sea.set(i, 'up', true); setTimeout(() => stand(i, 'up', true), i * 40); }); sea.calm(.1); document.body.dataset.view = 'whole';
-  await wait(still ? 0 : 1500); go('sign'); S.result.words.forEach((_, i) => sea.set(i, 'off')); $('sign-h').focus({ preventScroll: true });
+  const mine = S; await wait(still ? 0 : 1000); if (mine !== S || view !== 'compare') return;
+  // The words go under as the wall comes up, so the water is never empty.
+  S.result.words.forEach((_, i) => sea.set(i, 'off')); if (!still) { $('words').animate({ opacity: [1, 0], transform: ['translate(-50%,0)', 'translate(-50%,22px)'] }, { duration: 260, easing: 'ease-in', fill: 'forwards' }); await wait(130); }
+  go('sign'); setTimeout(() => $('words').getAnimations().forEach(a => a.cancel()), 300); $('sign-h').focus({ preventScroll: true });
 };
 $('restart').onclick = $('name').onclick = () => show(S);
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
@@ -171,7 +174,7 @@ export async function show(item) {
   stop(); press++; byHand = false; Q = null; $('own').close();
   S = { ...item, buffers: {}, answered: false };
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
-  $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST; $('big').textContent = S.id === 'own' ? 'Would you catch it?' : 'Did you catch it?';
+  $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST;
   $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result).catch(() => null); buffer('before').catch(() => {}); opening();
 }
 async function start() {

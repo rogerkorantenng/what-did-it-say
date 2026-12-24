@@ -1,5 +1,6 @@
 // The screens that come after the first listen. Each is a full window over the same water.
 import './later.css';
+import steel from './steel.webp';
 import { mountAll } from './all.js';
 import { mountHelp } from './help.js';
 import { mountOwnRoom } from './own.js';
@@ -41,5 +42,7 @@ export function frame(id, heading, stage, dock, wall) {
 
 /** Call once, before mountOwn. app: { sea, show(item), item(), stop(), back() } */
 export function mountLater(a) {
+  // The paint on the wall, decoded before the wall first rises.
+  const paint = new Image(); paint.src = steel; paint.decode?.().catch(() => {}); document.documentElement.style.setProperty('--worn', `url("${new URL(steel, location.href)}")`);
   app = a; mountOwnRoom(app); mountAll(app); mountTrustRoom(app); mountSign(document.getElementById('sign-wrap'), app); mountHelp(app);
 }

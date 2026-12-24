@@ -13,8 +13,8 @@ export function mountSign(root, app) {
   <div class="rest"><label for="full">Full wording</label><textarea id="full" rows="1" maxlength="1200" spellcheck="false"></textarea></div>
 </div>
 <div class="notes"><div id="sign-flags" role="status"></div><p id="sign-check"></p></div>
-<div class="row"><button id="sign-next" class="main" type="button">Another announcement</button><button id="sign-own" class="second" type="button">Use your own recording</button><button id="restart" class="second" type="button">Start again</button></div>
-<div class="row small"><button id="sign-edit" class="text" type="button">Change words</button><button id="sign-print" class="text" type="button">Print</button><button id="sign-more" class="text" type="button">All 27 announcements</button></div>`;
+<div class="row"><button id="sign-next" class="main" type="button">Another announcement</button><button id="sign-own" class="second" type="button">Use your own recording</button></div>
+<div class="row small"><button id="restart" class="text" type="button">Start again</button><button id="sign-edit" class="text" type="button">Change words</button><button id="sign-print" class="text" type="button">Print</button><button id="sign-more" class="text" type="button">All 27</button></div>`;
   const sign = root.querySelector('#sign'), full = root.querySelector('#full');
   const flags = root.querySelector('#sign-flags'), quote = l => l.map(x => `“${x}”`).join(' and ');
   // It can be wrong when an order is said another way, so it asks for a look and never passes judgement.
@@ -25,8 +25,16 @@ export function mountSign(root, app) {
     if (m.added.length) out.push(`Check: the sign says ${m.added.join(' and ')}. The announcement does not.`);
     if (out.join() !== flags.dataset.now) { flags.dataset.now = out.join(); flags.replaceChildren(...out.map(t => el('p', { textContent: t }))); }
   };
-  sign.addEventListener('input', check);
-  new MutationObserver(() => { if (!root.hidden) { full.value = app.item()?.result.transcript ?? ''; check(); root.closest('main').scrollTop = 0; } }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
+  // The words are set as large as the sign allows: three lines on a wide screen, four on a phone.
+  const fit = () => {
+    if (root.hidden) return; const phone = innerWidth < 700;
+    for (const [most, least, lines] of phone ? [[36, 28, 3], [30, 22, 5]] : [[84, 56, 3], [56, 36, 5]]) for (let size = most; size >= least; size--) {
+      sign.style.setProperty('--size', size + 'px'); if (sign.scrollHeight <= size * 1.08 * lines + 8 && (phone || sign.scrollHeight <= 252)) return;
+    }
+  };
+  addEventListener('resize', fit); document.fonts?.ready.then(fit);
+  sign.addEventListener('input', () => { check(); fit(); });
+  new MutationObserver(() => { if (!root.hidden) { full.value = app.item()?.result.transcript ?? ''; check(); fit(); root.closest('main').scrollTop = 0; } }).observe(root, { attributes: true, attributeFilter: ['hidden'] });
   root.querySelector('#sign-edit').onclick = () => { sign.focus(); sign.setSelectionRange(sign.value.length, sign.value.length); };
   root.querySelector('#sign-print').onclick = () => print();
   // The other announcements that can be answered are the buttons the page keeps in #picker.
