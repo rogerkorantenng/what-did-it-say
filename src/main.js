@@ -160,7 +160,10 @@ function checkSign() {
 $('sign').oninput = checkSign;
 $('to-sign').onclick = async () => {
   press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => { sea.set(i, 'up', true); setTimeout(() => stand(i, 'up', true), i * 40); }); sea.calm(.1); document.body.dataset.view = 'whole';
-  await wait(still ? 0 : 1500); go('sign'); S.result.words.forEach((_, i) => sea.set(i, 'off')); $('sign-h').focus({ preventScroll: true });
+  const mine = S; await wait(still ? 0 : 1000); if (mine !== S || view !== 'compare') return;
+  // The words go under as the wall comes up, so the water is never empty.
+  S.result.words.forEach((_, i) => sea.set(i, 'off')); if (!still) { $('words').animate({ opacity: [1, 0], transform: ['translate(-50%,0)', 'translate(-50%,22px)'] }, { duration: 260, easing: 'ease-in', fill: 'forwards' }); await wait(130); }
+  go('sign'); setTimeout(() => $('words').getAnimations().forEach(a => a.cancel()), 300); $('sign-h').focus({ preventScroll: true });
 };
 $('restart').onclick = $('name').onclick = () => show(S);
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);

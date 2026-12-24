@@ -42,6 +42,7 @@ export function frame(id, heading, stage, dock, wall) {
 
 /** Call once, before mountOwn. app: { sea, show(item), item(), stop(), back() } */
 export function mountLater(a) {
-  new Image().src = steel; // ready before the wall first rises
+  // The paint on the wall, decoded before the wall first rises.
+  const paint = new Image(); paint.src = steel; paint.decode?.().catch(() => {}); document.documentElement.style.setProperty('--worn', `url("${new URL(steel, location.href)}")`);
   app = a; mountOwnRoom(app); mountAll(app); mountTrustRoom(app); mountSign(document.getElementById('sign-wrap'), app); mountHelp(app);
 }
