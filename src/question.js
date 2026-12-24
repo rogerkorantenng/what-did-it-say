@@ -1,9 +1,10 @@
 // Browser client for POST /api/question.
 //
-// getQuestion(result, {signal}) never throws, except AbortError when `signal` fires. It gives
+// getQuestion(result, {signal, prepared}) never throws, except AbortError when `signal` fires. It gives
 //   {question, choices, answer, sign, source: 'live' | 'saved'}   or
 //   {question: null, reason, message}
 // reason: unconfirmed | nothing-to-act-on | live-off | too-long | too-many | unavailable
+// prepared: one of the page's own announcements. It gets the reply Haiku wrote earlier, not a new one.
 // The page works without a question: show `message` and go on to the reveal.
 // All of these are plain text. Put them on the page with textContent.
 
@@ -16,7 +17,7 @@ export const requestFor = (result) => ({
   words: result.words.map((w) => ({ word: w.word, lost: w.before.lost, heardAs: w.before.heardAs ?? null })),
 });
 
-export async function getQuestion(result, { signal, timeoutMs = 30_000 } = {}) {
+export async function getQuestion(result, { signal, timeoutMs = 30_000, prepared = false } = {}) {
   signal?.throwIfAborted();
   // Wording a speech model guessed is never sent: a person has to confirm it first.
   if (result.transcriptSource === 'model') return none('unconfirmed', 'Check the words first. Then a question can be written.');
@@ -28,7 +29,7 @@ export async function getQuestion(result, { signal, timeoutMs = 30_000 } = {}) {
     const res = await fetch('/api/question', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestFor(result)),
+      body: JSON.stringify({ ...requestFor(result), ...(prepared && { prepared }) }),
       signal: signal ? AbortSignal.any([signal, limit]) : limit,
     });
     const body = await res.json();

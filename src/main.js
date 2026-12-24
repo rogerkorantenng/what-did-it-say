@@ -18,7 +18,12 @@ let S = null, Q = null, view = 'open', press = 0, sea = null, shown = null;
 mountLater({ get sea() { return sea; }, item: () => S, show: i => show(i), stop() { if (view === 'play') listen(); else { press++; stop(); } }, back });
 /** Puts the scene back as it was when a later screen was opened over it. */
 function back() {
-  if (!S?.answered) return opening();
+  if (!S?.answered && view !== 'ask') return opening();
+  if (!S.answered) { // back to the question, with what was caught still on the water
+    sea.wordless(byEar, true); sea.write(S.result.words.map(w => w.word)); go('ask');
+    if (byEar) S.result.words.forEach((w, i) => sea.set(i, w.before.lost ? 'gone' : 'up', true)); else settle('before');
+    return;
+  }
   go(view);
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
@@ -88,7 +93,7 @@ async function speak(which) {
   if (mine !== S || me !== press) return false;
   // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
   const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
-  const step = i => { const lost = words[i][which].lost; sea.set(i, lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { stand(i, lost ? 'sunk' : 'up', true); shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
+  const step = i => { $('play').dataset.word = i; const lost = words[i][which].lost; sea.set(i, lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { stand(i, lost ? 'sunk' : 'up', true); shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
   $('ear-' + which).classList.add('on');
   const done = await play(b, { key: which, tick: (t, d) => {
     while (next < words.length && t >= words[next].start - .06) step(next++);
@@ -131,7 +136,7 @@ async function answer(choice) {
   if (choice && !still) await wait(300);
   press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
-  $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
+  $('reveal-h').textContent = !asked ? 'Here is what the speech model lost.' : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
   $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
@@ -171,11 +176,11 @@ for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
 export async function show(item) {
-  stop(); press++; byHand = false; Q = null; $('own').close();
+  stop(); press++; byHand = false; Q = null; $('own').close(); document.body.classList.remove('away'); // now, not on the close event: a hidden page cannot take the focus
   S = { ...item, buffers: {}, answered: false };
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
   $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST;
-  $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result).catch(() => null); buffer('before').catch(() => {}); opening();
+  $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result, { prepared: S.id !== 'own' }).catch(() => null); buffer('before').catch(() => {}); opening();
 }
 async function start() {
   await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});

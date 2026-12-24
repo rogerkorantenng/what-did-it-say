@@ -10,7 +10,7 @@ export function mountTrustRoom(app) {
     const parts = []; for (const n of body.querySelectorAll('h3, p, ul')) { if (n.matches('h3')) parts.push([n.textContent, []]); else if (!n.closest('ul p')) parts.at(-1)?.[1].push(n.cloneNode(true)); }
     if (many.textContent) parts.unshift(['How typical is the one I heard?', [many.cloneNode(true)]]);
     list.replaceChildren(...parts.map(([q, a], i) => {
-      const id = 'ask-' + i, box = el('div', { id, className: 'reply', hidden: true }, ...a.map(x => { x.removeAttribute('id'); return x; }));
+      const id = 'ask-' + i, box = el('div', { id, className: 'reply', hidden: true }, ...a.map(x => { x.removeAttribute('id'); x.hidden = false; return x; }));
       const b = el('button', { type: 'button' }, el('span', { textContent: q }), el('i', { ariaHidden: 'true' })); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
       b.onclick = () => { box.hidden = !box.hidden; b.setAttribute('aria-expanded', String(!box.hidden)); };
       return el('section', {}, el('h3', {}, b), box);
