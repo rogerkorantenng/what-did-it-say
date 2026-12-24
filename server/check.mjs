@@ -62,7 +62,32 @@ export function lostNumbers(sign, transcript, words) {
     .filter((n) => !contains(sign, n) && !numbersIn(sign).some((s) => sameNumber(s, n)));
 }
 
+const PLAIN = new Set('please thank thanks attention ladies gentlemen will now also than usual have has been was were would like should must may can they them their there these those from into onto when then and all any'.split(' '));
+
+/** Lost words with something in them: numbers, and words that are not small talk or grammar. */
+const lostContent = (words) => words.filter((w) => w.lost).flatMap((w) => tokens(w.word))
+  .filter((t) => /^\d+$/.test(t) || (t.length > 2 && !FILLER.has(t) && !PLAIN.has(t)));
+
+/**
+ * If any choice rests on a lost word, the answer has to as well. Otherwise the answer is
+ * something that came through, and the question can be answered without missing anything.
+ */
+export function answerCameThrough({ choices, answer, about }, transcript, words) {
+  const gone = new Set(lostContent(words).map(stem));
+  const rests = (s) => spoken(transcript, s).some((t) => gone.has(stem(t)));
+  return !rests(answer) && (rests(about ?? '') || choices.some(rests));
+}
+
+/** The words that were said for a phrase, so "10:45" gives "quarter to eleven". */
+export function spoken(transcript, phrase) {
+  const w = transcript.split(/\s+/);
+  for (let len = 1; len <= w.length; len++) for (let i = 0; i + len <= w.length; i++)
+    if (contains(w.slice(i, i + len).join(' '), phrase)) return w.slice(i, i + len).flatMap((x) => tokens(x));
+  return [];
+}
+
 export const SIGN_MAX_WORDS = 18; // the prompt asks for about 12
+const IF_MISSED_MAX_WORDS = 18; // the prompt asks for under 15
 export const countWords = (s) => s.trim().split(/\s+/).length;
 
 const LIMITS = { question: 140, answer: 48, ifMissed: 220, sign: 140 };
@@ -85,6 +110,8 @@ export function check(reply, transcript, words = []) {
   if (new Set(choices.map(normalise)).size !== choices.length) p.push(bad('choices-repeat'));
   if (!choices.includes(answer)) p.push(bad('answer-not-a-choice', answer));
   if (!contains(transcript, answer)) p.push(bad('answer-not-said', answer));
+  if (answerCameThrough(reply, transcript, words)) p.push(bad('answer-came-through', answer));
+  if (countWords(ifMissed) > IF_MISSED_MAX_WORDS) p.push(bad('ifMissed-too-long', String(countWords(ifMissed))));
   if (contains(question, answer)) p.push(bad('question-gives-answer', answer));
   for (const f of unsupported(sign, transcript)) p.push(bad('sign-not-said', f));
   for (const n of lostNegatives(sign, transcript)) p.push(bad('sign-lost-negative', n));

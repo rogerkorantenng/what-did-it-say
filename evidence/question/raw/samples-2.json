@@ -1,0 +1,20 @@
+{
+  "evacuate-stairs": {
+    "ask": true,
+    "about": "lifts",
+    "question": "What were you told not to use?",
+    "choices": ["Lifts", "Stairs", "Escalators"],
+    "answer": "Lifts",
+    "ifMissed": "You would avoid the stairs and might take the lifts instead.",
+    "sign": "Do not use lifts. Evacuate by nearest exit staircase. Obey fire wardens."
+  },
+  "ferry-lifejackets": {
+    "ask": true,
+    "about": "marked lockers and bins",
+    "question": "Where are the life jackets kept on this ferry?",
+    "choices": ["Marked lockers and bins", "Engine room", "Upper deck"],
+    "answer": "Marked lockers and bins",
+    "ifMissed": "You would look in the engine room and miss the life jackets.",
+    "sign": "Find life jackets in marked lockers and bins along the cabin walls."
+  }
+}

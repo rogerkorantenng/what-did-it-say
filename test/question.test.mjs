@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import Anthropic from '@anthropic-ai/sdk';
-import { check, lostNegatives, lostNumbers, unsupported } from '../server/check.mjs';
+import { answerCameThrough, check, lostNegatives, lostNumbers, unsupported } from '../server/check.mjs';
 import { makeServer } from '../server/index.mjs';
 import { findSaved, inOrder, limiter, liveIsOn, makeHandler, readInput } from '../server/question.mjs';
 import { contains, normalise } from '../server/words.mjs';
@@ -33,7 +33,7 @@ test('numbers and times match however they are written', () => {
 
 test('a sound reply passes; each kind of fault is caught', () => {
   assert.deepEqual(codes(GOOD), []);
-  assert.deepEqual(codes({ ...GOOD, choices: ['5', '50'], answer: '50', sign: 'Leeds 10:42' }), ['answer-not-said', 'sign-lost-number', 'sign-lacks-answer']);
+  assert.deepEqual(codes({ ...GOOD, choices: ['5', '50'], answer: '50', sign: 'Leeds 10:42' }), ['answer-not-said', 'answer-came-through', 'sign-lost-number', 'sign-lacks-answer']);
   assert.ok(codes({ ...GOOD, choices: ['5', '50'] }).includes('answer-not-a-choice'));
   assert.ok(codes({ ...GOOD, choices: ['15', 'fifteen', '50'] }).includes('choices-repeat'));
   assert.ok(codes({ ...GOOD, choices: ['15'] }).includes('choices-count'));
@@ -65,6 +65,18 @@ test('the sign keeps every "do not", and every lost number', () => {
   assert.deepEqual(codes(GOOD, T, [...W, { word: 'forty', lost: true }]), []);
   assert.deepEqual(lostNumbers('Coach 6:20', 'leaves at twenty past six', [{ word: 'twenty', lost: true }]), []);
   assert.ok(codes({ ...GOOD, sign: 'Platform 15 ' + 'now '.repeat(18) }).includes('sign-too-long'));
+});
+
+test('the answer must rest on a lost word when any choice does', () => {
+  const E = 'Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.';
+  const lost = ['Please', 'obey', 'use', 'the', 'lifts.'].map((word) => ({ word, lost: true, heardAs: null }));
+  const r = { about: 'lifts', choices: ['Exit staircase', 'Lifts'], answer: 'Exit staircase' };
+  assert.equal(answerCameThrough(r, E, lost), true);
+  assert.equal(answerCameThrough({ ...r, answer: 'Lifts' }, E, lost), false);
+  assert.equal(answerCameThrough({ about: 'staircase', choices: ['Exit staircase', 'Main doors'], answer: 'Exit staircase' }, E, lost), false);
+  assert.equal(answerCameThrough({ about: 'Please', choices: ['Exit staircase', 'Main doors'], answer: 'Exit staircase' }, E, lost), false);
+  const bus = 'The last bus is at quarter to eleven.';
+  assert.equal(answerCameThrough({ about: 'quarter to eleven', choices: ['10:45', '7:45'], answer: '10:45' }, bus, [{ word: 'eleven.', lost: true }]), false);
 });
 
 test('what the browser sends is checked and trimmed', () => {

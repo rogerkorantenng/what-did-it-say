@@ -40,17 +40,18 @@
     }
    ],
    "model": "claude-haiku-5-5",
-   "from": "samples-1.json",
+   "from": "samples-2.json",
    "reply": {
     "ask": true,
     "about": "lifts",
-    "question": "How should you leave the building?",
+    "question": "What were you told not to use?",
     "choices": [
-     "Exit staircase",
-     "Lifts"
+     "Lifts",
+     "Stairs",
+     "Escalators"
     ],
-    "answer": "Exit staircase",
-    "ifMissed": "You would use the lifts, but you must not; leave by the nearest exit staircase instead.",
+    "answer": "Lifts",
+    "ifMissed": "You would avoid the stairs and might take the lifts instead.",
     "sign": "Do not use lifts. Evacuate by nearest exit staircase. Obey fire wardens."
    }
   }
@@ -91,19 +92,19 @@
     }
    ],
    "model": "claude-haiku-5-5",
-   "from": "samples-1.json",
+   "from": "samples-2.json",
    "reply": {
     "ask": true,
     "about": "marked lockers and bins",
-    "question": "Where on this ferry should you look for the life jackets?",
+    "question": "Where are the life jackets kept on this ferry?",
     "choices": [
      "Marked lockers and bins",
-     "Monitors",
-     "Beds"
+     "Engine room",
+     "Upper deck"
     ],
     "answer": "Marked lockers and bins",
-    "ifMissed": "You would look for life jackets in monitors or beds, but they are in marked lockers and bins along the cabin walls.",
-    "sign": "Find life jackets in marked lockers and bins along cabin walls."
+    "ifMissed": "You would look in the engine room and miss the life jackets.",
+    "sign": "Find life jackets in marked lockers and bins along the cabin walls."
    }
   }
  ]
