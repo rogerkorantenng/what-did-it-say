@@ -137,7 +137,7 @@ header{z-index:3}
 #words .w{display:inline-block;position:relative;text-shadow:0 2px 24px #030c128c;transition:transform .38s cubic-bezier(.2,.8,.2,1),color .38s,opacity .3s,--cut .38s}
 #words .off,#words .gap{opacity:0}
 /* A lost word: the same word, whole and sharp, lying under the surface with three waterlines across it. */
-#words .sunk{color:#8fc6d3b8;text-shadow:none;transform:translateY(.14em);--cut:max(2px,.04em)}
+#words .sunk{color:#a4d9e6e0;text-shadow:none;transform:translateY(.14em);--cut:max(2px,.04em)}
 #words .sunk,#words .back{--m:linear-gradient(#000 50%,#0000 0 calc(50% + var(--cut)),#000 0 58%,#0000 0 calc(58% + var(--cut)),#000 0 66%,#0000 0 calc(66% + var(--cut)),#000 0);-webkit-mask:var(--m);mask:var(--m)}
 #words .back{transition-duration:.62s;text-shadow:none;animation:lit 1.5s both}
 @keyframes lit{0%,45%{color:#ffd08c}}
@@ -162,13 +162,14 @@ main{overflow:clip}
 #line{animation:rise2 .9s both}
 #big{position:relative}
 @media(min-width:1700px){#dock,header{zoom:1.22}}
+/* While one version sounds, its button says Stop */
+.ears .on b::before{display:none!important}.ears .on span{font-weight:700}.ears .on span::before{content:'';display:inline-block;width:11px;height:11px;margin-right:9px;background:currentColor;border-radius:1px}
+/* A round lamp marks the version that is shown; a square only ever means Stop */
+.ears [aria-pressed=true] b::before{border-radius:50%!important}
+#line>span{text-shadow:0 0 5px #04121acc,0 0 14px #04121ab3}#words .up,#big span{text-shadow:0 0 3px #04121a99,0 2px 20px #04121ab3}
+#sign-wrap .second{transition:none}
 /* Zoomed to 400%, or a very short window: the page scrolls instead of filling the screen */
 @media(max-height:340px){html,body{height:auto;overflow:visible auto}main{height:auto;min-height:100dvh}#dock::after{display:none}}
-/* A soft shade on the water behind the words, so that they read over the brightest ripples. Never while listening. */
-#words::before,#line::before{content:'';position:absolute;z-index:-1;inset:-.35em -.5em;border-radius:1em;background:#04141dcc;filter:blur(34px);opacity:0;transition:opacity .5s;pointer-events:none}
-[data-view=ask] #words::before,[data-view=compare] #words::before,[data-view=whole] #words::before,[data-view=read] #words::before{opacity:.52}[data-view=open] #line::before{opacity:.4}
-#words .sunk{color:#b4e3eef2}
-@media(max-width:700px){#words::before,#line::before{filter:blur(22px)}[data-view=ask] #words::before,[data-view=compare] #words::before,[data-view=whole] #words::before,[data-view=read] #words::before{opacity:.68}[data-view=open] #line::before{opacity:.56}}
 /* No room for the words over the water: they become running text above the panel, and the page scrolls if it must */
 #flow{display:none}.flat{height:auto;overflow:visible auto}html:has(.flat){height:auto;overflow:visible auto}.flat main{height:auto;min-height:100dvh;padding-top:64px}.flat #dock::after,.flat #words,.flat #notes,.flat #space{display:none}
 .flat #flow{display:block;margin:auto;padding:18px 24px;max-width:21em;font:400 clamp(25px,3.6vw,52px)/1.42 Gloock,serif;color:#fff4e2;text-align:center;text-wrap:balance;position:relative}

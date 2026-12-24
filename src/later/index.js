@@ -9,7 +9,7 @@ import { mountTrustRoom } from './trust.js';
 
 export const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 export const still = matchMedia('(prefers-reduced-motion: reduce)');
-const NAMES = { own: 'Your own', all: 'All 27', help: 'What helps', trust: 'About' };
+const NAMES = { all: 'All 27', help: 'What helps', own: 'Your own', trust: 'About' }; // Your own and About stay where the first page has them
 let app = null, from = null;
 
 /** Opens one of the rooms: 'own', 'all', 'help' or 'trust'. Only one is open at a time. */
@@ -19,11 +19,16 @@ export function enter(name) {
   if (!was) { from = document.activeElement; app.stop(); }
   was?.classList.add('moving'); was?.close(); was?.classList.remove('moving');
   document.body.classList.add('away'); app.sea?.calm(.14); app.sea?.dim(.5); app.sea?.lookUp(false);
-  room.classList.toggle('risen', !!was?.classList.contains('wall'));
+  room.classList.toggle('risen', was ? was.classList.contains('wall') : document.body.dataset.view === 'sign');
   room.showModal(); room.querySelector('.stage').scrollTop = 0; room.querySelector('h2')?.focus({ preventScroll: true });
   room.dispatchEvent(new Event('enter'));
 }
+/** The steel goes back down to the rail, and the water shows again. */
+export function lower() {
+  if (still.matches) return; const wall = el('div', { className: 'falling' }); wall.onanimationend = () => wall.remove(); document.body.append(wall);
+}
 export function leave(silent) {
+  if (document.querySelector('dialog.wall[open]') && document.body.dataset.view !== 'sign') lower();
   document.querySelector('dialog.later[open]')?.close();
   if (!silent) { document.body.classList.remove('away'); app.back ? app.back() : app.show(app.item()); from?.isConnected && from.focus({ preventScroll: true }); }
 }
