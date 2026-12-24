@@ -2,7 +2,7 @@
 
 A building alarm says "Please do not use the lifts." Through a simulation of hearing loss, a speech model writes down "They do not feel good."
 
-This page lets you hear a real announcement roughly as someone with hearing loss might, asks you to act on it, and then shows which words went missing. After that it gives you a short sign with the facts, and lets you test whether raising the treble would have saved the words. On our lead clip it made things worse, and the page says so.
+This page lets you hear a real announcement roughly as someone with hearing loss might, asks you to act on it, and then shows which words went missing. It ends with a short sign that keeps the facts someone has to act on.
 
 You can also record or upload an announcement of your own.
 
@@ -29,7 +29,7 @@ To run the built version: `npm run build`, then `npm start`.
 2. Sound that would be too soft for the chosen hearing profile is covered with noise. The profiles are real hearing tests from NHANES, a US health survey.
 3. Whisper listens to the result. Its words are matched against the words that were said.
 4. Claude Haiku reads the announcement and the lost words, then writes one question and one short sign. Code checks that every number, time and name on the sign was in the announcement.
-5. The treble test raises everything above 2 kHz by 12 dB, then brings the loudness back to the original's, never above its peak. Whisper and a second model both listen again.
+5. An optional control raises everything above 2 kHz by 12 dB, then brings the loudness back to the original's, never above its peak. Whisper and a second model both listen again.
 
 All sound work runs in the browser. Recordings never leave the device; only the words are sent to write the question.
 

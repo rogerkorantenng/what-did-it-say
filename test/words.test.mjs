@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liftGroups, verdict, secondOpinion, gaps, phrases } from '../src/ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine } from '../src/ui/words.js';
 const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
 
 test('sorts words by what the lift did', () => {
@@ -32,6 +32,11 @@ test('second opinion ignores words it never understood', () => {
 test('misheard words are shown as the phrase they became', () => {
   const p = phrases([w('Please', true, true, 'The U.S is'), w('evacuate', true, true, 'activated'), w('by', false, false), w('wardens.', true, true, 'order'), w('Please', true, true, 'They'), w('use', true, true, null)]);
   assert.deepEqual(p.map(x => [x.text, x.lost, x.heardAs, x.count]), [['Please evacuate', true, 'The U.S is activated', 2], ['by', false, '', 1], ['wardens.', true, 'order', 1], ['Please use', true, 'They', 2]]);
+});
+test('the line about the answer comes from the lost phrase', () => {
+  const x = [w('do', false, false), w('not', false, false), w('use', true, true, null), w('the', true, true, 'feel'), w('lifts.', true, true, 'good')];
+  assert.equal(answerLine(x, 'Lifts'), 'The announcement said “use the lifts”. Through the simulation, the speech model wrote “feel good”.');
+  assert.equal(answerLine(x, 'Stairs'), '');
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),

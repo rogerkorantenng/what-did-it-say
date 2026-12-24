@@ -39,6 +39,8 @@ button,.file{font-family:var(--text)}
 .play.on .glyph{width:1rem;height:1rem;border:0;background:currentColor}
 .plain{background:var(--enamel);color:var(--ink);border:2px solid var(--malachite);border-radius:6px;font-size:1.3rem;font-weight:600;padding:.8rem 1.4rem;min-height:3.6rem;cursor:pointer}
 .plain:hover{background:#fff;border-color:var(--ink)}
+.wait{font-size:1.35rem}
+.play:disabled,.plain:disabled{opacity:.55;cursor:not-allowed}
 .go:disabled{background:var(--asphalt);cursor:not-allowed}
 .sound-state{margin:0;font-variant-numeric:tabular-nums;min-height:1.5em}
 .strip-wrap{margin-inline:calc(var(--edge)*-1);background:var(--yellow);border-block:5px solid var(--enamel)}
@@ -75,6 +77,8 @@ button,.file{font-family:var(--text)}
 .lift-words dt{font-weight:600}.lift-words dd{margin:0}
 .lift-words .newly{color:var(--signal)}
 #lift-result{padding-top:1.4rem}
+summary{font:400 clamp(1.35rem,2.6vw,1.8rem)/1.2 var(--disp);cursor:pointer;padding:.4rem 0;width:fit-content}
+summary::marker{color:var(--malachite)}
 .notes{padding-left:1.2rem;max-width:62ch}.notes:empty{display:none}
 .sign{background:var(--ink);color:var(--yellow);font:400 clamp(1.4rem,3.6vw,2.4rem)/1.25 var(--disp);padding:1.1rem 1.5rem;border-radius:4px;margin-top:.9rem;max-width:30ch;white-space:pre-line}
 

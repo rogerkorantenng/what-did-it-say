@@ -4,11 +4,10 @@ import '@fontsource/cabin/600.css';
 import './styles.css';
 import { drawStrip, describeStrip } from './ui/strip.js';
 import { play, stop, playing, toBuffer } from './ui/player.js';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords } from './ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords, answerLine } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
-import { mountTreble } from './ui/treble.js';
 
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,6 +23,7 @@ const PLACES = { quiet: 'in a quiet place', busy: 'in a busy place', packed: 'in
 
 function label(btn, text, on) { btn.querySelector('.label').textContent = text; btn.classList.toggle('on', !!on); }
 const secs = t => t.toFixed(1);
+const tell = t => { $('live').textContent = t; };
 
 function redraw() {
   if (!S) return;
@@ -38,22 +38,25 @@ async function buffer(which) {
 
 async function playWhich(which, { btn, state, canvas, strip, idle, span, against }) {
   const key = which + (span ? span.join() : '');
-  if (playing() === key) { stop(); return; }
+  if (playing() === key) { stop(); return false; }
   stop();
   const mine = S;
-  let done = false;
+  let done = false, ok = true;
   try {
     const b = await buffer(which);
-    if (mine !== S) return;
+    if (mine !== S) return false;
     if (btn) label(btn, 'Stop', true);
+    tell('Playing.');
     done = await play(b, {
       key, from: span?.[0], to: span?.[1],
       tick: (t, d) => { drawStrip(canvas, strip, { at: t, against }); state.textContent = `Playing, ${secs(t)} of ${secs(d)} seconds`; },
     });
-    if (mine === S) state.textContent = done ? 'Finished playing.' : 'Stopped.';
-  } catch (e) { state.textContent = e.message || 'The sound did not play. Try again.'; }
-  if (btn) label(btn, idle, false);
-  if (mine === S) drawStrip(canvas, strip, { against });
+    if (mine === S) { state.textContent = done ? 'Finished playing.' : 'Stopped.'; tell(state.textContent); }
+  } catch { ok = false; if (mine === S) { state.textContent = 'The sound did not load. Check your connection and press again, or read it with the gaps.'; tell(state.textContent); } }
+  if (mine !== S) return false;
+  if (btn) label(btn, ok ? idle : btn.dataset.first || idle, false);
+  drawStrip(canvas, strip, { against });
+  return ok;
 }
 
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
@@ -63,8 +66,9 @@ export async function show(item) {
   const id = ++turn;
   S = { ...item, buffers: {}, lifted: false, question: undefined, answered: false };
   const { result } = S;
-  for (const s of ['act', 'reveal', 'lift', 'lift-result', 'sign-wrap']) $(s).hidden = true;
-  $('give-up').hidden = false; $('gaps').hidden = true; $('read-gaps').setAttribute('aria-expanded', 'false');
+  for (const s of ['waiting', 'act', 'reveal', 'lift', 'lift-result', 'sign-wrap']) $(s).hidden = true;
+  $('give-up').hidden = false; $('treble').open = false; $('gaps').hidden = true; $('read-gaps').setAttribute('aria-expanded', 'false');
+  $('play-before').disabled = $('read-gaps').disabled = false;
   label($('play-before'), 'Listen', false);
   $('sound-state').textContent = 'Sound is off until you press Listen.';
   $('who').textContent = `${S.where ? S.where + ' ' : ''}You will hear it roughly as ${PEOPLE[result.settings.hearing]} might, ${PLACES[result.settings.room]}.`;
@@ -82,8 +86,11 @@ export async function show(item) {
 
 async function ask() {
   if (S.answered || !$('act').hidden) return;
-  const mine = S, q = await S.question;
+  const mine = S, wait = setTimeout(() => { if (mine === S && !S.answered) { $('waiting').hidden = false; tell('Writing a question about this announcement.'); } }, 400);
+  const q = await S.question;
+  clearTimeout(wait);
   if (mine !== S || S.answered) return;
+  $('waiting').hidden = true;
   if (!q?.question) { reveal(null, q); return; }
   $('act-h').textContent = q.question;
   const signs = q.choices.every(c => c.length <= 5);
@@ -105,16 +112,16 @@ function reveal(choice, q) {
   }
   $('give-up').hidden = true;
   $('reveal-h').textContent = !asked ? 'Here is what was said.' : right ? `Yes: “${q.answer}”.` : choice ? `The answer is “${q.answer}”. You chose “${choice}”.` : `The answer is “${q.answer}”.`;
-  $('reveal-sub').textContent = asked ? (/^You /.test(q.ifMissed) ? 'Miss that, and y' + q.ifMissed.slice(1) : q.ifMissed) : q?.message || '';
+  $('reveal-sub').textContent = asked ? answerLine(result.words, q.answer) : q?.message || '';
   const w = $('board-words'); w.replaceChildren();
   phrases(result.words).forEach(x => {
     const b = el('button', { type: 'button', className: 'word' + (x.lost ? ' lost' : '') }, el('span', { className: 'said', textContent: x.text }));
-    if (x.lost) b.append(' ', el('span', { className: 'as', textContent: x.heardAs ? `heard “${x.heardAs}”` : 'not heard' }));
+    if (x.lost) b.append(' ', el('span', { className: 'as', textContent: x.heardAs ? `“${x.heardAs}”` : 'nothing' }));
     b.onclick = () => playWhich('before', { state: $('board-note'), canvas: $('strip-before'), strip: result.strip.before, span: [Math.max(0, x.start - .12), x.end + .12] });
     w.append(b, ' ');
   });
-  $('wrote').textContent = result.heard.before.trim() ? `Read in one go, it came out as: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing at all.';
-  $('board-note').textContent = `This is what a speech model heard through the simulation, not what a listener reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.${result.transcriptSource === 'model' ? ' The full wording is the model’s own reading of the clear recording, so it may contain mistakes.' : ''}`;
+  $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
+  $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not something a person with hearing loss reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.${result.transcriptSource === 'model' ? ' The full wording is the model’s own reading of the clear recording, so it may contain mistakes.' : ''}`;
   $('reveal').hidden = false; $('lift').hidden = false;
   label($('do-lift'), 'Raise the treble and listen', false);
   $('lift-state').textContent = '';
@@ -145,19 +152,21 @@ function showLiftResult() {
   $('lift-verdict').textContent = verdict(g);
   const dl = $('lift-words'); dl.replaceChildren();
   for (const [name, list, cls] of [['Came back', g.back, 'back'], ['Still lost', g.still, 'still'], ['Newly lost', g.newly, 'newly']])
-    if (list.length) dl.append(el('dt', { textContent: name, className: cls }), el('dd', { textContent: list.join(', ') }));
+    if (list.length) dl.append(el('dt', { textContent: name, className: cls }), el('dd', { textContent: list.map(w => w.replace(/[.,!?;:]+$/, '')).join(', ') }));
   const s = secondOpinion(result.words);
   $('second').textContent = s || ''; $('second').hidden = !s;
   $('lift-result').hidden = false;
   const notes = [...(result.notes || [])];
-  if (!result.heard.after.trim()) notes.push('With the treble raised, the speech model wrote down nothing at all. A person would probably still catch something.');
+  if (!result.heard.after.trim()) notes.push('With the treble raised, the speech model wrote down nothing we could use. A person might still catch something.');
+  tell($('lift-verdict').textContent);
   $('lift-notes').replaceChildren(...notes.map(t => el('li', { textContent: t })));
 }
 
 const beforeOpts = () => ({ btn: $('play-before'), idle: 'Listen again', state: $('sound-state'), canvas: $('strip-before'), strip: S.result.strip.before });
-$('play-before').onclick = async () => { const again = playing() === 'before'; await playWhich('before', beforeOpts()); if (!again) ask(); };
+$('play-before').onclick = async () => { const mine = S; if (await playWhich('before', beforeOpts()) && mine === S) ask(); };
 $('read-gaps').onclick = () => { const g = $('gaps'); g.hidden = !g.hidden; $('read-gaps').setAttribute('aria-expanded', String(!g.hidden)); if (!g.hidden) ask(); };
 $('give-up').onclick = async () => reveal(null, await S.question);
+$('skip-question').onclick = () => { $('waiting').hidden = true; reveal(null, { message: 'You went on without a question.' }); };
 $('do-lift').onclick = async () => {
   if (playing() === 'after') { stop(); return; }
   stop();
@@ -174,9 +183,9 @@ async function start() {
     const load = async m => ({ ...m, result: await (await fetch(`/samples/${m.id}/result.json`)).json(), audio: { before: `/samples/${m.id}/before.wav`, after: `/samples/${m.id}/after.wav` } });
     if (list.length > 1) $('picker').replaceChildren(...list.map(m => { const b = el('button', { type: 'button', textContent: m.title, onclick: async () => { try { show(await load(m)); } catch { $('sound-state').textContent = 'That announcement did not load. Try again.'; } } }); b.dataset.id = m.id; return b; }));
     await show(await load(list[0]));
-  } catch { $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own below.'; }
+  } catch { $('play-before').disabled = $('read-gaps').disabled = true; $('sound-state').textContent = 'The announcements did not load. Reload the page, or use your own below.'; }
 }
 mountOwn(show);
-mountTreble($('lift-found'), $('lift-why'));
+$('treble').ontoggle = () => { if ($('treble').open) redraw(); else if (S && playing()) stop(); };
 mountTrust($('trust-body'));
 start();

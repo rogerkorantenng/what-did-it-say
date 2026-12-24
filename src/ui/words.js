@@ -18,7 +18,7 @@ export function verdict({ back, still, newly }) {
   if (!lost && !newly.length) return 'Nothing was lost here, so there was nothing to bring back.';
   if (!lost) return `Nothing was lost before, but ${n(newly.length, 'word')} went missing after.`;
   if (!back.length && !newly.length) return `Raising the treble did not help. ${lost === 1 ? 'The lost word is' : `All ${lost} lost words are`} still lost.`;
-  if (newly.length > back.length) return `It got worse: ${n(back.length, 'word')} came back and ${newly.length} went missing.`;
+  if (newly.length > back.length) return `It got worse: ${back.length ? n(back.length, 'word') : 'no words'} came back and ${newly.length} went missing.`;
   if (newly.length === back.length) return `No better overall: ${n(back.length, 'word')} came back and ${newly.length} went missing.`;
   return `${back.length} of ${n(lost, 'lost word')} came back${newly.length ? `, and ${newly.length} went missing` : ''}.`;
 }
@@ -33,6 +33,17 @@ export function secondOpinion(words) {
   const d1 = words.filter(w => w.after.lost).length - words.filter(w => w.before.lost).length, d2 = b - a;
   if (Math.sign(d1) === Math.sign(d2)) return head + 'The two agree on the direction.';
   return head + 'The two do not agree, so treat this result with care.';
+}
+
+const bare = t => t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(x => x.length > 2 || /\d/.test(x));
+
+// What happened to the words the answer rests on. True whichever answer was chosen.
+export function answerLine(words, answer) {
+  const want = new Set(bare(answer).map(x => x.replace(/s$/, '')));
+  const p = phrases(words).find(q => q.lost && bare(q.text).some(x => want.has(x.replace(/s$/, ''))));
+  if (!p) return '';
+  const said = p.text.replace(/[.,!?;:]+$/, '');
+  return p.heardAs ? `The announcement said “${said}”. Through the simulation, the speech model wrote “${p.heardAs}”.` : `The announcement said “${said}”. Through the simulation, the speech model caught none of it.`;
 }
 
 // The announcement in the pieces a listener would mishear: neighbouring lost words belong together, up to the end of a sentence.
