@@ -25,7 +25,7 @@ export function readInput(body) {
   const words = list
     .filter((w) => typeof w?.word === 'string' && w.word.length <= 60 && contains(t, w.word))
     .map((w) => ({ word: w.word, lost: w.lost === true, heardAs: typeof w.heardAs === 'string' && w.heardAs.trim() ? w.heardAs.slice(0, 80) : null }));
-  return { transcript: t, words };
+  return { transcript: t, words, prepared: body.prepared === true };
 }
 
 const NOTES = {
@@ -84,6 +84,9 @@ export async function askLive(input, client = defaultClient(), outer) {
     attempts.push({ reply, problems });
     if (!problems.length) return { reply, attempts };
   }
+  // A sound question is kept when only the short sign was refused: the page then starts the sign from the full wording.
+  const kept = attempts.find((a) => a.reply?.ask && a.problems.length && a.problems.every((p) => p.code.startsWith('sign-')));
+  if (kept) return { reply: { ...kept.reply, sign: null }, attempts };
   const e = new Refused(502, 'failed-checks', 'The question that came back did not match the announcement, so it is not shown.');
   e.attempts = attempts;
   throw e;
@@ -143,7 +146,9 @@ export function makeHandler({ client, saved = savedReplies, env = process.env, l
       if (!/^application\/json\b/i.test(req.headers['content-type'] ?? '')) throw new Refused(415, 'not-json', 'Send JSON.');
       const input = readInput(await readBody(req));
       const kept = findSaved(input, saved);
-      if (!liveIsOn(env)) return send(200, kept ? shape(kept, 'saved') : none('live-off'));
+      // The page's own announcements always get their saved reply. The live model is for visitors' own clips.
+      if (kept && (input.prepared || !liveIsOn(env))) return send(200, shape(kept, 'saved'));
+      if (!liveIsOn(env)) return send(200, none('live-off'));
 
       const wait = limit(addressOf(req, env));
       if (wait) {
@@ -153,7 +158,8 @@ export function makeHandler({ client, saved = savedReplies, env = process.env, l
       const gone = new AbortController();
       res.on?.('close', () => { if (!res.writableEnded) gone.abort(); });
       try {
-        send(200, shape((await askLive(input, client, gone.signal)).reply, 'live'));
+        const { reply } = await askLive(input, client, gone.signal);
+        send(200, reply.ask && !reply.sign && kept ? shape(kept, 'saved') : shape(reply, 'live'));
       } catch (e) {
         if (gone.signal.aborted) return;
         // Codes only in the log: no visitor text, no headers.

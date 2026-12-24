@@ -3,12 +3,10 @@
 Run these on every new look, with the page served locally. `BASE` is its address and `TEST_OUT` is a folder for screenshots.
 
 ```
-sh test/browser/make-clips.sh
-BASE=http://127.0.0.1:5195/ TEST_OUT=<folder> node test/browser/accept.mjs mouse listen quiet keys sizes still own
-BASE=http://127.0.0.1:5195/ node test/browser/contrast.mjs 1440     # then 1920 and 390
+BASE=http://127.0.0.1:5198/ TEST_OUT=<folder> node test/browser/access-look.mjs
+BASE=http://127.0.0.1:5198/ TEST_OUT=<folder> node test/browser/accept.mjs keys about zoomed
+BASE=http://127.0.0.1:5198/ node test/browser/contrast.mjs 1440     # then 1920 and 390: every screen, over the picture
 ```
-
-`access.mjs`, `access-phone.mjs`, `access-wrong.mjs` and `access-keys.mjs` press buttons of the look before this one (`#play-before`, `#read-gaps`, `#do-lift`), so they do not run on this page. `accept.mjs` covers their main checks. It does not check 400% zoom or doubled text spacing (check 14).
 
 ## The buttons, in the order a visitor meets them
 
