@@ -40,7 +40,22 @@ const layout = async (p, name) => {
   });
   ok(`${name}: no sideways scroll`, r.over <= 0, r.over); ok(`${name}: nothing cut off at the sides`, !r.cut.length, r.cut); ok(`${name}: every control at least 44 px high`, !r.small.length, r.small);
 };
+// Presses a control the way a mouse does: at its middle, on whatever lies on top there.
+const press = async (p, sel, name) => {
+  const e = p.locator(sel).first(), r = await e.boundingBox(); if (!r) return ok(`${name}: can be seen`, false);
+  const x = r.x + r.width / 2, y = r.y + r.height / 2, top = await p.evaluate(([x, y, s]) => { const t = document.elementFromPoint(x, y), e = document.querySelector(s); return t && (t === e || e.contains(t)) ? '' : t ? t.tagName + '#' + t.id + '.' + t.className : 'nothing'; }, [x, y, sel]);
+  ok(`${name}: nothing covers it`, !top, top); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.up(); await wait(p, 700);
+};
 const parts = {
+  async mouse() {
+    for (const [w, h] of [[1440, 900], [1920, 1080], [390, 844]]) {
+      const p = await page({ w, h });
+      const top = async where => { for (const o of ['own', 'trust']) { await press(p, '#open-' + o, `${w}, ${where}, ${o}`); ok(`${w}, ${where}: ${o} opens`, await p.locator(`dialog#${o}[open]`).count() === 1); await p.keyboard.press('Escape'); await wait(p, 500); } };
+      await top('opening'); await press(p, '#play', `${w}, Listen`); await wait(p, 600); ok(`${w}: Listen starts`, await p.evaluate(() => document.body.dataset.view) === 'play'); await top('playing');
+      if (await p.isVisible('#read')) await press(p, '#read', `${w}, Read instead`); await p.waitForSelector('#act:not([hidden])', { timeout: 20000 }); await wait(p, 400); await top('question'); await press(p, '#give-up', `${w}, I couldn't tell`); await wait(p, 3200); await top('comparison');
+      for (const k of ['before', 'normal']) await press(p, '#ear-' + k, `${w}, ${k}`); await press(p, '#to-sign', `${w}, to the sign`); await wait(p, 2200); await top('sign'); await press(p, '#restart', `${w}, start again`); ok(`${w}: back at the opening`, await p.evaluate(() => document.body.dataset.view) === 'open'); await p.context().close();
+    }
+  },
   async sync() {
     const p = await page(); await p.evaluate(() => {
       window.__w = []; const go = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (t, ...r) { window.__t0 = t; window.__c = this.context; return go.call(this, t, ...r); };
