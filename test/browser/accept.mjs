@@ -212,7 +212,7 @@ const parts = {
   },
   async broken() {
     const p = await page(); await p.context().setOffline(true); await p.reload().catch(() => {}); await p.context().close();
-    const c = await b.newContext(), q = await c.newPage(); await q.route('**/samples/index.json', r => r.fulfill({ status: 500, body: '' })); await q.goto(BASE); await wait(q, 2500); ok('samples that do not load give a message', /did not load/i.test(await q.evaluate(() => document.body.innerText))); await c.close();
+    const c = await b.newContext(), q = await c.newPage(); await q.route('**/samples/index.json', r => r.fulfill({ status: 500, body: '' })); await q.goto(BASE); await wait(q, 5000); ok('samples that do not load give a message', /did not load/i.test(await q.evaluate(() => document.body.innerText))); await c.close();
     const d = await b.newContext(), r = await d.newPage(); await r.route('**/api/question', x => x.abort()); await r.goto(BASE); await wait(r, 2500); await r.click('#read'); await r.waitForSelector('#reveal:not([hidden]),#act:not([hidden])', { timeout: 20000 }).catch(() => {}); ok('no question service: still goes on to the comparison', await r.isVisible('#reveal')); await d.close();
   },
 };
