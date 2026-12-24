@@ -1,9 +1,10 @@
 // POST /api/question. Used by server/index.mjs, the vite middleware and the Vercel function.
+import { createHash } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import savedReplies from './saved.json' with { type: 'json' };
 import { check } from './check.mjs';
 import { MODEL, SCHEMA, SYSTEM, retryNote, userMessage } from './prompt.mjs';
-import { contains, normalise } from './words.mjs';
+import { contains, isNumber, normalise, tokens } from './words.mjs';
 
 export const MAX_CHARS = 600;
 const MAX_BODY = 32_000, MAX_WORDS = 200;
@@ -32,8 +33,16 @@ const NOTES = {
   'live-off': 'Live question writing is off here, and there is no saved question for this announcement.',
 };
 const none = (reason, source = null) => ({ question: null, choices: [], answer: null, ifMissed: null, sign: null, source, reason, message: NOTES[reason] });
+// The model tends to list the right answer first. Numbers go in order; anything else in an
+// order that depends only on the words, so the same question always looks the same.
+const scramble = (s) => createHash('sha256').update(s).digest('hex');
+export const inOrder = (choices) => {
+  const n = choices.map((c) => tokens(c));
+  const by = n.every((t) => t.length && t.every(isNumber)) ? (c) => tokens(c).map((t) => t.padStart(6, '0')).join() : (c) => scramble(choices.length + c);
+  return [...choices].sort((a, b) => (by(a) < by(b) ? -1 : 1));
+};
 const shape = (r, source) => r.ask
-  ? { question: r.question, choices: r.choices, answer: r.answer, ifMissed: r.ifMissed, sign: r.sign, source }
+  ? { question: r.question, choices: inOrder(r.choices), answer: r.answer, ifMissed: r.ifMissed, sign: r.sign, source }
   : none('nothing-to-act-on', source);
 
 const lostSet = (words) => new Set(words.filter((w) => w.lost).map((w) => normalise(w.word)));

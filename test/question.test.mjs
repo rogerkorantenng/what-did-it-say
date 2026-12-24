@@ -8,7 +8,7 @@ import { after, test } from 'node:test';
 import Anthropic from '@anthropic-ai/sdk';
 import { check, unsupported } from '../server/check.mjs';
 import { makeServer } from '../server/index.mjs';
-import { findSaved, limiter, liveIsOn, makeHandler, readInput } from '../server/question.mjs';
+import { findSaved, inOrder, limiter, liveIsOn, makeHandler, readInput } from '../server/question.mjs';
 import { contains, normalise } from '../server/words.mjs';
 import { getQuestion } from '../src/question.js';
 
@@ -67,6 +67,12 @@ test('the rate limit counts per address and over everyone, then lets go', () => 
   assert.ok(l('c') > 0);
   t = 1001;
   assert.equal(l('a'), 0);
+});
+
+test('the right answer does not sit first every time', () => {
+  assert.deepEqual(inOrder(['15', '5', '50']), ['5', '15', '50']);
+  assert.deepEqual(inOrder(['10:42', '10:14', '9:42']), ['9:42', '10:14', '10:42']);
+  assert.deepEqual(inOrder(['Monday', 'Sunday', 'Friday']), inOrder(['Friday', 'Monday', 'Sunday']));
 });
 
 test('live is on only with a key and without QUESTION_MODE=saved', () => {
