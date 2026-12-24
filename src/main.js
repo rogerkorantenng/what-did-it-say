@@ -62,6 +62,8 @@ function notes() {
     let k = i; while (k + 1 < W.length && W[k + 1][shown[k + 1]].lost && shown[k + 1] === shown[i] && K[k + 1].offsetTop === K[i].offsetTop) k++;
     const heard = W.slice(i, k + 1).map((w, n) => w[shown[i + n]].heardAs).filter(Boolean).join(' '), gap = K[i].classList.contains('gap');
     const n = el('span', { textContent: heard ? `heard “${heard}”` : 'not heard', className: gap ? 'in' : '' }); n.dataset.k = i + '-' + k + heard; if (!had.has(n.dataset.k)) n.classList.add('new');
+    // In a gap too short for the whole label, the heard words stand alone.
+    const room = K[k].offsetLeft + K[k].offsetWidth - K[i].offsetLeft; if (gap && heard && n.textContent.length * small * .52 > room) n.textContent = `“${heard}”`;
     n.style.cssText = `left:${box.left + (K[i].offsetLeft + K[k].offsetLeft + K[k].offsetWidth) / 2}px;top:${box.top + K[i].offsetTop + K[i].offsetHeight * (gap ? .5 : 1) - (gap ? 0 : small * .22)}px;font-size:${small}px`; out.push(n); i = k;
   }
   $('notes').replaceChildren(...out);
@@ -75,7 +77,7 @@ function go(name) {
   $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; $('words').hidden = !['play', 'read', 'ask', 'compare'].includes(name); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
   $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign'; $('name').tabIndex = name === 'open' ? -1 : 0;
-  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : name === 'compare' ? .8 : .5);
+  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .55 : name === 'compare' ? .8 : .5);
   const h1 = dock.offsetHeight; if (!still && h0 && h0 !== h1 && name !== 'sign') dock.animate([{ transform: `translateY(${h1 - h0}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
   measure();
 }
