@@ -23,7 +23,7 @@ function back() {
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
 
-const nothing = { write() {}, room() {}, set() {}, wordless() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
+const nothing = { write() {}, room() {}, set() {}, wordless() {}, sail() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
 function measure() {
   const r = $('space').getBoundingClientRect(), side = innerWidth < 700 ? 22 : Math.max(48, innerWidth * .055);
   sea.room({ x: side, y: r.top, w: innerWidth - 2 * side, h: Math.max(80, r.height) }); notes();
@@ -43,7 +43,7 @@ function notes() {
 function go(name) {
   view = name; document.body.dataset.view = name;
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
-  $('run').hidden = name !== 'play'; $('read').hidden = name !== 'open'; $('play').className = name === 'play' ? 'second' : 'main big';
+  $('cue').hidden = name !== 'play'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = name === 'play' ? 'quiet' : 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
   $('line').className = 'sr'; $('sentence').hidden = name === 'open' || name === 'sign';
   sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : .5);
@@ -63,11 +63,11 @@ async function speak(which) {
   if (mine !== S || me !== press) return false;
   // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
   const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
-  const step = i => { sea.set(i, words[i][which].lost ? (again ? 'under' : 'gone') : 'up'); if (again) { shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
+  const step = i => { sea.set(i, words[i][which].lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
   $('ear-' + which).classList.add('on');
   const done = await play(b, { key: which, tick: (t, d) => {
     while (next < words.length && t >= words[next].start - .06) step(next++);
-    $('run').firstElementChild.style.transform = `scaleX(${t / d})`;
+    sea.sail(t / d); $('play').dataset.at = t / d;
   } });
   if (mine !== S || me !== press) return false;
   if (S.answered) settle(which); else $('live').textContent = 'Finished playing.';
