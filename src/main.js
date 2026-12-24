@@ -4,7 +4,7 @@ import { gaps, lostWords, manyListens, notOnSign } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
-import { scene } from './ui/water.js';
+import { scene, seaTop, ascent } from './ui/water.js';
 import { enter, mountLater } from './later/index.js';
 
 const $ = id => document.getElementById(id);
@@ -23,31 +23,55 @@ function back() {
   if (view === 'compare') settle($('ear-normal').getAttribute('aria-pressed') === 'true' ? 'normal' : 'before');
 }
 
-const nothing = { write() {}, room() {}, set() {}, wordless() {}, sail() {}, lookUp() {}, calm() {}, dim() {}, where: () => null, sameLine: () => false };
+const nothing = { write() {}, put() {}, set() {}, wordless() {}, lookUp() {}, calm() {}, dim() {} };
+const wide = () => innerWidth >= 700;
+// One text block, one size, in the same place from the first band of light to the last word. It clears the rail, the horizon and the ferry.
 function measure() {
-  if (view === 'open') { const b = $('big').getBoundingClientRect(); sea.room({ x: b.left - 8, y: b.top, w: b.width + 16, h: b.height }, true); return notes(); }
-  const r = $('space').getBoundingClientRect(), side = innerWidth < 700 ? 22 : Math.max(48, innerWidth * .055);
-  sea.room({ x: side, y: r.top, w: innerWidth - 2 * side, h: Math.max(80, r.height - 16) }); notes();
+  if (view === 'open') return spots($('big'), true);
+  const box = $('words'); if (!box.children.length) return;
+  const top = seaTop() + (wide() ? 40 : 28), end = innerHeight - RAIL() - (wide() ? 34 : 22), room = end - top, most = wide() ? 96 * Math.min(1.4, innerWidth / 1440) : 42;
+  let size = most; for (; size > 16; size -= 1) { box.style.fontSize = size + 'px'; if (box.offsetHeight <= room) break; }
+  box.style.top = top + Math.max(0, (room - box.offsetHeight) / 2) + 'px';
+  spots(box, false); notes();
 }
-// What was caught in place of a lost word, set in the gap it left. Shown only once the answer is known.
+const BIG = () => innerWidth >= 1700;
+const RAIL = () => BIG() ? 284 : wide() ? 232 : 286;
+function spots(root, snap) {
+  const r0 = root.getBoundingClientRect(), size = parseFloat(getComputedStyle(root).fontSize), a = ascent(size);
+  sea.put([...root.children].map(n => ({ x: r0.left + n.offsetLeft, y: r0.top + n.offsetTop + (n.offsetHeight - a.up - a.down) / 2 + a.up - .8 * size, w: n.offsetWidth, size })), snap);
+}
+function lay() { $('words').replaceChildren(...S.result.words.flatMap((w, i) => [el('span', { className: 'w off', textContent: w.word }), ' '])); $('words').style.width = wide() ? `${Math.min(innerWidth - 96, 1160 * Math.min(1.4, innerWidth / 1440))}px` : `${innerWidth - 36}px`; }
+// How a word stands: up on the water; sunk under it, once the answer is known; a gap, before that; or not there yet.
+function stand(i, how, rise) {
+  const n = $('words').children[i]; if (!n) return; const was = n.classList.contains('sunk');
+  const back = rise && was && how === 'up' && !still; if (was && how === 'sunk') return;
+  n.className = 'w ' + how + (back ? ' back' : ''); if (!back) return;
+  const b = $('words').getBoundingClientRect(), g = el('div', { className: 'ring' }); g.style.cssText = `left:${b.left + n.offsetLeft + n.offsetWidth / 2}px;top:${b.top + n.offsetTop + n.offsetHeight * .72}px;--w:${n.offsetWidth * 1.35}px`; g.onanimationend = () => g.remove(); document.body.append(g);
+  setTimeout(() => n.classList.remove('back'), 1500);
+}
+// What the model wrote in place of a lost word, set just under it. Neighbours on one line share one label.
 function notes() {
-  const out = [], W = S?.result?.words ?? [];
+  const had = new Set([...$('notes').children].map(n => n.dataset.k)), out = [], W = S?.result?.words ?? [], K = $('words').children, box = $('words').getBoundingClientRect(), size = parseFloat($('words').style.fontSize) || 40, small = BIG() ? 25 : wide() ? 20 : 15;
   for (let i = 0; shown && i < W.length; i++) {
     if (!W[i][shown[i]].lost) continue;
-    let k = i; while (k + 1 < W.length && W[k + 1][shown[k + 1]].lost && shown[k + 1] === shown[i] && sea.sameLine(i, k + 1)) k++;
-    const at = sea.where(i, k), heard = W.slice(i, k + 1).map((w, n) => w[shown[i + n]].heardAs).filter(Boolean).join(' '), text = heard ? `“${heard}”` : 'nothing';
-    if (at) { const n = el('span', { textContent: text }), size = Math.max(15, Math.min(38, at.size * .36, (at.w + at.size * .3) / (text.length * .47))); n.style.cssText = `left:${at.x}px;top:${at.y}px;font-size:${size}px`; if (!heard) n.className = 'none'; out.push(n); }
-    i = k;
+    let k = i; while (k + 1 < W.length && W[k + 1][shown[k + 1]].lost && shown[k + 1] === shown[i] && K[k + 1].offsetTop === K[i].offsetTop) k++;
+    const heard = W.slice(i, k + 1).map((w, n) => w[shown[i + n]].heardAs).filter(Boolean).join(' '), gap = K[i].classList.contains('gap');
+    const n = el('span', { textContent: heard ? `heard “${heard}”` : 'not heard', className: gap ? 'in' : '' }); n.dataset.k = i + '-' + k + heard; if (!had.has(n.dataset.k)) n.classList.add('new');
+    n.style.cssText = `left:${box.left + (K[i].offsetLeft + K[k].offsetLeft + K[k].offsetWidth) / 2}px;top:${box.top + K[i].offsetTop + K[i].offsetHeight * (gap ? .5 : 1) - (gap ? 0 : small * .22)}px;font-size:${small}px`; out.push(n); i = k;
   }
   $('notes').replaceChildren(...out);
+  // Labels never run off the page or into each other.
+  let last = null; for (const n of out) { const r = n.getBoundingClientRect(); let dx = Math.max(10 - r.left, 0) + Math.min(innerWidth - 10 - r.right, 0); if (last && Math.abs(last.top - r.top) < 6) dx = Math.max(dx, last.right + 10 - r.left); if (dx) n.style.left = parseFloat(n.style.left) + dx + 'px'; last = n.getBoundingClientRect(); }
 }
 function go(name) {
+  const dock = $('dock'), h0 = dock.offsetHeight;
   view = name; document.body.dataset.view = name;
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
-  $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; if (name === 'open' || name === 'sign') sea.sail(0); $('read').hidden = name !== 'open'; $('play').className = 'main big';
+  $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; $('words').hidden = !['play', 'read', 'ask', 'compare'].includes(name); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
-  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign';
-  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : .5);
+  $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign'; $('name').tabIndex = name === 'open' ? -1 : 0;
+  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .25 : name === 'compare' ? .8 : .5);
+  const h1 = dock.offsetHeight; if (!still && h0 && h0 !== h1 && name !== 'sign') dock.animate([{ transform: `translateY(${h1 - h0}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
   measure();
 }
 // As heard by a screen reader: after the answer, every lost word says that it was lost and what the model wrote.
@@ -64,43 +88,48 @@ async function speak(which) {
   if (mine !== S || me !== press) return false;
   // After the answer the sentence stays where it is, and each word changes as it is spoken: that is the gap closing.
   const again = S.answered; if (!again) words.forEach((_, i) => sea.set(i, 'off')); let next = 0; $('live').textContent = 'Playing.';
-  const step = i => { $('play').dataset.word = i; sea.set(i, words[i][which].lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
+  const step = i => { $('play').dataset.word = i; const lost = words[i][which].lost; sea.set(i, lost ? (again ? 'under' : 'gone') : 'up', false, again ? 0 : Math.max(.16, words[i].end - words[i].start)); if (again) { stand(i, lost ? 'sunk' : 'up', true); shown = Object.assign([...(shown || words.map(() => which))], { [i]: which }); notes(); } };
   $('ear-' + which).classList.add('on');
   const done = await play(b, { key: which, tick: (t, d) => {
     while (next < words.length && t >= words[next].start - .06) step(next++);
-    sea.sail(t / d); $('play').dataset.at = t / d; $('rail').style.transform = `scaleX(${t / d})`;
+    $('play').dataset.at = t / d; $('rail').style.transform = `scaleX(${t / d})`;
   } });
   if (mine !== S || me !== press) return false;
   if (S.answered) settle(which); else $('live').textContent = 'Finished playing.';
   return done;
 }
 function settle(which) {
-  S.result.words.forEach((w, i) => sea.set(i, w[which].lost ? (S.answered ? 'under' : 'gone') : 'up', true));
+  S.result.words.forEach((w, i) => { sea.set(i, w[which].lost ? 'under' : 'up', true); stand(i, w[which].lost ? (S.answered ? 'sunk' : 'gap') : 'up', true); });
   shown = S.result.words.map(() => which); notes(); for (const k of ['before', 'normal']) $('ear-' + k).classList.remove('on');
   $('sentence').textContent = said(which); $('live').textContent = 'Finished playing.';
 }
 function opening() {
-  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = 'Did you catch it?'.split(' '); sea.write(w, true); w.forEach((_, i) => sea.set(i, 'up', true)); go('open');
+  shown = null; notes(); sea.wordless(false, true); $('sentence').textContent = ''; const w = 'Did you catch it?'.split(' '); $('big').replaceChildren(...w.flatMap(t => [el('span', { textContent: t }), ' '])); sea.write(w); go('open'); w.forEach((_, i) => sea.set(i, 'up', true));
 }
 async function listen() {
   byEar = true;
   if (view === 'play') { press++; stop(); opening(); $('play').focus(); return; }
-  shown = null; $('sentence').textContent = ''; sea.wordless(true, true); sea.write(S.result.words.map(w => w.word)); go('play');
-  if (await speak('before')) { await wait(still ? 200 : 1100); if (view === 'play') ask(); }
+  shown = null; $('sentence').textContent = ''; if (view === 'open' && !still) { document.body.dataset.view = 'leave'; await wait(380); if (view !== 'open') return; }
+  sea.wordless(true, true); sea.write(S.result.words.map(w => w.word)); lay(); go('play');
+  if (await speak('before')) { await wait(250); if (view === 'play') ask(); }
 }
 // For anyone who cannot listen, or would rather not: the same announcement as text, with the gaps left in.
-function read() { byEar = false; press++; stop(); sea.wordless(false, true); sea.write(S.result.words.map(w => w.word)); go('read'); settle('before'); ask(); }
+function read() { byEar = false; press++; stop(); sea.wordless(false, true); sea.write(S.result.words.map(w => w.word)); lay(); go('read'); settle('before'); ask(); }
 async function ask() {
   const mine = S; $('live').textContent = 'Writing a question about this announcement.';
   const q = Q = await Promise.race([S.question, wait(12000)]); if (mine !== S) return;
   $('live').textContent = '';
   if (!q?.question) return answer(null);
   $('act-h').textContent = q.question;
-  $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'plate', textContent: c, onclick: () => answer(c) })), $('give-up'));
+  $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'plate', textContent: c, onclick: () => answer(c) })));
+  $('again').textContent = byEar ? 'Listen again' : 'Listen instead';
   go('ask'); $('act-h').focus({ preventScroll: true });
 }
 async function answer(choice) {
-  if (S.answered) return; S.answered = true; press++; stop(); sea.wordless(false);
+  if (S.answered) return; S.answered = true;
+  for (const b of $('choices').children) if (b.textContent === choice) b.classList.add('chosen');
+  if (choice && !still) await wait(300);
+  press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
   $('reveal-h').textContent = !asked ? 'Here is what our speech model lost.' : right ? 'Yes. Here is what our speech model lost.' : `It was “${q.answer}”. Here is what our speech model lost.`;
   $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
@@ -108,7 +137,10 @@ async function answer(choice) {
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('sign').value = q?.sign || result.transcript; checkSign();
   go('compare'); $('reveal-h').focus({ preventScroll: true });
-  ear('before', true); await wait(2600); if (view !== 'compare' || byHand || mine !== S) return;
+  // Each band of light opens into its own word, left to right.
+  if (byEar && !still) { for (const [i, w] of result.words.entries()) setTimeout(() => { if (view === 'compare' && !byHand && mine === S) { stand(i, w.before.lost ? 'sunk' : 'up'); if (i === n - 1) settle('before'); } }, 120 + i * 70); $('ear-before').setAttribute('aria-pressed', 'true'); $('ear-normal').setAttribute('aria-pressed', 'false'); }
+  else ear('before', true);
+  await wait(3600); if (view !== 'compare' || byHand || mine !== S) return;
   // Someone who chose to read hears nothing they did not ask for.
   if (byEar) return ear('normal');
   ear('normal', true);
@@ -127,10 +159,10 @@ function checkSign() {
 }
 $('sign').oninput = checkSign;
 $('to-sign').onclick = async () => {
-  press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => sea.set(i, 'up', true)); sea.calm(.1); document.body.dataset.view = 'whole';
+  press++; stop(); shown = null; notes(); S.result.words.forEach((_, i) => { sea.set(i, 'up', true); setTimeout(() => stand(i, 'up', true), i * 40); }); sea.calm(.1); document.body.dataset.view = 'whole';
   await wait(still ? 0 : 1500); go('sign'); S.result.words.forEach((_, i) => sea.set(i, 'off')); $('sign-h').focus({ preventScroll: true });
 };
-$('restart').onclick = () => show(S);
+$('restart').onclick = $('name').onclick = () => show(S);
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
 for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
@@ -145,7 +177,7 @@ export async function show(item) {
 async function start() {
   await Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {});
   try { sea = scene($('water'), $('lettering'), { still }); } catch (e) { console.warn(e.message); sea = nothing; document.body.classList.add('plain'); }
-  new ResizeObserver(measure).observe($('space'));
+  new ResizeObserver(measure).observe($('space')); addEventListener('resize', () => { if (S && view !== 'open') { const old = [...$('words').children].map(n => n.className); lay(); old.forEach((c, i) => { $('words').children[i].className = c; }); } measure(); });
   mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); } }); mountTrust($('trust-body')); $('play').disabled = $('read').disabled = true;
   try {
     const list = await (await fetch('/samples/index.json')).json(); mountTrust($('trust-body'), list);
