@@ -2,31 +2,31 @@
  "whisper": {
   "recordings": {
    "value": 313,
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "listeners": {
    "value": 15,
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "words": {
    "value": 2605,
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "missed_when_whisper_missed_percent": {
    "value": 74,
    "range95": [
     68,
-    79
+    80
    ],
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "missed_when_whisper_got_percent": {
    "value": 19,
    "range95": [
     15,
-    24
+    23
    ],
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "correlation_with_listeners": {
    "value": 0.74,
@@ -34,15 +34,15 @@
     0.69,
     0.79
    ],
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "correlation_haspi": {
    "value": 0.7,
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "correlation_stoi": {
    "value": 0.7,
-   "from": "evidence/browser-whisper/result.json"
+   "from": "evidence/browser-whisper/result-engine.json"
   },
   "may_say": "In 313 recordings of sentences in noise, heard by 15 people with hearing loss who wore hearing aids, the listener missed 74% of the words Whisper missed, and 19% of the words Whisper got. Whisper followed the listeners' scores about as closely as two standard measures, HASPI and STOI.",
   "may_not_say": "that Whisper beats HASPI or STOI, or the older figures 0.773, 0.77, 75%"

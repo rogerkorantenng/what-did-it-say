@@ -1,6 +1,6 @@
 // Copies the quotable figures into evidence/numbers.json. Usage: node evidence/browser-whisper/numbers.mjs
 import fs from 'node:fs'
-const from = 'evidence/browser-whisper/result.json', r = JSON.parse(fs.readFileSync(from)), out = 'evidence/numbers.json', w = r.word_rates.browser
+const from = 'evidence/browser-whisper/result-engine.json', r = JSON.parse(fs.readFileSync(from)), out = 'evidence/numbers.json', w = r.word_rates.browser
 const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : {}, pc = v => Math.round(v * 100), n = (value, extra = {}) => ({ value, ...extra, from })
 const whisper = {
   recordings: n(r.clips), listeners: n(r.listeners), words: n(r.words),

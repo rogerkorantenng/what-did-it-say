@@ -1,0 +1,354 @@
+{
+ "id": "ferry-crew",
+ "settings": {
+  "hearing": "quarter70s",
+  "room": "busy"
+ },
+ "draws": 20,
+ "words": [
+  "For",
+  "assistance,",
+  "see",
+  "uniformed",
+  "crew",
+  "members",
+  "located",
+  "on",
+  "each",
+  "deck."
+ ],
+ "lostIn": [
+  19,
+  18,
+  20,
+  16,
+  20,
+  15,
+  12,
+  7,
+  7,
+  9
+ ],
+ "listens": [
+  {
+   "seed": 1,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 2,
+   "text": "Four-systems, six-year-of-one group members located on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 3,
+   "text": "Four systems, same unit ones group at first located on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 4,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 5,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 6,
+   "text": "Four systems, take you to one group and first look at it on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 7,
+   "text": "The board says this is a State uniform group and first what they did on each day.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 8,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 9,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 10,
+   "text": "Four assessments, take uniformed group members located on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 11,
+   "text": "Four systems, six-year-of-one group and first look at it on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 12,
+   "text": "For assistance, take uniform through members located on each other.",
+   "lost": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 13,
+   "text": "Four-existence, take uniformed group members located on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 14,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 15,
+   "text": "Four symptoms. Take uniformed group at first, located on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 16,
+   "text": "Four-existence. Take unit 1 group at first, what's needed on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 17,
+   "text": "",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 18,
+   "text": "Four assistance. Senior of one group at first located on each deck.",
+   "lost": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 19,
+   "text": "Four-existence. State uniformed group members located on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 20,
+   "text": "Four-existence, take you to one group at first, one period on each deck.",
+   "lost": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  }
+ ]
+}

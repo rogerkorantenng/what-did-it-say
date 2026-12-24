@@ -1,0 +1,442 @@
+{
+ "id": "flight-connecting",
+ "settings": {
+  "hearing": "quarter70s",
+  "room": "busy"
+ },
+ "draws": 20,
+ "words": [
+  "If",
+  "you",
+  "are",
+  "connecting",
+  "to",
+  "any",
+  "other",
+  "SpiceJet",
+  "flight,",
+  "please",
+  "contact",
+  "our",
+  "airport",
+  "team."
+ ],
+ "lostIn": [
+  0,
+  2,
+  2,
+  7,
+  1,
+  0,
+  0,
+  20,
+  18,
+  19,
+  5,
+  13,
+  15,
+  18
+ ],
+ "listens": [
+  {
+   "seed": 1,
+   "text": "if you are connecting to any other parts of life, all that are important.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 2,
+   "text": "if you're going to do any other piloting contact on a body.",
+   "lost": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 3,
+   "text": "if you are connected to any other types of sites in contact are important.",
+   "lost": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 4,
+   "text": "If you're connecting to any other files that are appointing,",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 5,
+   "text": "if there are anything to any other types of life on the airport",
+   "lost": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 6,
+   "text": "if you're connecting to any other parts of sight contact on a body",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 7,
+   "text": "If you are connecting to any other parts of flight, contact our airport.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 8,
+   "text": "if you're connecting to any other devices like this contact on a 14.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 9,
+   "text": "If you have any other advice, please contact me at a portee.",
+   "lost": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 10,
+   "text": "If you're connecting to any other devices like this contact on a bogey.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 11,
+   "text": "if you're connecting to any other five-inch flight, contact our airport.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "seed": 12,
+   "text": "if you are connected to any other questions like this or that are important.",
+   "lost": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 13,
+   "text": "If you're connecting to any other questions like contact on a porting.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 14,
+   "text": "If you have an excuse to any other spicy side, contact our employees.",
+   "lost": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 15,
+   "text": "If you're connected to any other devices like this, contact our airport team.",
+   "lost": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 16,
+   "text": "if you're connecting to any other parts of the site, contact our app for you.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 17,
+   "text": "if you're connecting to any other devices like this contact or a module.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 18,
+   "text": "if you're connecting to any other questions like this contact our airport team.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "seed": 19,
+   "text": "if you're connecting to any other parts of the side, contact our efforts.",
+   "lost": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "seed": 20,
+   "text": "if they are connecting to any other parts of the plant here on the apple here.",
+   "lost": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

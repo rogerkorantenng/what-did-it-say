@@ -1,0 +1,18 @@
+{
+  "ferry-lifejackets": {
+    "ask": true,
+    "about": "life",
+    "question": "What were you asked to find on this ferry?",
+    "choices": ["Life jackets", "Lifebuoys", "Fire extinguishers"],
+    "answer": "Life jackets",
+    "sign": "Find life jackets in marked lockers and bins along the cabin walls"
+  },
+  "evacuate-stairs": {
+    "ask": true,
+    "about": "lifts",
+    "question": "What were you told not to use?",
+    "choices": ["Lifts", "Staircase", "Fire doors"],
+    "answer": "Lifts",
+    "sign": "Do not use the lifts. Evacuate by nearest exit staircase. Obey fire wardens."
+  }
+}
