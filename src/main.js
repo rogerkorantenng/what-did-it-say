@@ -103,7 +103,7 @@ function go(name) {
   $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; $('words').hidden = !['play', 'read', 'ask', 'compare'].includes(name); $('read').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
   $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign'; $('name').tabIndex = name === 'open' ? -1 : 0;
-  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .68 : name === 'compare' ? .9 : .5);
+  sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .68 : name === 'compare' || (!byEar && ['read', 'ask'].includes(name)) ? .9 : .5);
   const h1 = dock.offsetHeight; if (!still && h0 && h0 !== h1 && name !== 'sign') dock.animate([{ transform: `translateY(${h1 - h0}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
   measure();
 }
