@@ -127,3 +127,5 @@ dialog.wall[open] { animation: none; grid-template-rows: auto auto minmax(0, 1fr
 /* A sign with a lot on it: closer spacing, set by sign.js only when the screen would overflow */
 .snug .enamel.enamel { margin-top: 42px; padding-top: 32px; padding-bottom: 24px; } .snug .lamplight { top: 20px; } .snug .rest { margin-top: 12px; padding-top: 10px; } .snug .notes { margin-top: 14px; } #sign-wrap.snug .row { margin-top: 4px; }
 @media (max-width: 700px) { .snug .enamel.enamel { margin-top: 38px; padding: 24px 24px 18px; } #sign-wrap.snug .row { gap: 10px; margin-top: 8px; } #sign-wrap.snug .small.small { margin-top: 8px; } }
+/* The narrowest phones: the four small links stay inside the sides */
+@media (max-width: 340px) { #sign-wrap .small.small { column-gap: 14px; } #sign-wrap .small .text { padding-left: 0; padding-right: 0; } }
