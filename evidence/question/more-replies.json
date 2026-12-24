@@ -1,0 +1,470 @@
+{
+ "note": "One request each for the 14 announcements picked by MORE-RULE.md, sent to the site's own question writer with the instructions in server/prompt.mjs. Replies as they came, in the order asked. The writer may try twice inside one request.",
+ "tries": [
+  {
+   "id": "ferry2-stairways",
+   "at": "2026-12-24T20:37:32.314Z",
+   "seconds": 6.7,
+   "status": 200,
+   "lost": [
+    "Stay",
+    "off",
+    "all",
+    "stairways",
+    "and",
+    "landings",
+    "while",
+    "the",
+    "ferry",
+    "is",
+    "approaching",
+    "the",
+    "terminal",
+    "and",
+    "docking."
+   ],
+   "reply": {
+    "question": "What should you stay off while the ferry is docking?",
+    "choices": [
+     "Lifts and car deck",
+     "Passenger lounge",
+     "Stairways and landings"
+    ],
+    "answer": "Stairways and landings",
+    "sign": "Stay off stairways and landings while docking",
+    "source": "live"
+   }
+  },
+  {
+   "id": "starflyte-gangway",
+   "at": "2026-12-24T20:37:42.196Z",
+   "seconds": 8.5,
+   "status": 200,
+   "lost": [
+    "Take",
+    "a",
+    "quick",
+    "look",
+    "around",
+    "to",
+    "ensure",
+    "you",
+    "have",
+    "all",
+    "of",
+    "your",
+    "belongings,",
+    "and",
+    "take",
+    "care",
+    "when",
+    "using",
+    "the",
+    "gangways",
+    "as",
+    "they",
+    "can",
+    "move",
+    "unexpectedly."
+   ],
+   "reply": {
+    "question": "What should you take care when using?",
+    "choices": [
+     "Doorways",
+     "Stairways",
+     "Gangways"
+    ],
+    "answer": "Gangways",
+    "sign": "Check for your belongings. Take care on gangways as they move unexpectedly.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "starflyte-nosmoking",
+   "at": "2026-12-24T20:37:53.931Z",
+   "seconds": 5.2,
+   "status": 200,
+   "lost": [
+    "We",
+    "operate",
+    "a",
+    "no",
+    "smoking",
+    "policy",
+    "on",
+    "board.",
+    "This",
+    "includes",
+    "the",
+    "use",
+    "of",
+    "electronic",
+    "and",
+    "vape",
+    "devices."
+   ],
+   "reply": {
+    "question": "What should you do about smoking on board?",
+    "choices": [
+     "No smoking",
+     "Smoking allowed",
+     "Smoke on deck"
+    ],
+    "answer": "No smoking",
+    "sign": "No smoking on board. Includes electronic and vape devices.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "stena-blasts",
+   "at": "2026-12-24T20:38:02.273Z",
+   "seconds": 5.7,
+   "status": 200,
+   "lost": [
+    "The",
+    "signal",
+    "consists",
+    "of",
+    "seven",
+    "or",
+    "more",
+    "short",
+    "blasts,",
+    "followed",
+    "by",
+    "a",
+    "single",
+    "long",
+    "blast",
+    "on",
+    "the",
+    "ship's",
+    "whistle."
+   ],
+   "reply": {
+    "question": "What sound does the ship's whistle signal make?",
+    "choices": [
+     "7 or more short blasts",
+     "1 long blast",
+     "3 short blasts"
+    ],
+    "answer": "7 or more short blasts",
+    "sign": "Ship's whistle: 7 or more short blasts, then a long blast",
+    "source": "live"
+   }
+  },
+  {
+   "id": "starflyte-emergency",
+   "at": "2026-12-24T20:38:11.125Z",
+   "seconds": 6.3,
+   "status": 200,
+   "lost": [
+    "In",
+    "the",
+    "event",
+    "of",
+    "an",
+    "emergency,",
+    "please",
+    "remain",
+    "calm",
+    "and",
+    "await",
+    "instructions",
+    "from",
+    "the",
+    "crew."
+   ],
+   "reply": {
+    "question": "What should you do in an emergency?",
+    "choices": [
+     "Await instructions from the crew",
+     "Go to the lifts",
+     "Leave immediately"
+    ],
+    "answer": "Await instructions from the crew",
+    "sign": "Emergency: remain calm and await instructions from the crew.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "ferry2-help",
+   "at": "2026-12-24T20:38:20.595Z",
+   "seconds": 4.6,
+   "status": 200,
+   "lost": [
+    "If",
+    "you",
+    "are",
+    "in",
+    "need",
+    "of",
+    "assistance,",
+    "please",
+    "one",
+    "of",
+    "the",
+    "crew",
+    "members",
+    "that",
+    "are",
+    "on",
+    "station",
+    "ferry"
+   ],
+   "reply": {
+    "question": "Who should you contact for help while on the ferry?",
+    "choices": [
+     "Passengers",
+     "Crew members",
+     "Car park staff"
+    ],
+    "answer": "Crew members",
+    "sign": "Need help? Contact crew members on station while ferry is in operation.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "evacuate-stairs",
+   "at": "2026-12-24T20:38:28.360Z",
+   "seconds": 7.6,
+   "status": 200,
+   "lost": [
+    "Please",
+    "evacuate",
+    "nearest",
+    "exit",
+    "staircase",
+    "wardens.",
+    "Please",
+    "use",
+    "the",
+    "lifts."
+   ],
+   "reply": {
+    "question": "What were you told not to use during the evacuation?",
+    "choices": [
+     "Staircases",
+     "Exits",
+     "Lifts"
+    ],
+    "answer": "Lifts",
+    "sign": "Do not use the lifts. Evacuate by nearest exit staircase. Obey fire wardens.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "ferry-crew",
+   "at": "2026-12-24T20:38:39.245Z",
+   "seconds": 4.9,
+   "status": 200,
+   "lost": [
+    "For",
+    "assistance,",
+    "see",
+    "uniformed",
+    "crew",
+    "members",
+    "located"
+   ],
+   "reply": {
+    "question": "Who should you look for on each deck if you need help?",
+    "choices": [
+     "Uniformed crew members",
+     "Ticket staff",
+     "Other passengers"
+    ],
+    "answer": "Uniformed crew members",
+    "sign": "For assistance, see uniformed crew members on each deck.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "starflyte-bins",
+   "at": "2026-12-24T20:38:47.415Z",
+   "seconds": 5,
+   "status": 200,
+   "lost": [
+    "Please",
+    "help",
+    "us",
+    "dispose",
+    "of",
+    "waste",
+    "responsibly",
+    "by",
+    "sorting",
+    "your",
+    "items",
+    "into",
+    "the",
+    "correct",
+    "bins."
+   ],
+   "reply": {
+    "question": "Where should you put your items?",
+    "choices": [
+     "Into one bin",
+     "Into the correct bins",
+     "Into the nearest bin"
+    ],
+    "answer": "Into the correct bins",
+    "sign": "Sort your items into the correct bins.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "ferry2-emergency",
+   "at": "2026-12-24T20:38:55.532Z",
+   "seconds": 9.7,
+   "status": 200,
+   "lost": [
+    "In",
+    "case",
+    "emergency,",
+    "system",
+    "or",
+    "crew",
+    "members",
+    "directing",
+    "actions."
+   ],
+   "reply": {
+    "question": "Besides the public address system, who else will give you instructions in an emergency?",
+    "choices": [
+     "Crew members",
+     "Ticket inspectors",
+     "Cleaning staff"
+    ],
+    "answer": "Crew members",
+    "sign": "In emergency, listen for instructions over the public address or from crew members.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "ferry-emergency",
+   "at": "2026-12-24T20:39:08.418Z",
+   "seconds": 5.6,
+   "status": 200,
+   "lost": [
+    "an",
+    "listen",
+    "for",
+    "announcements",
+    "from",
+    "crew."
+   ],
+   "reply": {
+    "question": "What should you do in an emergency?",
+    "choices": [
+     "Listen for announcements",
+     "Stay in your cabin",
+     "Use the lifts"
+    ],
+    "answer": "Listen for announcements",
+    "sign": "Emergency: listen for announcements and instructions from the crew",
+    "source": "live"
+   }
+  },
+  {
+   "id": "starflyte-seated",
+   "at": "2026-12-24T20:39:17.242Z",
+   "seconds": 6,
+   "status": 200,
+   "lost": [
+    "For",
+    "your",
+    "own",
+    "safety,",
+    "please",
+    "remain",
+    "seated.",
+    "If",
+    "standing,",
+    "ensure",
+    "you",
+    "hold",
+    "on",
+    "to",
+    "the",
+    "handrails",
+    "until",
+    "the",
+    "vessel",
+    "is",
+    "safely",
+    "alongside."
+   ],
+   "reply": {
+    "question": "What were passengers asked to do while the ferry was sailing?",
+    "choices": [
+     "Go to the deck",
+     "Stand up",
+     "Remain seated"
+    ],
+    "answer": "Remain seated",
+    "sign": "Remain seated. If standing, hold handrails until vessel safely alongside.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "flight-remain-seated",
+   "at": "2026-12-24T20:39:26.439Z",
+   "seconds": 23.3,
+   "status": 200,
+   "lost": [
+    "convenience,",
+    "request",
+    "you",
+    "please",
+    "remain",
+    "seated",
+    "until",
+    "stops",
+    "completely."
+   ],
+   "reply": {
+    "question": "What should you do until the aircraft stops completely?",
+    "choices": [
+     "Stand up",
+     "Go to the door",
+     "Remain seated"
+    ],
+    "answer": "Remain seated",
+    "sign": "Remain seated until the aircraft stops completely.",
+    "source": "live"
+   }
+  },
+  {
+   "id": "starflyte-lifejackets",
+   "at": "2026-12-24T20:39:52.868Z",
+   "seconds": 1.5,
+   "status": 502,
+   "lost": [
+    "Life",
+    "jackets",
+    "are",
+    "carried",
+    "for",
+    "everyone",
+    "on",
+    "board.",
+    "Should",
+    "they",
+    "be",
+    "required,",
+    "our",
+    "crew",
+    "are",
+    "on",
+    "hand",
+    "to",
+    "assist."
+   ],
+   "reply": {
+    "error": "unavailable",
+    "message": "The question writer could not be reached."
+   }
+  }
+ ]
+}
