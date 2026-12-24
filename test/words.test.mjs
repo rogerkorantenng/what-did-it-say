@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { liftGroups, verdict, secondOpinion, gaps } from '../src/ui/words.js';
+const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
+
+test('sorts words by what the lift did', () => {
+  assert.deepEqual(liftGroups([w('a', true, false), w('b', true, true), w('c', false, true), w('d', false, false)]), { back: ['a'], still: ['b'], newly: ['c'] });
+});
+test('verdict never calls a loss a win', () => {
+  const v = (b, s, n) => verdict({ back: Array(b).fill('x'), still: Array(s).fill('x'), newly: Array(n).fill('x') });
+  assert.equal(v(3, 2, 0), '3 of 5 lost words came back.');
+  assert.equal(v(3, 2, 1), '3 of 5 lost words came back, and 1 went missing.');
+  assert.match(v(1, 0, 2), /made it worse/);
+  assert.match(v(1, 1, 1), /No better/);
+  assert.match(v(0, 4, 0), /did not help/);
+  assert.match(v(0, 1, 0), /The lost word is still lost/);
+  assert.match(v(0, 2, 1), /made it worse/);
+  assert.match(v(0, 0, 0), /Nothing was lost/);
+  assert.match(v(0, 0, 1), /1 word went missing/);
+});
+test('second opinion says when the models disagree', () => {
+  assert.match(secondOpinion([w('a', true, false, '', [true, false])]), /agree on the direction/);
+  assert.match(secondOpinion([w('a', true, false, '', [false, true])]), /do not agree/);
+  assert.equal(secondOpinion([w('a', true, false)]), null);
+});
+test('neighbouring lost words make one gap', () => {
+  assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),
+    [{ gap: false, text: 'to platform' }, { gap: true, count: 2, heardAs: 'fifty' }, { gap: false, text: 'Leeds' }]);
+});
