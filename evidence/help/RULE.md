@@ -42,3 +42,5 @@ If 1 and 2 hold and 3 does not, we say "helped one of the two speech models". If
 **What was already known.** In the treble test, 6 dB more level gave the second model about 15 more words in 100. That was exploratory, and it is why this level was chosen. "Said twice" cannot score below "as it is", because a second chance never removes a word. That is why rule 1 asks for 10 points and not just any gain. Nothing was known about the slower version.
 
 **Always say:** a speech model listened to a simulation. No people took part.
+
+Status, 24 December 2026: this test is still running. Its result will be added here when all 27 announcements have been heard.

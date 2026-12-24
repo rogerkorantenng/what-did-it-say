@@ -128,6 +128,20 @@ const parts = {
     const p = await page({ w: 360, h: 225 }), can = async (s, n) => { let e = null; try { await p.click(s, { timeout: 5000 }); } catch (x) { e = x.message.slice(0, 80); } ok(`400% zoom: ${n} can be pressed`, !e, e); };
     await can('#read', 'Read instead'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 1200); await can('#give-up', 'I couldn\'t tell'); await wait(p, 4300); await can('#ear-normal', 'Young hearing'); await can('#to-sign', 'See it written down'); await wait(p, 2400); await can('#sign-next', 'Another announcement'); await p.context().close();
   },
+  async reading() { // "Read instead": every word and label is above the panel, none on top of another, and the panel can be reached
+    for (const [w, h] of [[1440, 900], [1366, 768], [1280, 720], [1920, 1080], [820, 1180], [390, 844], [390, 664], [360, 740], [320, 640], [844, 390]]) {
+      const p = await page({ w, h }); await p.click('#read'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 1500);
+      const look = () => p.evaluate(() => { const box = e => e.getBoundingClientRect(), d = box(document.querySelector('#dock')), flat = document.body.classList.contains('flat'), seen = flat ? [document.querySelector('#flow')] : [...document.querySelectorAll('#words .up,#words .sunk,#notes span')];
+        const on = flat ? [] : [...document.querySelectorAll('#notes span')].filter(n => { const a = box(n); return [...document.querySelectorAll('#words .up')].some(x => { const b = box(x); return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > (n.className.includes('in') ? 6 : 22); }); }).map(n => n.textContent);
+        return { flat, top: Math.min(...seen.map(e => box(e).top)), low: Math.max(...seen.map(e => box(e).bottom)), panel: d.top, end: d.bottom, on, reach: d.bottom <= innerHeight + 1 || (document.scrollingElement.scrollHeight >= d.bottom - 1 && getComputedStyle(document.documentElement).overflowY !== 'hidden') }; });
+      const good = r => r.top >= 40 && r.low <= r.panel + 1 && !r.on.length && r.reach; let r = await look(); ok(`${w}x${h}: the words can all be read at the question`, good(r), r); if (w === 390 || w === 1280) await p.screenshot({ path: SHOTS + `accept-read-${w}x${h}.png` });
+      await p.click('#give-up'); await wait(p, 4600); r = await look(); ok(`${w}x${h}: and at the comparison`, good(r), r); await p.context().close();
+    }
+  },
+  async unwritten() { // the question writer is off: the visitor is told, and still gets the comparison and the sign
+    const p = await page(); await p.route('**/api/question', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ question: null, choices: [], answer: null, sign: null, source: 'live', reason: 'live-off' }) })); await p.click('#name', { force: true }).catch(() => {}); await p.evaluate(() => document.querySelector('#restart').click()); await wait(p, 800);
+    await p.click('#read'); await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 600); ok('no question writer: the page says so', /could not write a question/.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h')); await layout(p, 'unwritten'); await p.context().close();
+  },
   async about() {
     const p = await page(); await toQuestion(p); await p.click('#open-trust'); await wait(p, 900); await p.keyboard.press('Escape'); await wait(p, 900); ok('coming back from About returns to the question', await p.isVisible('#act')); await p.click('#give-up'); await wait(p, 4200); await p.click('#open-trust'); await wait(p, 900);
     const n = await p.locator('#trust .asks section').count(); ok('About has its questions', n >= 6, n);
