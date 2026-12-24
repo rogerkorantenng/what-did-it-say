@@ -34,11 +34,36 @@ const wide = () => innerWidth >= 700;
 function measure() {
   if (view === 'open') return spots($('big'), true);
   const box = $('words'); if (!box.children.length) return;
-  const top = seaTop() + (wide() ? 40 : 28), end = innerHeight - RAIL() - (wide() ? 34 : 22), room = end - top, most = wide() ? 96 * Math.min(1.4, innerWidth / 1440) : 42;
-  let size = most; for (; size > 16; size -= 1) { box.style.fontSize = size + 'px'; if (box.offsetHeight <= room) break; }
-  box.style.top = top + Math.max(0, (room - box.offsetHeight) / 2) + 'px';
+  // Wherever words can be read, they end above the panel, however tall it is. That includes the question, for someone who chose to read.
+  const reading = view === 'compare' || (view === 'ask' && !byEar); document.body.classList.remove('flat');
+  if (reading && (view === 'compare' || wide())) panel = Math.max(panel, innerHeight - $('space').getBoundingClientRect().bottom);
+  const end = innerHeight - Math.max(RAIL(), panel) - (wide() ? 34 : 22), most = wide() ? 96 * Math.min(1.4, innerWidth / 1440) : 42, least = wide() ? 22 : 18;
+  let top = seaTop() + (wide() ? 40 : 28), size;
+  const fit = () => { for (size = most; size >= least; size -= 1) { box.style.fontSize = size + 'px'; if (box.offsetHeight <= end - top) return true; } return false; };
+  // Short screens: use the sky as well. Shorter still: the words become plain text above the panel, and the page scrolls.
+  let flat = false; if (!fit() || (reading && size < (wide() ? 40 : 26))) { top = 62; flat = !fit(); }
+  box.style.top = top + Math.max(0, (end - top - box.offsetHeight) / 2) + 'px';
   spots(box, false); notes();
+  if (reading && (flat || (!wide() && (view === 'ask' || size < 26)) || (view === 'ask' && crowded()))) { flow(); document.body.classList.add('flat'); sea.put([...box.children].map(() => ({ x: -999, y: -999, w: 1, size: 1 })), true); } // nothing left on the water
 }
+/** Does a "heard" label sit on a word that is showing? */
+function crowded() {
+  const W = [...$('words').querySelectorAll('.up')].map(e => e.getBoundingClientRect());
+  return [...$('notes').children].some(n => { const a = n.getBoundingClientRect(); return W.some(b => Math.min(a.right, b.right) - Math.max(a.left, b.left) > -4 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 6); });
+}
+/** The same words and labels as running text. */
+function flow() {
+  const W = S.result.words, out = [], at = i => W[i][shown?.[i] ?? 'before'];
+  for (let i = 0; i < W.length; i++) {
+    if (!at(i).lost) { out.push(W[i].word, ' '); continue; }
+    let k = i; while (k + 1 < W.length && at(k + 1).lost) k++;
+    const heard = W.slice(i, k + 1).map((_, n) => at(i + n).heardAs).filter(Boolean).join(' ');
+    if (S.answered) out.push(el('s', { textContent: W.slice(i, k + 1).map(w => w.word).join(' ') }), ' ');
+    out.push(el('i', { textContent: heard ? `heard “${heard}”` : 'not heard' }), ' '); i = k;
+  }
+  $('flow').replaceChildren(...out);
+}
+let panel = 0; // the tallest the panel has been in this visit, so the words keep their place
 const BIG = () => innerWidth >= 1700;
 const RAIL = () => BIG() ? 284 : wide() ? 232 : 286;
 function spots(root, snap) {
@@ -65,6 +90,7 @@ function notes() {
     n.style.cssText = `left:${box.left + (K[i].offsetLeft + K[k].offsetLeft + K[k].offsetWidth) / 2}px;top:${box.top + K[i].offsetTop + K[i].offsetHeight * (gap ? .5 : 1) - (gap ? 0 : small * .22)}px;font-size:${small}px`; out.push(n); i = k;
   }
   $('notes').replaceChildren(...out);
+  if (document.body.classList.contains('flat')) flow();
   // Labels never run off the page or into each other.
   let last = null; for (const n of out) { const r = n.getBoundingClientRect(); let dx = Math.max(10 - r.left, 0) + Math.min(innerWidth - 10 - r.right, 0); if (last && Math.abs(last.top - r.top) < 6) dx = Math.max(dx, last.right + 10 - r.left); if (dx) n.style.left = parseFloat(n.style.left) + dx + 'px'; last = n.getBoundingClientRect(); }
 }
@@ -136,7 +162,9 @@ async function answer(choice) {
   if (choice && !still) await wait(300);
   press++; stop(); sea.wordless(false);
   const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
-  $('reveal-h').textContent = !asked ? 'Here is what the speech model lost.' : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
+  // Says plainly why there was no question, before going on.
+  const why = q?.reason === 'nothing-to-act-on' ? 'This one asks you to do nothing, so there is no question. ' : 'We could not write a question for this one just now. ';
+  $('reveal-h').textContent = !asked ? `${why}Here is what the speech model lost.` : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
   $('loss-count').textContent = `${lostWords(result.words, 'before').length} of ${n} words lost`;
   $('young-count').textContent = `${lostWords(result.words, 'normal').length} of ${n} words lost`;
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
@@ -177,9 +205,9 @@ for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.cl
 
 export async function show(item) {
   stop(); press++; byHand = false; Q = null; $('own').close(); document.body.classList.remove('away'); // now, not on the close event: a hidden page cannot take the focus
-  S = { ...item, buffers: {}, answered: false };
+  S = { ...item, buffers: {}, answered: false }; panel = 0;
   for (const b of $('picker').children) b.setAttribute('aria-pressed', String(b.dataset.id === S.id));
-  $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : FIRST;
+  $('line').firstElementChild.textContent = S.id === 'own' ? 'Your own announcement is ready.' : S.line || FIRST;
   $('play').disabled = $('read').disabled = false; S.question = getQuestion(S.result, { prepared: S.id !== 'own' }).catch(() => null); buffer('before').catch(() => {}); opening();
 }
 async function start() {
