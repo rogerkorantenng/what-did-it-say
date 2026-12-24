@@ -12,6 +12,7 @@ const NFFT = 512, HOP = 128, BINS = NFFT / 2 + 1;
 /** Hearing thresholds, dB HL, better ear of one person at that rank in NHANES. */
 export const AUDIO_HZ = [500, 1000, 2000, 3000, 4000, 6000, 8000];
 export const HEARING = {
+  young: { label: 'typical young hearing (0 dB loss, the reference threshold)', loss: [0, 0, 0, 0, 0, 0, 0] },
   typical60s: { label: '60-69, median', loss: [10, 15, 15, 20, 30, 50, 65] },
   typical70s: { label: '70 and over, median', loss: [25, 25, 30, 25, 15, 40, 60] },
   quarter70s: { label: '70 and over, 75th percentile', loss: [25, 30, 35, 55, 45, 55, 75] },
@@ -159,6 +160,14 @@ export function hear(samples, options = {}) {
   const o = { ...DEFAULTS, noiseFrom: samples, ...options };
   const y = simulate(samples, o);
   return scaled(y, 0.9 / (peak(y) + 1e-9));
+}
+
+/** hearPair, plus the original with typical young hearing: same volume, same room noise, same seed, only the hearing differs. */
+export function hearThree(original, lifted, options = {}) {
+  const o = { ...DEFAULTS, ...options, noiseFrom: original };
+  const a = simulate(original, o), b = lifted && simulate(lifted, o), c = simulate(original, { ...o, hearing: 'young' });
+  const g = 0.9 / (Math.max(peak(a), b ? peak(b) : 0, peak(c)) + 1e-9);
+  return { before: scaled(a, g), after: b && scaled(b, g), normal: scaled(c, g) };
 }
 
 /** Original and lifted through the same room, ear and volume control, so they can be compared by ear. */
