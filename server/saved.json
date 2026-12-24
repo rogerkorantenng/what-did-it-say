@@ -1,61 +1,4 @@
 {
- "please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens please do not use the lifts": [
-  {
-   "transcript": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
-   "words": [
-    {
-     "word": "Please",
-     "lost": true,
-     "heardAs": "The U.S is"
-    },
-    {
-     "word": "evacuate",
-     "lost": true,
-     "heardAs": "activated"
-    },
-    {
-     "word": "obey",
-     "lost": true,
-     "heardAs": "are they"
-    },
-    {
-     "word": "wardens.",
-     "lost": true,
-     "heardAs": "order"
-    },
-    {
-     "word": "Please",
-     "lost": true,
-     "heardAs": "They"
-    },
-    {
-     "word": "use",
-     "lost": true,
-     "heardAs": null
-    },
-    {
-     "word": "lifts.",
-     "lost": true,
-     "heardAs": "good"
-    }
-   ],
-   "model": "claude-haiku-5-5",
-   "from": "samples-2.json",
-   "reply": {
-    "ask": true,
-    "about": "lifts",
-    "question": "What were you told not to use?",
-    "choices": [
-     "Lifts",
-     "Stairs",
-     "Escalators"
-    ],
-    "answer": "Lifts",
-    "ifMissed": "You would avoid the stairs and might take the lifts instead.",
-    "sign": "Do not use lifts. Evacuate by nearest exit staircase. Obey fire wardens."
-   }
-  }
- ],
  "please familiarize yourself with the location of life jackets on this ferry they are located in marked lockers and bins along the cabin walls": [
   {
    "transcript": "Please familiarize yourself with the location of life jackets on this ferry. They are located in marked lockers and bins along the cabin walls.",
@@ -83,7 +26,7 @@
     {
      "word": "lockers",
      "lost": true,
-     "heardAs": "monitors"
+     "heardAs": "monsters"
     },
     {
      "word": "bins",
@@ -92,19 +35,84 @@
     }
    ],
    "model": "claude-haiku-5-5",
-   "from": "samples-2.json",
+   "from": "samples-5.json",
    "reply": {
     "ask": true,
-    "about": "marked lockers and bins",
-    "question": "Where are the life jackets kept on this ferry?",
+    "about": "life",
+    "question": "What were you asked to find on this ferry?",
     "choices": [
-     "Marked lockers and bins",
-     "Engine room",
-     "Upper deck"
+     "Life jackets",
+     "Lifebuoys",
+     "Fire extinguishers"
     ],
-    "answer": "Marked lockers and bins",
-    "ifMissed": "You would look in the engine room and miss the life jackets.",
-    "sign": "Find life jackets in marked lockers and bins along the cabin walls."
+    "answer": "Life jackets",
+    "sign": "Find life jackets in marked lockers and bins along the cabin walls"
+   }
+  }
+ ],
+ "please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens please do not use the lifts": [
+  {
+   "transcript": "Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.",
+   "words": [
+    {
+     "word": "Please",
+     "lost": true,
+     "heardAs": "The"
+    },
+    {
+     "word": "evacuate",
+     "lost": true,
+     "heardAs": "fact that the way"
+    },
+    {
+     "word": "nearest",
+     "lost": true,
+     "heardAs": "years"
+    },
+    {
+     "word": "exit",
+     "lost": true,
+     "heardAs": "exists their"
+    },
+    {
+     "word": "staircase",
+     "lost": true,
+     "heardAs": "case"
+    },
+    {
+     "word": "wardens.",
+     "lost": true,
+     "heardAs": "order"
+    },
+    {
+     "word": "Please",
+     "lost": true,
+     "heardAs": "they"
+    },
+    {
+     "word": "use",
+     "lost": true,
+     "heardAs": null
+    },
+    {
+     "word": "lifts.",
+     "lost": true,
+     "heardAs": "good"
+    }
+   ],
+   "model": "claude-haiku-5-5",
+   "from": "samples-5.json",
+   "reply": {
+    "ask": true,
+    "about": "lifts",
+    "question": "What were you told not to use?",
+    "choices": [
+     "Lifts",
+     "Staircase",
+     "Fire doors"
+    ],
+    "answer": "Lifts",
+    "sign": "Do not use the lifts. Evacuate by nearest exit staircase. Obey fire wardens."
    }
   }
  ],
