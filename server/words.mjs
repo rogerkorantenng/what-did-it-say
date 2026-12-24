@@ -88,6 +88,12 @@ export function contains(text, phrase) {
   });
 }
 
+/** Do two ways of writing a number or time mean the same? "10:45" and "quarter to eleven" do. */
+export function sameNumber(a, b) {
+  const [x, y] = [a, b].map((s) => readings(s).map((r) => r.join(' ')));
+  return x.some((r) => y.includes(r));
+}
+
 /** Every number or clock time written in a text, as phrases to look up. */
 export function numbersIn(text) {
   // "second" is left out: it is also a unit of time

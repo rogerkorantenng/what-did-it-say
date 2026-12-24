@@ -1,0 +1,309 @@
+[
+ {
+  "id": "NEG-1",
+  "transcript": "Please do not feed the horses, and keep children behind the fence.",
+  "keys": [
+   "not",
+   "feed",
+   "horses",
+   "children",
+   "behind",
+   "fence"
+  ],
+  "words": [
+   {
+    "word": "Please",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "do",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "not",
+    "lost": true,
+    "heardAs": "now"
+   },
+   {
+    "word": "feed",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "horses,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "and",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "keep",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "children",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "behind",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "fence.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "NEG-2",
+  "transcript": "The water in this tap is not safe to drink. Use the bottled water at reception.",
+  "keys": [
+   "water",
+   "tap",
+   "not",
+   "drink",
+   "bottled",
+   "reception"
+  ],
+  "words": [
+   {
+    "word": "The",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "water",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "in",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "this",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "tap",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "not",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "safe",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "drink.",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "Use",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "bottled",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "water",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "at",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "reception.",
+    "lost": true,
+    "heardAs": "exception"
+   }
+  ]
+ },
+ {
+  "id": "NEG-3",
+  "transcript": "Never open the train doors before the train has stopped.",
+  "keys": [
+   "never",
+   "doors",
+   "before",
+   "stopped"
+  ],
+  "words": [
+   {
+    "word": "Never",
+    "lost": true,
+    "heardAs": "ever"
+   },
+   {
+    "word": "open",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "doors",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "before",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "the",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "train",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "has",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "stopped.",
+    "lost": true,
+    "heardAs": null
+   }
+  ]
+ },
+ {
+  "id": "NEG-4",
+  "transcript": "There is no entry through gate two, so go round to gate six.",
+  "keys": [
+   "no",
+   "gate",
+   "two",
+   "six"
+  ],
+  "words": [
+   {
+    "word": "There",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "is",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "no",
+    "lost": true,
+    "heardAs": null
+   },
+   {
+    "word": "entry",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "through",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "gate",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "two,",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "so",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "go",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "round",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "to",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "gate",
+    "lost": false,
+    "heardAs": null
+   },
+   {
+    "word": "six.",
+    "lost": true,
+    "heardAs": "sick"
+   }
+  ]
+ }
+]

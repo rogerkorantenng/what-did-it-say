@@ -21,3 +21,13 @@ Counted but not part of the pass: whether the answer covers a lost word. In ever
 **Model.** Replies are made by Claude Haiku 5.5 helper agents given the production prompt from `server/saved.mjs prompt`, up to six announcements in a file, answered separately. That is not the same as the API: no enforced schema, and a different surrounding prompt.
 
 **Before the 24 were run:** the prompt was changed once, after the 10 tuning announcements (`raw/old-*.json`, then `raw/old-v2-*.json`). The scorer was also fixed so that "10:45" counts as covering "quarter to eleven" and "65" as covering "sixty five". Prompt and scorer are fixed from here.
+
+## Result of the 24, second prompt: 20 of 24, below the mark of 22
+
+All 24 passed the code checks first time, and every answer was a key item and a lost word. Reading by hand failed four:
+- FRESH-07: "Tonight" and "Today" were both offered, so there were two right choices.
+- FRESH-15: "if missed" said the hot water would still be off on Thursday. It returns on Tuesday.
+- FRESH-19: "if missed" said someone waiting in until 9 would miss a parcel due by 5. They would not.
+- FRESH-22: "if missed" said the bridge would still be closed on Monday. It opens on Sunday.
+
+The prompt was changed because of these, so the 24 no longer count as fresh. See SIGN-PASSMARK.md.

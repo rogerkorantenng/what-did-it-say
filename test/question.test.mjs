@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import Anthropic from '@anthropic-ai/sdk';
-import { check, unsupported } from '../server/check.mjs';
+import { check, lostNegatives, lostNumbers, unsupported } from '../server/check.mjs';
 import { makeServer } from '../server/index.mjs';
 import { findSaved, inOrder, limiter, liveIsOn, makeHandler, readInput } from '../server/question.mjs';
 import { contains, normalise } from '../server/words.mjs';
@@ -33,7 +33,7 @@ test('numbers and times match however they are written', () => {
 
 test('a sound reply passes; each kind of fault is caught', () => {
   assert.deepEqual(codes(GOOD), []);
-  assert.deepEqual(codes({ ...GOOD, choices: ['5', '50'], answer: '50', sign: 'Leeds 10:42' }), ['answer-not-said', 'sign-lacks-answer']);
+  assert.deepEqual(codes({ ...GOOD, choices: ['5', '50'], answer: '50', sign: 'Leeds 10:42' }), ['answer-not-said', 'sign-lost-number', 'sign-lacks-answer']);
   assert.ok(codes({ ...GOOD, choices: ['5', '50'] }).includes('answer-not-a-choice'));
   assert.ok(codes({ ...GOOD, choices: ['15', 'fifteen', '50'] }).includes('choices-repeat'));
   assert.ok(codes({ ...GOOD, choices: ['15'] }).includes('choices-count'));
@@ -47,6 +47,24 @@ test('a sound reply passes; each kind of fault is caught', () => {
   assert.ok(codes({ ...GOOD, choices: ['15', 5] }).includes('choices-shape'));
   for (const r of [null, 'x', {}, [], { ask: 'yes' }]) assert.deepEqual(codes(r), ['shape']);
   assert.deepEqual(unsupported('LEEDS 10:42 PLATFORM 15', T), []);
+});
+
+test('the sign keeps every "do not", and every lost number', () => {
+  const E = 'Please evacuate by the nearest exit staircase and obey all instructions given by the fire wardens. Please do not use the lifts.';
+  const kept = (sign, t = E) => !lostNegatives(sign, t).length;
+  assert.ok(kept('Evacuate by nearest exit staircase. Obey fire wardens. Do not use the lifts.'));
+  assert.ok(kept('EVACUATE BY STAIRCASE. NO LIFTS.'));
+  assert.ok(!kept('Evacuate by nearest exit staircase. Use the lifts.'));
+  assert.ok(!kept('Evacuate by nearest exit staircase. Obey fire wardens.'));
+  assert.ok(!kept('Do not evacuate by the staircase. Use the lifts.'));
+  assert.ok(kept('No bicycles on peak trains.', 'We would like to remind you that bicycles are not permitted on peak trains.'));
+  assert.ok(kept('Never leave belongings unattended.', 'At no time are you allowed to leave any personal belongings unattended on the ferry.'));
+  assert.ok(kept('Go to the nearest assembly station.', "You should proceed to the nearest assembly station, if you're not already in an assembly station."));
+  assert.ok(codes({ ...GOOD, sign: 'Do not go to platform 15, Leeds' }).includes('sign-new-negative'));
+  assert.ok(codes({ ...GOOD, sign: 'Leeds, Platform 15' }, T, [...W, { word: 'forty', lost: true }]).includes('sign-lost-number'));
+  assert.deepEqual(codes(GOOD, T, [...W, { word: 'forty', lost: true }]), []);
+  assert.deepEqual(lostNumbers('Coach 6:20', 'leaves at twenty past six', [{ word: 'twenty', lost: true }]), []);
+  assert.ok(codes({ ...GOOD, sign: 'Platform 15 ' + 'now '.repeat(18) }).includes('sign-too-long'));
 });
 
 test('what the browser sends is checked and trimmed', () => {

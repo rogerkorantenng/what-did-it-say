@@ -1,6 +1,6 @@
 // Code checks on every reply, live or saved. The model writes; this decides
 // whether the page may show it.
-import { contains, normalise, numbersIn, tokens } from './words.mjs';
+import { contains, normalise, numbersIn, sameNumber, tokens } from './words.mjs';
 
 // Ordinary words a sign may use even if the speaker did not say them.
 // Any other word with a capital letter counts as a name and must have been said.
@@ -32,6 +32,39 @@ export function unsupported(text, transcript) {
   return [...new Set(out)];
 }
 
+const NEGATIVE = new Set('not no never dont cannot cant wont mustnt shouldnt isnt arent without neither nor nobody nothing'.split(' '));
+// Ways of warning people off without a negative word, so "stay off the stairs" may become "no stairs".
+const WARNS_OFF = /\b(off|out of|avoid|clos(?:ed|es|ing)|shut|locked|cancelled|stop|only|clear of|away|banned|forbidden)\b/i;
+const FILLER = new Set('a an the to be is are was were of in on at for by with and or any your you this that it please do we our time allowed permitted already use'.split(' '));
+
+/** Clauses that say no, as the words that follow the negative. "If you are not..." is a condition and is skipped. */
+function negatives(text) {
+  const out = [];
+  for (const clause of String(text).split(/[.;:!?,]|\b(?:and|but|so|because)\b/i)) {
+    const t = tokens(clause), i = t.findIndex((w) => NEGATIVE.has(w));
+    if (i < 0 || t.slice(0, i).some((w) => ['if', 'unless', 'when', 'whether'].includes(w))) continue;
+    const words = t.slice(i + 1).filter((w) => !FILLER.has(w) && !NEGATIVE.has(w)).map(stem);
+    if (words.length) out.push({ clause: clause.trim(), words });
+  }
+  return out;
+}
+
+/** A "do not" that was said must stay a "do not" on the sign, about the same thing. */
+export function lostNegatives(sign, transcript) {
+  const kept = negatives(sign);
+  return negatives(transcript).filter((n) => !kept.some((k) => k.words.some((w) => n.words.includes(w)))).map((n) => n.clause);
+}
+
+/** Numbers the speech model lost that the sign leaves out. "one" is skipped: it is often not a number. */
+export function lostNumbers(sign, transcript, words) {
+  const gone = words.filter((w) => w.lost).map((w) => w.word.toLowerCase().replace(/[^a-z0-9:.]|[.:]$/g, ''));
+  return numbersIn(transcript).filter((n) => !/^one$/i.test(n) && n.toLowerCase().split(/[ -]/).some((x) => gone.includes(x)))
+    .filter((n) => !contains(sign, n) && !numbersIn(sign).some((s) => sameNumber(s, n)));
+}
+
+export const SIGN_MAX_WORDS = 18; // the prompt asks for about 12
+export const countWords = (s) => s.trim().split(/\s+/).length;
+
 const LIMITS = { question: 140, answer: 48, ifMissed: 220, sign: 140 };
 
 /** Returns a list of {code, detail}. Empty means the reply may be shown. */
@@ -54,6 +87,10 @@ export function check(reply, transcript, words = []) {
   if (!contains(transcript, answer)) p.push(bad('answer-not-said', answer));
   if (contains(question, answer)) p.push(bad('question-gives-answer', answer));
   for (const f of unsupported(sign, transcript)) p.push(bad('sign-not-said', f));
+  for (const n of lostNegatives(sign, transcript)) p.push(bad('sign-lost-negative', n));
+  if (negatives(sign).length && !negatives(transcript).length && !WARNS_OFF.test(transcript)) p.push(bad('sign-new-negative'));
+  for (const n of lostNumbers(sign, transcript, words)) p.push(bad('sign-lost-number', n));
+  if (countWords(sign) > SIGN_MAX_WORDS) p.push(bad('sign-too-long', String(countWords(sign))));
   if (!contains(sign, answer)) p.push(bad('sign-lacks-answer', answer));
   // The question and the consequence may only use numbers that were said, heard or offered.
   const known = [transcript, ...choices, ...words.map((w) => w.heardAs ?? '')];

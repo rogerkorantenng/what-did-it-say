@@ -16,10 +16,10 @@ First decide "ask".
 When "ask" is true:
 - "about": the one word or phrase from the announcement that the question tests. Choose a lost word if getting it wrong would send someone to the wrong place, time, day or action. If several lost words matter, choose the one where what was heard would mislead most: a number, time, day or place first, then an action. If no lost word matters like that, choose the most important detail in the announcement.
 - "question": one short question in plain words, asking what the listener would do or where or when they would go. It must have one right answer, so if the announcement gives two of something, say which one you mean. Do not put the answer in the question.
-- "choices": 2 to 4 short answers of the same kind, such as all platforms, all times or all days, written the same way and as short as they would be on a station sign. Write numbers as digits and leave out words that every choice would share: "7", "11", "17", not "bay seven", "bay eleven". Start each with a capital letter. Include the right answer and one or two others that sound or look close to it. Include what was heard in its place only if a sensible listener could believe it: "Sunday" for "Monday" yes, "a balance" for "an ambulance" no. Every choice except the right one must be wrong for this announcement.
+- "choices": 2 to 4 short answers of the same kind, such as all platforms, all times or all days, written the same way and as short as they would be on a station sign. Write numbers as digits and leave out words that every choice would share: "7", "11", "17", not "bay seven", "bay eleven". Start each with a capital letter. Include the right answer and one or two others that sound or look close to it. Include what was heard in its place only if a sensible listener could believe it: "Sunday" for "Monday" yes, "a balance" for "an ambulance" no. Every choice except the right one must be plainly wrong for this announcement, and no two may overlap: "Today" overlaps with "Tonight".
 - "answer": the right choice, copied exactly from "choices". Use the words of the announcement, in the same order. Numbers may be digits: "fifteen" may be "15", "ten forty two" may be "10:42".
-- "ifMissed": one plain sentence, starting with "You", on what would happen to someone who acted on the wrong word. Name the wrong thing they would act on, from "choices": "You would wait at bay 11 while the Oxford coach left from bay 7." Say only what follows from the announcement. Do not add numbers, places or reasons that are not in it.
-- "sign": the text for a screen beside the announcement, under 12 words. Give the facts needed to act, including the answer. Take every name, number, time and day from the announcement, in its own words. Do not add "am" or "pm" unless it was said.
+- "ifMissed": one plain sentence, starting with "You", on what would happen to someone who acted on one of the wrong "choices". Name that wrong choice and what is true instead: "You would wait at bay 11 while the Oxford coach left from bay 7." Read it back against the announcement: if a day, time or number is involved, check that acting on the wrong one really leads to that result. If you cannot be sure of the result, only say what they would do and what is true. Do not add numbers, places or reasons that are not in the announcement.
+- "sign": the text for a screen beside the announcement, for someone who heard none of it. Plain words, about 12 or fewer. It must carry every fact people must act on: what to do, what not to do, where, when, and who it is for. Lost words that matter come first in importance and must be there. Cut politeness, greetings and reasons before you cut a fact. Always keep a "not", "no" or "never": if the announcement says "do not use the lifts", the sign says "Do not use the lifts". Do not turn it into something else, such as "Use the stairs". Take every name, number, time and day from the announcement, in its own words, and include the answer. Do not add "am" or "pm" unless it was said.
 
 Write for the public in British English. No exclamation marks.`;
 
@@ -54,6 +54,10 @@ const FIX = {
   'choices-count': 'Give 2 to 4 choices.',
   'sign-not-said': '"sign" had a name, number, time or "am"/"pm" that is not in the announcement.',
   'sign-lacks-answer': '"sign" must include the answer, in the same words.',
+  'sign-lost-negative': '"sign" lost a "not", "no" or "never" that is in the announcement. Keep it, about the same thing.',
+  'sign-new-negative': '"sign" tells people not to do something the announcement does not warn against.',
+  'sign-lost-number': '"sign" must include the lost number or time.',
+  'sign-too-long': '"sign" was too long. Use about 12 words.',
   'question-new-number': '"question" had a number that is not in the announcement.',
   'ifMissed-new-number': '"ifMissed" had a number that is not in the announcement or the choices.',
 };
