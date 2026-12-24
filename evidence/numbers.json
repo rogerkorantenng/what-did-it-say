@@ -46,5 +46,78 @@
   },
   "may_say": "In 313 recordings of sentences in noise, heard by 15 people with hearing loss who wore hearing aids, the listener missed 74% of the words Whisper missed, and 19% of the words Whisper got. Whisper followed the listeners' scores about as closely as two standard measures, HASPI and STOI.",
   "may_not_say": "that Whisper beats HASPI or STOI, or the older figures 0.773, 0.77, 75%"
+ },
+ "treble_lift": {
+  "verdict": {
+   "value": "MAKES IT WORSE",
+   "from": "evidence/real-lift/result.json"
+  },
+  "clips": {
+   "value": 27,
+   "from": "evidence/real-lift/result.json"
+  },
+  "recordings": {
+   "value": 9,
+   "from": "evidence/real-lift/frozen.json"
+  },
+  "listens_per_version": {
+   "value": 216,
+   "from": "evidence/real-lift/result.json"
+  },
+  "kept_percent_original": {
+   "value": 39.8,
+   "from": "evidence/real-lift/result.json"
+  },
+  "kept_percent_lifted": {
+   "value": 27.9,
+   "from": "evidence/real-lift/result.json"
+  },
+  "change_points": {
+   "value": -11.9,
+   "range95_by_clip": [
+    -20.8,
+    -4.4
+   ],
+   "range95_by_recording": [
+    -25.8,
+    -1.1
+   ],
+   "from": "evidence/real-lift/result.json"
+  },
+  "clips_worse": {
+   "value": 15,
+   "from": "evidence/real-lift/result.json"
+  },
+  "clips_better": {
+   "value": 10,
+   "from": "evidence/real-lift/result.json"
+  },
+  "clips_same": {
+   "value": 2,
+   "from": "evidence/real-lift/result.json"
+  },
+  "words_newly_lost": {
+   "value": 57,
+   "from": "evidence/real-lift/result.json"
+  },
+  "words_in_all": {
+   "value": 486,
+   "from": "evidence/real-lift/result.json"
+  },
+  "six_db_louder_change_points": {
+   "value": 15,
+   "range95_by_clip": [
+    10,
+    20.5
+   ],
+   "range95_by_recording": [
+    7.9,
+    22.3
+   ],
+   "note": "exploratory",
+   "from": "evidence/real-lift/result.json"
+  },
+  "may_say": "We expected lifting the treble to help. On 27 real announcements, in our simulation, it made things worse: a second speech model caught 12 fewer words in every 100, and 15 of the 27 got worse.",
+  "may_not_say": "that the lift helps, on average or in general; that turning it up is proven to help people"
  }
 }
