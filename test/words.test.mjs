@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine } from '../src/ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, answerLine, manyListens } from '../src/ui/words.js';
 const w = (word, b, a, h = '', s) => ({ word, before: { lost: b, heardAs: h }, after: { lost: a, heardAs: '' }, second: s && { before: { lost: s[0] }, after: { lost: s[1] } } });
 
 test('sorts words by what the lift did', () => {
@@ -37,6 +37,13 @@ test('the line about the answer comes from the lost phrase', () => {
   const x = [w('do', false, false), w('not', false, false), w('use', true, true, null), w('the', true, true, 'feel'), w('lifts.', true, true, 'good')];
   assert.equal(answerLine(x, 'Lifts'), 'The announcement said “use the lifts”. Through the simulation, the speech model wrote “feel good”.');
   assert.equal(answerLine(x, 'Stairs'), '');
+});
+test('repeat listens are reported for the words the answer rests on', () => {
+  const x = [w('use', true, true), w('the', true, true), w('lifts.', true, true)];
+  const l = { draws: 20, lostIn: [12, 4, 20], fewest: 1, most: 3, nearlyAll: 9 };
+  assert.equal(manyListens(x, l, 'Lifts'), 'This is one listen. We ran 20, each with fresh noise. The model lost “lifts” in all 20. In 9 of them it caught almost nothing.');
+  assert.match(manyListens(x, l, ''), /between 1 and 3 of the 3 words/);
+  assert.match(manyListens(x, undefined, 'Lifts'), /can come out differently/);
 });
 test('neighbouring lost words make one gap', () => {
   assert.deepEqual(gaps([w('to', false, false), w('platform', false, false), w('fifteen', true, true, 'fifty'), w('for', true, true), w('Leeds', false, false)]),

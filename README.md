@@ -1,6 +1,6 @@
 # What Did It Say?
 
-A building alarm says "Please do not use the lifts." Through a simulation of hearing loss, a speech model writes down "They do not feel good."
+A ferry announcement says the life jackets are "in marked lockers and bins". Through a simulation of hearing loss, a speech model writes "in parts and monsters and beds". The wording changes from one listen to the next, but over 20 listens "marked" and "bins" were lost every time and "lockers" 18 times.
 
 This page lets you hear a real announcement roughly as someone with hearing loss might, asks you to act on it, and then shows which words went missing. It ends with a short sign that keeps the facts someone has to act on.
 
@@ -46,6 +46,8 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 - Whisper against people: [evidence/BROWSER-WHISPER.md](evidence/BROWSER-WHISPER.md)
 - The rules, written before each test: [evidence/PASSMARKS.md](evidence/PASSMARKS.md)
 - The question and the sign: [evidence/question/](evidence/question/)
+- The same clip heard 20 times, with fresh noise each time: [evidence/listens/](evidence/listens/), made by `scripts/many-listens.mjs`
+- Raising the treble on real announcements: [evidence/real-lift/](evidence/real-lift/)
 - Unit tests: `npm test`
 
 ## What it is not

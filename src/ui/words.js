@@ -46,6 +46,18 @@ export function answerLine(words, answer) {
   return p.heardAs ? `The announcement said “${said}”. Through the simulation, the speech model wrote “${p.heardAs}”.` : `The announcement said “${said}”. Through the simulation, the speech model caught none of it.`;
 }
 
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+
+// One listen is only an example, so say how often the words that matter were lost over many.
+export function manyListens(words, l, answer) {
+  if (!l) return 'This is one listen. A hard recording can come out differently each time.';
+  const want = new Set(bare(answer || '').map(x => x.replace(/s$/, '')));
+  const hit = words.map((w, i) => ({ t: w.word.replace(/[.,!?;:]+$/, '').toLowerCase(), k: l.lostIn[i] })).filter(x => bare(x.t).some(y => want.has(y.replace(/s$/, ''))));
+  const head = `This is one listen. We ran ${l.draws}, each with fresh noise. `;
+  const main = hit.length ? `The model lost ${list(hit.map(x => `“${x.t}” in ${x.k === l.draws ? 'all ' + x.k : x.k}`))}.` : `The model lost between ${l.fewest} and ${l.most} of the ${words.length} words.`;
+  return head + main + (l.nearlyAll ? ` In ${l.nearlyAll} of them it caught almost nothing.` : '');
+}
+
 // The announcement in the pieces a listener would mishear: neighbouring lost words belong together, up to the end of a sentence.
 export function phrases(words) {
   const out = [];

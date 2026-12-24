@@ -1,15 +1,5 @@
 [
  {
-  "id": "evacuate-stairs",
-  "title": "Building alarm",
-  "where": "A real evacuation message, recorded in a university building in Singapore.",
-  "credit": "Emergency evacuation announcement, School of Law, Singapore Management University",
-  "by": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
-  "page": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- {
   "id": "ferry-lifejackets",
   "title": "Ferry",
   "where": "A real safety message, recorded on the Staten Island Ferry in New York.",
@@ -17,6 +7,78 @@
   "by": "Peter Stets",
   "page": "https://archive.org/details/aporee_66325_76950",
   "licence": "Public Domain Mark 1.0",
-  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "listens": {
+   "draws": 20,
+   "lostIn": [
+    20,
+    2,
+    3,
+    0,
+    0,
+    1,
+    0,
+    16,
+    2,
+    1,
+    1,
+    18,
+    0,
+    0,
+    0,
+    0,
+    20,
+    18,
+    5,
+    20,
+    1,
+    5,
+    6,
+    11
+   ],
+   "fewest": 5,
+   "most": 10,
+   "nearlyAll": 0
+  }
+ },
+ {
+  "id": "evacuate-stairs",
+  "title": "Building alarm",
+  "where": "A real evacuation message, recorded in a university building in Singapore.",
+  "credit": "Emergency evacuation announcement, School of Law, Singapore Management University",
+  "by": "Smuconlaw (Wikimedia Commons user Sgconlaw)",
+  "page": "https://commons.wikimedia.org/wiki/File:Emergency_evacuation_announcement%2C_School_of_Law%2C_Singapore_Management_University_-_20170122.webm",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "listens": {
+   "draws": 20,
+   "lostIn": [
+    20,
+    17,
+    9,
+    8,
+    11,
+    10,
+    10,
+    9,
+    14,
+    14,
+    12,
+    9,
+    9,
+    9,
+    12,
+    20,
+    20,
+    9,
+    9,
+    12,
+    4,
+    20
+   ],
+   "fewest": 4,
+   "most": 21,
+   "nearlyAll": 9
+  }
  }
 ]

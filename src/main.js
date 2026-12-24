@@ -4,7 +4,7 @@ import '@fontsource/cabin/600.css';
 import './styles.css';
 import { drawStrip, describeStrip } from './ui/strip.js';
 import { play, stop, playing, toBuffer } from './ui/player.js';
-import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords, answerLine } from './ui/words.js';
+import { liftGroups, verdict, secondOpinion, gaps, phrases, lostWords, answerLine, manyListens } from './ui/words.js';
 import { getQuestion } from './question.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
@@ -122,6 +122,7 @@ function reveal(choice, q) {
   });
   $('wrote').textContent = result.heard.before.trim() ? `The speech model’s guess, read in one go: “${result.heard.before.trim()}”` : 'The speech model wrote down nothing we could use.';
   $('board-note').textContent = `Under each hollow phrase is what a speech model wrote instead. It is the model’s guess, not something a person with hearing loss reported. It lost ${lost.length} of ${result.words.length} words. Press any part to hear how it sounded.${result.transcriptSource === 'model' ? ' The full wording is the model’s own reading of the clear recording, so it may contain mistakes.' : ''}`;
+  $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('reveal').hidden = false; $('lift').hidden = false;
   label($('do-lift'), 'Raise the treble and listen', false);
   $('lift-state').textContent = '';
