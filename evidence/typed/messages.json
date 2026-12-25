@@ -1,0 +1,667 @@
+[
+ {
+  "id": "a01",
+  "place": "primary school hall",
+  "text": "Morning everyone. Swimming is still on for Year Four this afternoon, but if you haven't handed in the green consent slip, you'll stay with Mrs Okafor in the library instead. Coach leaves at quarter past one, so eat quickly please.",
+  "facts": [
+   {
+    "fact": "Year Four swimming is on this afternoon",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "Year Four without the green consent slip do not swim",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "those without slip stay with Mrs Okafor in the library",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "coach leaves 1:15",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "eat quickly",
+    "kind": "instruction",
+    "must": false
+   }
+  ],
+  "traps": "Losing that only pupils without the slip stay behind, or applying it to all years"
+ },
+ {
+  "id": "a02",
+  "place": "work canteen",
+  "text": "Heads up, today's Thai curry has peanuts in, even though the board says not. Sorry! If you've eaten some and have a nut allergy, find me or Darren at the till straight away.",
+  "facts": [
+   {
+    "fact": "today's Thai curry contains peanuts",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "the board wrongly says it has none",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "if you ate it and have a nut allergy",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "find the speaker or Darren at the till immediately",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "apology for the error",
+    "kind": "reason",
+    "must": false
+   }
+  ],
+  "traps": "Keeping the board's wrong claim or dropping the urgency for allergic people"
+ },
+ {
+  "id": "a03",
+  "place": "GP surgery waiting room",
+  "text": "Hello all, Dr Mensah is running about forty minutes behind because of an emergency. If you're booked with her and can't wait, speak to reception and we'll rebook you. Everyone seeing the nurse, nothing's changed, just stay put and you'll be called.",
+  "facts": [
+   {
+    "fact": "Dr Mensah is about 40 minutes late",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "emergency caused delay",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "her patients who cannot wait should speak to reception to rebook",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "nurse appointments are unaffected",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "nurse patients stay and wait to be called",
+    "kind": "instruction",
+    "must": true
+   }
+  ],
+  "traps": "Telling nurse patients they are delayed too"
+ },
+ {
+  "id": "a04",
+  "place": "hospital ward",
+  "text": "Visitors, we're about to start the medicine round, so could you all step out to the day room on the left until half six? Parents of children in bay three are fine to stay. Please don't bring hot drinks back onto the ward.",
+  "facts": [
+   {
+    "fact": "visitors move to day room on the left",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "until 6:30",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "medicine round starting",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "exception: parents of children in bay three may stay",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "do not bring hot drinks back onto the ward",
+    "kind": "prohibition",
+    "must": true
+   }
+  ],
+  "traps": "Asking bay three parents to leave"
+ },
+ {
+  "id": "a05",
+  "place": "care home lounge",
+  "text": "Right my lovelies, can I have your ears a minute, and yes, that includes you at the window, bingo's moved from the lounge to the conservatory because the radiator man's here. Three o'clock as usual. Jean, love, don't try the step on your own, wait for Kofi to give you his arm. There's lemon drizzle after, and Arthur, yours is the sugar free one.",
+  "facts": [
+   {
+    "fact": "bingo moved from lounge to conservatory",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "radiator repair",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "3 o'clock",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "Jean must not try the step alone",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "Jean waits for Kofi to help her",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "lemon drizzle afterwards",
+    "kind": "info",
+    "must": false
+   },
+   {
+    "fact": "Arthur has the sugar free cake",
+    "kind": "instruction",
+    "must": true
+   }
+  ],
+  "traps": "Swapping the two rooms or losing Arthur's sugar free cake"
+ },
+ {
+  "id": "a06",
+  "place": "public library",
+  "text": "Good afternoon. We're closing early today, at four rather than six, for staff training. You can still drop books in the box by the side door after that. If you're on one of the computers, please save your work by ten to four, because they shut down automatically.",
+  "facts": [
+   {
+    "fact": "closes 4pm today instead of 6",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "staff training",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "books can be returned in box by side door after closing",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "computer users save work by 3:50",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "computers shut down automatically",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Mixing up 4, 6 and 3:50"
+ },
+ {
+  "id": "a07",
+  "place": "museum gallery",
+  "text": "Hi folks, lovely to see you. Photos are fine in most of the building, but not in the textile room on the second floor, because the light damages the fabrics. No flash anywhere at all, please. And the guided tour sets off from the whale skeleton at eleven and again at two.",
+  "facts": [
+   {
+    "fact": "photos allowed in most areas",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "no photos in textile room, second floor",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "light damages fabrics",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "no flash anywhere",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "tour starts at whale skeleton",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "tours at 11 and 2",
+    "kind": "time",
+    "must": true
+   }
+  ],
+  "traps": "Turning no flash anywhere into no flash only in the textile room"
+ },
+ {
+  "id": "a08",
+  "place": "swimming pool",
+  "text": "Could all swimmers in the shallow end move over to the right hand side, please? We're putting the lane ropes in for the club session at seven. Under eights can stay in the little pool until half past seven, as long as a grown up is in the water with them.",
+  "facts": [
+   {
+    "fact": "shallow end swimmers move to the right",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "lane ropes going in for club session",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "club session at 7",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "under 8s may stay in little pool until 7:30",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "only if an adult is in the water with them",
+    "kind": "condition",
+    "must": true
+   }
+  ],
+  "traps": "Changing adult in the water into adult nearby"
+ },
+ {
+  "id": "a09",
+  "place": "gym",
+  "text": "Hey everyone, sorry to interrupt your workouts, I know nobody comes here to listen to me, the showers in the men's changing room are out of action, so guys, use the accessible shower by reception or the ones upstairs. Women's are totally fine. We hope to have it sorted by Friday, but don't hold me to that, the plumber's still waiting on a part.",
+  "facts": [
+   {
+    "fact": "men's changing room showers out of order",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "men use accessible shower by reception or showers upstairs",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "women's showers are working",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "fix hoped for by Friday, not guaranteed",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "plumber waiting for a part",
+    "kind": "reason",
+    "must": false
+   }
+  ],
+  "traps": "Turning the hope into a promise of Friday"
+ },
+ {
+  "id": "a10",
+  "place": "bus driver",
+  "text": "Sorry folks, burst main on Station Road, so no stop outside the college today. I'll drop you by the Methodist church, five minutes' walk. Need the ramp? Tell me now.",
+  "facts": [
+   {
+    "fact": "bus will not stop outside the college today",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "burst water main on Station Road",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "drop-off is by the Methodist church instead",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "about 5 minutes walk",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "ramp users tell the driver now",
+    "kind": "condition",
+    "must": true
+   }
+  ],
+  "traps": "Swapping which stop is closed"
+ },
+ {
+  "id": "a11",
+  "place": "railway platform",
+  "text": "Attention please, this is a correction. The half past five to Leeds will leave from platform two, not platform six as we said a few minutes ago. Use the footbridge, or the lift at the far end if you've got a pushchair or heavy bags. Please don't cross at the barrow crossing.",
+  "facts": [
+   {
+    "fact": "correction of earlier announcement",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "17:30 Leeds train leaves from platform 2, not 6",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "use the footbridge",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "lift at far end for pushchairs or heavy bags",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "do not use the barrow crossing",
+    "kind": "prohibition",
+    "must": true
+   }
+  ],
+  "traps": "Repeating platform six as the departure platform"
+ },
+ {
+  "id": "a12",
+  "place": "ferry",
+  "text": "Ladies and gentlemen, we'll be docking in Stornoway in about twenty minutes. Drivers, please don't go down to the car deck until you hear the second announcement, and leave your engines off until the crew wave you forward. Foot passengers, make your way to deck five, where one of the team will be waiting by the stairs to see you off. Thanks for bearing with us.",
+  "facts": [
+   {
+    "fact": "docking at Stornoway in about 20 minutes",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "drivers do not go to car deck until second announcement",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "drivers keep engines off until crew wave them forward",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "foot passengers go to deck five",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "staff waiting by stairs on deck five",
+    "kind": "info",
+    "must": false
+   }
+  ],
+  "traps": "Sending everyone to deck five or dropping the second announcement condition"
+ },
+ {
+  "id": "a13",
+  "place": "airport gate",
+  "text": "Hi there, folks on the flight to Boston. We're going to be a little late boarding, hopefully not more than half an hour. Families with kids under five and anyone needing assistance will go first, then rows twenty through thirty two. Please don't line up until your group is called.",
+  "facts": [
+   {
+    "fact": "Boston boarding delayed, hopefully no more than 30 minutes",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "families with under 5s and those needing assistance board first",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "then rows 20 to 32",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "do not queue until your group is called",
+    "kind": "prohibition",
+    "must": true
+   }
+  ],
+  "traps": "Stating the delay as exactly 30 minutes"
+ },
+ {
+  "id": "a14",
+  "place": "supermarket",
+  "text": "Good evening shoppers, we'll be closing in fifteen minutes. The self checkouts are cash free tonight, so if you're paying with notes or coins, head to till one by the flowers. The pharmacy counter has already closed, sorry, but it opens again at nine tomorrow.",
+  "facts": [
+   {
+    "fact": "store closes in 15 minutes",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "self checkouts do not take cash tonight",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "cash payers go to till 1 by the flowers",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "pharmacy counter is closed",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "pharmacy reopens 9 tomorrow",
+    "kind": "time",
+    "must": true
+   }
+  ],
+  "traps": "Saying self checkouts are cash only"
+ },
+ {
+  "id": "a15",
+  "place": "street market",
+  "text": "Morning traders! The council's told us all vans need to be off the square by eight, apart from the two fish stalls, who can stay plugged in. Anyone still parked after that gets a ticket, and I can't get you out of it, so please shift.",
+  "facts": [
+   {
+    "fact": "all vans off the square by 8",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "exception: the two fish stalls may stay plugged in",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "anyone else parked after 8 gets a ticket",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "speaker cannot cancel tickets",
+    "kind": "info",
+    "must": false
+   }
+  ],
+  "traps": "Losing the fish stall exception"
+ },
+ {
+  "id": "a16",
+  "place": "church hall",
+  "text": "Friends, thank you all for coming to the lunch club. The kettle's on. Before you take any soup, have a look at the little cards, because the leek one has cream and the lentil one has celery in it. If you're not sure, ask Philippa, she made them both and she won't mind one bit.",
+  "facts": [
+   {
+    "fact": "check the cards before taking soup",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "leek soup contains cream",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "lentil soup contains celery",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "if unsure ask Philippa",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "thanks for coming, kettle is on",
+    "kind": "info",
+    "must": false
+   }
+  ],
+  "traps": "Swapping which soup has which allergen"
+ },
+ {
+  "id": "a17",
+  "place": "music festival stage",
+  "text": "Hiya! The acoustic set's been moved off the Meadow Stage to the big blue tent behind the food trucks, because the ground's turned to soup. Same time, four forty five. No glass bottles in the tent, and if you see the stewards closing the flap, it's full, so don't push.",
+  "facts": [
+   {
+    "fact": "acoustic set moved from Meadow Stage to blue tent behind food trucks",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "muddy ground",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "4:45 unchanged",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "no glass bottles in the tent",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "if stewards close the flap the tent is full",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "do not push when full",
+    "kind": "prohibition",
+    "must": true
+   }
+  ],
+  "traps": "Reversing the move or giving a new time"
+ },
+ {
+  "id": "a18",
+  "place": "school sports day",
+  "text": "Egg and spoon next! Parents, stay behind the yellow rope until your child crosses the line, so we can see who's won. No dogs on the field. Water's by the shed.",
+  "facts": [
+   {
+    "fact": "egg and spoon race next",
+    "kind": "info",
+    "must": false
+   },
+   {
+    "fact": "parents stay behind yellow rope until child finishes",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "so winners can be seen",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "no dogs on the field",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "water is by the shed",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Changing until your child finishes into until the race starts"
+ },
+ {
+  "id": "a19",
+  "place": "office block",
+  "text": "Hi all, the fire alarm test is Wednesday at ten. You don't need to leave unless it rings for more than thirty seconds or you hear the voice message telling you to get out. If either happens, use the back stairs, not the lifts, and meet in the car park.",
+  "facts": [
+   {
+    "fact": "fire alarm test Wednesday 10am",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "leave only if it rings over 30 seconds or voice message says to",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "if leaving, use back stairs",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "do not use lifts",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "assembly point is the car park",
+    "kind": "place",
+    "must": true
+   }
+  ],
+  "traps": "Turning either condition into both, or telling people to evacuate during the test"
+ },
+ {
+  "id": "a20",
+  "place": "lift lobby",
+  "text": "Sorry about the queue. Lift B is out for repairs, and lift A only goes to the odd floors this morning. If you want four or six, ride to five and walk. Anyone who can't manage stairs, ring me on the desk phone and I'll send the goods lift.",
+  "facts": [
+   {
+    "fact": "lift B out of order",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "lift A serves odd floors only this morning",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "for floor 4 or 6 ride to 5 and walk",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "people who cannot use stairs ring the desk for the goods lift",
+    "kind": "condition",
+    "must": true
+   }
+  ],
+  "traps": "Saying even floors are served, or omitting the goods lift option"
+ }
+]
