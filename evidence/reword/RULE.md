@@ -48,3 +48,11 @@ A speech model listened to a simulation. No people took part.
 ## The trial
 
 On the 14 other announcements, with an earlier prompt, another voice and 3 noises: 33.5 facts in 100 caught before and 46.6 after, a change of 13.1 (95% range -2.7 to 29.7), better in 7 and worse in 6 of 13. These do not count as a result. The prompt and the check on facts were worked on with them.
+
+# Second test, on 30 fresh announcements
+
+Written after part A of the first test missed its marks (24 of 29 scripts kept every fact; one sign and the repeat in three scripts gave an instruction without its condition or in the wrong order), and before any announcement of the second set was sent to Claude, listened to, or read by the person who wrote the prompt.
+
+What changed: Claude writes the script once, and code writes the second saying from it, word for word. A script too long to say twice is not said again in part if the announcement holds a condition. The check now also turns down a sign that leaves out a condition, and an opening that names one group when others are spoken to as well.
+
+The announcements are in `announcements-2.json`, collected and checked the same way by the same agent, with none from the first set or the trial. Everything else, the marks of A, B and C included, is the same as above. The first test stands as it fell.
