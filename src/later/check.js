@@ -71,7 +71,7 @@ export function mountCheck(app) {
     if (!measured) return;
     status.textContent = 'Now listening to your recording through hearing loss.'; room.classList.add('working');
     try { const got = await measured; if (me !== turn) return; now.before = side(got, 'said', text); mark(text, now.before.lost); status.textContent = ''; scores(); }
-    catch (e) { if (me === turn) { status.textContent = ''; if (e?.name !== 'AbortError') oops.textContent = e?.message || 'The speech model stopped. Your script and sign are ready all the same.'; } }
+    catch (e) { if (me === turn) { status.textContent = ''; now.had = false; scores(); if (e?.name !== 'AbortError') oops.textContent = e?.message || 'The speech model stopped. Your script and sign are ready all the same.'; } }
     finally { if (me === turn) room.classList.remove('working'); }
   }
   function sorry(r) {
@@ -84,7 +84,7 @@ export function mountCheck(app) {
     now = { text: x.text, example: x, reply: x.reply, facts: x.reply.facts, before: { ...x.before, file: `/announce/${x.id}-before.mp3` }, after: { ...x.after, file: `/announce/${x.id}-after.mp3` } }; finish();
   }
   function finish() {
-    step('done', 'Say this instead.'); status.textContent = ''; const r = now.reply; script.value = lines(r.script); sign.value = lines(r.sign || now.text); now.full = sign.value;
+    step('done', 'Say this instead.'); room.toggleAttribute('data-own', !now.example); status.textContent = ''; const r = now.reply; script.value = lines(r.script); sign.value = lines(r.sign || now.text); now.full = sign.value;
     signNote.textContent = r.sign ? '' : 'The short sign did not keep every fact, so this is your full wording. Change it if you like.'; now.script = script.value;
     const list = now.facts.map((f) => el('tr', {}, el('td', { textContent: f.said }), el('td', { textContent: f.now })));
     facts.open = false; facts.replaceChildren(el('summary', { textContent: `Every fact, side by side (${list.length})` }), el('table', {}, el('thead', {}, el('tr', {}, el('th', { scope: 'col', textContent: 'You wrote' }), el('th', { scope: 'col', textContent: 'The script says' }))), el('tbody', {}, ...list)));
@@ -100,21 +100,22 @@ export function mountCheck(app) {
     show.disabled = !short; print.disabled = !short || !out; copy.disabled = !out;
     if (now.after && out !== now.script) { now.after = null; scores(); }
   }
-  script.oninput = sign.oninput = () => { review(); if (now.before) scores(); grow(); }; box.oninput = () => { oops.textContent = ''; if (sound) note.textContent = 'Keep these the words you said, so that they can be compared with your recording.'; grow(); };
+  script.oninput = sign.oninput = () => { review(); if (!score.hidden) scores(); grow(); }; box.oninput = () => { oops.textContent = ''; if (sound) note.textContent = 'Keep these the words you said, so that they can be compared with your recording.'; grow(); };
 
   // Before and after, through the same hearing loss.
   const side = (got, key, text) => { const words = splitWords(text), lost = got.result.words.map((w) => w.before.lost); return { lost, facts: factsCaught(now.facts, key, words, missed(words, lost, got.result.words.map((w) => w.before.heardAs))), sound: got.audio.before }; };
   function scores() {
-    const a = now.before, b = now.after, n = now.facts.length; score.hidden = !a; if (!a) return;
+    const a = now.before, b = now.after, n = now.facts.length; score.hidden = !a && !!now.had; if (score.hidden) return;
     const count = (s) => (Array.isArray(s.facts) ? s.facts.filter(Boolean).length : s.facts);
     const col = (s, title, id) => { const play1 = button(id, 'second hear', 'Listen', () => hear(s, play1)); play1.setAttribute('aria-label', `Listen to ${title.toLowerCase()}, through hearing loss`);
       return el('div', { className: 'side' }, el('p', { className: 'big-count' }, el('b', { textContent: count(s) }), ` of ${n}`), el('p', { textContent: title }), play1); };
     const short = sign.value.trim(), written = el('div', { className: 'side' }, el('p', { className: 'big-count' }, el('b', { textContent: now.facts.filter((f) => onSign(f, short)).length }), ` of ${n}`), el('p', { textContent: 'On the sign' }));
-    const next = button('say-again', 'second', recorder ? 'Stop recording' : 'Record the clearer script', () => record(true)); next.classList.toggle('on', !!recorder);
+    // Typed words have no sound yet: the first recording is of them, the second of the clearer script.
+    const ask = (id, kind, text) => { const on = recorder?.kind === kind, x = button(id, 'second', on ? 'Stop recording' : text, () => record(kind)); x.classList.toggle('on', on); return x; }, next = a && ask('say-again', 'now', 'Record the clearer script'), first = !a && ask('say-first', 'said', 'Record your wording');
     // The visitor's own words stay when the new ones are heard no better.
     const kept = b && count(b) <= count(a) ? el('div', { className: 'keep' }, el('p', { textContent: `${count(b) < count(a) ? 'The clearer script was heard less well here.' : 'The clearer script was heard no better here.'}${now.facts.every((f) => onSign(f, short)) ? ' The sign carries all of it.' : ''}` }), script.value === lines(now.text) ? '' : button('keep', 'second', now.example ? 'Keep the first wording' : 'Keep my wording', keep)) : '';
-    score.replaceChildren(el('h3', { textContent: 'Facts that got through' }), el('div', { className: 'sides' }, col(a, now.example ? 'As it was written' : 'As you said it', 'hear-before'), b ? col(b, 'The clearer script', 'hear-after') : el('div', { className: 'side wait' }, el('p', { textContent: 'Read it aloud, and compare' }), next), written),
-      kept, now.example ? el('p', { className: 'whole', textContent: WHOLE }) : '', el('p', { className: 'basis', textContent: now.example ? now.example.how : 'A speech model listened to each recording once, through the same simulated hearing loss and the same busy place. Your recordings stay on your device.' }));
+    score.replaceChildren(el('h3', { textContent: a ? 'Facts that got through' : 'Does more get through?' }), el('div', { className: a ? 'sides' : 'sides first' }, a ? col(a, now.example ? 'As it was written' : 'As you said it', 'hear-before') : el('div', { className: 'side wait' }, el('p', { textContent: 'Read your own wording aloud, then the script' }), first), !a ? '' : b ? col(b, 'The clearer script', 'hear-after') : el('div', { className: 'side wait' }, el('p', { textContent: 'Read it aloud, and compare' }), next), written),
+      kept, now.example ? el('p', { className: 'whole', textContent: WHOLE }) : '', el('p', { className: 'basis', textContent: now.example ? now.example.how : !a ? 'The page plays each recording through simulated hearing loss and counts the facts a speech model still catches. Your recordings stay on your device.' : 'A speech model listened to each recording once, through the same simulated hearing loss and the same busy place. Your recordings stay on your device.' }));
   }
   function keep() { const { after } = now; script.value = lines(now.text); now.script = script.value; review(); now.after = after; scores(); grow(); script.focus(); }
   async function hear(s, b) {
@@ -127,18 +128,20 @@ export function mountCheck(app) {
   // The microphone. The first recording gives the words; the second is compared with the script that was read.
   const tell = (s) => { status.textContent = (STAGES[s.stage] ?? 'Working') + (s.total ? `, ${(s.loaded / 1e6).toFixed(0)} of ${(s.total / 1e6).toFixed(0)} MB` : '') + '.'; };
   async function analyse(samples, transcript, me) { job = startAnalysis(samples, { hearing: 'quarter70s', room: 'busy', transcript }, (s) => { if (me === turn) tell(s); }); try { return await job.done; } finally { if (me === turn) job = null; } }
-  async function record(second) {
+  async function record(kind) {
+    const second = !!kind;
     if (recorder) { recorder.stop(); return; } oops.textContent = ''; stop(); job?.cancel(); job = null; const me = ++turn;
     let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
     catch { oops.textContent = 'The microphone is not available. Allow it in the browser, or type the announcement.'; return; }
     if (me !== turn) { stream.getTracks().forEach((t) => t.stop()); return; }
-    const parts = [], r = recorder = new MediaRecorder(stream), t0 = Date.now(); r.ondataavailable = (e) => parts.push(e.data); hold(true);
+    const parts = [], r = recorder = Object.assign(new MediaRecorder(stream), { kind }), t0 = Date.now(); r.ondataavailable = (e) => parts.push(e.data); hold(true);
     const paint = () => { label(); if (second) scores(); room.classList.toggle('recording', !!recorder); };
     const clock = setInterval(() => { const s = (Date.now() - t0) / 1000; status.textContent = `Recording, ${s.toFixed(0)} of ${SECONDS} seconds.`; if (s >= SECONDS - .5 && recorder === r) r.stop(); }, 250);
     r.onstop = async () => {
       clearInterval(clock); stream.getTracks().forEach((t) => t.stop()); recorder = null; hold(false); paint(); status.textContent = ''; if (me !== turn) return;
       try {
         const samples = await decode(new Blob(parts, { type: r.mimeType }), SECONDS); if (me !== turn) return;
+        if (kind === 'said') { const got = await analyse(samples, now.text, me); if (me !== turn) return; now.before = side(got, 'said', now.text); mark(now.text, now.before.lost); status.textContent = ''; scores(); return; }
         if (second) { const text = script.value.trim(), got = await analyse(samples, text, me); if (me !== turn) return; now.script = text; now.after = side(got, 'now', text); status.textContent = (got.result.notes ?? []).some((x) => /do not seem to match/.test(x)) ? 'The recording does not seem to match the script, so these counts may be wrong.' : ''; scores(); return; }
         room.classList.add('working'); go.disabled = true; job = startTranscribe(samples, (s) => { if (me === turn) tell(s); }); const got = await job.done; if (me !== turn) return;
         sound = samples; box.value = got.text; note.textContent = got.text ? 'A speech model wrote this, and it makes mistakes. Correct every number, name and “not”.' : 'The speech model could not make out the words. Type what you said.'; label(); grow(); box.focus();
