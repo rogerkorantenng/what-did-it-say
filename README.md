@@ -19,7 +19,7 @@ For whoever makes the announcement, at a station, a school, a clinic or on a fer
 1. The words most at risk are marked at once, from how often each was lost when we played 528 announcement sentences through the simulation. If you record it, the marks are what was lost from your own voice.
 2. Claude Haiku writes a clearer script and a short sign. Code compares both with your wording: numbers, times, names, places, conditions and every "do not". If a script would lose one, you do not get the script, and the page says what was wrong. Code also writes "I repeat", word for word.
 3. You leave with the script to read out and the sign to show full screen or print, both yours to change.
-4. The page counts the facts that got through in your wording, in the clearer script, and on the sign. Record the new script to compare it with the first.
+4. The page counts the facts that got through in your wording, in the clearer script, and on the sign. On your own announcement that count comes first: record your wording, then the script, and compare.
 
 ## Your own recording
 
