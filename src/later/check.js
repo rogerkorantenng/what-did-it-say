@@ -14,6 +14,7 @@ import { hold, play, stop, toBuffer, wake } from '../ui/player.js';
 // The whole result, under every example, so that nobody takes a picked one for the usual: evidence/reword/RULE.md, second test, Whisper.
 const WHOLE = 'These examples were picked. Across 27 announcements it had not seen, facts caught went from 34 to 49 in 100: 19 did better, 2 the same and 6 worse.';
 const SECONDS = 29, STAGES = { loading: 'Fetching the speech model, once', listening: 'Listening to it through hearing loss' };
+const FULL = 'This box is full: it holds 600 characters. Check that the end is there, or do the announcement in two parts.';
 const bare = (w) => w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''), some = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const button = (id, className, text, onclick) => el('button', { id, type: 'button', className, textContent: text, onclick });
 
@@ -100,7 +101,7 @@ export function mountCheck(app) {
     show.disabled = !short; print.disabled = !short || !out; copy.disabled = !out;
     if (now.after && out !== now.script) { now.after = null; scores(); }
   }
-  script.oninput = sign.oninput = () => { review(); if (!score.hidden) scores(); grow(); }; box.oninput = () => { oops.textContent = ''; if (sound) note.textContent = 'Keep these the words you said, so that they can be compared with your recording.'; grow(); };
+  script.oninput = sign.oninput = () => { review(); if (!score.hidden) scores(); grow(); }; box.oninput = () => { oops.textContent = ''; if (box.value.length >= box.maxLength) note.textContent = FULL; else if (note.textContent === FULL) note.textContent = ''; if (sound && note.textContent !== FULL) note.textContent = 'Keep these the words you said, so that they can be compared with your recording.'; grow(); };
 
   // Before and after, through the same hearing loss.
   const side = (got, key, text) => { const words = splitWords(text), lost = got.result.words.map((w) => w.before.lost); return { lost, facts: factsCaught(now.facts, key, words, missed(words, lost, got.result.words.map((w) => w.before.heardAs))), sound: got.audio.before }; };
