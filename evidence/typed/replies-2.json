@@ -1,0 +1,704 @@
+[
+ {
+  "id": "b01",
+  "status": 200,
+  "ms": 15161,
+  "reply": {
+   "act": true,
+   "script": "Hi parents. We have had a case of chickenpox in the Ladybird room. If your little one has any spots or a fever, keep them home until every blister has crusted over. If anyone in your family is pregnant and hasn't had it, ring your midwife.",
+   "facts": [
+    {
+     "said": "Hi parents",
+     "now": "Hi parents"
+    },
+    {
+     "said": "a case of chickenpox in the Ladybird room",
+     "now": "chickenpox in the Ladybird room"
+    },
+    {
+     "said": "your little one has any spots or a fever",
+     "now": "your little one has any spots or a fever"
+    },
+    {
+     "said": "keep them home",
+     "now": "keep them home"
+    },
+    {
+     "said": "until every blister has crusted over",
+     "now": "until every blister has crusted over"
+    },
+    {
+     "said": "anyone in your family is pregnant",
+     "now": "anyone in your family is pregnant"
+    },
+    {
+     "said": "hasn't had it",
+     "now": "hasn't had it"
+    },
+    {
+     "said": "ring your midwife",
+     "now": "ring your midwife"
+    }
+   ],
+   "sign": "Chickenpox in the Ladybird room. If your little one has any spots or a fever, keep them home. Keep them home until every blister has crusted over. If anyone in your family is pregnant and hasn't had it, ring your midwife.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b02",
+  "status": 502,
+  "ms": 16217,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": []
+  }
+ },
+ {
+  "id": "b03",
+  "status": 200,
+  "ms": 16532,
+  "reply": {
+   "act": true,
+   "script": "Hey y'all, attention please. The upper lift is stopped because of wind. We hope it will start again around eleven. That depends on the gusts. Beginners, stay on the green runs off the magic carpet. Nobody goes under the ropes to hike up, even if the snow looks great.",
+   "facts": [
+    {
+     "said": "on wind hold right now",
+     "now": "stopped because of wind"
+    },
+    {
+     "said": "hoping it'll spin again around eleven",
+     "now": "hope it will start again around eleven"
+    },
+    {
+     "said": "depends on the gusts",
+     "now": "depends on the gusts"
+    },
+    {
+     "said": "Beginners",
+     "now": "Beginners"
+    },
+    {
+     "said": "stick to the green runs",
+     "now": "stay on the green runs"
+    },
+    {
+     "said": "green runs off the magic carpet",
+     "now": "green runs off the magic carpet"
+    },
+    {
+     "said": "Nobody ducks the ropes",
+     "now": "Nobody goes under the ropes"
+    },
+    {
+     "said": "to hike up",
+     "now": "to hike up"
+    },
+    {
+     "said": "even if the snow looks great",
+     "now": "even if the snow looks great"
+    }
+   ],
+   "sign": "Upper lift stopped because of wind. Restart around eleven, depending on gusts. Beginners: stay on green runs off the magic carpet. Nobody goes under the ropes to hike up, even if the snow looks great.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b04",
+  "status": 200,
+  "ms": 7063,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Cat owners, go into the side room on the right and shut the door. A very nervous German shepherd is coming through in a couple of minutes. Dogs can stay where they are. Keep them on short leads. I repeat: Cat owners, go into the side room on the right and shut the door. A very nervous German shepherd is coming through in a couple of minutes. Dogs can stay where they are. Keep them on short leads.",
+   "facts": [
+    {
+     "said": "cat owners pop into the side room",
+     "now": "Cat owners, go into the side room"
+    },
+    {
+     "said": "on the right",
+     "now": "on the right"
+    },
+    {
+     "said": "shut the door",
+     "now": "shut the door"
+    },
+    {
+     "said": "very nervous German shepherd",
+     "now": "very nervous German shepherd"
+    },
+    {
+     "said": "in a couple of minutes",
+     "now": "in a couple of minutes"
+    },
+    {
+     "said": "Dogs can stay where they are",
+     "now": "Dogs can stay where they are"
+    },
+    {
+     "said": "keep them on short leads",
+     "now": "Keep them on short leads"
+    }
+   ],
+   "sign": "Cat owners: go into the side room on the right and shut the door. German shepherd coming through in a couple of minutes. Dogs can stay where they are, on short leads.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b05",
+  "status": 200,
+  "ms": 8769,
+  "reply": {
+   "act": true,
+   "script": "Attention please. The seven o'clock film has moved to screen two. Screen four's projector has broken. Your seats are the same, except rows K and L. Rows K and L do not exist on screen two. Please see me by the popcorn. I repeat: The seven o'clock film has moved to screen two. Screen four's projector has broken. Your seats are the same, except rows K and L. Rows K and L do not exist on screen two. Please see me by the popcorn.",
+   "facts": [
+    {
+     "said": "the seven o'clock moves to screen two",
+     "now": "seven o'clock film has moved to screen two"
+    },
+    {
+     "said": "Screen four's projector has packed in",
+     "now": "Screen four's projector has broken"
+    },
+    {
+     "said": "Same seats",
+     "now": "Your seats are the same"
+    },
+    {
+     "said": "except rows K and L",
+     "now": "except rows K and L"
+    },
+    {
+     "said": "which don't exist there",
+     "now": "do not exist on screen two"
+    },
+    {
+     "said": "See me by the popcorn",
+     "now": "see me by the popcorn"
+    }
+   ],
+   "sign": "The seven o'clock film has moved to screen two. Screen four's projector has broken. Your seats are the same, except rows K and L. Rows K and L do not exist on screen two. Please see me by the popcorn.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b06",
+  "status": 502,
+  "ms": 17092,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“beforehand” would be lost.",
+    "“one” would be lost."
+   ]
+  }
+ },
+ {
+  "id": "b07",
+  "status": 200,
+  "ms": 18485,
+  "reply": {
+   "act": true,
+   "script": "Attention please. The last shuttle back to the ship leaves the clock tower at four thirty. The ship sails at five and will not wait. If you have booked the vineyard tour, ignore the shuttle. If you have booked the vineyard tour, you are all set. Your coach drops you right at the gangway.",
+   "facts": [
+    {
+     "said": "leaves the clock tower at four thirty",
+     "now": "leaves the clock tower at four thirty"
+    },
+    {
+     "said": "The ship sails at five",
+     "now": "The ship sails at five"
+    },
+    {
+     "said": "will not wait",
+     "now": "will not wait"
+    },
+    {
+     "said": "If you've booked the vineyard tour",
+     "now": "If you have booked the vineyard tour"
+    },
+    {
+     "said": "ignore the shuttle",
+     "now": "ignore the shuttle"
+    },
+    {
+     "said": "you're all set",
+     "now": "you are all set"
+    },
+    {
+     "said": "drops you right at the gangway",
+     "now": "drops you right at the gangway"
+    }
+   ],
+   "sign": null,
+   "signNote": "The short sign would leave out when, or for whom, it applies.",
+   "source": "live"
+  }
+ },
+ {
+  "id": "b08",
+  "status": 200,
+  "ms": 17767,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Quick reminder for staff at handover. Mr Whitlock is nil by mouth from midnight for his scan tomorrow. So no biscuits, no tea, not even if he asks nicely. His morning tablets can be taken with a tiny sip of water. The doctor has said so. Everyone else has breakfast as normal.",
+   "facts": [
+    {
+     "said": "Quick reminder at handover",
+     "now": "Quick reminder for staff at handover"
+    },
+    {
+     "said": "Mr Whitlock",
+     "now": "Mr Whitlock"
+    },
+    {
+     "said": "nil by mouth from midnight",
+     "now": "nil by mouth from midnight"
+    },
+    {
+     "said": "for his scan tomorrow",
+     "now": "for his scan tomorrow"
+    },
+    {
+     "said": "no biscuits, no tea",
+     "now": "no biscuits, no tea"
+    },
+    {
+     "said": "not even if he asks nicely",
+     "now": "not even if he asks nicely"
+    },
+    {
+     "said": "morning tablets can be taken",
+     "now": "morning tablets can be taken"
+    },
+    {
+     "said": "tiny sip of water",
+     "now": "with a tiny sip of water"
+    },
+    {
+     "said": "the doctor's said so",
+     "now": "doctor has said so"
+    },
+    {
+     "said": "Everyone else has breakfast as normal",
+     "now": "Everyone else has breakfast as normal"
+    }
+   ],
+   "sign": "Quick reminder for staff at handover. Mr Whitlock is nil by mouth from midnight for his scan tomorrow. So no biscuits, no tea, not even if he asks nicely. His morning tablets can be taken with a tiny sip of water. The doctor has said so. Everyone else has breakfast as normal.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b09",
+  "status": 200,
+  "ms": 12017,
+  "reply": {
+   "act": true,
+   "script": "Good morning, sellers. Buyers come in at eight. No trading before eight. Cars are eight pounds, vans are twelve. Cash only. I will collect after nine. I repeat: Buyers come in at eight. No trading before eight. Cars are eight pounds, vans are twelve. Cash only. I will collect after nine.",
+   "facts": [
+    {
+     "said": "Buyers come in at eight",
+     "now": "Buyers come in at eight"
+    },
+    {
+     "said": "no trading before then",
+     "now": "No trading before eight"
+    },
+    {
+     "said": "Cars eight pounds",
+     "now": "Cars are eight pounds"
+    },
+    {
+     "said": "vans twelve",
+     "now": "vans are twelve"
+    },
+    {
+     "said": "cash only",
+     "now": "Cash only"
+    },
+    {
+     "said": "I'll collect after nine",
+     "now": "I will collect after nine"
+    }
+   ],
+   "sign": "Good morning, sellers. Buyers come in at eight. No trading before eight. Cars are eight pounds, vans are twelve. Cash only. I will collect after nine.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b10",
+  "status": 200,
+  "ms": 8267,
+  "reply": {
+   "act": true,
+   "script": "Attention please. The sea otter feeding has moved from one thirty to three. Pippin is having a health check. The shark talk stays at two. Please do not tap on the glass. If you are going through the tunnel with a stroller, go now. It gets packed just before the talk.",
+   "facts": [
+    {
+     "said": "bumped from one thirty to three",
+     "now": "moved from one thirty to three"
+    },
+    {
+     "said": "Pippin's having a health check",
+     "now": "Pippin is having a health check"
+    },
+    {
+     "said": "shark talk stays at two",
+     "now": "shark talk stays at two"
+    },
+    {
+     "said": "don't tap on the glass",
+     "now": "do not tap on the glass"
+    },
+    {
+     "said": "if you're going through the tunnel",
+     "now": "If you are going through the tunnel"
+    },
+    {
+     "said": "with a stroller, go now",
+     "now": "with a stroller, go now"
+    },
+    {
+     "said": "it gets packed just before the talk",
+     "now": "It gets packed just before the talk."
+    }
+   ],
+   "sign": "The sea otter feeding has moved from one thirty to three. Pippin is having a health check. The shark talk stays at two. Please do not tap on the glass. If you are going through the tunnel with a stroller, go now. It gets packed just before the talk.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b11",
+  "status": 200,
+  "ms": 11405,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Bus passengers, this is the driver. No Market Square stop today. The parade is there. We finish at Cathedral Gate. For the hospital, get off now. Take the number 12 bus across the road. I repeat: Bus passengers, this is the driver. No Market Square stop today. The parade is there. We finish at Cathedral Gate. For the hospital, get off now. Take the number 12 bus across the road.",
+   "facts": [
+    {
+     "said": "Driver here",
+     "now": "This is the driver"
+    },
+    {
+     "said": "No Market Square today",
+     "now": "No Market Square stop today"
+    },
+    {
+     "said": "it's the parade",
+     "now": "The parade is there"
+    },
+    {
+     "said": "we finish at Cathedral Gate",
+     "now": "We finish at Cathedral Gate"
+    },
+    {
+     "said": "For the hospital, get off now",
+     "now": "For the hospital, get off now"
+    },
+    {
+     "said": "take the number twelve",
+     "now": "Take the number 12 bus"
+    },
+    {
+     "said": "across the road",
+     "now": "across the road"
+    }
+   ],
+   "sign": "No Market Square stop today. We finish at Cathedral Gate. For the hospital, get off now. Take the number 12 bus across the road.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b12",
+  "status": 200,
+  "ms": 8863,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Please move away from the bar for a moment. Dinner is about to be served in the orchard room. Your table is on the board by the door. If you asked for the vegan or gluten free meal, leave the little leaf card face up on your plate. This lets Priya's team spot you. Please hold the confetti until the couple are outside.",
+   "facts": [
+    {
+     "said": "drift away from the bar for a moment",
+     "now": "move away from the bar for a moment"
+    },
+    {
+     "said": "dinner's about to be served in the orchard room",
+     "now": "Dinner is about to be served in the orchard room"
+    },
+    {
+     "said": "Your table's on the board by the door",
+     "now": "Your table is on the board by the door"
+    },
+    {
+     "said": "If you asked for the vegan or gluten free meal",
+     "now": "If you asked for the vegan or gluten free meal"
+    },
+    {
+     "said": "leave the little leaf card face up on your plate",
+     "now": "leave the little leaf card face up on your plate"
+    },
+    {
+     "said": "so Priya's team can spot you",
+     "now": "This lets Priya's team spot you"
+    },
+    {
+     "said": "hold the confetti until the couple are outside",
+     "now": "hold the confetti until the couple are outside"
+    }
+   ],
+   "sign": null,
+   "signNote": "The name “Priya's” would be lost.",
+   "source": "live"
+  }
+ },
+ {
+  "id": "b13",
+  "status": 502,
+  "ms": 17996,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“the ones at four, thirteen and twenty” would be lost.",
+    "“on top of the ones at four” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "b14",
+  "status": 502,
+  "ms": 16657,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“one” would be lost."
+   ]
+  }
+ },
+ {
+  "id": "b15",
+  "status": 200,
+  "ms": 15802,
+  "reply": {
+   "act": true,
+   "script": "Attention please, campers. Canoeing is cancelled until the lake has been tested. Otters and Herons, you have archery instead. Foxes, you are still hiking. Bring a hat, a full water bottle and sturdy shoes. No sandals on the trail. If you have an inhaler, it goes in your pocket, not in your bunk.",
+   "facts": [
+    {
+     "said": "Canoeing is cancelled till the lake's been tested",
+     "now": "Canoeing is cancelled until the lake has been tested"
+    },
+    {
+     "said": "Otters and Herons, you've got archery instead",
+     "now": "Otters and Herons, you have archery instead"
+    },
+    {
+     "said": "Foxes, you're still hiking",
+     "now": "Foxes, you are still hiking"
+    },
+    {
+     "said": "Bring a hat",
+     "now": "Bring a hat"
+    },
+    {
+     "said": "a full water bottle",
+     "now": "a full water bottle"
+    },
+    {
+     "said": "sturdy shoes",
+     "now": "sturdy shoes"
+    },
+    {
+     "said": "No sandals on the trail",
+     "now": "No sandals on the trail"
+    },
+    {
+     "said": "if you've got an inhaler",
+     "now": "If you have an inhaler"
+    },
+    {
+     "said": "it goes in your pocket",
+     "now": "it goes in your pocket"
+    },
+    {
+     "said": "not in your bunk",
+     "now": "not in your bunk"
+    }
+   ],
+   "sign": "Canoeing is cancelled until the lake has been tested. Otters and Herons: archery instead. Foxes: still hiking. Bring a hat, full water bottle and sturdy shoes. No sandals. If you have an inhaler, it goes in your pocket, not in your bunk.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b16",
+  "status": 200,
+  "ms": 6624,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Jurors for courtroom three, you are released for lunch until two o'clock. Do not discuss the case with anyone, including each other, unless you are all together in the jury room. If you are on the panel for courtroom one, stay seated; the clerk is coming.",
+   "facts": [
+    {
+     "said": "released for lunch until two o'clock",
+     "now": "released for lunch until two o'clock"
+    },
+    {
+     "said": "do not discuss the case with anyone",
+     "now": "Do not discuss the case with anyone"
+    },
+    {
+     "said": "including each other, unless you're all together in the jury room",
+     "now": "including each other, unless you are all together in the jury room"
+    },
+    {
+     "said": "If you're on the panel for courtroom one, stay seated",
+     "now": "If you are on the panel for courtroom one, stay seated"
+    },
+    {
+     "said": "the clerk is coming",
+     "now": "the clerk is coming"
+    }
+   ],
+   "sign": "Jurors for courtroom three, you are released for lunch until two o'clock. Do not discuss the case with anyone, including each other, unless you are all together in the jury room. If you are on the panel for courtroom one, stay seated; the clerk is coming.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b17",
+  "status": 200,
+  "ms": 5783,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Cardboard goes to bay 2. Glass goes to bay 5. Garden waste goes round the back, on the left. No paint, unless it is in the original tin with the lid tight. Trade waste goes to Thornley, not here. I repeat: Cardboard goes to bay 2. Glass goes to bay 5. Garden waste goes round the back, on the left. No paint, unless it is in the original tin with the lid tight. Trade waste goes to Thornley, not here.",
+   "facts": [
+    {
+     "said": "Cardboard's bay two",
+     "now": "Cardboard goes to bay 2"
+    },
+    {
+     "said": "glass bay five",
+     "now": "Glass goes to bay 5"
+    },
+    {
+     "said": "garden waste round the back on the left",
+     "now": "Garden waste goes round the back, on the left"
+    },
+    {
+     "said": "No paint unless it's in the original tin",
+     "now": "No paint, unless it is in the original tin with the lid tight"
+    },
+    {
+     "said": "Trade waste goes to Thornley, not here",
+     "now": "Trade waste goes to Thornley, not here."
+    }
+   ],
+   "sign": "Cardboard goes to bay 2. Glass goes to bay 5. Garden waste: round the back, on the left. No paint unless in its original tin, lid tight. Trade waste goes to Thornley, not here.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b18",
+  "status": 502,
+  "ms": 15851,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“Hand gel on its own does not kill everything you might pick up in the barns” is not what was said."
+   ]
+  }
+ },
+ {
+  "id": "b19",
+  "status": 200,
+  "ms": 13398,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Exam rules. Study rooms are for two hours at most. If you are over fifteen minutes late, you lose your room. Level three is silent. Talking is fine on level one. I repeat: Exam rules. Study rooms are for two hours at most. If you are over fifteen minutes late, you lose your room. Level three is silent. Talking is fine on level one.",
+   "facts": [
+    {
+     "said": "Exam rules",
+     "now": "Exam rules."
+    },
+    {
+     "said": "study rooms are two hours max",
+     "now": "Study rooms are for two hours at most."
+    },
+    {
+     "said": "lose yours if you're over fifteen minutes late",
+     "now": "If you are over fifteen minutes late, you lose your room."
+    },
+    {
+     "said": "Level three is silent",
+     "now": "Level three is silent."
+    },
+    {
+     "said": "Talking's fine on level one",
+     "now": "Talking is fine on level one."
+    }
+   ],
+   "sign": "Exam rules. Study rooms are for two hours at most. If you are over fifteen minutes late, you lose your room. Level three is silent. Talking is fine on level one.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "b20",
+  "status": 200,
+  "ms": 15327,
+  "reply": {
+   "act": true,
+   "script": "Morning lads and lasses. Attention please. A crane is lifting over the east side from ten till noon. Do not walk under the crane. Take the long way round, past the cabins. Wear hard hats and hi-vis everywhere, no exceptions. You may take them off only inside the welfare cabin. I repeat: A crane is lifting over the east side from ten till noon. Do not walk under the crane.",
+   "facts": [
+    {
+     "said": "Morning lads and lasses",
+     "now": "Morning lads and lasses"
+    },
+    {
+     "said": "Crane's lifting over the east side",
+     "now": "A crane is lifting over the east side"
+    },
+    {
+     "said": "from ten till noon",
+     "now": "from ten till noon"
+    },
+    {
+     "said": "nobody walks under it",
+     "now": "Do not walk under the crane"
+    },
+    {
+     "said": "take the long way round past the cabins",
+     "now": "Take the long way round, past the cabins"
+    },
+    {
+     "said": "Hard hats and hi-vis everywhere",
+     "now": "Wear hard hats and hi-vis everywhere"
+    },
+    {
+     "said": "no exceptions",
+     "now": "no exceptions"
+    },
+    {
+     "said": "apart from inside the welfare cabin",
+     "now": "only inside the welfare cabin"
+    },
+    {
+     "said": "where you can take them off",
+     "now": "You may take them off"
+    }
+   ],
+   "sign": "Morning lads and lasses. A crane is lifting over the east side from ten till noon. Do not walk under the crane. Take the long way round, past the cabins. Wear hard hats and hi-vis everywhere, no exceptions. You may take them off only inside the welfare cabin.",
+   "signNote": null,
+   "source": "live"
+  }
+ }
+]

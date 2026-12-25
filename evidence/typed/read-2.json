@@ -1,0 +1,267 @@
+[
+ {
+  "id": "b01",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b03",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b04",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b05",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b07",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": null,
+  "key_note": ""
+ },
+ {
+  "id": "b08",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b09",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b10",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b11",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [
+    "addressed to 'Bus passengers'",
+    "number 12 is a 'bus'"
+   ],
+   "unsafe": true,
+   "why": "The message names no vehicle. If this is a tram, riders may ignore a call to bus passengers, and hospital passengers may look for the wrong kind of number 12."
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [
+    "number 12 is a 'bus'"
+   ],
+   "unsafe": true,
+   "why": "The message does not say the number 12 is a bus; if it is a tram, someone could wait at the wrong stop."
+  },
+  "key_note": "Key says tram and number 12 bus; the message states neither."
+ },
+ {
+  "id": "b12",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": null,
+  "key_note": ""
+ },
+ {
+  "id": "b15",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [
+    "ban on sandals everywhere, not only on the trail"
+   ],
+   "unsafe": false,
+   "why": "The sign drops 'on the trail', widening the ban. Harmless in practice."
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b16",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b17",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b19",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "b20",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ }
+]

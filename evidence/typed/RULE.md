@@ -25,3 +25,15 @@ A script for 12 of 20 (missed). A short sign for 8 of 20 (missed). 11 of the 12 
 ## Second set
 
 The check was changed because of the first set, so the first set says nothing about the check as it is now. `messages-2.json` holds 20 other messages by the same AI model, written at the same time as the first. They were committed with this paragraph before any was sent, and nobody working on the code had read them. The marks, the run and the reader's task are the same.
+
+## Second set: what came out
+
+| Mark | Needed | First set | Second set |
+|---|---|---|---|
+| Got a script | 18 of 20 | 12 (missed) | 15 (missed) |
+| Got a short sign | 16 of 20 | 8 (missed) | 13 (missed) |
+| Scripts that keep every "must" fact and add none | 95 in 100 | 11 of 12 (missed) | 14 of 15, 93 in 100 (missed) |
+| Signs that keep every "must" fact and add none | 90 in 100 | 5 of 8 (missed) | 11 of 13, 85 in 100 (missed) |
+| Unsafe or changed instructions | none | 1 script, 3 signs (missed) | 1 script and its sign (missed) |
+
+In the second set no "must" fact was lost from any script or sign. The unsafe one called "number twelve" a bus, which the message did not say. One other sign left "on the trail" out of a rule about sandals. The five messages without a script got the page's own error note. The replies are in `replies-2.json` and the reader's notes in `read-2.json`. Nothing in the prompt or the check was changed after this set.
