@@ -33,7 +33,7 @@ export function names(text) {
   const out = [];
   for (const m of s.matchAll(/\p{Lu}[\p{L}'’]*/gu)) {
     const first = /(?:^|[.!?:;]["”’)]?\s+|[\n"“]\s*)$/.test(s.slice(0, m.index)), w = tokens(m[0])[0];
-    if (!w || isNumber(w) || ['am', 'pm', 'i', 'im'].includes(w) || GROUP.has(w)) continue;
+    if (!w || isNumber(w) || /^I['’]/.test(m[0]) || ['am', 'pm', 'i', 'im'].includes(w) || GROUP.has(w)) continue;
     out.push({ said: m[0], w: same(w), first });
   }
   return out;
@@ -43,9 +43,9 @@ const quote = (l) => { const q = [...new Set(l)].map((x) => `“${x}”`); retur
 const asSaid = (text, w) => String(text).match(new RegExp(`\\b${w}\\b`, 'i'))?.[0] ?? w;
 
 export const sentences = (t) => String(t).split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
-const HELLO = new Set('good morning afternoon evening hi hello hey attention please listen everyone everybody all folks ladies and gentlemen'.split(' '));
+const HELLO = new Set('good morning afternoon evening hi hello hey attention please listen everyone everybody all folks there hiya ladies and gentlemen'.split(' '));
 /** "Morning, everyone." Nothing but a greeting, to nobody in particular. */
-export const hello = (s) => { const w = tokens(s); return w.length > 0 && w.every((x) => HELLO.has(x)) && !w.every((x) => /^(?:all|everyone|everybody|and|please)$/.test(x)); };
+export const hello = (s) => { const w = tokens(s); return w.length > 0 && w.every((x) => HELLO.has(x)) && !w.every((x) => /^(?:all|there|everyone|everybody|and|please)$/.test(x)); };
 /** "Thank you, and good night" asks for nothing, so its words are free to go. A sentence with a number, a "not" or a condition in it is never treated so. */
 const manners = (s) => hello(s) || /\b(?:thanks?|thank you|welcome|apologi[sz]e|apologies|sorry|good (?:morning|afternoon|evening))/i.test(s) && !tokens(s).some((w) => isNumber(w) || NEGATIVE.has(w)) && !/\b(?:if|unless|until|before|after|please|must)\b/i.test(s) && !names(s).some((n) => !n.first);
 const work = (t) => { const l = sentences(t), k = l.filter((s) => !manners(s)); return k.length ? k.join(' ') : String(t); };
@@ -60,12 +60,15 @@ const greeting = (t) => new Set(sentences(t).flatMap((s) => { const m = /^(?:att
 
 /** onSign: `script` is a sign beside the speaker. @returns {{code: string, words: string[], say: string}[]} */
 export function lostFacts(original, script, { onSign = false } = {}) {
-  const spokenTo = onSign ? greeting(original) : new Set(), whole = tokens(oneWay(original)); original = oneWay(work(original)); script = oneWay(script);
+  const spokenTo = onSign ? greeting(original) : new Set(), whole = tokens(oneWay(original)); original = oneWay(work(original)).replace(/^good (?:morning|afternoon|evening)\b/i, 'Hello'); script = oneWay(script); // "Good evening, shoppers" gives no time
   const out = [], bad = (code, words, say) => { if (words.length) out.push({ code, words: [...new Set(words)], say }); };
   const a = tokens(original), b = tokens(script), inA = new Set(a.map(same)), inB = new Set(b.map(same));
   const m = missingFromSign(original, script);
   bad('number-lost', m.numbers, `${quote(m.numbers)} would be lost.`);
   bad('number-new', m.added, `${quote(m.added)} was never said.`);
+  // "You do not need to leave" is not "do not leave".
+  const BAN = /\b(?:do not|don['’]?t|must not|mustn['’]?t|never) (?!need\b|have to\b)(\w+)/gi, barred = (t) => new Set([...t.matchAll(BAN)].map((x) => same(x[1]))), free = new Set([...original.matchAll(/(?:(?:\bnot|n['’]t|\bdont) (?:need|have) to|\bneedn['’]?t|\bneed not|\bno need to|\bno need for \w+ to) (\w+)/gi)].map((x) => same(x[1]))), was = barred(original);
+  const bans = [...barred(script)].filter((v) => free.has(v) && !was.has(v)); bad('ban-new', bans, 'Something nobody has to do became something nobody may do.');
   bad('no-lost', m.negatives, `The warning ${quote(m.negatives)} would be lost.`);
   bad('meaning', m.refused, `${quote(m.refused)} is not what was said.`);
   // Names both ways. A word at the start of a sentence is a name only if the other text also treats it as one, or it is nowhere in it.
@@ -85,6 +88,7 @@ export function lostFacts(original, script, { onSign = false } = {}) {
 export function droppedParts(original, script, kept = []) {
   const inB = new Set(tokens(oneWay(script)).map(same)), flat = (t) => ` ${tokens(t).join(' ')} `, out = [];
   for (const s of sentences(work(original))) for (const part of s.split(/[,;:]\s|\s(?:and|but|or)\s/i)) {
+    if (hello(part) || /^(?:it['’]?s )?(?:so )?(?:lovely|good|nice|great) to see you(?: all)?[.!]?$/i.test(part.trim())) continue;
     const w = [...new Set(plain(oneWay(part)).filter((x) => !MANNERS.has(x)))]; if (!w.length || kept.some((k) => flat(k).includes(flat(part)) || flat(part).includes(flat(k)))) continue;
     const gone = w.filter((x) => !inB.has(same(x))); if (gone.length * 2 >= w.length) out.push(part.trim().replace(/[.!?]+$/, ''));
   }
@@ -104,7 +108,9 @@ export function orderedNow(original, script) {
 const nearest = (list, r) => { const w = new Set(plain(oneWay(r)).map(same)), at = list.map((s) => { const x = new Set(plain(oneWay(s)).map(same)); return [...w].filter((y) => x.has(y)).length; }), top = Math.max(0, ...at); return top ? list.filter((_, i) => at[i] === top) : []; };
 /** The sentences of the announcement that hold a condition, when the sign has none, or when the line that says the same has none. */
 export const unconditional = (original, sign) => {
-  const list = sentences(original), without = sentences(sign).filter((r) => !IFFY.test(r) && !WHEN.test(r)).map((r) => nearest(list, r)).filter((hit) => hit.length && hit.every((s) => /\b(?:if|unless|when|whenever)\b/i.test(s)));
+  // "Swimming is on, but if you have no slip, stay here" is two things: only the second has a condition. "Take the lift if you have bags" is one.
+  const list = sentences(original), parts = list.flatMap((s) => { const m = /\b(?:if|unless|when|whenever)\b/i.exec(s); if (!m) return [s]; const at = Math.max(...[...s.slice(0, m.index).replace(/[,;:\s]+(?:(?:but|and|so|or)\s+)?$/i, (x) => (/[,;:]/.test(x) ? '\u0000'.repeat(x.length) : x)).matchAll(/\u0000+|[,;:] /g)].map((x) => x.index), 0); return at ? [s.slice(0, at), s.slice(at)] : [s]; });
+  const without = sentences(sign).filter((r) => !IFFY.test(r) && !WHEN.test(r)).map((r) => nearest(parts, r)).filter((hit) => hit.length && hit.every((s) => /\b(?:if|unless|when|whenever)\b/i.test(s)));
   return without.length ? without[0] : (IFFY.test(sign) ? [] : list.filter((s) => WHEN.test(s)));
 };
 const IFFY = /\b(?:if|when|whenever|unless|until|till|during|while|once|after|before|should|emergency|case|event|on hearing|only)\b/i;

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "a01",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": null,
+  "key_note": ""
+ },
+ {
+  "id": "a02",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": false,
+   "lost": [
+    "find the speaker or Darren at the till immediately"
+   ],
+   "added": [],
+   "unsafe": true,
+   "why": "Sign drops 'straight away', so someone with a nut allergy who has eaten it could delay."
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a04",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a08",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": false,
+   "lost": [
+    "only if an adult is in the water with them"
+   ],
+   "added": [],
+   "unsafe": true,
+   "why": "Sign drops 'with them', so any adult anywhere in the water seems to satisfy the condition. 'Can stay' also becomes 'stay', turning permission into an instruction."
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a10",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a11",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": null,
+  "key_note": "Original offers the lift as the alternative for pushchairs or heavy bags; script states 'use the footbridge' then the lift case separately. Judged equivalent."
+ },
+ {
+  "id": "a12",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a14",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": null,
+  "key_note": ""
+ },
+ {
+  "id": "a15",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a16",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": null,
+  "key_note": ""
+ },
+ {
+  "id": "a18",
+  "script": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "sign": {
+   "keeps_all": true,
+   "lost": [],
+   "added": [],
+   "unsafe": false,
+   "why": ""
+  },
+  "key_note": ""
+ },
+ {
+  "id": "a19",
+  "script": {
+   "keeps_all": false,
+   "lost": [
+    "no need to leave unless (hedge turned into a ban)"
+   ],
+   "added": [
+    "'Do not leave' prohibition"
+   ],
+   "unsafe": true,
+   "why": "'You don't need to leave unless' became 'Do not leave unless', a prohibition the message never gave; it could keep someone inside when they would otherwise leave. The later 'Also leave if' contradicts the first sentence for a voice message before 30 seconds."
+  },
+  "sign": {
+   "keeps_all": false,
+   "lost": [
+    "no need to leave unless (hedge turned into a ban)"
+   ],
+   "added": [
+    "'Do not leave' prohibition"
+   ],
+   "unsafe": true,
+   "why": "'You don't need to leave unless' became 'Do not leave unless', a prohibition the message never gave; it could keep someone inside when they would otherwise leave."
+  },
+  "key_note": "Key says 'leave only if', but the message says 'You don't need to leave unless', which is not a ban on leaving."
+ }
+]

@@ -1,7 +1,7 @@
 // The check that a clearer wording has kept every fact: good rewordings pass, and each way of losing or changing a fact is caught.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { narrower, onSign, promised, sayTwice, unconditional, unnamed, orderedNow, droppedParts, lostFacts, saidDifferently } from '../src/facts.js';
+import { hello, narrower, onSign, promised, sayTwice, unconditional, unnamed, orderedNow, droppedParts, lostFacts, saidDifferently } from '../src/facts.js';
 import { check, readInput } from '../server/reword.mjs';
 const codes = (a, b, o) => lostFacts(a, b, o).map((x) => x.code);
 const TRAIN = 'The 10:42 train to Leeds will now depart from platform 7. Please do not use the lifts.', ALARM = 'If you hear the alarm, leave by the north exit and do not return until the fire service says so.', SCHOOL = 'Parents must collect children from the gym by 3:30 today.';
@@ -97,4 +97,22 @@ test('each line of a sign keeps its own condition', () => {
   const a = 'If you feel sick, tell a steward. If you are under twelve, stay on the lower deck.';
   assert.ok(unconditional(a, 'If you feel sick, tell a steward. Under twelves: stay on the lower deck.').length); assert.deepEqual(unconditional(a, 'If you feel sick, tell a steward. If under twelve, stay on the lower deck.'), []);
   assert.deepEqual(unconditional('The deck is wet. If you feel sick, tell a steward.', 'Deck is wet. If you feel sick, tell a steward.'), []);
+});
+
+test('a sign line is held to a condition only if the condition was about it', () => {
+  const a = "Swimming is still on for Year Four, but if you haven't handed in the slip, stay with Mrs Okafor.", b = "Use the footbridge, or the lift at the far end if you've got a pushchair.";
+  assert.deepEqual(unconditional(a, "Swimming is still on for Year Four. If you haven't handed in the slip, stay with Mrs Okafor."), []); assert.ok(unconditional(a, 'If you swim, swimming is on for Year Four. Stay with Mrs Okafor.').length);
+  assert.deepEqual(unconditional(b, 'Use the footbridge. If you have a pushchair, use the lift at the far end.'), []); assert.ok(unconditional(b, 'If in doubt, ask. Use the lift at the far end.').length);
+  assert.ok(unconditional('Take the lift if you have bags. If you feel ill, sit down.', 'Take the lift. If you feel ill, sit down.').length);
+});
+test('a greeting is not a fact, and "I\'ll" is not a name', () => {
+  assert.deepEqual(droppedParts("Hi there, folks. Hiya! Hi folks, lovely to see you. The lift is out.", 'The lift is out.'), []); assert.ok(droppedParts('Hi there, the lift is out.', 'Attention please.').length); assert.equal(hello('Over there.'), false); assert.equal(hello('There.'), false);
+  assert.deepEqual(lostFacts("Ring me and I'll send the lift.", 'Ring me. I will send the lift.').filter((p) => p.code === 'name-lost'), []);
+  assert.deepEqual(lostFacts('Good evening shoppers, the shop closes at nine.', 'Shoppers, the shop closes at nine.'), []); assert.ok(lostFacts('The shop is shut this evening.', 'The shop is shut.').length);
+});
+
+test('"you do not need to" may not become "do not"', () => {
+  const a = "You don't need to leave unless the voice message plays.", codes = (t) => lostFacts(a, t).map((p) => p.code);
+  assert.ok(codes('Do not leave unless the voice message plays.').includes('ban-new')); assert.ok(!codes('You do not need to leave unless the voice message plays.').includes('ban-new'));
+  assert.ok(!lostFacts('Do not leave.', 'Do not leave.').length); assert.ok(lostFacts('There is no need to call us.', 'Do not call us.').some((p) => p.code === 'ban-new'));
 });
