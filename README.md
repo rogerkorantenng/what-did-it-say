@@ -14,7 +14,7 @@ Try it: https://what-did-it-say.vercel.app
 
 ### Check my announcement
 
-For whoever makes the announcement, at a station, a school, a clinic or on a ferry. Type it or record it, or tap one of three examples: two we wrote ourselves, and a real one from Grand Central.
+For whoever makes the announcement, at a station, a school, a clinic or on a ferry. Type it or record it, or tap one of four examples: three we wrote ourselves, and a real one from Grand Central.
 
 1. The words most at risk are marked at once, from how often each was lost when we played 528 announcement sentences through the simulation. If you record it, the marks are what was lost from your own voice.
 2. Claude Haiku writes a clearer script and a short sign. Code compares both with your wording: numbers, times, names, places, conditions and every "do not". If a script would lose one, you do not get the script, and the page says what was wrong. Code also writes "I repeat", word for word.

@@ -31,7 +31,7 @@ The browser downloads these; they are not in this repository.
 
 ## Announcement texts
 
-Two of the ready examples in "Check my announcement", Bus and Pool, are our own words, under the MIT licence like the code. The third, Station, is what is said in the Grand Central recording by Carlo Patrao listed above, CC BY 3.0. The tests of the wording used 60 published announcements. Their texts belong to the people who wrote them and are not copied here; each has a link to its source in [sources-and-verdicts.json](evidence/reword/sources-and-verdicts.json).
+Three of the ready examples in "Check my announcement", Bus, Pool and Shop, are our own words, under the MIT licence like the code. The fourth, Station, is what is said in the Grand Central recording by Carlo Patrao listed above, CC BY 3.0. The tests of the wording used 60 published announcements. Their texts belong to the people who wrote them and are not copied here; each has a link to its source in [sources-and-verdicts.json](evidence/reword/sources-and-verdicts.json).
 
 ## Data
 

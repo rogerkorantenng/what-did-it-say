@@ -109,7 +109,7 @@
    1,
    1
   ],
-  "shown": false,
+  "shown": true,
   "text": "Good evening, shoppers. The pharmacy counter shuts at twenty to eight tonight, but the rest of the store stays open until ten. If you are collecting a prescription, please go to the counter now.",
   "script": "Attention please. The pharmacy counter shuts at 7:40 tonight. If you are collecting a prescription, go to the counter now. The rest of the store stays open until 10. I repeat: The pharmacy counter shuts at 7:40 tonight. If you are collecting a prescription, go to the counter now. The rest of the store stays open until 10.",
   "sign": "Pharmacy counter shuts at 7:40 tonight. If collecting a prescription, go to the counter now. Rest of store open until 10."

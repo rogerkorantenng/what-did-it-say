@@ -150,6 +150,75 @@
   }
  },
  {
+  "id": "shop",
+  "place": "Shop",
+  "about": "A counter closing early",
+  "text": "Good evening, shoppers. The pharmacy counter shuts at twenty to eight tonight, but the rest of the store stays open until ten. If you are collecting a prescription, please go to the counter now.",
+  "source": null,
+  "how": "Both wordings were read by the same computer voice and played through the same simulated hearing loss, in a crowded place. A speech model listened nine times. These are the middle listens.",
+  "reply": {
+   "act": true,
+   "script": "Attention please. The pharmacy counter shuts at 7:40 tonight. If you are collecting a prescription, go to the counter now. The rest of the store stays open until 10. I repeat: The pharmacy counter shuts at 7:40 tonight. If you are collecting a prescription, go to the counter now. The rest of the store stays open until 10.",
+   "facts": [
+    {
+     "said": "pharmacy counter shuts at twenty to eight tonight",
+     "now": "pharmacy counter shuts at 7:40 tonight"
+    },
+    {
+     "said": "If you are collecting a prescription, please go to the counter now",
+     "now": "If you are collecting a prescription, go to the counter now"
+    },
+    {
+     "said": "rest of the store stays open until ten",
+     "now": "rest of the store stays open until 10"
+    }
+   ],
+   "sign": "Pharmacy counter shuts at 7:40 tonight. If collecting a prescription, go to the counter now. Rest of store open until 10.",
+   "signNote": null,
+   "source": "live"
+  },
+  "before": {
+   "facts": [
+    false,
+    true,
+    false
+   ],
+   "heard": "Good evening, Shocker. The pharmacy counter shuts at 20-10-9. but the rest of the door stays open until past. If you are collecting a prescription, please go to the counter now.",
+   "noise": 2,
+   "all": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    1,
+    1,
+    2
+   ]
+  },
+  "after": {
+   "facts": [
+    false,
+    true,
+    false
+   ],
+   "heard": "Attention people, the pharmacy counter shut at 7.49. If you are collecting a description, go to the counter now. The rest of the store stays open. I repeat, the pharmacy counter shut that 749. If you are collecting a prescription, go to the counter now. The rest of the door stays open.",
+   "noise": 6,
+   "all": [
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ {
   "id": "station",
   "place": "Station",
   "about": "A train, a track and a time",

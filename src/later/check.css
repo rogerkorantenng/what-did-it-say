@@ -44,3 +44,5 @@ body:has(#check[open]) #ferry { opacity: 0; } /* the wall stands higher here, an
 @media (max-width: 360px) { #check[data-step=done] .foot :is(#print-both, #copy, #another) { padding: 0 5px; font-size: 16px; white-space: nowrap; } }
 @media (max-width: 360px) { #check[data-step=done] .foot .row { gap: 4px 0; } #check[data-step=done] .foot :is(#print-both, #copy, #another) { padding: 0 6px; letter-spacing: -.01em; font-size: 15.5px; } }
 .keep { margin: 14px auto 4px; } .keep p { margin: 0 auto 12px; max-width: 34em; } .keep .second { min-height: 48px; padding: 0 24px; font-size: 17px; }
+#score .whole { max-width: 46em; margin: 14px auto 0; font-size: 18px; font-weight: 600; text-wrap: balance; } .tries { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .tries { grid-template-columns: 1fr 1fr; } } @media (max-width: 700px) { #score .whole { font-size: 16px; } .tries .plate { padding: 8px 14px; } .tries b { font-size: 18px; } .tries span { font-size: 15px; } }

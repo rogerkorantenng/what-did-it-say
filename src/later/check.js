@@ -11,6 +11,8 @@ import { splitWords } from '../engine/align.js';
 import { decode, startAnalysis, startTranscribe } from '../ui/live.js';
 import { hold, play, stop, toBuffer, wake } from '../ui/player.js';
 
+// The whole result, under every example, so that nobody takes a picked one for the usual: evidence/reword/RULE.md, second test, Whisper.
+const WHOLE = 'These examples were picked. Across 27 announcements it had not seen, facts caught went from 34 to 49 in 100: 19 did better, 2 the same and 6 worse.';
 const SECONDS = 29, STAGES = { loading: 'Fetching the speech model, once', listening: 'Listening to it through hearing loss' };
 const bare = (w) => w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''), some = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 const button = (id, className, text, onclick) => el('button', { id, type: 'button', className, textContent: text, onclick });
@@ -112,7 +114,7 @@ export function mountCheck(app) {
     // The visitor's own words stay when the new ones are heard no better.
     const kept = b && count(b) <= count(a) ? el('div', { className: 'keep' }, el('p', { textContent: `${count(b) < count(a) ? 'The clearer script was heard less well here.' : 'The clearer script was heard no better here.'}${now.facts.every((f) => onSign(f, short)) ? ' The sign carries all of it.' : ''}` }), script.value === lines(now.text) ? '' : button('keep', 'second', now.example ? 'Keep the first wording' : 'Keep my wording', keep)) : '';
     score.replaceChildren(el('h3', { textContent: 'Facts that got through' }), el('div', { className: 'sides' }, col(a, now.example ? 'As it was written' : 'As you said it', 'hear-before'), b ? col(b, 'The clearer script', 'hear-after') : el('div', { className: 'side wait' }, el('p', { textContent: 'Read it aloud, and compare' }), next), written),
-      kept, el('p', { className: 'basis', textContent: now.example ? now.example.how : 'A speech model listened to each recording once, through the same simulated hearing loss and the same busy place. Your recordings stay on your device.' }));
+      kept, now.example ? el('p', { className: 'whole', textContent: WHOLE }) : '', el('p', { className: 'basis', textContent: now.example ? now.example.how : 'A speech model listened to each recording once, through the same simulated hearing loss and the same busy place. Your recordings stay on your device.' }));
   }
   function keep() { const { after } = now; script.value = lines(now.text); now.script = script.value; review(); now.after = after; scores(); grow(); script.focus(); }
   async function hear(s, b) {
