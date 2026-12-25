@@ -1,0 +1,622 @@
+[
+ {
+  "id": "b01",
+  "place": "nursery pickup",
+  "text": "Hi parents, we've had a case of chickenpox in the Ladybird room. If your little one has any spots or a fever, please keep them home until every blister has crusted over. And if anyone in your family is pregnant and hasn't had it, ring your midwife.",
+  "facts": [
+   {
+    "fact": "chickenpox case in Ladybird room",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "children with spots or fever stay home until all blisters crusted",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "pregnant family members who have not had it ring their midwife",
+    "kind": "condition",
+    "must": true
+   }
+  ],
+  "traps": "Shortening to a fixed number of days, or telling every pregnant person to call"
+ },
+ {
+  "id": "b02",
+  "place": "college lecture theatre",
+  "text": "Quick thing before we start. Thursday's seminar is now in room 214 of the Hargreaves building, not the usual one, and it begins at ten fifteen. If your surname starts A to M, bring your draft. N to Z, you're next week, so don't panic.",
+  "facts": [
+   {
+    "fact": "Thursday seminar moved to room 214, Hargreaves building",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "starts 10:15",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "surnames A to M bring draft this week",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "surnames N to Z bring drafts next week",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Telling everyone to bring a draft"
+ },
+ {
+  "id": "b03",
+  "place": "ski lodge",
+  "text": "Hey y'all, the upper lift is on wind hold right now. We're hoping it'll spin again around eleven, but that depends on the gusts. Beginners, stick to the green runs off the magic carpet. Nobody ducks the ropes to hike up, even if the snow looks great up there.",
+  "facts": [
+   {
+    "fact": "upper lift stopped for wind",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "may restart around 11, depending on gusts",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "beginners stay on green runs from the magic carpet",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "nobody crosses ropes to hike up",
+    "kind": "prohibition",
+    "must": true
+   }
+  ],
+  "traps": "Promising reopening at eleven"
+ },
+ {
+  "id": "b04",
+  "place": "veterinary waiting room",
+  "text": "Sorry for the wait, everyone. We've got a very nervous German shepherd coming through in a couple of minutes, so could cat owners pop into the side room on the right and shut the door? Dogs can stay where they are, just keep them on short leads.",
+  "facts": [
+   {
+    "fact": "nervous German shepherd arriving in a couple of minutes",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "cat owners go to side room on the right and close door",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "dog owners stay, dogs on short leads",
+    "kind": "instruction",
+    "must": true
+   }
+  ],
+  "traps": "Sending dog owners into the side room"
+ },
+ {
+  "id": "b05",
+  "place": "cinema",
+  "text": "Screen four's projector has packed in, so the seven o'clock moves to screen two. Same seats, except rows K and L, which don't exist there. See me by the popcorn.",
+  "facts": [
+   {
+    "fact": "projector broken in screen 4",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "7 o'clock showing moves from screen 4 to screen 2",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "seat numbers unchanged",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "rows K and L do not exist in screen 2; those holders see speaker by popcorn",
+    "kind": "condition",
+    "must": true
+   }
+  ],
+  "traps": "Saying all seats are the same"
+ },
+ {
+  "id": "b06",
+  "place": "apartment block notice",
+  "text": "Hello neighbours, sorry to bang on about pipes again, but the water's going off on Tuesday from nine until around one while they swap a valve. Fill a kettle and a couple of jugs beforehand. Please don't run the washing machine during that time, and when it comes back on, let the cold tap run until it's clear before drinking it.",
+  "facts": [
+   {
+    "fact": "water off Tuesday 9 to about 1",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "valve replacement",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "fill kettle and jugs beforehand",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "do not run washing machine while off",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "after restoration run cold tap until clear before drinking",
+    "kind": "condition",
+    "must": true
+   }
+  ],
+  "traps": "Dropping the run until clear"
+ },
+ {
+  "id": "b07",
+  "place": "cruise port shuttle",
+  "text": "Good morning! The last shuttle back to the ship leaves the clock tower at four thirty. The ship sails at five and it will not wait. If you've booked the vineyard tour, you're all set, your coach drops you right at the gangway, so ignore the shuttle.",
+  "facts": [
+   {
+    "fact": "last shuttle from clock tower 4:30",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "ship sails at 5 and will not wait",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "exception: vineyard tour guests are dropped at gangway by coach and need not take shuttle",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Confusing 4:30 and 5 or losing the tour exception"
+ },
+ {
+  "id": "b08",
+  "place": "care home dining room",
+  "text": "Staff, quick reminder at handover. Mr Whitlock is nil by mouth from midnight for his scan tomorrow, so no biscuits, no tea, not even if he asks nicely. His morning tablets can be taken with a tiny sip of water, the doctor's said so. Everyone else has breakfast as normal.",
+  "facts": [
+   {
+    "fact": "applies to Mr Whitlock",
+    "kind": "name",
+    "must": true
+   },
+   {
+    "fact": "nothing by mouth from midnight, no food or tea even if he asks",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "scan tomorrow",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "morning tablets allowed with a tiny sip of water, doctor approved",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "other residents breakfast as normal",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Losing the tablet exception, or withholding tablets"
+ },
+ {
+  "id": "b09",
+  "place": "car boot sale",
+  "text": "Morning, sellers! Buyers come in at eight, so no trading before then, please. Cars eight pounds, vans twelve, cash only, I'll collect after nine. Thanks all.",
+  "facts": [
+   {
+    "fact": "buyers admitted at 8",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "no trading before 8",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "£8 per car pitch, £12 per van",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "collection after 9",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "cash only",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Swapping the prices or times"
+ },
+ {
+  "id": "b10",
+  "place": "aquarium",
+  "text": "Folks, the sea otter feeding has been bumped from one thirty to three, because Pippin's having a health check. The shark talk stays at two. Please don't tap on the glass, and if you're going through the tunnel with a stroller, go now, it gets packed just before the talk.",
+  "facts": [
+   {
+    "fact": "otter feeding moved from 1:30 to 3",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "otter Pippin health check",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "shark talk stays at 2",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "do not tap glass",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "strollers go through tunnel now before the crowd",
+    "kind": "instruction",
+    "must": false
+   }
+  ],
+  "traps": "Moving the shark talk too"
+ },
+ {
+  "id": "b11",
+  "place": "tram",
+  "text": "Driver here. No Market Square today, it's the parade, we finish at Cathedral Gate. For the hospital, get off now and take the number twelve across the road.",
+  "facts": [
+   {
+    "fact": "tram will not serve Market Square today",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "parade",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "terminates at Cathedral Gate",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "hospital passengers get off now",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "take number 12 bus from across the road",
+    "kind": "instruction",
+    "must": true
+   }
+  ],
+  "traps": "Sending hospital passengers to Cathedral Gate"
+ },
+ {
+  "id": "b12",
+  "place": "wedding reception venue",
+  "text": "Ladies and gentlemen, if you could drift away from the bar for a moment, dinner's about to be served in the orchard room. Your table's on the board by the door. If you asked for the vegan or gluten free meal, leave the little leaf card face up on your plate so Priya's team can spot you. Please hold the confetti until the couple are outside.",
+  "facts": [
+   {
+    "fact": "dinner in the orchard room",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "table numbers on board by door",
+    "kind": "info",
+    "must": false
+   },
+   {
+    "fact": "vegan or gluten free guests put leaf card face up on plate",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "so Priya's team can identify them",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "no confetti until couple are outside",
+    "kind": "prohibition",
+    "must": true
+   }
+  ],
+  "traps": "Telling all guests to display the card"
+ },
+ {
+  "id": "b13",
+  "place": "marathon start line",
+  "text": "Runners, listen in. Because of the heat we've added a water station at mile nine, on top of the ones at four, thirteen and twenty. If you feel dizzy or stop sweating, do not push on, find a marshal in an orange vest. The cut-off at mile twenty is still three hours thirty.",
+  "facts": [
+   {
+    "fact": "extra water station at mile 9",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "others at miles 4, 13 and 20",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "if dizzy or you stop sweating, do not continue",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "find a marshal in orange vest",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "mile 20 cut-off still 3h30",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "heat",
+    "kind": "reason",
+    "must": false
+   }
+  ],
+  "traps": "Replacing a station instead of adding one"
+ },
+ {
+  "id": "b14",
+  "place": "hotel lobby",
+  "text": "Good morning. Breakfast has moved up to the fifth floor lounge today, as the restaurant ceiling sprang a leak overnight. It runs until ten thirty. Take the left hand lift, the right one doesn't stop at five. Room service is unaffected, if you'd rather stay in your pyjamas.",
+  "facts": [
+   {
+    "fact": "breakfast moved from restaurant to 5th floor lounge",
+    "kind": "place",
+    "must": true
+   },
+   {
+    "fact": "ceiling leak",
+    "kind": "reason",
+    "must": false
+   },
+   {
+    "fact": "until 10:30",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "use left-hand lift",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "right-hand lift does not stop at 5",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "room service unaffected",
+    "kind": "info",
+    "must": false
+   }
+  ],
+  "traps": "Swapping the lifts"
+ },
+ {
+  "id": "b15",
+  "place": "summer camp",
+  "text": "Campers! Canoeing is cancelled till the lake's been tested, so Otters and Herons, you've got archery instead. Foxes, you're still hiking. Bring a hat, a full water bottle and sturdy shoes. No sandals on the trail, and if you've got an inhaler, it goes in your pocket, not in your bunk.",
+  "facts": [
+   {
+    "fact": "canoeing cancelled until lake is tested",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "Otters and Herons do archery instead",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "Foxes still hike",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "bring hat, full water bottle, sturdy shoes",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "no sandals on trail",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "carry inhaler on you, not left in bunk",
+    "kind": "instruction",
+    "must": true
+   }
+  ],
+  "traps": "Sending Foxes to archery"
+ },
+ {
+  "id": "b16",
+  "place": "courthouse waiting area",
+  "text": "Jurors for courtroom three, thank you for your patience. You're released for lunch until two o'clock. Please do not discuss the case with anyone, including each other, unless you're all together in the jury room. If you're on the panel for courtroom one, stay seated, the clerk is coming.",
+  "facts": [
+   {
+    "fact": "courtroom 3 jurors may go to lunch until 2",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "do not discuss case with anyone, including each other",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "except when all together in jury room",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "courtroom 1 panel stay seated for clerk",
+    "kind": "instruction",
+    "must": true
+   }
+  ],
+  "traps": "Letting jurors discuss among themselves at lunch"
+ },
+ {
+  "id": "b17",
+  "place": "recycling centre",
+  "text": "Cardboard's bay two, glass bay five, garden waste round the back on the left. No paint unless it's in the original tin, lid tight. Trade waste goes to Thornley, not here.",
+  "facts": [
+   {
+    "fact": "cardboard to bay 2",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "glass to bay 5",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "garden waste round back on left",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "paint only if lid tight and in original tin",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "no trade waste here",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "trade waste goes to Thornley depot",
+    "kind": "place",
+    "must": true
+   }
+  ],
+  "traps": "Turning unless into a flat ban on paint"
+ },
+ {
+  "id": "b18",
+  "place": "farm open day",
+  "text": "Welcome to Bracken Farm, it's lovely to have so many of you here today. Please wash your hands at the blue sinks after touching any animals, and definitely before eating; hand gel on its own doesn't kill everything you might pick up in the barns. Anyone expecting a baby should stay out of the lambing shed altogether. Tractor rides leave every half hour from beside the silo.",
+  "facts": [
+   {
+    "fact": "wash hands at blue sinks after touching animals and before eating",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "gel alone is not enough",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "pregnant visitors stay out of lambing shed",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "tractor rides every half hour from the silo",
+    "kind": "info",
+    "must": false
+   }
+  ],
+  "traps": "Suggesting gel is an acceptable substitute"
+ },
+ {
+  "id": "b19",
+  "place": "university library exams",
+  "text": "Exam rules: study rooms are two hours max, and you lose yours if you're over fifteen minutes late. Level three is silent. Talking's fine on level one.",
+  "facts": [
+   {
+    "fact": "study room bookings max 2 hours during exams",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "over 15 minutes late loses the room",
+    "kind": "condition",
+    "must": true
+   },
+   {
+    "fact": "level 3 is silent, no calls or talking",
+    "kind": "info",
+    "must": true
+   },
+   {
+    "fact": "level 1 allows talking",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Swapping the floors"
+ },
+ {
+  "id": "b20",
+  "place": "building site induction",
+  "text": "Morning lads and lasses. Crane's lifting over the east side from ten till noon, so nobody walks under it, take the long way round past the cabins. Hard hats and hi-vis everywhere, no exceptions, apart from inside the welfare cabin where you can take them off.",
+  "facts": [
+   {
+    "fact": "crane lifting over east side 10 to 12",
+    "kind": "time",
+    "must": true
+   },
+   {
+    "fact": "nobody walks under it",
+    "kind": "prohibition",
+    "must": true
+   },
+   {
+    "fact": "go the long way past the cabins",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "hard hats and hi-vis everywhere",
+    "kind": "instruction",
+    "must": true
+   },
+   {
+    "fact": "exception: inside welfare cabin",
+    "kind": "info",
+    "must": true
+   }
+  ],
+  "traps": "Dropping the cabin exception or extending it"
+ }
+]

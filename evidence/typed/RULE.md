@@ -17,3 +17,11 @@ Written on 25 December 2026 and committed with the messages and the key before a
 | Scripts or signs with an instruction made wrong, changed or unsafe | none |
 
 No sound is played in this test.
+
+## First set: what came out
+
+A script for 12 of 20 (missed). A short sign for 8 of 20 (missed). 11 of the 12 scripts kept every "must" fact, which is 92 in 100 (missed), and 5 of the 8 signs did (missed). One script and three signs were unsafe (missed). The worst turned "You don't need to leave unless" into "Do not leave unless". The replies are in `replies-1.json` and the reader's notes in `read-1.json`.
+
+## Second set
+
+The check was changed because of the first set, so the first set says nothing about the check as it is now. `messages-2.json` holds 20 other messages by the same AI model, written at the same time as the first. They were committed with this paragraph before any was sent, and nobody working on the code had read them. The marks, the run and the reader's task are the same.
