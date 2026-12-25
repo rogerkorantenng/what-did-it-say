@@ -11,7 +11,7 @@
 // Until the page's main script is ready, this keeps what was pressed, shows that it was taken, and fetches the script again if it fails.
 // src/main.js calls early.ready(...) for each button it can answer, and carries out the press it gets back.
 window.early = (() => {
-  const $ = id => document.getElementById(id), waiting = new Set(['play', 'read', 'open-own', 'open-trust']), tried = {};
+  const $ = id => document.getElementById(id), waiting = new Set(['play', 'read', 'open-check', 'open-own', 'open-trust']), tried = {};
   let pressed = null, late = false, broken = false, soon = 0;
   const say = () => {
     const line = $('wait'); if (!line) return;
@@ -73,6 +73,7 @@ window.early = (() => {
       <p id="cue" class="cue" hidden>Listen for what you’re told.</p>
       <button id="play" class="main big" type="button"><span class="glyph" aria-hidden="true"></span><span class="label">Listen</span></button>
       <button id="read" class="second" type="button">Read instead</button>
+      <button id="open-check" class="second" type="button">Check my announcement</button>
       <p id="sound-state" class="error" role="alert"></p>
       <p id="wait" role="status" hidden></p>
       <button id="reload" class="second" type="button" hidden>Reload the page</button>
@@ -80,6 +81,7 @@ window.early = (() => {
     <section id="act" aria-labelledby="act-h" hidden>
       <h2 id="act-h" tabindex="-1"></h2>
       <div id="choices"></div>
+      <form id="fill" hidden autocomplete="off"><label for="guess" class="sr">Your answer</label><input id="guess" type="text" maxlength="90" placeholder="Type what you were told" enterkeyhint="done" autocapitalize="off"><button class="main" type="submit">Check my answer</button><p id="fill-note" class="error" role="alert"></p></form>
       <p class="less"><button id="give-up" class="plate unsure" type="button">I couldn’t tell</button><button id="again" class="plate" type="button">Listen again</button></p>
     </section>
     <section id="reveal" aria-labelledby="reveal-h" hidden>

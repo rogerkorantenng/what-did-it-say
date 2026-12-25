@@ -2,6 +2,7 @@ import './styles.css';
 import { play, stop, toBuffer, wake } from './ui/player.js';
 import { gaps, lostWords, manyListens, notOnSign, wroteNothing } from './ui/words.js';
 import { getQuestion } from './question.js';
+import { howMuch } from './guess.js';
 import { mountOwn } from './ui/own.js';
 import { mountTrust } from './ui/trust.js';
 import { scene, seaTop, ascent } from './ui/water.js';
@@ -109,7 +110,7 @@ function go(name) {
   const dock = $('dock'), h0 = dock.offsetHeight;
   view = name; document.body.dataset.view = name; document.body.classList.remove('pointing');
   $('listen').hidden = !['open', 'play', 'read'].includes(name); $('act').hidden = name !== 'ask'; $('reveal').hidden = name !== 'compare'; $('sign-wrap').hidden = name !== 'sign';
-  $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; $('words').hidden = !['play', 'read', 'ask', 'compare'].includes(name); $('read').hidden = name !== 'open'; $('play').className = 'main big';
+  $('cue').hidden = name !== 'play'; $('rail').style.transform = 'scaleX(0)'; $('words').hidden = !['play', 'read', 'ask', 'compare'].includes(name); $('read').hidden = $('open-check').hidden = name !== 'open'; $('play').className = 'main big';
   $('play').querySelector('.label').textContent = name === 'play' ? 'Stop' : 'Listen';
   $('line').hidden = name !== 'open'; sea.lookUp(name === 'open'); $('sentence').hidden = name === 'open' || name === 'sign'; $('name').tabIndex = name === 'open' ? -1 : 0;
   sea.calm(name === 'sign' ? .12 : name === 'compare' ? .6 : 1); sea.dim(name === 'open' ? .68 : name === 'compare' || (!byEar && ['read', 'ask'].includes(name)) ? .9 : .5);
@@ -172,18 +173,22 @@ async function ask() {
   if (!q?.question) return answer(null);
   $('act-h').textContent = q.question;
   $('choices').replaceChildren(...q.choices.map(c => el('button', { type: 'button', className: 'plate', textContent: c, onclick: () => answer(c) })));
+  // Someone who reads can weigh three printed answers against the sentence, so they are asked for the words instead.
+  $('choices').hidden = !byEar; $('fill').hidden = byEar; $('guess').value = $('fill-note').textContent = '';
   $('again').textContent = byEar ? 'Listen again' : 'Listen instead';
   go('ask'); $('act-h').focus({ preventScroll: true });
 }
+$('fill').onsubmit = e => { e.preventDefault(); if (!$('guess').value.trim()) { $('fill-note').textContent = 'Type an answer, or press I couldn’t tell.'; $('guess').focus(); return; } answer($('guess').value); };
+$('guess').oninput = () => { $('fill-note').textContent = ''; };
 async function answer(choice) {
   if (S.answered) return; S.answered = true;
   for (const b of $('choices').children) if (b.textContent === choice) b.classList.add('chosen');
-  if (choice && !still) await wait(300);
+  if (choice && byEar && !still) await wait(300);
   press++; stop(); sea.wordless(false);
-  const mine = S, { result } = S, q = Q, asked = !!q?.question, right = asked && choice === q.answer, n = result.words.length;
+  const mine = S, { result } = S, q = Q, asked = !!q?.question, got = !asked || !choice ? 'none' : byEar ? (choice === q.answer ? 'all' : 'none') : howMuch(choice, q.answer, result.words), n = result.words.length;
   // Says plainly why there was no question, before going on.
   const why = q?.reason === 'nothing-to-act-on' ? 'This one asks you to do nothing, so there is no question. ' : 'We could not write a question for this one just now. ';
-  $('reveal-h').textContent = !asked ? `${why}Here is what the speech model lost.` : right ? 'Yes. Here is what the speech model lost.' : `It was “${q.answer}”. Here is what the speech model lost.`;
+  $('reveal-h').textContent = !asked ? `${why}Here is what the speech model lost.` : got === 'all' ? 'Yes. Here is what the speech model lost.' : got === 'some' ? `Partly. It was “${q.answer}”. Here is what the speech model lost.` : `It was “${q.answer}”. Here is what the speech model lost.`;
   sounding();
   $('many').textContent = manyListens(result.words, S.listens, q?.answer);
   $('blank').textContent = result.words.every(w => w.before.lost && !w.before.heardAs) ? wroteNothing(S.listens) : ''; $('blank').hidden = !$('blank').textContent;
@@ -227,7 +232,7 @@ $('to-sign').onclick = async e => {
 };
 $('restart').onclick = $('name').onclick = () => { if (!S) return; if (view === 'sign') lower(); show(S); };
 $('play').onclick = listen; $('read').onclick = read; $('again').onclick = listen; $('give-up').onclick = () => answer(null);
-for (const k of ['own', 'trust']) $('open-' + k).onclick = () => enter(k);
+for (const k of ['check', 'own', 'trust']) $('open-' + k).onclick = () => enter(k);
 for (const b of document.querySelectorAll('[data-shut]')) b.onclick = () => b.closest('dialog').close();
 
 export async function show(item, under = false) { // under: a later screen is open over it, and stays open
@@ -245,7 +250,7 @@ async function get(url) {
 async function start() {
   // Your own and About need neither the lettering, the scene nor the announcements.
   mountOwn(show, () => { if (S?.id === 'own') { press++; stop(); } }); mountTrust($('trust-body'));
-  const first = window.early.ready('open-own', 'open-trust'); if (first) enter(first.slice(5));
+  const first = window.early.ready('open-check', 'open-own', 'open-trust'); if (first) enter(first.slice(5));
   // The scene draws with the typefaces, so it waits for them, but not for ever.
   await Promise.race([Promise.all([document.fonts.load('100px "Gloock"', 'Wa'), document.fonts.load('500 16px "Hanken Grotesk"')]).catch(() => {}), wait(4000)]);
   try { sea = scene($('water'), $('lettering'), { still }); } catch (e) { console.warn(e.message); sea = nothing; document.body.classList.add('plain'); }

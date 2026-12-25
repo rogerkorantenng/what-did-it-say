@@ -1,0 +1,230 @@
+[
+ {
+  "id": "bus",
+  "place": "Bus",
+  "about": "A change of route",
+  "text": "Hello, everybody. This number 36 bus is not going to the hospital today, because the bridge is shut. For the hospital, get off at Mill Lane and catch the 14.",
+  "source": null,
+  "how": "Both wordings were read by the same computer voice and played through the same simulated hearing loss, in a crowded place. A speech model listened nine times. These are the middle listens.",
+  "reply": {
+   "act": true,
+   "script": "Attention please. The number 36 bus is not going to the hospital today. The bridge is shut. For the hospital, get off at Mill Lane. Catch the number 14, one four. I repeat: The number 36 bus is not going to the hospital today. The bridge is shut. For the hospital, get off at Mill Lane. Catch the number 14, one four.",
+   "facts": [
+    {
+     "said": "not going to the hospital today",
+     "now": "not going to the hospital today"
+    },
+    {
+     "said": "because the bridge is shut",
+     "now": "The bridge is shut."
+    },
+    {
+     "said": "get off at Mill Lane",
+     "now": "get off at Mill Lane"
+    },
+    {
+     "said": "catch the 14",
+     "now": "Catch the number 14, one four."
+    }
+   ],
+   "sign": "Bus 36 is not going to the hospital today. For the hospital, get off at Mill Lane and catch 14.",
+   "signNote": null,
+   "source": "live"
+  },
+  "before": {
+   "facts": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "heard": "Hello everybody, this number 36 is not going to the hospital today. because the bridge is shut for the hospital. get off at milling and catch the fortune.",
+   "noise": 6,
+   "all": [
+    2,
+    3,
+    4,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  "after": {
+   "facts": [
+    true,
+    true,
+    false,
+    true
+   ],
+   "heard": "Attention, please. The number 36 plus is not going to the hospital today. the bridge is shut, or the hospital get off at no length. Catch the number 14, 14. I repeat, the number 36 bus is not going to the hospital today. the bridge is shut. For the hospital, get off at no length. Hash the number 1414.",
+   "noise": 1,
+   "all": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3
+   ]
+  }
+ },
+ {
+  "id": "pool",
+  "place": "Pool",
+  "about": "A closing time and a rule",
+  "text": "Hi, all. The small pool is closing in ten minutes so that we can clean it. The big pool is open until nine. Please do not leave children on their own in the changing rooms.",
+  "source": null,
+  "how": "Both wordings were read by the same computer voice and played through the same simulated hearing loss, in a crowded place. A speech model listened nine times. These are the middle listens.",
+  "reply": {
+   "act": true,
+   "script": "Attention please. The small pool closes in ten minutes so that we can clean it. The big pool is open until nine. Do not leave children on their own in the changing rooms. I repeat: The small pool closes in ten minutes so that we can clean it. The big pool is open until nine. Do not leave children on their own in the changing rooms.",
+   "facts": [
+    {
+     "said": "small pool is closing in ten minutes",
+     "now": "small pool closes in ten minutes"
+    },
+    {
+     "said": "The big pool is open until nine.",
+     "now": "big pool is open until nine"
+    },
+    {
+     "said": "do not leave children on their own",
+     "now": "Do not leave children on their own"
+    },
+    {
+     "said": "in the changing rooms",
+     "now": "in the changing rooms"
+    }
+   ],
+   "sign": "Small pool closes in ten minutes for cleaning. Big pool open until nine. Do not leave children on their own in the changing rooms.",
+   "signNote": null,
+   "source": "live"
+  },
+  "before": {
+   "facts": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "heard": "Hi all, the small pool is closing in 10 minutes, so that would be okay. The big pool is open until night. Please do not leave children on their own in a changing way.",
+   "noise": 1,
+   "all": [
+    2,
+    1,
+    2,
+    2,
+    1,
+    3,
+    0,
+    3,
+    0
+   ]
+  },
+  "after": {
+   "facts": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "heard": "Attention. The small pool closes in 10 minutes so that we can clean it. The big pool is open until nine. Do not leave children on their own in the changing world. I repeat, the small pool closes in 10 minutes so that we can see it. The big rule is open until now. Do not leave children on their own and changing their lives.",
+   "noise": 4,
+   "all": [
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    4,
+    2
+   ]
+  }
+ },
+ {
+  "id": "station",
+  "place": "Station",
+  "about": "A train, a track and a time",
+  "text": "5:14 train to Stamford, Harrison first stop. Train will depart from track 15 on the upper level.",
+  "source": {
+   "title": "a recording made at Grand Central Terminal by Carlo Patrao",
+   "url": "https://archive.org/details/aporee_56097_64137"
+  },
+  "how": "Both wordings were read by the same computer voice and played through the same simulated hearing loss, in a crowded place. A speech model listened nine times. These are the middle listens.",
+  "reply": {
+   "act": true,
+   "script": "Attention please. The 5:14 train to Stamford leaves from track 15, one five. Track 15 is on the upper level. Harrison is the first stop. I repeat: The 5:14 train to Stamford leaves from track 15, one five. Track 15 is on the upper level. Harrison is the first stop.",
+   "facts": [
+    {
+     "said": "5:14 train to Stamford",
+     "now": "5:14 train to Stamford"
+    },
+    {
+     "said": "Harrison first stop",
+     "now": "Harrison is the first stop"
+    },
+    {
+     "said": "depart from track 15",
+     "now": "leaves from track 15, one five"
+    },
+    {
+     "said": "upper level",
+     "now": "on the upper level"
+    }
+   ],
+   "sign": "5:14 train to Stamford leaves from track 15 on the upper level. Harrison is the first stop.",
+   "signNote": null,
+   "source": "live"
+  },
+  "before": {
+   "facts": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "heard": "514 train to Stanford, Harrison first stop. The train will depart on track 15 on the upper level.",
+   "noise": 2,
+   "all": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  "after": {
+   "facts": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "heard": "Attention please. The 514 train to Stanford leads from track 1515. Track 15 is on the upper level. Harrison is the first stop. I repeat, the 514 train is damped for views from track 50, 1-5. Practicing is on the upper level. Harrison is the first to stop.",
+   "noise": 3,
+   "all": [
+    2,
+    0,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    2
+   ]
+  }
+ }
+]

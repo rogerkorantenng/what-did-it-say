@@ -109,7 +109,7 @@ export function limiter({ each = PER_ADDRESS, all = EVERYONE, windowMs = WINDOW_
 }
 
 // Forwarded addresses can be made up by the sender, so they count only behind a known proxy.
-function addressOf(req, env) {
+export function addressOf(req, env) {
   if (env.VERCEL || env.TRUST_PROXY === '1') {
     const f = req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1).trim();
     if (f) return String(f);
@@ -117,7 +117,7 @@ function addressOf(req, env) {
   return req.socket?.remoteAddress ?? 'unknown';
 }
 
-async function readBody(req) {
+export async function readBody(req) {
   let b;
   try { b = req.body; } catch { throw new Refused(400, 'bad-json', 'Send JSON.'); } // Vercel's body getter throws on bad JSON
   if (b !== undefined) {

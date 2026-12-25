@@ -195,3 +195,8 @@ nav .taken{border-radius:6px}
 @media(min-width:701px) and (max-height:520px){#listen:has(#wait:not([hidden])){gap:10px 24px}#wait{flex-basis:auto}#listen #reload{min-height:48px}main:has(#reload:not([hidden])) #line span{display:none}main:has(#reload:not([hidden])) #big{font-size:40px}}
 @media(prefers-reduced-motion:no-preference){.taken{animation:taken .9s ease-in-out infinite alternate}@keyframes taken{to{background:#ffc57e}}}
 body:not(.plain) #ferry:not([style]){visibility:hidden} /* until the scene has put it on the water */
+/* Reading: the answer is typed, not picked */
+#fill{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:860px;margin:0 auto}#guess{flex:1 1 380px;min-width:0;box-sizing:border-box;min-height:72px;padding:10px 30px;border:2px solid #ffe9cc;border-radius:38px;background:#fff8ec;color:#10222b;color-scheme:light;font:500 22px/1.2 'Hanken Grotesk',sans-serif}#guess::placeholder{color:#4d5f66;opacity:1}#fill .error{flex-basis:100%;margin:0}
+@media(max-width:700px){#fill{gap:9px}#guess{flex-basis:100%;min-height:56px;padding:6px 22px;font-size:19px}#fill .main{width:100%;min-height:56px}}
+/* Three choices on a phone: lower buttons, so that the words stay on the dark water and off the sunset */
+@media(max-width:700px){#listen #play{min-height:58px}#listen :is(#read,#open-check){min-height:52px}#listen{gap:9px}#line{padding-bottom:16px}}

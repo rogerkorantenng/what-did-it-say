@@ -1,0 +1,31 @@
+air-exit-row                   4 facts, 5/5 noises: 20.0 -> 60.0 
+air-decompression              12 facts, 5/5 noises: 35.0 -> 43.3 
+air-after-landing              4 facts, 5/5 noises: 10.0 -> 65.0 
+mgn-notices-muster             4 facts, 5/5 noises: 30.0 -> 50.0 
+mgn-muster-lifejacket          6 facts, 5/5 noises: 33.3 -> 43.3 
+gerald-all-clear               1 facts, 5/5 noises: 0.0 -> 0.0   NOT BETTER
+fest-storm-hold                4 facts, 5/5 noises: 25.0 -> 20.0   NOT BETTER
+fest-tonight-cancelled         5 facts, 5/5 noises: 28.0 -> 20.0   NOT BETTER
+co-tornado-shelter             2 facts, 5/5 noises: 10.0 -> 70.0 
+co-tornado-drill-over          5 facts, 5/5 noises: 68.0 -> 64.0   NOT BETTER
+rail-no-cycles                 2 facts, 5/5 noises: 40.0 -> 70.0 
+calmac-stairs                  9 facts, 5/5 noises: 44.4 -> 77.8 
+tn-drill-belongings            9 facts, 5/5 noises: 42.2 -> 48.9 
+wah-power-outage               5 facts, 5/5 noises: 20.0 -> 40.0 
+wah-threat                     5 facts, 5/5 noises: 32.0 -> 44.0 
+hold-cereal                    2 facts, 5/5 noises: 0.0 -> 0.0   NOT BETTER
+air-devices-permitted          5 facts, 5/5 noises: 68.0 -> 56.0   NOT BETTER
+downstate-phones-restored      2 facts, 5/5 noises: 60.0 -> 70.0 
+vpa-lockdown                   6 facts, 5/5 noises: 33.3 -> 66.7 
+vpa-hazard-inside              5 facts, 5/5 noises: 24.0 -> 40.0 
+ibus-cycle-lane                2 facts, 5/5 noises: 10.0 -> 20.0 
+fest-shelter-update            2 facts, 5/5 noises: 90.0 -> 100.0 
+rail-stopping-next             6 facts, 5/5 noises: 66.7 -> 63.3   NOT BETTER
+rail-suspicious                7 facts, 5/5 noises: 60.0 -> 57.1   NOT BETTER
+voxb-aisle-seven               2 facts, 5/5 noises: 40.0 -> 50.0 
+tn-call-911                    4 facts, 5/5 noises: 20.0 -> 60.0 
+voxb-cereal                    4 facts, 5/5 noises: 10.0 -> 30.0 
+
+27 announcements. Facts caught in 100: 34.1 before, 49.2 after. Change 15.2, 95% range 8.5 to 22.5. Better in 19, same in 2, worse in 6.
+Words caught in 100: 70.8 before, 71.0 after. The script is 1.82 times as long.
+Marked words lost 58.8 in 100, other content words 30.3: 1.94 times, 95% range 1.56 to 2.41, 30 announcements.

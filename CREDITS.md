@@ -27,6 +27,11 @@ The browser downloads these; they are not in this repository.
 
 - **Whisper base.en** by OpenAI, [Apache-2.0](https://huggingface.co/openai/whisper-base.en). The file we load is an 8-bit ONNX conversion of it by [onnx-community](https://huggingface.co/onnx-community/whisper-base.en_timestamped/tree/fa239a41836c3305f6beec180e5940f3823ff5b8), at that exact version. Its page names OpenAI's model as the source.
 - **stt_en_conformer_ctc_small** by NVIDIA, [CC BY 4.0](https://huggingface.co/nvidia/stt_en_conformer_ctc_small). We use the 8-bit ONNX conversion by [BranchKit](https://huggingface.co/branchkit/nemo-ctc-en-conformer-small-onnx), under the same licence. Used for the prepared clips and in our tests.
+- **Kokoro 82M** by hexgrad, [Apache-2.0](https://huggingface.co/hexgrad/Kokoro-82M), run through kokoro.js (Apache-2.0). This computer voice reads the ready examples in "Check my announcement" and the sentences in our tests of the wording.
+
+## Announcement texts
+
+Two of the ready examples in "Check my announcement", Bus and Pool, are our own words, under the MIT licence like the code. The third, Station, is what is said in the Grand Central recording by Carlo Patrao listed above, CC BY 3.0. The tests of the wording used 60 published announcements. Their texts belong to the people who wrote them and are not copied here; each has a link to its source in [sources-and-verdicts.json](evidence/reword/sources-and-verdicts.json).
 
 ## Data
 

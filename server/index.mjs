@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { liveIsOn, makeHandler } from './question.mjs';
+import { makeRewordHandler } from './reword.mjs';
 import { HEADERS } from './vite.mjs';
 
 const TYPES = {
@@ -17,7 +18,7 @@ const TYPES = {
   '.woff2': 'font/woff2', '.woff': 'font/woff', '.webmanifest': 'application/manifest+json',
 };
 
-export function makeServer({ root = fileURLToPath(new URL('../dist/', import.meta.url)), handler = makeHandler() } = {}) {
+export function makeServer({ root = fileURLToPath(new URL('../dist/', import.meta.url)), handler = makeHandler(), reword = makeRewordHandler() } = {}) {
   root = normalize(root + sep);
   return createServer(async (req, res) => {
     for (const [k, v] of Object.entries(HEADERS)) res.setHeader(k, v);
@@ -27,6 +28,7 @@ export function makeServer({ root = fileURLToPath(new URL('../dist/', import.met
       let path;
       try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { return say(400, 'Bad address'); }
       if (path === '/api/question') return await handler(req, res);
+      if (path === '/api/reword') return await reword(req, res);
       if (req.method !== 'GET' && req.method !== 'HEAD') return say(405, 'Use GET');
       if (path.includes('\0')) return say(400, 'Bad address');
       let file = join(root, path);
@@ -59,5 +61,5 @@ export function makeServer({ root = fileURLToPath(new URL('../dist/', import.met
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT) || 4173;
-  makeServer().listen(port, process.env.HOST, () => console.log(`http://localhost:${port}  questions: ${liveIsOn() ? 'live' : 'saved only'}`));
+  makeServer(process.env.DIST ? { root: process.env.DIST } : {}).listen(port, process.env.HOST, () => console.log(`http://localhost:${port}  questions: ${liveIsOn() ? 'live' : 'saved only'}`));
 }

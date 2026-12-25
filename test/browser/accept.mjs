@@ -94,7 +94,7 @@ const parts = {
     await p.click('#restart'); await wait(p, 1500); ok('start again goes back to the opening', await p.isVisible('#play')); ok('no errors', !p.errors.length, p.errors); await p.context().close();
   },
   async answers() {
-    for (const which of ['wrong', 'could not tell']) { const p = await page(); await toQuestion(p); if (which === 'wrong') { const n = await p.locator('#choices button:not(#give-up)').count(); for (let i = 0; i < n; i++) { const c = p.locator('#choices button').nth(i); if (!/unattended/.test(await c.textContent())) { await c.click(); break; } } } else await p.click('#give-up'); await wait(p, 700); const h = await txt(p, '#reveal-h'); ok(`${which}: shows the answer, not "yes"`, /unattended/i.test(h) && !/^yes/i.test(h), h); ok(`${which}: no sound for someone who reads`, !(await heard(p))); ok(`${which}: no errors`, !p.errors.length, p.errors); await p.context().close(); }
+    for (const which of ['wrong', 'could not tell']) { const p = await page(); await toQuestion(p); if (which === 'wrong') { ok('someone who reads is not shown the answers', !await p.isVisible('#choices') && !/unattended/i.test(await p.innerText('#act'))); await p.click('#fill .main'); ok('an empty answer is not taken', /Type an answer/.test(await txt(p, '#fill-note')) && await p.isVisible('#act')); await p.fill('#guess', 'personal warnings'); await p.click('#fill .main'); } else await p.click('#give-up'); await wait(p, 700); const h = await txt(p, '#reveal-h'); ok(`${which}: shows the answer, not "yes"`, /unattended/i.test(h) && !/^yes/i.test(h), h); ok(`${which}: no sound for someone who reads`, !(await heard(p))); ok(`${which}: no errors`, !p.errors.length, p.errors); await p.context().close(); }
     const p = await page(); await p.dblclick('#play'); await wait(p, 1500); ok('pressing Listen twice quickly leaves the page usable', await p.isVisible('#play') && !p.errors.length, p.errors); await p.context().close();
   },
   async second() {
@@ -105,12 +105,12 @@ const parts = {
   },
   async pointer() { // a pointer that was already resting there lights no answer; one that moves does, and so does the keyboard; a finger never does
     const lit = p => p.evaluate(() => [...document.querySelectorAll('#choices button')].map(b => getComputedStyle(b).backgroundColor));
-    const at = async i => { const p = await page(); await toQuestion(p); const r = await p.locator('#choices button').nth(i).boundingBox(); await p.context().close(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+    const at = async i => { const p = await page(); await p.click('#play'); await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); await wait(p, 900); const r = await p.locator('#choices button').nth(i).boundingBox(); await p.context().close(); return [r.x + r.width / 2, r.y + r.height / 2]; };
     const [x, y] = await at(0), p = await page(); await p.mouse.move(700, 300); await p.mouse.move(x, y, { steps: 4 }); await p.evaluate(() => document.querySelector('#play').click()); await p.waitForSelector('#act:not([hidden])', { timeout: 30000 }); await wait(p, 900);
     let c = await lit(p); ok('a resting pointer lights no answer', new Set(c).size === 1 && !await p.evaluate(() => document.body.classList.contains('pointing')), c); await layout(p, 'pointer-rest');
     await p.mouse.move(x + 6, y + 3); await wait(p, 500); c = await lit(p); ok('a pointer that moves lights the one under it', c[0] !== c[1] && c[1] === c[2], c);
     await p.mouse.move(700, 200); await wait(p, 400); await p.keyboard.press('Tab'); await wait(p, 300); const f = await p.evaluate(() => { const s = getComputedStyle(document.activeElement); return [document.activeElement.className, s.outlineStyle, parseFloat(s.outlineWidth)]; }); ok('the keyboard still shows where it is', /plate/.test(f[0]) && f[1] !== 'none' && f[2] >= 2, f); await p.context().close();
-    const m = await page({ w: 390, h: 844, hasTouch: true, isMobile: true }); await m.tap('#read'); await m.waitForSelector('#act:not([hidden])'); await wait(m, 700); c = await lit(m); ok('on a phone no answer is lit', new Set(c).size === 1, c);
+    const m = await page({ w: 390, h: 844, hasTouch: true, isMobile: true }); await m.tap('#play'); await m.waitForSelector('#act:not([hidden])', { timeout: 30000 }); await wait(m, 700); c = await lit(m); ok('on a phone no answer is lit', new Set(c).size === 1, c);
     await m.locator('#give-up').tap(); await m.waitForSelector('#reveal:not([hidden])'); ok('and a tap still answers', true); await m.context().close();
   },
   async signs() { // typed on the real sign: an added "do not", a range, and nothing for the sign as it was
@@ -131,7 +131,7 @@ const parts = {
           await p.waitForSelector('#act:not([hidden])', { timeout: 20000 }); await wait(p, 900); ok(`${name}: its saved question`, await txt(p, '#act-h') === reply.question, await txt(p, '#act-h'));
           if (none) ok(`${name}: says that nothing was caught`, /caught nothing/.test(await p.evaluate(() => document.querySelector('#flow').checkVisibility() ? document.querySelector('#flow').textContent : '')) && /caught nothing/.test(await p.locator('#sentence').textContent()));
           if (none) ok(`${name}: with the second model’s count`, (await p.locator('#flow').textContent()).endsWith(blank), await p.locator('#flow').textContent());
-          await layout(p, `tour-${w}-${i}-ask`); await p.locator('#choices button', { hasText: reply.answer }).first().click();
+          await layout(p, `tour-${w}-${i}-ask`); await p.fill('#guess', reply.answer); await p.click('#fill .main');
         }
         await p.waitForSelector('#reveal:not([hidden])', { timeout: 20000 }); await wait(p, 4600);
         ok(`${name}: the result fits`, reply?.ask ? /^Yes/.test(await txt(p, '#reveal-h')) : /nothing/.test(await txt(p, '#reveal-h')), await txt(p, '#reveal-h'));
@@ -142,6 +142,40 @@ const parts = {
         await p.click('#sign-next'); await wait(p, 1300);
       }
       ok(`${w}: after the last one, the first comes back`, await p.locator('#picker [aria-pressed=true]').getAttribute('data-id') === list[0].id); ok(`${w}: no errors on the way round`, !p.errors.length, p.errors); await p.context().close();
+    }
+  },
+  // "Check my announcement", from its first press to the paper. The writer is answered here, so that no words are sent out.
+  async check() {
+    const mine = 'The 9:20 bus to Hull leaves from stand 4. Do not leave bags unattended.';
+    const good = { act: true, script: 'Passengers for Hull, this is for you. The 9:20 bus to Hull leaves from stand 4. Do not leave bags unattended. I repeat: the 9:20 bus to Hull leaves from stand 4.', facts: [{ said: 'The 9:20 bus to Hull', now: 'the 9:20 bus to Hull' }, { said: 'stand 4', now: 'stand 4' }, { said: 'Do not leave bags unattended', now: 'Do not leave bags unattended' }], sign: '9:20 bus to Hull: stand 4. Do not leave bags unattended.', signNote: null, source: 'live' };
+    for (const [w, h] of sizes([[1440, 900], [1280, 720], [820, 1180], [390, 844], [360, 740], [320, 640], [844, 390]])) {
+      const n = `${w}x${h}`, p = await page({ w, h, hasTouch: w < 900, isMobile: w < 900 }), answer = async (body, status = 200, ms = 0) => { await p.unroute('**/api/reword').catch(() => {}); await p.route('**/api/reword', async (r) => { await new Promise((k) => setTimeout(k, ms)); await r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) }); }); };
+      ok(`${n}: the choice is on the first screen`, await p.evaluate(() => { const r = document.querySelector('#open-check').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 44; }));
+      await p.click('#open-check'); await wait(p, 900); await layout(p, `check-write-${n}`);
+      await p.click('#make'); await wait(p, 200); ok(`${n}: nothing typed gives a message and no script`, /Type the announcement/.test(await txt(p, '#check-error')) && !await p.isVisible('#script'));
+      const tries = p.locator('#check [data-example]'), count = await tries.count(); ok(`${n}: three to try`, count === 3, count);
+      for (let i = 0; i < count; i++) {
+        const t = Date.now(); await tries.nth(i).click(); await p.waitForSelector('#script', { state: 'visible' }); const took = Date.now() - t; await wait(p, 500); if (!i) await layout(p, `check-example-${n}`);
+        ok(`${n}: example ${i + 1} is there at once, with counts both ways`, took < 1500 && await p.locator('#score .big-count').count() === 3, took); ok(`${n}: example ${i + 1} has no "Check:"`, !/Check:/.test(await txt(p, '#script-flags') + await txt(p, '#plate-note')), await txt(p, '#script-flags') + await txt(p, '#plate-note'));
+        ok(`${n}: example ${i + 1}: the texts are not cut off`, await p.evaluate(() => ['#script', '#plate'].every((q) => { const e = document.querySelector(q); return e.scrollHeight <= e.clientHeight + 4; })));
+        if (!i) { await p.locator('#hear-before').scrollIntoViewIfNeeded(); await p.click('#hear-before'); await wait(p, 1500); ok(`${n}: the before sound plays`, await p.locator('#hear-before').innerText() === 'Stop'); await p.click('#hear-before'); await heard(p); }
+        if (await p.locator('#keep').count()) { const mine = await p.inputValue('#plan'); await p.click('#keep'); await wait(p, 200); ok(`${n}: example ${i + 1}: a script heard no better can be put back to the first wording`, (await p.inputValue('#script')).replace(/\s+/g, ' ').trim() === mine.trim() && !await p.locator('#keep').count(), await p.inputValue('#script')); }
+        await p.click('#another'); await wait(p, 300);
+      }
+      await answer(good, 200, 1200); await p.fill('#plan', mine); await p.click('#make'); await wait(p, 400); ok(`${n}: the words are marked while Claude writes`, await p.isVisible('#planned') && /9:20/.test(await txt(p, '#planned'))); await layout(p, `check-busy-${n}`);
+      await p.waitForSelector('#script', { state: 'visible' }); await wait(p, 400); await layout(p, `check-done-${n}`); const sent = JSON.parse(p.asked.at(-1).body); ok(`${n}: only the words are sent`, Object.keys(sent).sort().join() === 'atRisk,text' && sent.text === mine, sent);
+      ok(`${n}: says what was checked`, /Checked against your wording/.test(await txt(p, '#script-flags')));
+      await p.fill('#script', good.script.replaceAll('stand 4', 'stand 14')); await wait(p, 200); ok(`${n}: a changed number is said`, /Check:.*4/.test(await txt(p, '#script-flags')), await txt(p, '#script-flags'));
+      await p.fill('#script', ''); await p.fill('#plate', ''); await wait(p, 200); ok(`${n}: empty boxes give nothing to show, print or copy`, await p.isDisabled('#show-sign') && await p.isDisabled('#print-both') && await p.isDisabled('#copy') && /empty/.test(await txt(p, '#script-flags')) && /empty/.test(await txt(p, '#plate-note')));
+      await p.fill('#script', good.script); await p.fill('#plate', good.sign); await p.click('#show-sign'); await wait(p, 500); await layout(p, `check-poster-${n}`); ok(`${n}: the sign fills the screen and fits`, await p.evaluate(() => { const r = document.querySelector('#poster .enamel').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > innerWidth * .7; })); await p.click('#put-away'); await wait(p, 300); ok(`${n}: focus comes back`, await focus(p) === 'show-sign', await focus(p));
+      const paper = await p.evaluate(() => { let seen = ''; window.print = () => { seen = document.querySelector('#paper').innerText; }; document.querySelector('#print-both').click(); dispatchEvent(new Event('afterprint')); return seen; }); ok(`${n}: the paper has the sign and the script`, paper.replaceAll('\u00a0', ' ').includes(good.sign) && /Read this out/.test(paper), paper); ok(`${n}: the paper is put away`, !await p.locator('#paper').count());
+      await p.click('#another'); await wait(p, 300); ok(`${n}: another starts clean`, await p.inputValue('#plan') === '');
+      await answer({ error: 'facts', message: 'The clearer version did not keep every fact, so it is not shown.', reasons: ['“4” would be lost.'] }, 502); await p.fill('#plan', mine); await p.click('#make'); await wait(p, 700); await layout(p, `check-refused-${n}`); ok(`${n}: a refusal says why and shows no script`, /did not keep every fact.*“4” would be lost/.test(await txt(p, '#check-error')) && !await p.isVisible('#script'));
+      await p.click('#another'); await wait(p, 300); ok(`${n}: the wording is still there to change`, await p.inputValue('#plan') === mine);
+      await answer({ act: false, script: '', facts: [], sign: '' }); await p.click('#make'); await wait(p, 700); ok(`${n}: nothing to act on makes no script and no sign`, /nothing, so there is no script/.test(await txt(p, '#check-error')) && !await p.isVisible('#script') && !await p.isVisible('#show-sign'));
+      await p.unroute('**/api/reword'); await p.route('**/api/reword', (r) => r.abort()); await p.click('#another'); await wait(p, 300); await p.click('#make'); await wait(p, 700); ok(`${n}: no connection gives a message`, /could not be reached/.test(await txt(p, '#check-error')));
+      await p.keyboard.press('Escape'); await wait(p, 600); ok(`${n}: Escape goes back to the ferry`, !await p.locator('dialog[open]').count() && await focus(p) === 'open-check', await focus(p));
+      const bad = p.errors.filter((e) => !/502|ERR_FAILED/.test(e)); ok(`${n}: no errors`, !bad.length, bad); await p.context().close();
     }
   },
   async own() {
@@ -198,7 +232,7 @@ const parts = {
   async keys() {
     const p = await page(), seen = []; for (let i = 0; i < 8; i++) { await p.keyboard.press('Tab'); seen.push(await p.evaluate(() => { const e = document.activeElement, s = getComputedStyle(e); return { id: e.id || e.className || e.tagName, ring: (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || s.boxShadow !== 'none' }; })); }
     ok('first Tab is the skip link', /skip/.test(seen[0].id), seen[0]); ok('Listen can be reached', seen.some(x => x.id === 'play'), seen); ok('every stop shows its focus', seen.every(x => x.ring || x.id === 'BODY'), seen.filter(x => !x.ring));
-    await p.focus('#read'); await p.keyboard.press('Enter'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 300); await p.keyboard.press('Tab'); ok('Tab goes from the question to a choice', await p.evaluate(() => !!document.activeElement.closest('#choices'))); await p.keyboard.press('Enter'); await wait(p, 900); ok('focus follows to the result', await focus(p) !== 'LOST', await focus(p));
+    await p.focus('#read'); await p.keyboard.press('Enter'); await p.waitForSelector('#act:not([hidden])'); await wait(p, 300); await p.keyboard.press('Tab'); ok('Tab goes from the question to the answer box', await p.evaluate(() => document.activeElement.id === 'guess')); await p.keyboard.type('bags'); await p.keyboard.press('Enter'); await wait(p, 900); ok('focus follows to the result', await focus(p) !== 'LOST', await focus(p));
     await p.focus('#hear-young'); await p.keyboard.press('Enter'); await wait(p, 300); ok('focus stays on a button that is there', await focus(p) === 'ear-normal', await focus(p)); await p.focus('#to-sign'); await p.keyboard.press('Enter'); await wait(p, 2500); ok('focus follows to the sign', await focus(p) !== 'LOST', await focus(p));
     await p.focus('#open-own'); await p.keyboard.press('Enter'); await wait(p, 700); ok('focus goes into the opened screen', await p.evaluate(() => !!document.activeElement.closest('dialog[open]'))); await p.keyboard.press('Escape'); await wait(p, 500); ok('Escape closes it and focus comes back', !(await p.locator('dialog[open]').count()) && await focus(p) !== 'LOST', await focus(p));
     const names = await p.evaluate(() => [...document.querySelectorAll('button,textarea,input')].filter(e => !(e.getAttribute('aria-label') || e.textContent.trim() || e.labels?.length || e.getAttribute('aria-labelledby') || e.title)).map(e => e.outerHTML.slice(0, 90))); ok('every control has a name', !names.length, names); await p.context().close();

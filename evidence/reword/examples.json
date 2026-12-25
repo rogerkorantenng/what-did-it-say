@@ -1,0 +1,260 @@
+[
+ {
+  "id": "bus",
+  "ours": true,
+  "facts": 4,
+  "before": [
+   2,
+   3,
+   4,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2
+  ],
+  "after": [
+   3,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3
+  ],
+  "shown": true
+ },
+ {
+  "id": "pool",
+  "ours": true,
+  "facts": 4,
+  "before": [
+   2,
+   1,
+   2,
+   2,
+   1,
+   3,
+   0,
+   3,
+   0
+  ],
+  "after": [
+   3,
+   3,
+   3,
+   3,
+   4,
+   3,
+   3,
+   4,
+   2
+  ],
+  "shown": true
+ },
+ {
+  "id": "station",
+  "ours": false,
+  "facts": 4,
+  "before": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   1
+  ],
+  "after": [
+   2,
+   0,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "shown": true
+ },
+ {
+  "id": "shop",
+  "ours": true,
+  "facts": 3,
+  "before": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   2,
+   1,
+   1,
+   2
+  ],
+  "after": [
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "shown": false,
+  "text": "Good evening, shoppers. The pharmacy counter shuts at twenty to eight tonight, but the rest of the store stays open until ten. If you are collecting a prescription, please go to the counter now.",
+  "script": "Attention please. The pharmacy counter shuts at 7:40 tonight. If you are collecting a prescription, go to the counter now. The rest of the store stays open until 10. I repeat: The pharmacy counter shuts at 7:40 tonight. If you are collecting a prescription, go to the counter now. The rest of the store stays open until 10.",
+  "sign": "Pharmacy counter shuts at 7:40 tonight. If collecting a prescription, go to the counter now. Rest of store open until 10."
+ },
+ {
+  "id": "clinic",
+  "ours": true,
+  "facts": 5,
+  "before": [
+   3,
+   3,
+   2,
+   4,
+   3,
+   2,
+   3,
+   3,
+   3
+  ],
+  "after": [
+   3,
+   4,
+   3,
+   3,
+   3,
+   3,
+   4,
+   3,
+   3
+  ],
+  "shown": false,
+  "text": "Morning, everyone. Dr Patel is running about forty minutes late. If your appointment is before eleven thirty and you can't wait, please speak to reception, and they will move you to Thursday.",
+  "script": "Attention please. Dr Patel is running about forty minutes late. If your appointment is before eleven thirty and you can't wait, speak to reception. Reception will move you to Thursday. I repeat: Dr Patel is running about forty minutes late. If your appointment is before eleven thirty and you can't wait, speak to reception. Reception will move you to Thursday.",
+  "sign": "Dr Patel about forty minutes late. If your appointment is before eleven thirty and you can't wait, speak to reception to move to Thursday."
+ },
+ {
+  "id": "school",
+  "ours": true,
+  "facts": 4,
+  "before": [
+   1,
+   1,
+   0,
+   3,
+   2,
+   0,
+   1,
+   1,
+   1
+  ],
+  "after": [
+   1,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1
+  ],
+  "shown": false,
+  "text": "Good afternoon. The school gates will close at quarter past four today because the path is icy. Parents picking up from chess club should use the door beside the office.",
+  "script": "Attention please. The school gates will close at quarter past four today. The path is icy. Parents picking up from chess club should use the door beside the office. I repeat: The school gates will close at quarter past four today. The path is icy. Parents picking up from chess club should use the door beside the office.",
+  "sign": "School gates close at 4:15 today. Parents picking up from chess club: use the door beside the office. Path is icy."
+ },
+ {
+  "id": "earlier hospital",
+  "facts": 6,
+  "before": [
+   3,
+   5,
+   4,
+   4,
+   3,
+   4,
+   2,
+   3,
+   3
+  ],
+  "after": [
+   5,
+   3,
+   4,
+   6,
+   4,
+   4,
+   4,
+   5,
+   4
+  ],
+  "shown": false
+ },
+ {
+  "id": "earlier shop",
+  "facts": 2,
+  "before": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   2,
+   1
+  ],
+  "after": [
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "shown": false
+ },
+ {
+  "id": "earlier school",
+  "facts": 5,
+  "before": [
+   2,
+   3,
+   4,
+   2,
+   3,
+   3,
+   2,
+   3,
+   1
+  ],
+  "after": [
+   4,
+   4,
+   4,
+   3,
+   3,
+   3,
+   3,
+   4,
+   3
+  ],
+  "shown": false
+ }
+]

@@ -55,4 +55,24 @@ Written after part A of the first test missed its marks (24 of 29 scripts kept e
 
 What changed: Claude writes the script once, and code writes the second saying from it, word for word. A script too long to say twice is not said again in part if the announcement holds a condition. The check now also turns down a sign that leaves out a condition, and an opening that names one group when others are spoken to as well.
 
-The announcements are in `announcements-2.json`, collected and checked the same way by the same agent, with none from the first set or the trial. Everything else, the marks of A, B and C included, is the same as above. The first test stands as it fell.
+The announcements are in `announcements-2.json`, collected and checked the same way by the same agent, with none from the first set or the trial. 14 of them come from pages that also gave one to those. Everything else, the marks of A, B and C included, is the same as above. The first test stands as it fell.
+
+# What came out
+
+Added after both tests. Nothing above was changed for it.
+
+| | First test | Second test |
+|---|---|---|
+| Announcements that got a script | 29 of 30; 1 turned down | 27 of 30; 2 turned down, 1 read as having nothing to act on |
+| Scripts that keep every fact, mark 95 in 100 | 24 of 29, 83 in 100: **missed** | 25 of 27, 93 in 100: **missed** |
+| Scripts with a wrong or unsafe instruction, mark none | 3: **missed** | 1, a repeat without its "if": **missed** |
+| Signs that keep every fact | 18 of 19, and 1 unsafe | 16 of 21, and 1 unsafe |
+| Whisper, facts caught in 100 | 41.5 to 52.2, change 10.7, range 3.5 to 18.8: met | 34.1 to 49.2, change 15.2, range 8.5 to 22.5: met |
+| Whisper, better, same, worse | 18, 1, **10** | 19, 2, **6** |
+| Second model, facts caught in 100 | 28.4 to 34.2, change 5.8, range -0.4 to 12.0: met | 22.0 to 28.9, change 7.0, range 1.5 to 12.8: met |
+| Second model, better, same, worse | 16, 4, **9** | 13, 6, **8** |
+| Marked words against other words, Whisper | 1.93 times, range 1.57 to 2.39: met | 1.94 times, range 1.56 to 2.41: met |
+
+The noise was as loud as the voice. The listens in the page's usual busy place were started and not finished, so they have no result. The check was changed again after the second test, and that version has no number of its own.
+
+The 60 announcements belong to the people who wrote them. Their texts, the replies, the listens and the reader's notes are kept outside this repository; the checksums, the sources, the verdict on each and the scores are here.

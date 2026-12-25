@@ -1,0 +1,33 @@
+portland-floor-alarm           9 facts, 5/5 noises: 8.9 -> 28.9 
+portland-other-floors          4 facts, 5/5 noises: 5.0 -> 10.0 
+shsu-heat-advisory             5 facts, 5/5 noises: 32.0 -> 32.0   NOT BETTER
+shsu-tornado-warning           5 facts, 5/5 noises: 28.0 -> 32.0 
+calmac-emergency-signal        5 facts, 5/5 noises: 20.0 -> 20.0   NOT BETTER
+air-stow-bags                  5 facts, 5/5 noises: 4.0 -> 24.0 
+air-not-at-gate                4 facts, 5/5 noises: 25.0 -> 40.0 
+air-electronics-off            5 facts, 5/5 noises: 16.0 -> 60.0 
+cac-lockdown-drill             5 facts, 5/5 noises: 48.0 -> 44.0   NOT BETTER
+tn-bus-rules                   5 facts, 5/5 noises: 60.0 -> 32.0   NOT BETTER
+tn-bus-windows                 2 facts, 5/5 noises: 60.0 -> 50.0   NOT BETTER
+tn-bus-evacuate                4 facts, 5/5 noises: 20.0 -> 30.0 
+duke-code-red-drill            2 facts, 5/5 noises: 40.0 -> 30.0   NOT BETTER
+joffe-secure-campus            6 facts, 5/5 noises: 40.0 -> 56.7 
+joffe-fire                     2 facts, 5/5 noises: 0.0 -> 0.0   NOT BETTER
+joffe-lockdown                 3 facts, 5/5 noises: 20.0 -> 60.0 
+urochester-phones              9 facts, 5/5 noises: 15.6 -> 33.3 
+urochester-exits               4 facts, 5/5 noises: 15.0 -> 40.0 
+lausd-lockdown                 8 facts, 5/5 noises: 35.0 -> 25.0   NOT BETTER
+tfl-bakerloo-example           6 facts, 5/5 noises: 16.7 -> 23.3 
+tt-closing-15                  3 facts, 5/5 noises: 26.7 -> 46.7 
+tt-closing-formal              4 facts, 5/5 noises: 40.0 -> 50.0 
+tt-unattended-child            3 facts, 5/5 noises: 33.3 -> 33.3   NOT BETTER
+rail-leeds-signal              3 facts, 5/5 noises: 0.0 -> 20.0 
+rail-platform-2-london         3 facts, 5/5 noises: 6.7 -> 26.7 
+sjhc-tornado                   4 facts, 5/5 noises: 40.0 -> 20.0   NOT BETTER
+sjhc-tornado-over              2 facts, 5/5 noises: 50.0 -> 40.0   NOT BETTER
+ajn-quiet-10min                8 facts, 5/5 noises: 65.0 -> 42.5   NOT BETTER
+ajn-visiting-over              7 facts, 5/5 noises: 51.4 -> 40.0   NOT BETTER
+
+29 announcements. Facts caught in 100: 28.4 before, 34.2 after. Change 5.8, 95% range -0.4 to 12.0. Better in 16, same in 4, worse in 9.
+Words caught in 100: 63.7 before, 61.2 after. The script is 1.53 times as long.
+Marked words lost 65.8 in 100, other content words 37.3: 1.76 times, 95% range 1.49 to 2.14, 30 announcements.

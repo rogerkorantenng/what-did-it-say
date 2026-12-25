@@ -4,13 +4,24 @@ An announcement on a ferry is said once, over the engines, and then it is gone. 
 
 Try it: https://what-did-it-say.vercel.app
 
-1. **Listen.** A real Staten Island Ferry safety message plays through an approximate simulation of hearing loss, in the noise of a busy place. "Read instead" goes through the same steps without sound.
+1. **Listen.** A real Staten Island Ferry safety message plays through an approximate simulation of hearing loss, in the noise of a busy place. "Read instead" goes through the same steps without sound, and asks you to type your answer.
 2. **Answer.** "What were you told not to leave on the ferry?"
 3. **See what was lost.** The wording appears on the water: "At no time are you allowed to leave any personal belongings unattended on the ferry." The words a speech model lost lie under the surface, with what it wrote in their place: "warnings" for "belongings", "a ten-minute lockdown" for "the ferry".
 4. **Hear it with young hearing.** The same announcement plays in the same noise, and the words rise.
 5. **See it written down.** A short sign you can change or print, with the full wording under it. The page names the lost words that are not on the sign, and asks you to check a number or a “not” that is missing or was never said.
 
 "Another announcement" goes through ten, and nine of them have a question. "All 27" lists every announcement from our tests.
+
+### Check my announcement
+
+For whoever makes the announcement, at a station, a school, a clinic or on a ferry. Type it or record it, or tap one of three examples: two we wrote ourselves, and a real one from Grand Central.
+
+1. The words most at risk are marked at once, from how often each was lost when we played 528 announcement sentences through the simulation. If you record it, the marks are what was lost from your own voice.
+2. Claude Haiku writes a clearer script and a short sign. Code compares both with your wording: numbers, times, names, places, conditions and every "do not". If a script would lose one, you do not get the script, and the page says what was wrong. Code also writes "I repeat", word for word.
+3. You leave with the script to read out and the sign to show full screen or print, both yours to change.
+4. The page counts the facts that got through in your wording, in the clearer script, and on the sign. Record the new script to compare it with the first.
+
+## Your own recording
 
 You can also record or upload an announcement of your own. You confirm the wording first, and the recording never leaves your device.
 
@@ -27,7 +38,7 @@ Open the address it prints. The prepared announcements work straight away, with 
 
 To run the built version: `npm run build`, then `npm start`.
 
-**Live questions.** The question and the sign for your own announcement are written by Claude Haiku through `POST /api/question`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. The prepared announcements use replies that Haiku wrote earlier. They come with the page, so nothing is sent for them. Without a key, your own announcement still gets the word check, without a question.
+**Live questions.** The question and the sign for your own announcement are written by Claude Haiku through `POST /api/question`, and the clearer script through `POST /api/reword`. Set `ANTHROPIC_API_KEY` in the server's environment to turn that on. The prepared announcements use replies that Haiku wrote earlier. They come with the page, so nothing is sent for them. Without a key, your own announcement still gets the word check, without a question.
 
 **Speech models offline.** Your own clips need a speech model, about 80 MB, which the browser downloads the first time and then keeps. If the connection drops, the download carries on from where it stopped. To serve local copies while developing, set `WP_MODELS` to a folder holding `base/`, and `VITE_MODEL_BASE=/models/`.
 
@@ -47,13 +58,15 @@ All sound work runs in the browser. Recordings never leave the device; only the 
 |---|---|---|
 | Whisper base.en (OpenAI), 8-bit | Listens, and marks lost words | Browser |
 | Conformer-CTC (NVIDIA NeMo), 8-bit | Second opinion in our tests | Node |
-| Claude Haiku 5.5 (Anthropic) | Writes the question and the sign | Server |
+| Claude Haiku 5.5 (Anthropic) | Writes the question, the clearer script and the sign | Server |
+| Kokoro 82M (hexgrad) | Reads the ready examples aloud | Our tests |
 
 ## How it was tested
 
 - **Against people.** We compared Whisper with 15 people with hearing loss on 313 recordings of sentences in noise, already processed by hearing aids. The listener also missed 74 in 100 of the words Whisper missed, and 19 in 100 of the words it caught.
 - **Noise, or hearing loss?** We played 27 real announcements to Whisper 20 times each way, always in the same noise. In this simulation the speech model caught 71 in 100 words with typical young hearing and 30 in 100 with the hearing loss. That is 41 more of every 100 words lost to the model than with the noise alone, with a likely range of 31 to 51. A second speech model heard the same sounds and caught 56 and 40. Both lost more with the hearing loss on every one of the 27.
 - **The announcements were not hand-picked.** Rules written beforehand chose the one that opens the page and the others you can answer. For the newest eight, Haiku was asked once about each of 14 announcements, a separate check compared every question and sign with the words really said, and only those that passed went in, unedited.
+- **The clearer script, on 30 announcements it had not seen.** 27 got a script, 2 were turned down by the check and 1 was read as having nothing to act on. A separate reader (another AI model, shown neither the code nor its verdict) found that 25 of the 27 kept every fact, short of our mark of 95 in 100, and one said an instruction again without its "if", where the mark was none. What it found went into the check. The same computer voice read both wordings, with noise as loud as the voice and the simulated hearing loss. Whisper caught 34 of every 100 facts before and 49 after (likely range of the gain 8 to 23). The second speech model caught 22 and 29 (1 to 13). With Whisper 19 did better, 2 the same and 6 worse; with the second model 13, 6 and 8. So the page shows both counts where it has them and lets you keep your own words. An earlier version, on 30 others, gained less and lost more facts; both results are in the evidence notes.
 - **Rules first.** Each test's rules and pass mark were committed before it ran.
 
 Methods, full results and notes are in [evidence/](evidence/README.md). Unit tests: `npm test`.

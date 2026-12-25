@@ -2,6 +2,7 @@
 import './later.css';
 import steel from './steel.webp';
 import { mountAll } from './all.js';
+import { mountCheck } from './check.js';
 import { mountHelp } from './help.js';
 import { mountOwnRoom } from './own.js';
 import { mountSign } from './sign.js';
@@ -12,7 +13,7 @@ export const still = matchMedia('(prefers-reduced-motion: reduce)');
 const NAMES = { all: 'All 27', help: 'What helps', own: 'Your own', trust: 'About' }; // Your own and About stay where the first page has them
 let app = null, from = null;
 
-/** Opens one of the rooms: 'own', 'all', 'help' or 'trust'. Only one is open at a time. */
+/** Opens one of the rooms: 'check', 'own', 'all', 'help' or 'trust'. Only one is open at a time. */
 export function enter(name) {
   const room = document.getElementById(name); if (!room || room.open) return;
   const was = document.querySelector('dialog.later[open]');
@@ -49,5 +50,5 @@ export function frame(id, heading, stage, dock, wall) {
 export function mountLater(a) {
   // The paint on the wall, decoded before the wall first rises.
   const paint = new Image(); paint.src = steel; paint.decode?.().catch(() => {}); document.documentElement.style.setProperty('--worn', `url("${new URL(steel, location.href)}")`);
-  app = a; mountOwnRoom(app); mountAll(app); mountTrustRoom(app); mountSign(document.getElementById('sign-wrap'), app); mountHelp(app);
+  app = a; mountOwnRoom(app); mountAll(app); mountTrustRoom(app); mountSign(document.getElementById('sign-wrap'), app); mountHelp(app); mountCheck(app);
 }

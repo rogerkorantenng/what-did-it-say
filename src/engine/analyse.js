@@ -4,7 +4,7 @@ import { liftWithInfo } from './lift.js';
 import { audible } from './audible.js';
 import { alignDetailed, splitWords } from './align.js';
 
-export const RATE = 16000, MAX_SECONDS = 20;
+export const RATE = 16000, MAX_SECONDS = 29;
 export class ClipError extends Error {}
 
 /** Throws a plain-English ClipError when there is nothing to work with. */
@@ -19,7 +19,9 @@ export function checkSound(samples) {
 
 const round = (v, d = 2) => Math.round(v * 10 ** d) / 10 ** d;
 const pack = ({ cols, rows, secondsPerCol, hz, level, heard }) => ({ cols, rows, secondsPerCol, hz, level: Array.from(level, (v) => round(v)), heard: Array.from(heard, (v) => round(v)) });
-const verdicts = (words, text) => alignDetailed(words, text).words.map(({ lost, heardAs }) => ({ lost, heardAs }));
+// A speech model that guesses can guess a swear word. The page shows what it wrote, but not that.
+const polite = (t) => t && t.replace(/\b(?:fuck|shit|cunt|bitch)\w*/gi, (m) => m[0] + '*'.repeat(m.length - 1));
+const verdicts = (words, text) => alignDetailed(words, text).words.map(({ lost, heardAs }) => ({ lost, heardAs: polite(heardAs) }));
 
 /** Start and end for every reference word, from Whisper's word times on the clear recording. */
 function timing(ref, timed, seconds) {

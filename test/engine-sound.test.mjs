@@ -161,8 +161,8 @@ test('silent, very short and very long clips get a plain message', () => {
   assert.throws(() => checkSound(new Float32Array(RATE * 5)), /silent/);
   assert.throws(() => checkSound(new Float32Array(RATE * 5).fill(NaN)), /silent/);
   assert.throws(() => checkSound(tone(400, 0.3)), /too short/);
-  assert.throws(() => checkSound(tone(400, 25)), /limit is 20/);
-  checkSound(tone(400, 20));
+  assert.throws(() => checkSound(tone(400, 32)), /limit is 29/);
+  checkSound(tone(400, 29));
 });
 
 // A stand-in listener with fixed answers, to test the joining of the pieces without the real models.
