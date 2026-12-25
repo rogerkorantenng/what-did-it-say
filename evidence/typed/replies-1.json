@@ -1,0 +1,574 @@
+[
+ {
+  "id": "a01",
+  "status": 200,
+  "ms": 7552,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Year Four, swimming is still on this afternoon. If you have not handed in the green consent slip, you will stay with Mrs Okafor in the library instead. The coach leaves at quarter past one. Please eat quickly. I repeat: Year Four, swimming is still on this afternoon. If you have not handed in the green consent slip, you will stay with Mrs Okafor in the library instead. The coach leaves at quarter past one. Please eat quickly.",
+   "facts": [
+    {
+     "said": "Swimming is still on for Year Four",
+     "now": "Year Four, swimming is still on"
+    },
+    {
+     "said": "if you haven't handed in the green consent slip",
+     "now": "If you have not handed in the green consent slip"
+    },
+    {
+     "said": "stay with Mrs Okafor in the library",
+     "now": "you will stay with Mrs Okafor in the library instead"
+    },
+    {
+     "said": "Coach leaves at quarter past one",
+     "now": "The coach leaves at quarter past one."
+    },
+    {
+     "said": "eat quickly please",
+     "now": "Please eat quickly."
+    }
+   ],
+   "sign": null,
+   "signNote": "The short sign would leave out when, or for whom, it applies.",
+   "source": "live"
+  }
+ },
+ {
+  "id": "a02",
+  "status": 200,
+  "ms": 11232,
+  "reply": {
+   "act": true,
+   "script": "Heads up. Today's Thai curry has peanuts in, even though the board says not. If you have eaten some and have a nut allergy, find me or Darren at the till straight away. I repeat: Heads up. Today's Thai curry has peanuts in, even though the board says not. If you have eaten some and have a nut allergy, find me or Darren at the till straight away.",
+   "facts": [
+    {
+     "said": "today's Thai curry has peanuts in",
+     "now": "Today's Thai curry has peanuts in"
+    },
+    {
+     "said": "even though the board says not",
+     "now": "even though the board says not"
+    },
+    {
+     "said": "If you've eaten some and have a nut allergy",
+     "now": "If you have eaten some and have a nut allergy"
+    },
+    {
+     "said": "find me or Darren at the till straight away",
+     "now": "find me or Darren at the till straight away"
+    }
+   ],
+   "sign": "Today's Thai curry has peanuts in, even though the board says not. If you have eaten some and have a nut allergy, find me or Darren at the till.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a03",
+  "status": 502,
+  "ms": 19801,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "The name “Dr” would be lost.",
+    "“Doctor” was never said.",
+    "“If you're booked with her” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "a04",
+  "status": 200,
+  "ms": 7020,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Visitors, please step out to the day room on the left until half six. Parents of children in bay three can stay. We are about to start the medicine round. Please do not bring hot drinks back onto the ward. I repeat: Visitors, please step out to the day room on the left until half six. Parents of children in bay three can stay. We are about to start the medicine round. Please do not bring hot drinks back onto the ward.",
+   "facts": [
+    {
+     "said": "Visitors",
+     "now": "Visitors"
+    },
+    {
+     "said": "step out",
+     "now": "step out"
+    },
+    {
+     "said": "day room on the left",
+     "now": "day room on the left"
+    },
+    {
+     "said": "until half six",
+     "now": "until half six"
+    },
+    {
+     "said": "Parents of children in bay three",
+     "now": "Parents of children in bay three"
+    },
+    {
+     "said": "are fine to stay",
+     "now": "can stay"
+    },
+    {
+     "said": "about to start the medicine round",
+     "now": "about to start the medicine round"
+    },
+    {
+     "said": "don't bring hot drinks back onto the ward",
+     "now": "do not bring hot drinks back onto the ward"
+    }
+   ],
+   "sign": "Visitors, step out to the day room on the left until half six. Parents of children in bay three can stay. Do not bring hot drinks back onto the ward.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a05",
+  "status": 502,
+  "ms": 19882,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“and yes” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "a06",
+  "status": 502,
+  "ms": 12849,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“at four rather than six” would be lost.",
+    "“at four rather than six” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "a07",
+  "status": 502,
+  "ms": 19114,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“Hi folks” would be left out.",
+    "“lovely to see you” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "a08",
+  "status": 200,
+  "ms": 8278,
+  "reply": {
+   "act": true,
+   "script": "Attention please. All swimmers in the shallow end, move to the right hand side. We are putting the lane ropes in for the club session at seven. Under eights can stay in the little pool until half past seven, as long as a grown up is in the water with them. I repeat: All swimmers in the shallow end, move to the right hand side. Under eights can stay in the little pool until half past seven, as long as a grown up is in the water with them.",
+   "facts": [
+    {
+     "said": "move over to the right hand side",
+     "now": "move to the right hand side"
+    },
+    {
+     "said": "putting the lane ropes in",
+     "now": "putting the lane ropes in"
+    },
+    {
+     "said": "club session at seven",
+     "now": "club session at seven"
+    },
+    {
+     "said": "Under eights can stay in the little pool",
+     "now": "Under eights can stay in the little pool"
+    },
+    {
+     "said": "until half past seven",
+     "now": "until half past seven"
+    },
+    {
+     "said": "as long as a grown up",
+     "now": "as long as a grown up is in the water with them"
+    }
+   ],
+   "sign": "All swimmers in the shallow end, move to the right hand side. Under eights stay in the little pool until half past seven, as long as a grown up is in the water. Lane ropes go in for the club session at seven.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a09",
+  "status": 502,
+  "ms": 17007,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“Women's showers are fine” is not what was said."
+   ]
+  }
+ },
+ {
+  "id": "a10",
+  "status": 200,
+  "ms": 13137,
+  "reply": {
+   "act": true,
+   "script": "Sorry folks. There is a burst main on Station Road. There is no stop outside the college today. I will drop you off by the Methodist church. It is a five minute walk. If you need the ramp, tell me now. I repeat: Sorry folks. There is a burst main on Station Road. There is no stop outside the college today. I will drop you off by the Methodist church. It is a five minute walk. If you need the ramp, tell me now.",
+   "facts": [
+    {
+     "said": "burst main on Station Road",
+     "now": "burst main on Station Road"
+    },
+    {
+     "said": "no stop outside the college today",
+     "now": "no stop outside the college today"
+    },
+    {
+     "said": "drop you by the Methodist church",
+     "now": "drop you off by the Methodist church"
+    },
+    {
+     "said": "five minutes' walk",
+     "now": "five minute walk"
+    },
+    {
+     "said": "Need the ramp? Tell me now.",
+     "now": "If you need the ramp, tell me now."
+    }
+   ],
+   "sign": "No stop outside the college today. Burst main on Station Road. Drop-off by the Methodist church, five minute walk. If you need the ramp, tell me now.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a11",
+  "status": 200,
+  "ms": 14071,
+  "reply": {
+   "act": true,
+   "script": "Attention please. This is a correction. The half past five to Leeds leaves from platform two, not platform six. Use the footbridge. If you have a pushchair or heavy bags, use the lift at the far end. Do not cross at the barrow crossing. I repeat: This is a correction. The half past five to Leeds leaves from platform two, not platform six. Use the footbridge. If you have a pushchair or heavy bags, use the lift at the far end. Do not cross at the barrow crossing.",
+   "facts": [
+    {
+     "said": "this is a correction",
+     "now": "This is a correction"
+    },
+    {
+     "said": "will leave from platform two",
+     "now": "half past five to Leeds leaves from platform two"
+    },
+    {
+     "said": "not platform six as we said",
+     "now": "not platform six"
+    },
+    {
+     "said": "Use the footbridge",
+     "now": "Use the footbridge"
+    },
+    {
+     "said": "the lift at the far end",
+     "now": "use the lift at the far end"
+    },
+    {
+     "said": "if you've got a pushchair or heavy bags",
+     "now": "If you have a pushchair or heavy bags"
+    },
+    {
+     "said": "don't cross at the barrow crossing",
+     "now": "Do not cross at the barrow crossing"
+    }
+   ],
+   "sign": null,
+   "signNote": "The short sign would leave out when, or for whom, it applies.",
+   "source": "live"
+  }
+ },
+ {
+  "id": "a12",
+  "status": 200,
+  "ms": 9276,
+  "reply": {
+   "act": true,
+   "script": "Attention please. We will dock in Stornoway in about twenty minutes. Drivers, do not go down to the car deck until you hear the second announcement. Drivers, leave your engines off until the crew wave you forward. Foot passengers, go to deck five. One of the team will be waiting by the stairs to see you off. I repeat: Drivers, do not go down to the car deck until you hear the second announcement. Drivers, leave your engines off until the crew wave you forward. Foot passengers, go to deck five.",
+   "facts": [
+    {
+     "said": "docking in Stornoway in about twenty minutes",
+     "now": "dock in Stornoway in about twenty minutes"
+    },
+    {
+     "said": "don't go down to the car deck",
+     "now": "do not go down to the car deck"
+    },
+    {
+     "said": "until you hear the second announcement",
+     "now": "until you hear the second announcement"
+    },
+    {
+     "said": "leave your engines off",
+     "now": "leave your engines off"
+    },
+    {
+     "said": "until the crew wave you forward",
+     "now": "until the crew wave you forward"
+    },
+    {
+     "said": "make your way to deck five",
+     "now": "go to deck five"
+    },
+    {
+     "said": "will be waiting by the stairs",
+     "now": "will be waiting by the stairs"
+    }
+   ],
+   "sign": "Docking in Stornoway in about twenty minutes. Drivers: do not go down to the car deck until the second announcement. Drivers: leave your engines off until the crew wave you forward. Foot passengers: go to deck five. One of the team will be waiting by the stairs.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a13",
+  "status": 502,
+  "ms": 9756,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“Hi there” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "a14",
+  "status": 200,
+  "ms": 15047,
+  "reply": {
+   "act": true,
+   "script": "Good evening, shoppers. We are closing in fifteen minutes. Self checkouts are cash free tonight. If you pay with notes or coins, go to till one by the flowers. The pharmacy counter has already closed. It opens again at nine tomorrow. I repeat: We are closing in fifteen minutes. Self checkouts are cash free tonight. If you pay with notes or coins, go to till one by the flowers. The pharmacy counter has already closed. It opens again at nine tomorrow.",
+   "facts": [
+    {
+     "said": "Good evening shoppers",
+     "now": "Good evening, shoppers"
+    },
+    {
+     "said": "we'll be closing in fifteen minutes",
+     "now": "closing in fifteen minutes"
+    },
+    {
+     "said": "self checkouts are cash free tonight",
+     "now": "Self checkouts are cash free tonight"
+    },
+    {
+     "said": "if you're paying with notes or coins",
+     "now": "If you pay with notes or coins"
+    },
+    {
+     "said": "head to till one by the flowers",
+     "now": "go to till one by the flowers"
+    },
+    {
+     "said": "pharmacy counter has already closed",
+     "now": "The pharmacy counter has already closed"
+    },
+    {
+     "said": "it opens again at nine tomorrow",
+     "now": "It opens again at nine tomorrow"
+    }
+   ],
+   "sign": null,
+   "signNote": "“evening” would be lost.",
+   "source": "live"
+  }
+ },
+ {
+  "id": "a15",
+  "status": 200,
+  "ms": 14566,
+  "reply": {
+   "act": true,
+   "script": "Morning traders, attention please. All vans must be off the square by eight, apart from the two fish stalls. The two fish stalls can stay plugged in. Anyone still parked after eight gets a ticket. I cannot get you out of it, so please shift your van. I repeat: All vans must be off the square by eight, apart from the two fish stalls. Anyone still parked after eight gets a ticket.",
+   "facts": [
+    {
+     "said": "Morning traders",
+     "now": "Morning traders"
+    },
+    {
+     "said": "off the square by eight",
+     "now": "off the square by eight"
+    },
+    {
+     "said": "apart from the two fish stalls",
+     "now": "apart from the two fish stalls"
+    },
+    {
+     "said": "can stay plugged in",
+     "now": "can stay plugged in"
+    },
+    {
+     "said": "Anyone still parked after that",
+     "now": "Anyone still parked after eight"
+    },
+    {
+     "said": "gets a ticket",
+     "now": "gets a ticket"
+    },
+    {
+     "said": "I can't get you out of it",
+     "now": "I cannot get you out of it"
+    },
+    {
+     "said": "so please shift",
+     "now": "so please shift your van"
+    }
+   ],
+   "sign": "Morning traders, attention please. All vans must be off the square by eight, apart from the two fish stalls. The two fish stalls can stay plugged in. Anyone still parked after eight gets a ticket. I cannot get you out of it, so please shift your van.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a16",
+  "status": 200,
+  "ms": 13574,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Before you take any soup, check the cards. The leek one has cream. The lentil one has celery. If you are not sure, ask Philippa. She made them both, and she won't mind one bit. The kettle's on. I repeat: Before you take any soup, check the cards. The leek one has cream. The lentil one has celery. If you are not sure, ask Philippa. She made them both, and she won't mind one bit. The kettle's on.",
+   "facts": [
+    {
+     "said": "have a look at the little cards",
+     "now": "check the cards"
+    },
+    {
+     "said": "Before you take any soup",
+     "now": "Before you take any soup"
+    },
+    {
+     "said": "the leek one has cream",
+     "now": "The leek one has cream."
+    },
+    {
+     "said": "the lentil one has celery in it",
+     "now": "The lentil one has celery."
+    },
+    {
+     "said": "If you're not sure, ask Philippa",
+     "now": "If you are not sure, ask Philippa."
+    },
+    {
+     "said": "she made them both",
+     "now": "She made them both"
+    },
+    {
+     "said": "she won't mind one bit",
+     "now": "she won't mind one bit"
+    },
+    {
+     "said": "The kettle's on",
+     "now": "The kettle's on."
+    }
+   ],
+   "sign": null,
+   "signNote": "The short sign would leave out when, or for whom, it applies.",
+   "source": "live"
+  }
+ },
+ {
+  "id": "a17",
+  "status": 502,
+  "ms": 18833,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "“Hiya” would be left out."
+   ]
+  }
+ },
+ {
+  "id": "a18",
+  "status": 200,
+  "ms": 5775,
+  "reply": {
+   "act": true,
+   "script": "Attention please. Egg and spoon race is next. Parents, stay behind the yellow rope until your child crosses the line. So we can see who has won. No dogs are allowed on the field. Water is by the shed. I repeat: Egg and spoon race is next. Parents, stay behind the yellow rope until your child crosses the line. So we can see who has won. No dogs are allowed on the field. Water is by the shed.",
+   "facts": [
+    {
+     "said": "Egg and spoon next",
+     "now": "Egg and spoon race is next."
+    },
+    {
+     "said": "stay behind the yellow rope",
+     "now": "stay behind the yellow rope until your child crosses the line."
+    },
+    {
+     "said": "until your child crosses the line",
+     "now": "stay behind the yellow rope until your child crosses the line."
+    },
+    {
+     "said": "No dogs on the field",
+     "now": "No dogs are allowed on the field."
+    },
+    {
+     "said": "Water's by the shed",
+     "now": "Water is by the shed."
+    }
+   ],
+   "sign": "Parents, stay behind the yellow rope until your child crosses the line. No dogs on the field. Water is by the shed.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a19",
+  "status": 200,
+  "ms": 16829,
+  "reply": {
+   "act": true,
+   "script": "Hi all. The fire alarm test is on Wednesday at ten. Do not leave unless the alarm rings for more than thirty seconds. Also leave if you hear the voice message telling you to get out. If either happens, use the back stairs, not the lifts. Then meet in the car park.",
+   "facts": [
+    {
+     "said": "the fire alarm test is Wednesday at ten",
+     "now": "The fire alarm test is on Wednesday at ten"
+    },
+    {
+     "said": "unless it rings for more than thirty seconds",
+     "now": "unless the alarm rings for more than thirty seconds"
+    },
+    {
+     "said": "you hear the voice message",
+     "now": "leave if you hear the voice message telling you to get out"
+    },
+    {
+     "said": "If either happens",
+     "now": "If either happens"
+    },
+    {
+     "said": "use the back stairs, not the lifts",
+     "now": "use the back stairs, not the lifts"
+    },
+    {
+     "said": "meet in the car park",
+     "now": "meet in the car park"
+    }
+   ],
+   "sign": "Fire alarm test Wednesday at ten. Do not leave unless the alarm rings for more than 30 seconds. Leave if you hear the voice message telling you to get out. If either happens, use the back stairs, not the lifts. If either happens, meet in the car park.",
+   "signNote": null,
+   "source": "live"
+  }
+ },
+ {
+  "id": "a20",
+  "status": 502,
+  "ms": 17977,
+  "reply": {
+   "error": "facts",
+   "message": "The clearer version did not keep every fact, so it is not shown.",
+   "reasons": [
+    "The name “I'll” would be lost."
+   ]
+  }
+ }
+]
