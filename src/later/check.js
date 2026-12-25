@@ -148,7 +148,7 @@ export function mountCheck(app) {
 
   // What the visitor leaves with.
   async function copyScript() { try { await navigator.clipboard.writeText(script.value.trim()); copy.textContent = 'Copied'; } catch { script.focus(); script.select(); copy.textContent = 'Selected'; } setTimeout(() => { copy.textContent = 'Copy script'; }, 2000); }
-  const enamel = (text) => el('div', { className: 'enamel' }, el('i'), el('i'), el('i'), el('i'), el('p', { textContent: text.replace(/ (?=\d)/g, '\u00a0') })); // "stand 4" stays on one line
+  const enamel = (text) => el('div', { className: 'enamel' }, el('i'), el('i'), el('i'), el('i'), el('p', {}, ...sentences(text).map((s) => el('span', { textContent: s.replace(/ (?=\d)/g, '\u00a0') })))); // "stand 4" stays on one line
   const poster = () => {
     const text = sign.value.trim(); if (!text) return; const wall = el('dialog', { id: 'poster', ariaLabel: 'The sign' }), face = enamel(text), shut = button('put-away', 'second', 'Close', () => wall.close());
     wall.append(face, shut); document.body.append(wall); wall.showModal(); shut.focus({ preventScroll: true }); let lock; navigator.wakeLock?.request('screen').then((l) => { lock = l; if (!wall.open) l.release(); }).catch(() => {});
@@ -157,9 +157,15 @@ export function mountCheck(app) {
   };
   // The largest type, in points, that keeps a text on one sheet of A4 or Letter, whatever its length: a sign cut in two could lose its last line.
   const fitted = (list, max, wide, tall, lead, gap = 0) => { let pt = max; const high = () => list.reduce((h, t) => h + Math.ceil(t.length * 1.12 / Math.floor(wide / (pt * .54))) * pt * lead + gap * pt, 0); while (pt > 10 && high() > tall) pt--; return `${pt}pt`; };
+  // A long sign is two sheets, cut between two sentences, so that both can be read from across a room.
+  const sheets = (list) => {
+    const size = (l) => parseFloat(fitted(l, 58, 440, 590, 1.12, .4)), all = size(list); if (all >= 40 || list.length < 2) return [[list, all]];
+    const cuts = list.slice(1).map((_, i) => [list.slice(0, i + 1), list.slice(i + 1)]).map((c) => [c, Math.min(...c.map(size))]).sort((a, b) => b[1] - a[1])[0]; return cuts[0].map((l) => [l, cuts[1]]);
+  };
   function paper() {
-    const sheet = el('div', { id: 'paper' }, el('section', {}, enamel(sign.value.trim())), el('section', { className: 'read-out' }, el('h1', { textContent: 'Read this out' }), ...script.value.trim().split(/(?<=[.!?])\s+/).map((s) => el('p', { textContent: s }))));
-    sheet.querySelector('.enamel p').style.fontSize = fitted(sentences(sign.value), 58, 440, 590, 1.12); for (const p of sheet.querySelectorAll('.read-out p')) p.style.fontSize = fitted(sentences(script.value), 26, 500, 590, 1.35, .6);
+    const faces = sheets(sentences(sign.value)).map(([l, pt], i, k) => { const face = enamel(l.join(' ')); face.querySelector('p').style.fontSize = `${pt}pt`; if (k.length > 1) face.append(el('small', { textContent: `Sign ${i + 1} of ${k.length}` })); return el('section', {}, face); });
+    const sheet = el('div', { id: 'paper' }, ...faces, el('section', { className: 'read-out' }, el('h1', { textContent: 'Read this out' }), ...script.value.trim().split(/(?<=[.!?])\s+/).map((s) => el('p', { textContent: s }))));
+    for (const p of sheet.querySelectorAll('.read-out p')) p.style.fontSize = fitted(sentences(script.value), 26, 500, 590, 1.35, .6);
     document.body.append(sheet); const done = () => { removeEventListener('afterprint', done); sheet.remove(); }; addEventListener('afterprint', done); window.print();
   }
 

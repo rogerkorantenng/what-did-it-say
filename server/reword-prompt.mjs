@@ -28,7 +28,7 @@ When "act" is true:
   - Write numbers and times as they were given.
 - "facts": every fact in the announcement that someone may need, each once. "said": the words copied exactly from the announcement, eight or fewer. "now": the words that carry it in your script, copied exactly from the script. Keep both as short as they can be and still hold the fact: "track 7", not "the train leaves from track 7 today". If you put a part of the announcement in other words, it must be listed here. Include every instruction, not only the numbers.
 - "again": the numbers, counting from 1, of the one to three entries of "script" that matter most and make full sense alone. A short script is repeated whole; these are used when it is long.
-- "sign": the text for a screen or a sheet of paper beside the speaker. Plain words, as short as it can be with every fact people must act on, 24 words at most. The same rules about facts hold. Name the danger if there is one: "Tornado warning." No "Attention please", no repeat, and a number once, as "15". Ordinary sentences, not all capitals.
+- "sign": the text for a screen or a sheet of paper beside the speaker, as a list of lines, each a plain sentence. The first line is the main news. A short announcement needs one or two lines. A longer one may have up to four more after the first. One thing to know or do in each line, 12 words or fewer where you can, and every fact people must act on is there. The same rules about facts hold. A condition stands in the same line as what it is about, with its "if", "until" or "only": "If you have a nut allergy, speak to Sam.", never "Nut allergy? Speak to Sam." An instruction has its verb. Leave out reasons, unless they are a danger. Name the danger if there is one: "Tornado warning." No "Attention please", no repeat, and a number once, as "15". Ordinary sentences, not all capitals.
 
 Write for the public. Use the spelling of the announcement. No exclamation marks.`;
 
@@ -40,7 +40,7 @@ export const SCHEMA = {
     script: { type: 'array', items: text },
     again: { type: 'array', items: { type: 'integer' } },
     facts: { type: 'array', items: { type: 'object', properties: { said: text, now: text }, required: ['said', 'now'], additionalProperties: false } },
-    sign: text,
+    sign: { type: 'array', items: text },
   },
   required: ['act', 'script', 'again', 'facts', 'sign'],
   additionalProperties: false,

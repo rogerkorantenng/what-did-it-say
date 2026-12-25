@@ -92,3 +92,9 @@ test('a greeting before the first sentence hides nothing', () => {
   assert.deepEqual(narrower('Hello. Parents, please wait in the hall.', 'Attention please. Parents, wait in the hall.'), []);
   assert.equal(sayTwice('x', ['Hi, all.', 'The gym shuts at four.']), 'Hi, all. The gym shuts at four. I repeat: The gym shuts at four.');
 });
+
+test('each line of a sign keeps its own condition', () => {
+  const a = 'If you feel sick, tell a steward. If you are under twelve, stay on the lower deck.';
+  assert.ok(unconditional(a, 'If you feel sick, tell a steward. Under twelves: stay on the lower deck.').length); assert.deepEqual(unconditional(a, 'If you feel sick, tell a steward. If under twelve, stay on the lower deck.'), []);
+  assert.deepEqual(unconditional('The deck is wet. If you feel sick, tell a steward.', 'Deck is wet. If you feel sick, tell a steward.'), []);
+});

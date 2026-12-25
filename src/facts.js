@@ -51,7 +51,7 @@ const manners = (s) => hello(s) || /\b(?:thanks?|thank you|welcome|apologi[sz]e|
 const work = (t) => { const l = sentences(t), k = l.filter((s) => !manners(s)); return k.length ? k.join(' ') : String(t); };
 const DIGIT = 'zero one two three four five six seven eight nine'.split(' ');
 /** "Platform 15, one five" says one number twice. */
-const readOut = (t) => String(t).replace(/\b([\p{L}\d]+),? (zero|one|two|three|four|five|six|seven|eight|nine) (zero|one|two|three|four|five|six|seven|eight|nine)\b/giu, (m, n, a, b) => (tokens(n).join() === String(DIGIT.indexOf(a.toLowerCase()) * 10 + DIGIT.indexOf(b.toLowerCase())) ? n : m));
+export const readOut = (t) => String(t).replace(/\b([\p{L}\d]+),? (zero|one|two|three|four|five|six|seven|eight|nine) (zero|one|two|three|four|five|six|seven|eight|nine)\b/giu, (m, n, a, b) => (tokens(n).join() === String(DIGIT.indexOf(a.toLowerCase()) * 10 + DIGIT.indexOf(b.toLowerCase())) ? n : m));
 export const oneWay = (t) => readOut(t).replace(/\b(?:come|go|get) back\b(?: in(?:to|side)?\b)?/gi, 'return').replace(/\bre-?enter\b/gi, 'return')
   .replace(/\bcheck[ -]out\b/gi, 'checkout').replace(/\b(to|and|or|please|must|should|will) exit\b(?= (?:the|this|by|via|through|from|using|now|immediately|at)\b)/gi, '$1 leave')
   .replace(/(?<!\b(?:the|your|turn|keep|bear|far|to|on|and|or) )\bleft\b(?! (?:side|hand|door|exit|of|at|and right|or right))/gi, 'leave'); // "do not come back" is "do not return"
@@ -101,8 +101,13 @@ export function orderedNow(original, script) {
   for (const r of sentences(script)) { const hit = near(r); if (!TOLD.test(r) && !WHEN.test(r) && all(hit, LATER)) out.add(list[hit.indexOf(true)].s); }
   return [...out];
 }
-/** The sentences of the announcement that hold a condition, when the sign has none. */
-export const unconditional = (original, sign) => (/\b(?:if|when|whenever|unless|until|till|during|while|once|after|before|should|emergency|case|event|on hearing|only)\b/i.test(sign) ? [] : sentences(original).filter((s) => WHEN.test(s)));
+const nearest = (list, r) => { const w = new Set(plain(oneWay(r)).map(same)), at = list.map((s) => { const x = new Set(plain(oneWay(s)).map(same)); return [...w].filter((y) => x.has(y)).length; }), top = Math.max(0, ...at); return top ? list.filter((_, i) => at[i] === top) : []; };
+/** The sentences of the announcement that hold a condition, when the sign has none, or when the line that says the same has none. */
+export const unconditional = (original, sign) => {
+  const list = sentences(original), without = sentences(sign).filter((r) => !IFFY.test(r) && !WHEN.test(r)).map((r) => nearest(list, r)).filter((hit) => hit.length && hit.every((s) => /\b(?:if|unless|when|whenever)\b/i.test(s)));
+  return without.length ? without[0] : (IFFY.test(sign) ? [] : list.filter((s) => WHEN.test(s)));
+};
+const IFFY = /\b(?:if|when|whenever|unless|until|till|during|while|once|after|before|should|emergency|case|event|on hearing|only)\b/i;
 const DANGER = /\b(?:armed|gun|threats?|bomb|tornado|storm|thunderstorm|hurricane|flood(?:ing)?|fire|smoke|gas|leak|lockdown|warning|explosion|electric\w*)\b/gi, HOPE = /\b(?:expect|plan|hope|aim|intend|might|may|should be)\b/i;
 /** Dangers the announcement names and the sign does not. */
 export const unnamed = (original, sign) => { const on = new Set(tokens(sign).map(same)); return [...new Set((work(original).match(DANGER) ?? []).map((w) => w.toLowerCase()))].filter((w) => !on.has(same(w)) && !(same(w) === same('warning') && on.size)); };

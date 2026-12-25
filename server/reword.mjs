@@ -1,7 +1,7 @@
 // POST /api/reword {text, atRisk} -> {act, script, facts, sign, signNote, source} or {error, message, reasons}.
 // Claude writes the clearer script. The code in src/facts.js decides whether anyone sees it.
 import Anthropic from '@anthropic-ai/sdk';
-import { carries, droppedParts, hello, lostFacts, narrower, orderedNow, promised, sayTwice, unconditional, unnamed } from '../src/facts.js';
+import { carries, droppedParts, hello, lostFacts, narrower, orderedNow, promised, readOut, sayTwice, sentences, unconditional, unnamed } from '../src/facts.js';
 import examples from '../src/announcements.json' with { type: 'json' };
 import { MODEL, SCHEMA, SYSTEM, retryNote, userMessage } from './reword-prompt.mjs';
 import { MAX_CHARS, Refused, addressOf, limiter, liveIsOn, readBody } from './question.mjs';
@@ -9,7 +9,7 @@ import { countWords } from './check.mjs';
 import { normalise } from './words.mjs';
 
 const CALL_MS = 18_000, TOTAL_MS = 27_000;
-export const SCRIPT_MAX = 100, SIGN_MAX = 34; // the prompt asks for less
+export const SCRIPT_MAX = 100, SIGN_MAX = 52; // the prompt asks for less
 
 export function readInput(body) {
   const text = typeof body?.text === 'string' ? body.text.normalize('NFC').replace(/\s+/g, ' ').trim() : '';
@@ -48,6 +48,11 @@ export function check(reply, text) {
   return p;
 }
 
+/** The script itself as a sign: said once, without the opening words and without a number's digits. It has already kept every fact. */
+export const signFrom = (script) => sentences(readOut(script.split(/\s*\bI repeat:/)[0]).replace(/,? this is for you\./i, '.')).filter((s) => !hello(s)).join(' ');
+/** The lines of a sign as one text, each a sentence, so that the checks see where one ends. */
+const joined = (l) => l.map((x) => String(x).trim()).filter(Boolean).map((x) => (/[.!?:]$/.test(x) ? x : `${x}.`)).join(' ');
+
 let shared;
 const defaultClient = () => (shared ??= new Anthropic()); // reads its key from the environment
 
@@ -66,13 +71,14 @@ export async function rewordLive(input, client = defaultClient(), outer, log) {
     }, { timeout: CALL_MS, maxRetries: 1, signal });
     if (message.stop_reason === 'refusal') throw new Refused(502, 'declined', 'The writer declined this announcement. Your own wording is unchanged.');
     let reply = null;
-    if (message.stop_reason === 'end_turn') try { reply = JSON.parse(message.content.filter((b) => b.type === 'text').map((b) => b.text).join('')); if (Array.isArray(reply?.script)) reply = { ...reply, script: sayTwice(input.text, reply.script, reply.again) }; } catch { /* fails the check */ }
+    if (message.stop_reason === 'end_turn') try { reply = JSON.parse(message.content.filter((b) => b.type === 'text').map((b) => b.text).join('')); if (Array.isArray(reply?.sign)) reply.sign = joined(reply.sign); if (Array.isArray(reply?.script)) reply = { ...reply, script: sayTwice(input.text, reply.script, reply.again) }; } catch { /* fails the check */ }
     const a = { reply, problems: check(reply, input.text), usage: message.usage }; attempts.push(a);
     if (a.problems.length) log?.('reword sent back:', a.problems.map((p) => `${p.where}/${p.code}`).join(',')); // codes only
     return a;
   };
   const passed = async (drafts) => { try { return await Promise.any(drafts.map((d) => d.then((a) => { if (a.problems.length || !a.reply?.act) throw new Error('sent back'); return a; }))); } catch { return null; } };
-  // A script is what is read out, so it must be sound. A sign that was refused is replaced by the full wording, and the page says so.
+  // A script is what is read out, so it must be sound. If its sign was refused, the script's own sentences are the sign, if they pass the same checks.
+  // If they do not, the page shows the full wording and says so.
   const sound = () => attempts.find((a) => a.reply?.act && a.reply.script && a.problems.every((p) => p.where === 'sign'));
   try {
     const first = [draft(), draft()], good = await passed(first); if (good) return { reply: good.reply, signProblems: [], attempts };
@@ -80,6 +86,7 @@ export async function rewordLive(input, client = defaultClient(), outer, log) {
     if (attempts.length && attempts.every((a) => a.reply?.act === false)) return { reply: { act: false }, signProblems: [], attempts }; // both drafts found nothing to act on
     if (!sound()) { const last = await draft(attempts.reduce((a, b) => (b.problems.length < a.problems.length ? b : a))).catch((e) => { if (outer?.aborted) throw e; return null; }); if (last && !last.problems.length && last.reply.act) return { reply: last.reply, signProblems: [], attempts }; }
   } finally { settled.abort(); }
+  for (const a of attempts) if (a.reply?.act && a.reply.script && a.problems.every((p) => p.where === 'sign')) { const reply = { ...a.reply, sign: signFrom(a.reply.script) }; if (!check(reply, input.text).length) return { reply, signProblems: [], attempts }; }
   const kept = sound(); if (kept) return { reply: { ...kept.reply, sign: '' }, signProblems: kept.problems, attempts };
   const e = new Refused(502, 'facts', 'The clearer version did not keep every fact, so it is not shown.');
   e.attempts = attempts; e.reasons = [...new Set(attempts.at(-1).problems.filter((p) => p.where !== 'sign').map((p) => p.say).filter(Boolean))].slice(0, 4);
