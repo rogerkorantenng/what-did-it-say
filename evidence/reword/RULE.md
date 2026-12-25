@@ -1,10 +1,10 @@
 # Does the clearer wording keep every fact, and do more of the facts get through?
 
-Written and committed on 25 December 2026 before any announcement in this test was sent to Claude or listened to.
+Written and committed on 25 December 2026 before any announcement in this test was sent to Claude or listened to. The method in B was corrected once, also before that, after a trial on the 14 others; the marks did not move. The first version is in the history of this file.
 
 **Announcements.** 30 real published announcements in `announcements.json`: stations, schools, clinics and hospitals, ferries, airports, buses, shops, venues and buildings, each with its source. A separate agent collected them and a script checked that each stands word for word on its source page. The person who wrote the prompt and the check has not read them. They worked with 14 others. The checksum is in `announcements.sha256`. None may be left out for its result.
 
-**Wording.** Each is sent once through the same route as a visitor's (`/api/reword`), with the one automatic second try that a visitor gets. Whatever comes back is the result: a script and sign, a refusal, or "nothing to act on". The prompt, the check and the table of measured words are frozen in the commit named in the result.
+**Wording.** Each is sent once through the same route as a visitor's (`/api/reword`), exactly as a visitor's is: two drafts at once, the first that passes the check, and one more try if neither does. Whatever comes back is the result: a script and sign, a refusal, or "nothing to act on". The prompt, the check and the table of measured words are frozen in the commit named in the result.
 
 ## A. Facts
 
@@ -20,9 +20,11 @@ A script that fails is reported as a failure, with its text.
 
 ## B. Getting through
 
-The announcement and its script are read by the same offline computer voice (`bf_emma`), one that was not used for the table of words or while writing the prompt, so that only the wording differs. Each is played through the app's own simulation: hearing worse than three in four people over 70, in a packed place (noise as loud as the voice), 10 different noises. Whisper, as the page runs it, writes down what it catches. A second model hears the same sounds.
+The announcement and its script are read by the same offline computer voice (`bf_emma`), one that was not used for the table of words or while writing the prompt, so that only the wording differs. Each is played through the app's own simulation: hearing worse than three in four people over 70, in a packed place (noise as loud as the voice), 5 different noises. Whisper base.en, the page's model, writes down what it catches. A second model hears the same sounds.
 
-**Score.** A fact is one that Claude listed and the code found word for word in both texts. It is caught if, in at least one place where it is said, none of its words was lost (`src/caught.js`). For each announcement: the share of facts caught, before and after, averaged over the 10 noises. Announcements count equally.
+Each stretch between two breaths is heard on its own, before and after alike. In the trial Whisper heard a whole script at once, copied its first hearing of a sentence into the second, and was cut off at 30 seconds. The cuts are made on the clean voice, at pauses of 0.22 seconds or more, with at least 2 seconds in the last stretch and 2.5 in the others.
+
+**Score.** A fact is one that Claude listed and the code found word for word in both texts. It is caught if, in at least one place where it is said, none of its words was lost (`src/caught.js`). A word heard with or without its last “s”, or as one that sounds the same, such as “fair” for “fare”, counts as caught, before and after alike. For each announcement: the share of facts caught, before and after, averaged over the 5 noises. Announcements count equally.
 
 | Mark | Needed |
 |---|---|
@@ -42,3 +44,7 @@ The page marks words that were lost in at least 40 of every 100 listens in the t
 | 95% range of that ratio, resampling announcements | above 1 |
 
 A speech model listened to a simulation. No people took part.
+
+## The trial
+
+On the 14 other announcements, with an earlier prompt, another voice and 3 noises: 33.5 facts in 100 caught before and 46.6 after, a change of 13.1 (95% range -2.7 to 29.7), better in 7 and worse in 6 of 13. These do not count as a result. The prompt and the check on facts were worked on with them.
